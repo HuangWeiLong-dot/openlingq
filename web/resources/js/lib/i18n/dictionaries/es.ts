@@ -171,6 +171,9 @@ const es: Dictionary = {
         import: {
             title: 'Importar',
             titleLabel: 'Título',
+            titlePlaceholder: 'El principito, capítulo 1',
+            textPlaceholder: 'Érase una vez…',
+            audioTitlePlaceholder: 'Episodio 12: cocinar en casa',
             textLabel: 'Texto',
             textHint: 'Cada salto de línea empieza un párrafo nuevo.',
             urlLabel: 'Dirección del artículo',

@@ -58,6 +58,7 @@ export default function Create() {
                                         id="title"
                                         name="title"
                                         required
+                                        placeholder={t.app.import.titlePlaceholder}
                                         maxLength={255}
                                         aria-invalid={!!errors.title}
                                     />
@@ -69,6 +70,7 @@ export default function Create() {
                                         id="text"
                                         name="text"
                                         required
+                                        placeholder={t.app.import.textPlaceholder}
                                         rows={12}
                                         className="min-h-64 font-serif"
                                         aria-invalid={!!errors.text}
@@ -149,6 +151,7 @@ export default function Create() {
                                         id="audio-title"
                                         name="title"
                                         required
+                                        placeholder={t.app.import.audioTitlePlaceholder}
                                         maxLength={255}
                                         aria-invalid={!!errors.title}
                                     />

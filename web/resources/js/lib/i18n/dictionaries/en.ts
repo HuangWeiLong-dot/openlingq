@@ -171,6 +171,9 @@ const en = {
         import: {
             title: 'Import',
             titleLabel: 'Title',
+            titlePlaceholder: 'The Little Prince, chapter 1',
+            textPlaceholder: 'Once upon a time…',
+            audioTitlePlaceholder: 'Episode 12: cooking at home',
             textLabel: 'Text',
             textHint: 'Each line break starts a new paragraph.',
             urlLabel: 'Article address',

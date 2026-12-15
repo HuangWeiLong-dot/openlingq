@@ -172,6 +172,9 @@ const fr: Dictionary = {
         import: {
             title: 'Importer',
             titleLabel: 'Titre',
+            titlePlaceholder: 'Le Petit Prince, chapitre 1',
+            textPlaceholder: 'Il était une fois…',
+            audioTitlePlaceholder: 'Épisode 12 : cuisiner chez soi',
             textLabel: 'Texte',
             textHint: 'Chaque retour à la ligne commence un nouveau paragraphe.',
             urlLabel: "Adresse de l'article",
