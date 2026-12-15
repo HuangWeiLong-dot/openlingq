@@ -26,6 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,6 +34,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -63,8 +65,9 @@ fun LanguagePickerScreen(onChosen: () -> Unit, onBack: (() -> Unit)?) {
 
     LaunchedEffect(languages.isEmpty()) { if (languages.isEmpty()) container.account.refresh() }
 
+    val locale = appLocale()
     val shown = languages
-        .map { it to languageName(it.code, it.name) }
+        .map { it to languageName(it.code, it.name, locale) }
         .filter { (language, name) -> query.isBlank() || name.contains(query, true) || language.name.contains(query, true) }
         .sortedBy { it.second }
 
@@ -119,9 +122,6 @@ fun LanguagePickerScreen(onChosen: () -> Unit, onBack: (() -> Unit)?) {
                                     }
                                 },
                                 headlineContent = { Text(name) },
-                                supportingContent = if (name != language.name) {
-                                    { Text(language.name) }
-                                } else null,
                                 trailingContent = if (language.code == session?.user?.studyLanguage) {
                                     { Icon(Icons.Outlined.Check, null) }
                                 } else null,
@@ -135,6 +135,11 @@ fun LanguagePickerScreen(onChosen: () -> Unit, onBack: (() -> Unit)?) {
 }
 
 /** Names in the reader's own language read better than the server's English names. */
-fun languageName(code: String, fallback: String): String =
-    Locale.forLanguageTag(code).getDisplayLanguage(Locale.getDefault()).replaceFirstChar { it.titlecase() }
+fun languageName(code: String, fallback: String, locale: Locale): String =
+    Locale.forLanguageTag(code).getDisplayLanguage(locale).replaceFirstChar { it.titlecase(locale) }
         .ifBlank { fallback }
+
+/** The app's interface language, which follows the per-app language setting. */
+@Composable
+@ReadOnlyComposable
+fun appLocale(): Locale = LocalConfiguration.current.locales[0]

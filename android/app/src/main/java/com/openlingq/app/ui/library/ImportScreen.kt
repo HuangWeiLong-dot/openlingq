@@ -50,8 +50,10 @@ import com.openlingq.app.data.SessionState
 import com.openlingq.app.ui.components.Readable
 import com.openlingq.app.ui.components.appContainer
 import com.openlingq.app.ui.components.userMessage
-import kotlinx.coroutines.launch
+import com.openlingq.app.ui.settings.appLocale
+import com.openlingq.app.ui.settings.languageName
 import com.openlingq.app.ui.theme.fieldColors
+import kotlinx.coroutines.launch
 
 private enum class Source(val tab: Int, val description: Int, val submit: Int) {
     Text(R.string.import_tab_text, R.string.import_text_description, R.string.import_submit_text),
@@ -199,10 +201,12 @@ fun ImportScreen(onBack: () -> Unit, onCreated: (lessonId: Long, ready: Boolean)
 @Composable
 private fun LanguageField(languages: List<com.openlingq.app.data.Language>, selected: String, onSelect: (String) -> Unit) {
     var expanded by rememberSaveable { mutableStateOf(false) }
+    val locale = appLocale()
+    val named = languages.map { it to languageName(it.code, it.name, locale) }.sortedBy { it.second }
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
         OutlinedTextField(
             colors = fieldColors(),
-            value = languages.firstOrNull { it.code == selected }?.name ?: selected,
+            value = named.firstOrNull { it.first.code == selected }?.second ?: selected,
             onValueChange = {},
             readOnly = true,
             label = { Text(stringResource(R.string.import_language_label)) },
@@ -210,9 +214,9 @@ private fun LanguageField(languages: List<com.openlingq.app.data.Language>, sele
             modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
         )
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }, modifier = Modifier.exposedDropdownSize()) {
-            languages.forEach { language ->
+            named.forEach { (language, name) ->
                 DropdownMenuItem(
-                    text = { Text(language.name) },
+                    text = { Text(name) },
                     onClick = {
                         onSelect(language.code)
                         expanded = false

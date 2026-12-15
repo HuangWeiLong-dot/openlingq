@@ -60,7 +60,7 @@ fun SettingsScreen(onChangeLanguage: () -> Unit) {
     val dynamicColor by container.session.dynamicColor.collectAsStateWithLifecycle()
     val session = (state as? SessionState.SignedIn)?.session ?: return
     val language = session.user.studyLanguage.orEmpty().let { code ->
-        languageName(code, session.instance?.languages?.firstOrNull { it.code == code }?.name ?: code)
+        languageName(code, session.instance?.languages?.firstOrNull { it.code == code }?.name ?: code, appLocale())
     }
     var confirmSignOut by remember { mutableStateOf(false) }
 
