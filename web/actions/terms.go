@@ -202,7 +202,7 @@ func ReviewTerm(ctx context.Context, term *models.Term, rating srs.Rating) error
 // DueTerms returns the words waiting for review, oldest first. Forms linked
 // to a lemma are reviewed through their lemma.
 func DueTerms(ctx context.Context, user *models.User, language string, limit int) ([]models.Term, error) {
-	return dueQuery(ctx, user, language).OrderByRaw("due_at nulls first, id").Limit(limit).Get(ctx)
+	return dueQuery(ctx, user, language).With("sentences").OrderByRaw("due_at nulls first, id").Limit(limit).Get(ctx)
 }
 
 func DueCount(ctx context.Context, user *models.User, language string) (int, error) {

@@ -32,6 +32,7 @@ import (
 	"app/handlers/llmstxt"
 	"app/handlers/locale"
 	"app/handlers/lookups"
+	"app/handlers/minedsentences"
 	"app/handlers/onboardingdismissals"
 	"app/handlers/pricing"
 	"app/handlers/registrations"
@@ -117,6 +118,8 @@ func Web(route *routing.Router, cfg *config.Config) {
 		route.Get("/lookup", lookups.Show).Name("lookup")
 
 		route.Post("/reviews", reviews.Store).Name("reviews.store")
+		route.Post("/sentences", minedsentences.Store).Name("sentences.store")
+		route.Delete("/sentences/{sentence}", minedsentences.Destroy).Name("sentences.destroy")
 
 		route.Get("/settings/export", exports.Index).Name("exports.index")
 		route.Get("/exports/{format}", exports.Show).Name("exports.show")

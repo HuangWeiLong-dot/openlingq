@@ -34,6 +34,21 @@ type Term struct {
 	UpdatedAt      time.Time  `json:"updated_at"`
 
 	Lemma *Term `json:"lemma,omitzero" model:"belongs_to"`
+	// Sentences are the ones mined for this card, oldest first.
+	Sentences []MinedSentence `json:"sentences,omitzero" model:"has_many"`
+}
+
+// MinedSentence is a sentence saved to practise a word or phrase in context.
+type MinedSentence struct {
+	ID          int64     `json:"id"`
+	UserID      int64     `json:"-"`
+	TermID      int64     `json:"term_id"`
+	Text        string    `json:"text"`
+	Phrase      string    `json:"phrase"`
+	Translation *string   `json:"translation"`
+	Own         bool      `json:"own" db:",default"`
+	CreatedAt   time.Time `json:"created_at"`
+	UpdatedAt   time.Time `json:"updated_at"`
 }
 
 type Review struct {

@@ -187,6 +187,13 @@ function Reader({ lesson, sentences, terms: initialTerms, language, hasAudio, pr
               .join(joiner)
         : '';
     const selectedTerm = terms.get(selectedText);
+    // The selection as the sentence writes it, punctuation and case included.
+    const selectedPhrase = selected
+        ? selected.tokens
+              .slice(selection!.start, selection!.end + 1)
+              .map((token) => token.text)
+              .join('')
+        : '';
     // What is typed in the word panel, so the status keys save it too.
     const [edit, setEdit] = useState<(WordDraft & { text: string }) | null>(null);
     const draft: WordDraft = edit && edit.text === selectedText ? edit : draftOf(selectedTerm);
@@ -284,6 +291,54 @@ function Reader({ lesson, sentences, terms: initialTerms, language, hasAudio, pr
         [terms],
     );
 
+    const mine = useCallback(
+        async (text: string, translation: string) => {
+            if (!selected) {
+                return false;
+            }
+            const current = terms.get(text);
+            if (!current || current.status !== 'learning') {
+                setTerms((map) =>
+                    new Map(map).set(text, {
+                        id: current?.id ?? 0,
+                        text,
+                        status: 'learning',
+                        meaning: current?.meaning ?? null,
+                        lemma: current?.lemma ?? null,
+                    }),
+                );
+            }
+            try {
+                const mined = await save<{ term: TermView }>('POST', '/sentences', {
+                    language: lesson.language,
+                    text,
+                    sentence: selected.sentence.text,
+                    phrase: selectedPhrase,
+                    translation,
+                });
+                if (mined) {
+                    setTerms((map) => new Map(map).set(mined.term.text, mined.term));
+                }
+
+                return true;
+            } catch {
+                setTerms((map) => {
+                    const copy = new Map(map);
+                    if (current) {
+                        copy.set(text, current);
+                    } else {
+                        copy.delete(text);
+                    }
+
+                    return copy;
+                });
+
+                return false;
+            }
+        },
+        [terms, selected, selectedPhrase, lesson.language],
+    );
+
     const moveSelection = useCallback(
         (direction: 1 | -1) => {
             setSelection((current) => {
@@ -373,6 +428,8 @@ function Reader({ lesson, sentences, terms: initialTerms, language, hasAudio, pr
             onDraftChange={(next) => setEdit({ ...next, text: selectedText })}
             onChange={(change) => void update(selectedText, change)}
             onForget={() => void forget(selectedText)}
+            phrase={selectedPhrase}
+            onMine={(translation) => mine(selectedText, translation)}
             onExtend={
                 selection && selected && selected.tokens.slice(selection.end + 1).some((token) => token.isWord)
                     ? () => {

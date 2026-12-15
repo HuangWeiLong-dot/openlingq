@@ -1,4 +1,4 @@
-import { ExternalLinkIcon, PlusIcon, Volume2Icon } from '@/components/icons';
+import { CheckIcon, ExternalLinkIcon, PickaxeIcon, PlusIcon, Volume2Icon } from '@/components/icons';
 import { useEffect, useState } from 'react';
 
 import { Badge } from '@/components/ui/badge';
@@ -62,6 +62,10 @@ interface WordPanelProps {
     onChange: (change: WordChange) => void;
     onForget: () => void;
     onExtend?: () => void;
+    /** The words of the sentence the selection covers, as written there. */
+    phrase: string;
+    /** Saves the sentence for review; resolves false when it couldn't. */
+    onMine: (translation: string) => Promise<boolean>;
 }
 
 const statuses: { status: WordStatus; key: string }[] = [
@@ -100,6 +104,8 @@ export function WordPanel({
     onChange,
     onForget,
     onExtend,
+    phrase,
+    onMine,
 }: WordPanelProps) {
     const { t } = useI18n();
     const { meaning, lemma } = draft;
@@ -267,11 +273,7 @@ export function WordPanel({
                 )}
             </div>
 
-            {context && (
-                <blockquote lang={language} className="border-l-2 ps-3 text-muted-foreground">
-                    {context}
-                </blockquote>
-            )}
+            {context && <MineSentence language={language} context={context} phrase={phrase} onMine={onMine} />}
 
             {onExtend && (
                 <Button variant="ghost" size="sm" className="self-start" onClick={onExtend}>
@@ -280,5 +282,83 @@ export function WordPanel({
                 </Button>
             )}
         </InsetCard>
+    );
+}
+
+/** Step one of sentence mining: save the line the phrase was read in. */
+function MineSentence({
+    language,
+    context,
+    phrase,
+    onMine,
+}: {
+    language: string;
+    context: string;
+    phrase: string;
+    onMine: (translation: string) => Promise<boolean>;
+}) {
+    const { t } = useI18n();
+    const [open, setOpen] = useState(false);
+    const [translation, setTranslation] = useState('');
+    const [state, setState] = useState<'idle' | 'saving' | 'saved'>('idle');
+    const at = phrase ? context.indexOf(phrase) : -1;
+
+    const submit = async () => {
+        setState('saving');
+        setState((await onMine(translation)) ? 'saved' : 'idle');
+    };
+
+    return (
+        <div className="flex flex-col gap-2 border-l-2 ps-3">
+            <p lang={language} className="text-muted-foreground">
+                {at < 0 ? (
+                    context
+                ) : (
+                    <>
+                        {context.slice(0, at)}
+                        <span className="text-foreground underline decoration-amber-500 decoration-2 underline-offset-4">
+                            {phrase}
+                        </span>
+                        {context.slice(at + phrase.length)}
+                    </>
+                )}
+            </p>
+            {state === 'saved' ? (
+                <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <CheckIcon className="size-3.5" />
+                    {t.app.reader.mined}
+                </span>
+            ) : open ? (
+                <form
+                    className="flex flex-col gap-2"
+                    onSubmit={(event) => {
+                        event.preventDefault();
+                        void submit();
+                    }}
+                >
+                    <Input
+                        autoFocus
+                        value={translation}
+                        onChange={(event) => setTranslation(event.target.value)}
+                        placeholder={t.app.reader.translationPlaceholder}
+                        aria-label={t.app.reader.translation}
+                    />
+                    <Button type="submit" size="sm" className="self-start" disabled={state === 'saving'}>
+                        {t.app.reader.saveSentence}
+                    </Button>
+                </form>
+            ) : (
+                <Button
+                    variant="outline"
+                    size="sm"
+                    className="self-start"
+                    title={t.app.reader.mineHint}
+                    onClick={() => setOpen(true)}
+                >
+                    <PickaxeIcon />
+                    {t.app.reader.mine}
+                </Button>
+            )}
+        </div>
     );
 }

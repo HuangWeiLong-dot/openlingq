@@ -25,6 +25,7 @@ import (
 	"app/handlers/lessons"
 	"app/handlers/lookups"
 	"app/handlers/mcp"
+	"app/handlers/minedsentences"
 	"app/handlers/reviews"
 	"app/handlers/stripewebhooks"
 	"app/handlers/studylanguages"
@@ -72,6 +73,8 @@ func API(route *routing.Router, cfg *config.Config) {
 
 			route.Get("/reviews", apireviews.Index)
 			route.Post("/reviews", reviews.Store)
+			route.Post("/sentences", minedsentences.Store)
+			route.Delete("/sentences/{sentence}", minedsentences.Destroy)
 		})
 	})
 }

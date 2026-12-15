@@ -21,4 +21,5 @@ var All = []db.Migration{
 	{Name: "2026_12_15_150000_add_discord_to_users_table", Run: addDiscordToUsersTable},
 	{Name: "2026_12_15_160000_add_administration_to_users_table", Run: addAdministrationToUsersTable},
 	{Name: "2026_12_15_160001_create_admin_events_table", Run: createAdminEventsTable},
+	{Name: "2026_12_15_170000_create_mined_sentences_table", Run: createMinedSentencesTable},
 }

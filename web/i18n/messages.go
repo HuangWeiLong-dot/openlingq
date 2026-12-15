@@ -15,20 +15,23 @@ type Messages struct {
 	PasswordTooShort string
 	PasswordTooLong  string
 
-	Credentials         string
-	TooManyAttempts     string
-	SocialEmailMissing  string
-	DiscordConnected    string
-	DiscordDisconnected string
-	DiscordTaken        string
-	AccountSuspended    string
-	AdminPromoted       string
-	AdminDemoted        string
-	AdminSuspended      string
-	AdminUnsuspended    string
-	AdminDeleted        string
-	AdminNotYourself    string
-	RegistrationClosed  string
+	Credentials           string
+	TooManyAttempts       string
+	SocialEmailMissing    string
+	DiscordConnected      string
+	DiscordDisconnected   string
+	DiscordTaken          string
+	AccountSuspended      string
+	SentenceRequired      string
+	SentenceMissingPhrase string
+	SentenceMined         string
+	AdminPromoted         string
+	AdminDemoted          string
+	AdminSuspended        string
+	AdminUnsuspended      string
+	AdminDeleted          string
+	AdminNotYourself      string
+	RegistrationClosed    string
 
 	TitleRequired      string
 	TitleTooLong       string
@@ -70,20 +73,23 @@ var en = Messages{
 	PasswordTooShort: "Your password must be at least :min characters.",
 	PasswordTooLong:  "Your password is too long.",
 
-	Credentials:         "This email and password don't match an account.",
-	TooManyAttempts:     "Too many sign-in attempts. Please try again in a minute.",
-	SocialEmailMissing:  "We couldn't confirm your email address with that account.",
-	DiscordConnected:    "Your Discord account is connected.",
-	DiscordDisconnected: "Your Discord account is disconnected.",
-	DiscordTaken:        "That Discord account is already connected to another OpenLingQ account.",
-	AccountSuspended:    "This account is suspended. Contact the server's administrator.",
-	AdminPromoted:       "{name} is now an administrator.",
-	AdminDemoted:        "{name} is no longer an administrator.",
-	AdminSuspended:      "{name} is suspended and signed out everywhere.",
-	AdminUnsuspended:    "{name} can sign in again.",
-	AdminDeleted:        "{email}'s account and data are deleted.",
-	AdminNotYourself:    "You can't do that to your own account.",
-	RegistrationClosed:  "Sign-ups are closed on this server. Ask its administrator for an account.",
+	Credentials:           "This email and password don't match an account.",
+	TooManyAttempts:       "Too many sign-in attempts. Please try again in a minute.",
+	SocialEmailMissing:    "We couldn't confirm your email address with that account.",
+	DiscordConnected:      "Your Discord account is connected.",
+	DiscordDisconnected:   "Your Discord account is disconnected.",
+	DiscordTaken:          "That Discord account is already connected to another OpenLingQ account.",
+	AccountSuspended:      "This account is suspended. Contact the server's administrator.",
+	SentenceRequired:      "Write a sentence.",
+	SentenceMissingPhrase: "Use “{phrase}” in the sentence.",
+	SentenceMined:         "Sentence saved. It comes back in your reviews.",
+	AdminPromoted:         "{name} is now an administrator.",
+	AdminDemoted:          "{name} is no longer an administrator.",
+	AdminSuspended:        "{name} is suspended and signed out everywhere.",
+	AdminUnsuspended:      "{name} can sign in again.",
+	AdminDeleted:          "{email}'s account and data are deleted.",
+	AdminNotYourself:      "You can't do that to your own account.",
+	RegistrationClosed:    "Sign-ups are closed on this server. Ask its administrator for an account.",
 
 	TitleRequired:      "Please give the lesson a title.",
 	TitleTooLong:       "The title must be at most 255 characters.",
@@ -121,20 +127,23 @@ var fr = Messages{
 	PasswordTooShort: "Votre mot de passe doit comporter au moins :min caractères.",
 	PasswordTooLong:  "Votre mot de passe est trop long.",
 
-	Credentials:         "Cette adresse électronique et ce mot de passe ne correspondent à aucun compte.",
-	TooManyAttempts:     "Trop de tentatives de connexion. Réessayez dans une minute.",
-	SocialEmailMissing:  "Nous n’avons pas pu confirmer votre adresse électronique avec ce compte.",
-	DiscordConnected:    "Votre compte Discord est connecté.",
-	DiscordDisconnected: "Votre compte Discord est déconnecté.",
-	DiscordTaken:        "Ce compte Discord est déjà relié à un autre compte OpenLingQ.",
-	AccountSuspended:    "Ce compte est suspendu. Contactez l’administrateur du serveur.",
-	AdminPromoted:       "{name} est maintenant administrateur.",
-	AdminDemoted:        "{name} n’est plus administrateur.",
-	AdminSuspended:      "{name} est suspendu et déconnecté partout.",
-	AdminUnsuspended:    "{name} peut de nouveau se connecter.",
-	AdminDeleted:        "Le compte de {email} et ses données sont supprimés.",
-	AdminNotYourself:    "Vous ne pouvez pas faire cela sur votre propre compte.",
-	RegistrationClosed:  "Les inscriptions sont fermées sur ce serveur. Demandez un compte à son administrateur.",
+	Credentials:           "Cette adresse électronique et ce mot de passe ne correspondent à aucun compte.",
+	TooManyAttempts:       "Trop de tentatives de connexion. Réessayez dans une minute.",
+	SocialEmailMissing:    "Nous n’avons pas pu confirmer votre adresse électronique avec ce compte.",
+	DiscordConnected:      "Votre compte Discord est connecté.",
+	DiscordDisconnected:   "Votre compte Discord est déconnecté.",
+	DiscordTaken:          "Ce compte Discord est déjà relié à un autre compte OpenLingQ.",
+	AccountSuspended:      "Ce compte est suspendu. Contactez l’administrateur du serveur.",
+	SentenceRequired:      "Écrivez une phrase.",
+	SentenceMissingPhrase: "Utilisez « {phrase} » dans la phrase.",
+	SentenceMined:         "Phrase enregistrée. Elle reviendra dans vos révisions.",
+	AdminPromoted:         "{name} est maintenant administrateur.",
+	AdminDemoted:          "{name} n’est plus administrateur.",
+	AdminSuspended:        "{name} est suspendu et déconnecté partout.",
+	AdminUnsuspended:      "{name} peut de nouveau se connecter.",
+	AdminDeleted:          "Le compte de {email} et ses données sont supprimés.",
+	AdminNotYourself:      "Vous ne pouvez pas faire cela sur votre propre compte.",
+	RegistrationClosed:    "Les inscriptions sont fermées sur ce serveur. Demandez un compte à son administrateur.",
 
 	TitleRequired:      "Veuillez donner un titre à la leçon.",
 	TitleTooLong:       "Le titre doit comporter au plus 255 caractères.",
@@ -172,20 +181,23 @@ var es = Messages{
 	PasswordTooShort: "Tu contraseña debe tener al menos :min caracteres.",
 	PasswordTooLong:  "Tu contraseña es demasiado larga.",
 
-	Credentials:         "Este correo y esta contraseña no coinciden con ninguna cuenta.",
-	TooManyAttempts:     "Demasiados intentos de inicio de sesión. Vuelve a intentarlo en un minuto.",
-	SocialEmailMissing:  "No hemos podido confirmar tu correo electrónico con esa cuenta.",
-	DiscordConnected:    "Tu cuenta de Discord está conectada.",
-	DiscordDisconnected: "Tu cuenta de Discord está desconectada.",
-	DiscordTaken:        "Esa cuenta de Discord ya está conectada a otra cuenta de OpenLingQ.",
-	AccountSuspended:    "Esta cuenta está suspendida. Contacta con el administrador del servidor.",
-	AdminPromoted:       "{name} ahora es administrador.",
-	AdminDemoted:        "{name} ya no es administrador.",
-	AdminSuspended:      "{name} está suspendido y se ha cerrado su sesión en todas partes.",
-	AdminUnsuspended:    "{name} puede volver a iniciar sesión.",
-	AdminDeleted:        "La cuenta de {email} y sus datos se han eliminado.",
-	AdminNotYourself:    "No puedes hacer eso con tu propia cuenta.",
-	RegistrationClosed:  "El registro está cerrado en este servidor. Pide una cuenta a su administrador.",
+	Credentials:           "Este correo y esta contraseña no coinciden con ninguna cuenta.",
+	TooManyAttempts:       "Demasiados intentos de inicio de sesión. Vuelve a intentarlo en un minuto.",
+	SocialEmailMissing:    "No hemos podido confirmar tu correo electrónico con esa cuenta.",
+	DiscordConnected:      "Tu cuenta de Discord está conectada.",
+	DiscordDisconnected:   "Tu cuenta de Discord está desconectada.",
+	DiscordTaken:          "Esa cuenta de Discord ya está conectada a otra cuenta de OpenLingQ.",
+	AccountSuspended:      "Esta cuenta está suspendida. Contacta con el administrador del servidor.",
+	SentenceRequired:      "Escribe una frase.",
+	SentenceMissingPhrase: "Usa «{phrase}» en la frase.",
+	SentenceMined:         "Frase guardada. Volverá en tus repasos.",
+	AdminPromoted:         "{name} ahora es administrador.",
+	AdminDemoted:          "{name} ya no es administrador.",
+	AdminSuspended:        "{name} está suspendido y se ha cerrado su sesión en todas partes.",
+	AdminUnsuspended:      "{name} puede volver a iniciar sesión.",
+	AdminDeleted:          "La cuenta de {email} y sus datos se han eliminado.",
+	AdminNotYourself:      "No puedes hacer eso con tu propia cuenta.",
+	RegistrationClosed:    "El registro está cerrado en este servidor. Pide una cuenta a su administrador.",
 
 	TitleRequired:      "Ponle un título a la lección.",
 	TitleTooLong:       "El título debe tener como máximo 255 caracteres.",

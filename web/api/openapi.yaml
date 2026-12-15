@@ -445,6 +445,51 @@ paths:
                         application/json:
                             schema: { $ref: '#/components/schemas/Term' }
 
+    /sentences:
+        post:
+            summary: Mine a sentence for a word or phrase
+            description: >-
+                Saves the sentence for review and makes the word learning. Mining the same
+                sentence again updates its translation. Answers 422 on sentence when it
+                doesn't use the phrase.
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required: [language, text, sentence]
+                            properties:
+                                language: { type: string }
+                                text: { type: string, description: 'The word or phrase, as saved with POST /terms' }
+                                sentence: { type: string, maxLength: 2000 }
+                                phrase:
+                                    {
+                                        type: string,
+                                        description: 'The exact words to hide; found in the sentence from text when left out',
+                                    }
+                                translation: { type: [string, 'null'], maxLength: 2000 }
+                                own: { type: boolean, description: 'The learner wrote it' }
+            responses:
+                '200':
+                    description: The sentence, and the word as the reader shows it
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    sentence: { $ref: '#/components/schemas/MinedSentence' }
+                                    term: { $ref: '#/components/schemas/TermView' }
+                '422': { $ref: '#/components/responses/Invalid' }
+
+    /sentences/{sentence}:
+        delete:
+            summary: Remove a mined sentence
+            parameters:
+                - { name: sentence, in: path, required: true, schema: { type: integer } }
+            responses:
+                '204': { description: Removed }
+
 components:
     securitySchemes:
         token:
@@ -610,3 +655,20 @@ components:
                 srs_reps: { type: integer }
                 due_at: { type: [string, 'null'], format: date-time }
                 lemma: { $ref: '#/components/schemas/Term' }
+                sentences:
+                    type: array
+                    description: >-
+                        Sentences mined for the card, on review cards only. Review one with its
+                        phrase hidden: the app picks sentences[srs_reps % count] after sorting by id.
+                    items: { $ref: '#/components/schemas/MinedSentence' }
+
+        MinedSentence:
+            type: object
+            required: [id, term_id, text, phrase, own]
+            properties:
+                id: { type: integer }
+                term_id: { type: integer, description: 'The card it practises: the lemma for a linked form' }
+                text: { type: string }
+                phrase: { type: string, description: 'The words to hide, exactly as the sentence writes them' }
+                translation: { type: [string, 'null'] }
+                own: { type: boolean, description: 'Written by the learner rather than mined from a lesson' }

@@ -45,6 +45,7 @@ import {
     CreditCardIcon as CreditCardGlyph,
     DashboardSquare01Icon as DashboardSquare01Glyph,
     ShieldUserIcon as ShieldUserGlyph,
+    PickaxeIcon as PickaxeGlyph,
     UserGroupIcon as UserGroupGlyph,
 } from '@hugeicons/core-free-icons';
 
@@ -104,3 +105,4 @@ export const CreditCardIcon = make(CreditCardGlyph);
 export const DashboardSquareIcon = make(DashboardSquare01Glyph);
 export const ShieldUserIcon = make(ShieldUserGlyph);
 export const UsersIcon = make(UserGroupGlyph);
+export const PickaxeIcon = make(PickaxeGlyph);
