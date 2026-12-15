@@ -36,6 +36,8 @@ import androidx.compose.ui.unit.dp
 import com.openlingq.app.R
 import com.openlingq.app.playback.AudioState
 import com.openlingq.app.playback.LessonAudio
+import com.openlingq.app.ui.theme.neutralTextButtonColors
+import com.openlingq.app.ui.theme.sliderColors
 
 private fun clock(ms: Long): String {
     val seconds = ms / 1000
@@ -57,6 +59,7 @@ fun AudioBar(state: AudioState, audio: LessonAudio) {
                         scrubbing = null
                     },
                     enabled = state.durationMs > 0,
+                    colors = sliderColors(),
                     modifier = Modifier.weight(1f),
                 )
                 Text(clock(state.durationMs), style = MaterialTheme.typography.labelSmall)
@@ -67,7 +70,7 @@ fun AudioBar(state: AudioState, audio: LessonAudio) {
                 horizontalArrangement = Arrangement.Center,
             ) {
                 val speedLabel = stringResource(R.string.audio_speed)
-                TextButton(
+                TextButton(colors = neutralTextButtonColors(),
                     onClick = { audio.cycleSpeed() },
                     modifier = Modifier.width(64.dp).semantics { contentDescription = speedLabel },
                 ) { Text("${state.speed}×".replace(".0×", "×"), style = MaterialTheme.typography.labelLarge) }

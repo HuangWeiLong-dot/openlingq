@@ -57,6 +57,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.openlingq.app.R
 import com.openlingq.app.ui.components.openInBrowser
+import com.openlingq.app.ui.theme.fieldColors
+import com.openlingq.app.ui.theme.neutralTextButtonColors
 
 @Composable
 fun SignInScreen(lastServer: String?, model: SignInViewModel = viewModel()) {
@@ -124,6 +126,7 @@ fun ServerForm(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         OutlinedTextField(
+            colors = fieldColors(),
             value = address,
             onValueChange = onAddressChange,
             label = { Text(stringResource(R.string.server_label)) },
@@ -165,10 +168,11 @@ private fun CredentialsForm(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f, fill = false),
                 )
-                TextButton(onClick = onChangeServer) { Text(stringResource(R.string.change_server)) }
+                TextButton(colors = neutralTextButtonColors(), onClick = onChangeServer) { Text(stringResource(R.string.change_server)) }
             }
         }
         OutlinedTextField(
+            colors = fieldColors(),
             value = email,
             onValueChange = onEmailChange,
             label = { Text(stringResource(R.string.email)) },
@@ -179,6 +183,7 @@ private fun CredentialsForm(
             modifier = Modifier.fillMaxWidth().testTag("email"),
         )
         OutlinedTextField(
+            colors = fieldColors(),
             value = password,
             onValueChange = onPasswordChange,
             label = { Text(stringResource(R.string.password)) },
@@ -211,7 +216,7 @@ private fun CredentialsForm(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                TextButton(onClick = onRegister) { Text(stringResource(R.string.create_account)) }
+                TextButton(colors = neutralTextButtonColors(), onClick = onRegister) { Text(stringResource(R.string.create_account)) }
             }
         }
     }

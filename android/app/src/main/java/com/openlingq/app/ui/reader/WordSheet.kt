@@ -58,6 +58,10 @@ import com.openlingq.app.ui.components.Speaker
 import com.openlingq.app.ui.components.openInBrowser
 import com.openlingq.app.ui.components.statusName
 import java.net.URLEncoder
+import com.openlingq.app.ui.theme.fieldColors
+import com.openlingq.app.ui.theme.neutralAssistChipColors
+import com.openlingq.app.ui.theme.neutralOutlinedButtonColors
+import com.openlingq.app.ui.theme.neutralTextButtonColors
 
 private fun dictionaries(language: String, text: String): List<Pair<String, String>> {
     val q = URLEncoder.encode(text, "UTF-8").replace("+", "%20")
@@ -128,6 +132,7 @@ fun WordSheet(
             }
 
             OutlinedTextField(
+                colors = fieldColors(),
                 value = draft.meaning,
                 onValueChange = { draft = draft.copy(meaning = it) },
                 label = { Text(stringResource(R.string.meaning)) },
@@ -150,6 +155,7 @@ fun WordSheet(
 
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 OutlinedTextField(
+                    colors = fieldColors(),
                     value = draft.lemma,
                     onValueChange = { draft = draft.copy(lemma = it) },
                     label = { Text(stringResource(R.string.root_form)) },
@@ -159,7 +165,7 @@ fun WordSheet(
                 )
                 val suggested = entry?.lemma?.takeIf { it.isNotBlank() && it != draft.lemma }
                 if (suggested != null) {
-                    TextButton(onClick = {
+                    TextButton(colors = neutralTextButtonColors(), onClick = {
                         val linked = draft.copy(lemma = suggested)
                         draft = linked
                         onSave(linked)
@@ -170,7 +176,7 @@ fun WordSheet(
             if (context.isNotBlank()) Quote(context)
 
             if (onExtend != null) {
-                TextButton(onClick = onExtend) {
+                TextButton(colors = neutralTextButtonColors(), onClick = onExtend) {
                     Icon(Icons.Outlined.Add, null)
                     Text(stringResource(R.string.extend_phrase), Modifier.padding(start = 8.dp))
                 }
@@ -179,6 +185,7 @@ fun WordSheet(
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 dictionaries(language, text).forEach { (name, url) ->
                     AssistChip(
+                        colors = neutralAssistChipColors(),
                         onClick = { openInBrowser(browser, url) },
                         label = { Text(name) },
                         trailingIcon = { Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.width(16.dp)) },
@@ -202,7 +209,7 @@ private fun StatusButtons(current: WordStatus, onChoose: (WordStatus) -> Unit) {
                     if (status == current) {
                         Button(onClick = { onChoose(status) }, modifier = modifier) { Text(statusName(status), maxLines = 1) }
                     } else {
-                        OutlinedButton(onClick = { onChoose(status) }, modifier = modifier) { Text(statusName(status), maxLines = 1) }
+                        OutlinedButton(colors = neutralOutlinedButtonColors(), onClick = { onChoose(status) }, modifier = modifier) { Text(statusName(status), maxLines = 1) }
                     }
                 }
             }

@@ -16,16 +16,23 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
-// The web's neutral palette (shadcn "neutral"), converted from oklch.
+// The web's palette: shadcn "neutral" surfaces with a yellow primary, converted from oklch.
+private val Yellow400 = Color(0xFFFACC15)
+private val Yellow500 = Color(0xFFEAB308)
+private val Yellow950 = Color(0xFF422006)
+
+// Primary actions, selected chips and the navigation indicator are yellow in both modes.
+// Material also tints text buttons, outlined buttons and focused fields with primary; yellow
+// text is unreadable on white, so those use the neutral colours in Components.kt instead.
 private val Light = lightColorScheme(
-    primary = Color(0xFF171717),
-    onPrimary = Color(0xFFFAFAFA),
-    primaryContainer = Color(0xFFF5F5F5),
-    onPrimaryContainer = Color(0xFF171717),
+    primary = Yellow400,
+    onPrimary = Yellow950,
+    primaryContainer = Yellow400,
+    onPrimaryContainer = Yellow950,
     secondary = Color(0xFF404040),
     onSecondary = Color(0xFFFAFAFA),
-    secondaryContainer = Color(0xFFF0F0F0),
-    onSecondaryContainer = Color(0xFF171717),
+    secondaryContainer = Yellow400,
+    onSecondaryContainer = Yellow950,
     tertiary = Color(0xFFB45309),
     background = Color(0xFFFFFFFF),
     onBackground = Color(0xFF0A0A0A),
@@ -45,14 +52,14 @@ private val Light = lightColorScheme(
 )
 
 private val Dark = darkColorScheme(
-    primary = Color(0xFFE5E5E5),
-    onPrimary = Color(0xFF171717),
-    primaryContainer = Color(0xFF262626),
-    onPrimaryContainer = Color(0xFFFAFAFA),
+    primary = Yellow400,
+    onPrimary = Yellow950,
+    primaryContainer = Yellow400,
+    onPrimaryContainer = Yellow950,
     secondary = Color(0xFFD4D4D4),
     onSecondary = Color(0xFF171717),
-    secondaryContainer = Color(0xFF262626),
-    onSecondaryContainer = Color(0xFFFAFAFA),
+    secondaryContainer = Yellow400,
+    onSecondaryContainer = Yellow950,
     tertiary = Color(0xFFFCD34D),
     background = Color(0xFF0A0A0A),
     onBackground = Color(0xFFFAFAFA),
@@ -99,6 +106,9 @@ private val DarkWords = WordColors(
 
 val LocalWordColors = staticCompositionLocalOf { LightWords }
 
+/** The focus ring: the web's --ring, a deeper yellow on light backgrounds so it shows against white. */
+val LocalRingColor = staticCompositionLocalOf { Yellow500 }
+
 private val AppShapes = Shapes(
     extraSmall = RoundedCornerShape(6.dp),
     small = RoundedCornerShape(8.dp),
@@ -121,7 +131,15 @@ fun OpenLingQTheme(
         dark -> Dark
         else -> Light
     }
-    androidx.compose.runtime.CompositionLocalProvider(LocalWordColors provides if (dark) DarkWords else LightWords) {
+    val ring = when {
+        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> colors.primary
+        dark -> Yellow400
+        else -> Yellow500
+    }
+    androidx.compose.runtime.CompositionLocalProvider(
+        LocalWordColors provides if (dark) DarkWords else LightWords,
+        LocalRingColor provides ring,
+    ) {
         MaterialTheme(colorScheme = colors, shapes = AppShapes, content = content)
     }
 }

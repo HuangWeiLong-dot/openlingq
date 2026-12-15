@@ -97,8 +97,9 @@ fun LessonBlock(
 ) {
     val layout = remember(block, lesson.timed) { layoutOf(block, lesson.joiner, lesson.timed) }
     val colors = LocalWordColors.current
-    val selectedBackground = MaterialTheme.colorScheme.primary
-    val selectedText = MaterialTheme.colorScheme.onPrimary
+    // Like the web, the selected word is inverted rather than yellow, so it stands apart from the status colours.
+    val selectedBackground = MaterialTheme.colorScheme.onSurface
+    val selectedText = MaterialTheme.colorScheme.surface
     val style = readerTextStyle(MaterialTheme.typography.bodyLarge, language, rtl)
     val density = LocalDensity.current
     val fontPx = with(density) { style.fontSize.toPx() }
@@ -212,7 +213,7 @@ fun LessonBlock(
                 .fillMaxWidth()
                 .background(if (active) colors.activeSentence else Color.Transparent, MaterialTheme.shapes.small)
                 .then(
-                    if (active) Modifier.border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.15f), MaterialTheme.shapes.small)
+                    if (active) Modifier.border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.15f), MaterialTheme.shapes.small)
                     else Modifier,
                 )
                 .padding(vertical = 2.dp),

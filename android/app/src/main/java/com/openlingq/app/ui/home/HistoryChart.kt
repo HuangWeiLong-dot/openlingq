@@ -26,7 +26,7 @@ import java.time.format.FormatStyle
 /** Known words day by day: a line with a soft fill, and the first and last day underneath. */
 @Composable
 fun HistoryChart(history: List<HistoryDay>, modifier: Modifier = Modifier) {
-    val line = MaterialTheme.colorScheme.primary
+    val line = MaterialTheme.colorScheme.onSurface
     val grid = MaterialTheme.colorScheme.outlineVariant
     val totals = history.map { it.total.toFloat() }
     val max = (totals.maxOrNull() ?: 0f).coerceAtLeast(1f)

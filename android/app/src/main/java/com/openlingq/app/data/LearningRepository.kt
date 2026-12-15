@@ -35,6 +35,9 @@ class LearningRepository(private val container: AppContainer) {
     /** The library straight from the cache, to show something while it loads. */
     suspend fun cachedLibrary(): Library? = cached("library:$language", Library.serializer())
 
+    /** Keeps the cached library in step after a rename or delete, so it doesn't come back offline. */
+    suspend fun keep(library: Library) = store("library:$language", Library.serializer(), library)
+
     suspend fun course(id: Long) = load("course:$id", CourseDetail.serializer()) { api.course(id) }
 
     suspend fun reader(id: Long) = load(readerKey(id), Reader.serializer()) { api.reader(id) }

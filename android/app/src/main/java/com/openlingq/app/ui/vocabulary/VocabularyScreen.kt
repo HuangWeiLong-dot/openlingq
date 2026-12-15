@@ -71,6 +71,8 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import com.openlingq.app.ui.theme.fieldColors
+import com.openlingq.app.ui.theme.neutralOutlinedButtonColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -96,6 +98,7 @@ fun VocabularyScreen(model: VocabularyViewModel = viewModel()) {
         Readable(Modifier.padding(padding)) {
             Column(Modifier.fillMaxSize()) {
                 OutlinedTextField(
+                    colors = fieldColors(),
                     value = state.search,
                     onValueChange = model::setSearch,
                     placeholder = { Text(stringResource(R.string.vocabulary_search)) },
@@ -250,6 +253,7 @@ private fun EditTermSheet(term: Term, onDismiss: () -> Unit, onSave: (TermStatus
                 }
             }
             OutlinedTextField(
+                colors = fieldColors(),
                 value = meaning,
                 onValueChange = { meaning = it },
                 label = { Text(stringResource(R.string.meaning)) },
@@ -258,7 +262,7 @@ private fun EditTermSheet(term: Term, onDismiss: () -> Unit, onSave: (TermStatus
                 modifier = Modifier.fillMaxWidth(),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                OutlinedButton(onClick = onForget) {
+                OutlinedButton(colors = neutralOutlinedButtonColors(), onClick = onForget) {
                     Icon(Icons.Outlined.Delete, null)
                     Text(stringResource(R.string.vocabulary_forget), Modifier.padding(start = 8.dp))
                 }

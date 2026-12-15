@@ -63,6 +63,8 @@ import com.openlingq.app.ui.components.KindIcon
 import com.openlingq.app.ui.components.LessonRow
 import com.openlingq.app.ui.components.Loading
 import com.openlingq.app.ui.components.Readable
+import com.openlingq.app.ui.theme.fieldColors
+import com.openlingq.app.ui.theme.neutralTextButtonColors
 
 private sealed interface Pending {
     data class DeleteLesson(val lesson: Lesson) : Pending
@@ -276,12 +278,12 @@ fun ConfirmDelete(title: String, text: String, onConfirm: () -> Unit, onDismiss:
         title = { Text(title) },
         text = { Text(text) },
         confirmButton = {
-            TextButton(onClick = {
+            TextButton(colors = neutralTextButtonColors(), onClick = {
                 onConfirm()
                 onDismiss()
             }) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+        dismissButton = { TextButton(colors = neutralTextButtonColors(), onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
@@ -293,6 +295,7 @@ private fun RenameDialog(initial: String, onRename: (String) -> Unit, onDismiss:
         title = { Text(stringResource(R.string.rename_lesson)) },
         text = {
             OutlinedTextField(
+                colors = fieldColors(),
                 value = title,
                 onValueChange = { title = it },
                 label = { Text(stringResource(R.string.import_title_label)) },
@@ -300,11 +303,11 @@ private fun RenameDialog(initial: String, onRename: (String) -> Unit, onDismiss:
             )
         },
         confirmButton = {
-            TextButton(enabled = title.isNotBlank(), onClick = {
+            TextButton(colors = neutralTextButtonColors(), enabled = title.isNotBlank(), onClick = {
                 onRename(title)
                 onDismiss()
             }) { Text(stringResource(R.string.save)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+        dismissButton = { TextButton(colors = neutralTextButtonColors(), onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }

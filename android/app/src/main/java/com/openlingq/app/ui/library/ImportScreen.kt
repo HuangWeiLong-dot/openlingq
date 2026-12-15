@@ -51,6 +51,7 @@ import com.openlingq.app.ui.components.Readable
 import com.openlingq.app.ui.components.appContainer
 import com.openlingq.app.ui.components.userMessage
 import kotlinx.coroutines.launch
+import com.openlingq.app.ui.theme.fieldColors
 
 private enum class Source(val tab: Int, val description: Int, val submit: Int) {
     Text(R.string.import_tab_text, R.string.import_text_description, R.string.import_submit_text),
@@ -144,6 +145,7 @@ fun ImportScreen(onBack: () -> Unit, onCreated: (lessonId: Long, ready: Boolean)
                 when (source) {
                     Source.Text -> {
                         OutlinedTextField(
+                            colors = fieldColors(),
                             value = title,
                             onValueChange = { title = it },
                             label = { Text(stringResource(R.string.import_title_label)) },
@@ -152,6 +154,7 @@ fun ImportScreen(onBack: () -> Unit, onCreated: (lessonId: Long, ready: Boolean)
                             modifier = Modifier.fillMaxWidth(),
                         )
                         OutlinedTextField(
+                            colors = fieldColors(),
                             value = text,
                             onValueChange = { text = it },
                             label = { Text(stringResource(R.string.import_text_label)) },
@@ -161,6 +164,7 @@ fun ImportScreen(onBack: () -> Unit, onCreated: (lessonId: Long, ready: Boolean)
                         )
                     }
                     Source.Article, Source.YouTube -> OutlinedTextField(
+                        colors = fieldColors(),
                         value = url,
                         onValueChange = { if (source == Source.YouTube) videoUrl = it else articleUrl = it },
                         label = {
@@ -197,6 +201,7 @@ private fun LanguageField(languages: List<com.openlingq.app.data.Language>, sele
     var expanded by rememberSaveable { mutableStateOf(false) }
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
         OutlinedTextField(
+            colors = fieldColors(),
             value = languages.firstOrNull { it.code == selected }?.name ?: selected,
             onValueChange = {},
             readOnly = true,

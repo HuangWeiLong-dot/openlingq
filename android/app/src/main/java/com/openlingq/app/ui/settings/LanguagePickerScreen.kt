@@ -45,6 +45,8 @@ import com.openlingq.app.ui.components.appContainer
 import com.openlingq.app.ui.components.userMessage
 import java.util.Locale
 import kotlinx.coroutines.launch
+import com.openlingq.app.ui.theme.fieldColors
+import com.openlingq.app.ui.theme.trackColor
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -81,7 +83,7 @@ fun LanguagePickerScreen(onChosen: () -> Unit, onBack: (() -> Unit)?) {
     ) { padding ->
         Readable(Modifier.padding(padding).fillMaxSize()) {
             Column {
-                if (saving != null) LinearProgressIndicator(Modifier.fillMaxWidth())
+                if (saving != null) LinearProgressIndicator(Modifier.fillMaxWidth(), trackColor = trackColor())
                 Text(
                     stringResource(R.string.choose_language_hint),
                     style = MaterialTheme.typography.bodyMedium,
@@ -89,6 +91,7 @@ fun LanguagePickerScreen(onChosen: () -> Unit, onBack: (() -> Unit)?) {
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 )
                 OutlinedTextField(
+                    colors = fieldColors(),
                     value = query,
                     onValueChange = { query = it },
                     placeholder = { Text(stringResource(R.string.search_languages)) },

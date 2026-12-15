@@ -81,6 +81,7 @@ class LibraryViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch {
             try {
                 action()
+                _state.value.library?.let { learning.keep(it) }
             } catch (e: Exception) {
                 _state.update { it.copy(library = before) }
                 _messages.tryEmit(e.userMessage(getApplication()))

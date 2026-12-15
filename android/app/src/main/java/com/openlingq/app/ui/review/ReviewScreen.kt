@@ -56,6 +56,9 @@ import com.openlingq.app.ui.components.Loading
 import com.openlingq.app.ui.components.Readable
 import com.openlingq.app.ui.components.rememberSpeaker
 import com.openlingq.app.ui.theme.LocalWordColors
+import com.openlingq.app.ui.theme.neutralOutlinedButtonColors
+import com.openlingq.app.ui.theme.neutralTonalButtonColors
+import com.openlingq.app.ui.theme.trackColor
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -76,7 +79,7 @@ fun ReviewScreen(onKeepReading: () -> Unit, model: ReviewViewModel = viewModel()
                     Icons.Outlined.Style,
                     stringResource(R.string.nothing_due),
                     stringResource(R.string.nothing_due_hint),
-                ) { OutlinedButton(onClick = onKeepReading) { Text(stringResource(R.string.review_keep_reading)) } }
+                ) { OutlinedButton(colors = neutralOutlinedButtonColors(), onClick = onKeepReading) { Text(stringResource(R.string.review_keep_reading)) } }
                 card == null -> EmptyState(
                     Icons.Outlined.Celebration,
                     stringResource(R.string.review_finished),
@@ -98,6 +101,7 @@ private fun Session(state: ReviewState, card: Term, onReveal: () -> Unit, onRate
             LinearProgressIndicator(
                 progress = { if (state.total == 0) 0f else state.done.toFloat() / state.total },
                 modifier = Modifier.weight(1f),
+                trackColor = trackColor(),
             )
             Text(
                 stringResource(R.string.review_progress, state.done, state.total),
@@ -177,11 +181,11 @@ private fun Session(state: ReviewState, card: Term, onReveal: () -> Unit, onRate
                             contentColor = MaterialTheme.colorScheme.onError,
                         ),
                     ) { Text(stringResource(R.string.review_again), maxLines = 1) }
-                    FilledTonalButton(onClick = { onRate(2) }, modifier = buttonModifier) {
+                    FilledTonalButton(colors = neutralTonalButtonColors(), onClick = { onRate(2) }, modifier = buttonModifier) {
                         Text(stringResource(R.string.review_hard), maxLines = 1)
                     }
                     Button(onClick = { onRate(3) }, modifier = buttonModifier) { Text(stringResource(R.string.review_good), maxLines = 1) }
-                    FilledTonalButton(onClick = { onRate(4) }, modifier = buttonModifier) {
+                    FilledTonalButton(colors = neutralTonalButtonColors(), onClick = { onRate(4) }, modifier = buttonModifier) {
                         Text(stringResource(R.string.review_easy), maxLines = 1)
                     }
                 }

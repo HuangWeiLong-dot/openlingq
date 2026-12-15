@@ -32,6 +32,7 @@ import com.openlingq.app.R
 import com.openlingq.app.data.Lesson
 import com.openlingq.app.data.LessonKind
 import com.openlingq.app.data.LessonStatus
+import com.openlingq.app.ui.theme.trackColor
 
 fun LessonKind.icon(): ImageVector = when (this) {
     LessonKind.Text -> Icons.Outlined.Notes
@@ -72,7 +73,7 @@ fun LessonRow(
             when (lesson.status) {
                 LessonStatus.Processing -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(stringResource(R.string.lesson_processing), style = supporting, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    LinearProgressIndicator(Modifier.fillMaxWidth())
+                    LinearProgressIndicator(Modifier.fillMaxWidth(), trackColor = trackColor())
                 }
                 LessonStatus.Failed -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     Icon(Icons.Outlined.ErrorOutline, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.error)

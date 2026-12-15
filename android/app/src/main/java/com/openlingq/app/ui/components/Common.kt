@@ -48,6 +48,7 @@ import com.openlingq.app.data.ValidationError
 import com.openlingq.app.reading.WordStatus
 import java.io.IOException
 import retrofit2.HttpException
+import com.openlingq.app.ui.theme.neutralOutlinedButtonColors
 
 @Composable
 fun appContainer(): AppContainer = (LocalContext.current.applicationContext as OpenLingQApp).container
@@ -152,7 +153,7 @@ fun EmptyState(
 @Composable
 fun ErrorState(message: String, onRetry: () -> Unit, modifier: Modifier = Modifier) {
     EmptyState(Icons.Outlined.CloudOff, message, null, modifier) {
-        OutlinedButton(onClick = onRetry) { Text(stringResource(R.string.retry)) }
+        OutlinedButton(colors = neutralOutlinedButtonColors(), onClick = onRetry) { Text(stringResource(R.string.retry)) }
     }
 }
 

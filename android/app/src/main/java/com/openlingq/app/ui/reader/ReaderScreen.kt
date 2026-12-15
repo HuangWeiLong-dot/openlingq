@@ -73,6 +73,9 @@ import com.openlingq.app.ui.components.rememberSpeaker
 import com.openlingq.app.ui.theme.LocalWordColors
 import java.text.NumberFormat
 import kotlinx.coroutines.launch
+import com.openlingq.app.ui.theme.neutralOutlinedButtonColors
+import com.openlingq.app.ui.theme.neutralTextButtonColors
+import com.openlingq.app.ui.theme.trackColor
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -290,7 +293,7 @@ private fun Header(reader: Reader, text: LessonText, newCount: Int, knownShare: 
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            LinearProgressIndicator(progress = { knownShare / 100f }, modifier = Modifier.weight(1f))
+            LinearProgressIndicator(progress = { knownShare / 100f }, modifier = Modifier.weight(1f), trackColor = trackColor())
             Text(
                 stringResource(R.string.reader_known_share, knownShare),
                 style = MaterialTheme.typography.labelMedium,
@@ -298,7 +301,7 @@ private fun Header(reader: Reader, text: LessonText, newCount: Int, knownShare: 
             )
         }
         reader.lesson.youtubeId?.let { video ->
-            OutlinedButton(onClick = { openExternally(context, "https://www.youtube.com/watch?v=$video") }) {
+            OutlinedButton(colors = neutralOutlinedButtonColors(), onClick = { openExternally(context, "https://www.youtube.com/watch?v=$video") }) {
                 Icon(Icons.Outlined.SmartDisplay, null)
                 Text(stringResource(R.string.reader_watch_youtube), Modifier.padding(start = 8.dp))
             }
@@ -339,13 +342,13 @@ private fun Neighbours(reader: Reader, onOpen: (Long) -> Unit) {
     if (reader.previous == null && reader.next == null) return
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         reader.previous?.let { previous ->
-            TextButton(onClick = { onOpen(previous.id) }, modifier = Modifier.weight(1f, fill = false)) {
+            TextButton(colors = neutralTextButtonColors(), onClick = { onOpen(previous.id) }, modifier = Modifier.weight(1f, fill = false)) {
                 Icon(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, stringResource(R.string.reader_previous))
                 Text(previous.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         } ?: Spacer(Modifier)
         reader.next?.let { next ->
-            TextButton(onClick = { onOpen(next.id) }, modifier = Modifier.weight(1f, fill = false)) {
+            TextButton(colors = neutralTextButtonColors(), onClick = { onOpen(next.id) }, modifier = Modifier.weight(1f, fill = false)) {
                 Text(next.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, stringResource(R.string.reader_next))
             }

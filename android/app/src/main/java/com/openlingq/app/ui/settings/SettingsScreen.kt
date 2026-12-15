@@ -46,6 +46,7 @@ import com.openlingq.app.ui.components.appContainer
 import com.openlingq.app.ui.components.openInBrowser
 import android.os.Build
 import kotlinx.coroutines.launch
+import com.openlingq.app.ui.theme.neutralTextButtonColors
 
 private const val SOURCE_CODE = "https://github.com/alexisbcz/openlingq"
 
@@ -110,12 +111,12 @@ fun SettingsScreen(onChangeLanguage: () -> Unit) {
             title = { Text(stringResource(R.string.sign_out)) },
             text = { Text(stringResource(R.string.sign_out_confirm)) },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(colors = neutralTextButtonColors(), onClick = {
                     confirmSignOut = false
                     container.scope.launch { container.account.signOut() }
                 }) { Text(stringResource(R.string.sign_out), color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { TextButton(onClick = { confirmSignOut = false }) { Text(stringResource(R.string.cancel)) } },
+            dismissButton = { TextButton(colors = neutralTextButtonColors(), onClick = { confirmSignOut = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }

@@ -134,9 +134,19 @@ private fun MainNavigation() {
 
     @Composable
     fun TabIcon(tab: Tab) {
-        val icon = if (isSelected(tab)) tab.selectedIcon else tab.icon
+        val selected = isSelected(tab)
+        val icon = if (selected) tab.selectedIcon else tab.icon
         if (tab.type == ReviewRoute::class && due > 0) {
-            BadgedBox(badge = { Badge { Text(if (due > 99) "99+" else "$due") } }) { Icon(icon, null) }
+            // Yellow like the web, inverted on the selected tab so it stands out from the yellow indicator.
+            val colors = MaterialTheme.colorScheme
+            BadgedBox(
+                badge = {
+                    Badge(
+                        containerColor = if (selected) colors.onPrimary else colors.primary,
+                        contentColor = if (selected) colors.primary else colors.onPrimary,
+                    ) { Text(if (due > 99) "99+" else "$due") }
+                },
+            ) { Icon(icon, null) }
         } else {
             Icon(icon, null)
         }
