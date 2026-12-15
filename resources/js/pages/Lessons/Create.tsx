@@ -35,11 +35,15 @@ export default function Create() {
                 defaultValue={sources.some((s) => s.value === initial) ? initial : 'text'}
                 className="mx-auto w-full max-w-2xl gap-4"
             >
-                <TabsList className="w-full">
+                <TabsList className="w-full group-data-horizontal/tabs:h-auto sm:group-data-horizontal/tabs:h-8">
                     {sources.map(({ value, icon: Icon }) => (
-                        <TabsTrigger key={value} value={value}>
+                        <TabsTrigger
+                            key={value}
+                            value={value}
+                            className="flex-col gap-0.5 py-1.5 text-xs sm:flex-row sm:gap-1.5 sm:py-0.5 sm:text-sm"
+                        >
                             <Icon />
-                            <span className="hidden sm:inline">{t.app.import.sources[value].tab}</span>
+                            {t.app.import.sources[value].tab}
                         </TabsTrigger>
                     ))}
                 </TabsList>

@@ -211,7 +211,7 @@ const es: Dictionary = {
         vocabulary: {
             all: 'Todas',
             search: 'Busca palabras o significados',
-            count: '{count} palabras',
+            count: { one: '{count} palabra', other: '{count} palabras' },
             hint: 'Todas las palabras y expresiones guardadas en este idioma.',
             page: 'Página {page} de {pages}',
             previous: 'Anterior',
@@ -352,6 +352,7 @@ const es: Dictionary = {
         signIn: 'Iniciar sesión',
         getStarted: 'Empezar',
         dashboard: 'Panel',
+        goToDashboard: 'Ir al panel',
         openMenu: 'Abrir el menú',
         closeMenu: 'Cerrar el menú',
     },

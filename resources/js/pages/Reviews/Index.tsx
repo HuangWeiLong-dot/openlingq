@@ -133,7 +133,7 @@ export default function Index({ cards }: { cards: Card[] }) {
 
                 <InsetCard
                     title={
-                        <span lang={card.language} className="flex items-center gap-2 text-3xl">
+                        <span lang={card.language} className="flex items-center gap-2 text-3xl wrap-anywhere">
                             {card.text}
                             {'speechSynthesis' in window && (
                                 <Button
@@ -172,9 +172,9 @@ export default function Index({ cards }: { cards: Card[] }) {
                                     <span className="text-muted-foreground">{t.app.review.noMeaning}</span>
                                 )}
                             </p>
-                            <div className="grid grid-cols-4 gap-2">
+                            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                                 {ratings.map((r) => (
-                                    <Button key={r.value} variant={r.variant} onClick={() => rate(r.value)}>
+                                    <Button key={r.value} size="lg" variant={r.variant} onClick={() => rate(r.value)}>
                                         {t.app.review.ratings[r.name]}
                                     </Button>
                                 ))}

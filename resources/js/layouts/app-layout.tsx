@@ -30,7 +30,7 @@ export default function AppLayout({ title, parent, actions, children, className 
             <AppSidebar />
             <SidebarInset>
                 <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 rounded-t-xl border-b bg-background/90 px-4 backdrop-blur">
-                    <SidebarTrigger className="-ml-1" />
+                    <SidebarTrigger className="-ml-1 max-md:size-9" />
                     <Separator orientation="vertical" className="mr-1 data-vertical:h-4 data-vertical:self-auto" />
                     <div className="flex min-w-0 flex-1 items-center gap-1.5 text-sm">
                         {parent && (

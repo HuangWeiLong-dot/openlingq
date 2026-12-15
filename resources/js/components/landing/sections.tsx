@@ -87,7 +87,7 @@ export function Hero() {
                 <Reveal delay={240} className="mt-9 flex flex-col items-center gap-4">
                     <div className="flex flex-wrap items-center justify-center gap-3">
                         <Link href={auth.user ? '/dashboard' : '/register'} className={primaryCta}>
-                            {auth.user ? t.nav.dashboard : hero.primary}
+                            {auth.user ? t.nav.goToDashboard : hero.primary}
                             <HugeiconsIcon
                                 icon={ArrowRight01Icon}
                                 className="size-4 transition-transform group-hover:translate-x-0.5"

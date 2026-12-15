@@ -14,7 +14,11 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/openlingq .
 
+# yt-dlp needs a JavaScript runtime to read YouTube.
+FROM denoland/deno:bin AS deno
+
 FROM debian:bookworm-slim
+COPY --from=deno /deno /usr/local/bin/deno
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates ffmpeg python3 curl \
     && curl -fsSL https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp \

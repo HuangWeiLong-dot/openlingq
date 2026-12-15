@@ -186,7 +186,7 @@ export function MediaControls({ player, sync, count }: MediaControlsProps) {
     const current = sync.active ?? 0;
 
     return (
-        <div className="sticky bottom-3 z-10 mx-auto flex w-fit items-center gap-1 rounded-full border bg-background/95 p-1 shadow-lg backdrop-blur">
+        <div className="sticky bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-10 mx-auto flex w-fit items-center gap-1 rounded-full border bg-background/95 p-1 shadow-lg backdrop-blur">
             <Control
                 label={t.app.reader.previous}
                 onClick={() => sync.playSentence(Math.max(0, current - 1))}

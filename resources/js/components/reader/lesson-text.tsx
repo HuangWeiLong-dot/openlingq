@@ -134,6 +134,7 @@ export const LessonText = memo(function LessonText({
                                             role="button"
                                             tabIndex={-1}
                                             data-word
+                                            data-selected={selected || undefined}
                                             onClick={(event) =>
                                                 onSelect({ sentence: s, start: t, end: t }, event.shiftKey)
                                             }

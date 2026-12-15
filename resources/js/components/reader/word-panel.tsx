@@ -109,7 +109,7 @@ export function WordPanel({ text, language, context, term, status, onChange, onF
     return (
         <InsetCard
             title={
-                <span lang={language} className="flex items-center gap-2 text-xl">
+                <span lang={language} className="flex items-center gap-2 text-xl wrap-anywhere">
                     {text}
                     {'speechSynthesis' in window && (
                         <Button variant="ghost" size="icon-xs" onClick={speak} aria-label={t.app.reader.listen}>
@@ -146,7 +146,7 @@ export function WordPanel({ text, language, context, term, status, onChange, onF
                         size="sm"
                         variant={status === s ? 'default' : 'outline'}
                         onClick={() => choose(s)}
-                        className="justify-between"
+                        className="justify-between max-lg:h-9"
                     >
                         {t.app.status[s]}
                         <Kbd
@@ -226,7 +226,7 @@ export function WordPanel({ text, language, context, term, status, onChange, onF
                 ) : entry.definitions.length === 0 ? (
                     <p className="text-muted-foreground">{t.app.reader.noDefinitions}</p>
                 ) : (
-                    <ol className="flex max-h-48 list-decimal flex-col gap-1 overflow-y-auto ps-5">
+                    <ol className="flex list-decimal flex-col gap-1 ps-5 lg:max-h-48 lg:overflow-y-auto">
                         {entry.definitions.slice(0, 8).map((d, i) => (
                             <li key={i}>
                                 <span className="text-xs text-muted-foreground italic">{d.part_of_speech}</span>{' '}

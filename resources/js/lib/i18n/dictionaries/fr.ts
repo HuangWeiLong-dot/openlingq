@@ -210,7 +210,7 @@ const fr: Dictionary = {
         vocabulary: {
             all: 'Tous',
             search: 'Chercher un mot ou un sens',
-            count: '{count} mots',
+            count: { one: '{count} mot', other: '{count} mots' },
             hint: 'Tous les mots et expressions gardés dans cette langue.',
             page: 'Page {page} sur {pages}',
             previous: 'Précédent',
@@ -351,6 +351,7 @@ const fr: Dictionary = {
         signIn: 'Se connecter',
         getStarted: 'Commencer',
         dashboard: 'Tableau de bord',
+        goToDashboard: 'Aller au tableau de bord',
         openMenu: 'Ouvrir le menu',
         closeMenu: 'Fermer le menu',
     },

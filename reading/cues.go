@@ -6,6 +6,8 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 )
 
 // Cue is a piece of text with its place in a recording.
@@ -30,6 +32,8 @@ func ParseJSON3(data []byte) ([]Cue, error) {
 		return nil, fmt.Errorf("reading json3 subtitles: %w", err)
 	}
 
+	// Sound labels stay until the cues are untangled, so the line before
+	// "[Music]" ends when the music starts.
 	var cues []Cue
 	for _, event := range file.Events {
 		var text strings.Builder
@@ -37,16 +41,26 @@ func ParseJSON3(data []byte) ([]Cue, error) {
 			text.WriteString(seg.UTF8)
 		}
 		if t := collapseSpaces(text.String()); t != "" {
-			cues = append(cues, Cue{StartMs: event.StartMs, EndMs: event.StartMs + event.DurationMs, Text: t})
+			cues = append(cues, Cue{StartMs: event.StartMs, EndMs: event.StartMs + event.DurationMs, Text: text.String()})
 		}
 	}
 
-	return cues, nil
+	var spoken []Cue
+	for _, cue := range untangle(cues) {
+		if cue.Text = joinLines(strings.Split(cue.Text, "\n")); cue.Text != "" {
+			spoken = append(spoken, cue)
+		}
+	}
+
+	return spoken, nil
 }
 
 var (
 	vttTiming = regexp.MustCompile(`(\d+:)?(\d{2}):(\d{2})[.,](\d{3})\s+-->\s+(\d+:)?(\d{2}):(\d{2})[.,](\d{3})`)
 	vttTag    = regexp.MustCompile(`<[^>]*>`)
+	// soundLabel matches captions that describe sound rather than speech,
+	// such as "[Música]", and music notes around lyrics.
+	soundLabel = regexp.MustCompile(`\[[^\]]*\]|[♪♫]`)
 )
 
 // ParseVTT reads WebVTT or SRT subtitles. Auto-generated captions repeat the
@@ -67,7 +81,7 @@ func ParseVTT(data string) []Cue {
 
 			var kept []string
 			for _, text := range lines[i+1:] {
-				text = collapseSpaces(vttTag.ReplaceAllString(text, ""))
+				text = clean(vttTag.ReplaceAllString(text, ""))
 				if text == "" || text == last {
 					continue
 				}
@@ -78,41 +92,114 @@ func ParseVTT(data string) []Cue {
 				cues = append(cues, Cue{
 					StartMs: timestamp(m[1], m[2], m[3], m[4]),
 					EndMs:   timestamp(m[5], m[6], m[7], m[8]),
-					Text:    strings.Join(kept, " "),
+					Text:    joinLines(kept),
 				})
 			}
 			break
 		}
 	}
 
-	return cues
+	return untangle(cues)
 }
 
-// MergeCues joins cues into whole sentences when the subtitles are punctuated,
-// so audio loops one sentence rather than one caption line. A merged cue never
-// runs past maxMs.
+// MergeCues regroups cues into whole sentences when the subtitles are
+// punctuated, so audio loops one sentence rather than one caption line. A cue
+// holding several sentences is split, sharing its time among them by length.
+// A merged cue never runs past maxMs.
 func MergeCues(cues []Cue, maxMs int64) []Cue {
 	if !punctuated(cues) {
 		return cues
 	}
 
 	var merged []Cue
+	open := false
 	for _, cue := range cues {
-		if n := len(merged); n > 0 && !endsSentence(merged[n-1].Text) && cue.EndMs-merged[n-1].StartMs <= maxMs {
-			merged[n-1].Text = merged[n-1].Text + " " + cue.Text
-			merged[n-1].EndMs = cue.EndMs
-			continue
+		for _, piece := range splitCue(cue) {
+			if n := len(merged); open && piece.EndMs-merged[n-1].StartMs <= maxMs {
+				merged[n-1].Text = joinText(merged[n-1].Text, piece.Text)
+				merged[n-1].EndMs = piece.EndMs
+			} else {
+				merged = append(merged, piece)
+			}
+			open = !endsSentence(piece.Text)
 		}
-		merged = append(merged, cue)
 	}
 
 	return merged
 }
 
+func splitCue(cue Cue) []Cue {
+	sentences := Sentences(cue.Text)
+	if len(sentences) < 2 {
+		return []Cue{cue}
+	}
+
+	total := int64(utf8.RuneCountInString(strings.Join(sentences, "")))
+	pieces := make([]Cue, len(sentences))
+	start, done := cue.StartMs, int64(0)
+	for i, sentence := range sentences {
+		done += int64(utf8.RuneCountInString(sentence))
+		end := cue.StartMs + (cue.EndMs-cue.StartMs)*done/total
+		pieces[i] = Cue{StartMs: start, EndMs: end, Text: sentence}
+		start = end
+	}
+
+	return pieces
+}
+
+// untangle ends each cue by the time the next one starts. Automatic captions
+// keep a line on screen while the next one is spoken, so their times overlap.
+func untangle(cues []Cue) []Cue {
+	for i := range len(cues) - 1 {
+		if next := cues[i+1].StartMs; next > cues[i].StartMs && next < cues[i].EndMs {
+			cues[i].EndMs = next
+		}
+	}
+
+	return cues
+}
+
+func clean(line string) string {
+	return collapseSpaces(soundLabel.ReplaceAllString(line, " "))
+}
+
+// joinLines joins a cue's lines, dropping sound labels.
+func joinLines(lines []string) string {
+	var text string
+	for _, line := range lines {
+		text = joinText(text, clean(line))
+	}
+
+	return text
+}
+
+// joinText joins two pieces of text with a space, except between the
+// characters of languages written without spaces, such as Chinese and
+// Japanese.
+func joinText(a, b string) string {
+	if a == "" || b == "" {
+		return a + b
+	}
+	last, _ := utf8.DecodeLastRuneInString(a)
+	first, _ := utf8.DecodeRuneInString(b)
+	if isSpaceless(last) && isSpaceless(first) {
+		return a + b
+	}
+
+	return a + " " + b
+}
+
+func isSpaceless(r rune) bool {
+	return unicode.In(r, unicode.Han, unicode.Hiragana, unicode.Katakana) || isWideTerminal(r) || strings.ContainsRune("、，：；ー「」『』（）", r)
+}
+
+// punctuated reports whether the cues mark where sentences end. Captions
+// often break lines mid-sentence, so a cue counts when a sentence ends
+// anywhere in it.
 func punctuated(cues []Cue) bool {
 	ends := 0
 	for _, cue := range cues {
-		if endsSentence(cue.Text) {
+		if endsSentence(cue.Text) || len(Sentences(cue.Text)) > 1 {
 			ends++
 		}
 	}

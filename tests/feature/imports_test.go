@@ -180,6 +180,39 @@ func TestVideosWithoutSubtitlesFail(t *testing.T) {
 	}
 }
 
+func TestAutomaticCaptionsInAnotherLanguageThanTheVideosAreIgnored(t *testing.T) {
+	client := tests.New(t)
+	user := client.Create(factories.User.State(factories.StudyingSpanish))
+	processtest.New(client).Respond("yt-dlp *", processtest.Result{Output: `{"id":"dQw4w9WgXcQ","title":"Talk","language":"en",
+		"automatic_captions":{"en-orig":[{"ext":"json3","url":"https://x"}],"es":[{"ext":"json3","url":"https://x"}],"es-orig":[{"ext":"json3","url":"https://x"}]}}`})
+	http := httpclienttest.New(client)
+
+	client.ActingAs(&user).Post("/imports/videos", url.Values{"url": {"https://youtu.be/dQw4w9WgXcQ"}, "language": {"es"}})
+
+	http.AssertNothingSent()
+	if lesson, _ := onlyLesson(t, client, user); lesson.Status != models.LessonFailed || !strings.Contains(*lesson.Error, "no subtitles") {
+		t.Errorf("lesson = %+v", lesson)
+	}
+}
+
+func TestVideoImportsExplainWhyYTDLPFailed(t *testing.T) {
+	cases := map[string]string{
+		"ERROR: [youtube] dQw4w9WgXcQ: Video unavailable. This video is private":                                                             "yt-dlp couldn't read the video: Video unavailable. This video is private",
+		"ERROR: [youtube] dQw4w9WgXcQ: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication.": "YouTube is asking this server to prove it isn't a bot",
+	}
+	for stderr, want := range cases {
+		client := tests.New(t)
+		user := client.Create(factories.User.State(factories.StudyingSpanish))
+		processtest.New(client).Respond("yt-dlp *", processtest.Result{ExitCode: 1, ErrorOutput: "WARNING: something\n" + stderr + "\n"})
+
+		client.ActingAs(&user).Post("/imports/videos", url.Values{"url": {"https://youtu.be/dQw4w9WgXcQ"}, "language": {"es"}})
+
+		if lesson, _ := onlyLesson(t, client, user); lesson.Status != models.LessonFailed || !strings.HasPrefix(*lesson.Error, want) {
+			t.Errorf("error = %q, want %q", *lesson.Error, want)
+		}
+	}
+}
+
 func TestVideoImportsNeedAYouTubeLink(t *testing.T) {
 	client := tests.New(t)
 	user := client.Create(factories.User.State(factories.StudyingSpanish))

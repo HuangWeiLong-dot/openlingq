@@ -43,7 +43,7 @@ export default function Index({
     terms: Page<Term>;
     filters: { status: string; search: string };
 }) {
-    const { t, format, number, date } = useI18n();
+    const { t, format, plural, date } = useI18n();
     const { url } = usePage();
     const [search, setSearch] = useState(current.search ?? '');
     const [rows, setRows] = useState(terms.data);
@@ -93,7 +93,7 @@ export default function Index({
                             )
                         }
                     >
-                        <TabsList>
+                        <TabsList className="w-full group-data-horizontal/tabs:h-9 sm:w-fit sm:group-data-horizontal/tabs:h-8">
                             {filters.map((status) => (
                                 <TabsTrigger key={status} value={status}>
                                     {status ? t.app.status[status] : t.app.vocabulary.all}
@@ -116,7 +116,7 @@ export default function Index({
                 </div>
 
                 <InsetCard
-                    title={format(t.app.vocabulary.count, { count: number(terms.total) })}
+                    title={plural(t.app.vocabulary.count, terms.total)}
                     description={t.app.vocabulary.hint}
                     footer={
                         terms.last_page > 1 ? (
@@ -174,24 +174,32 @@ export default function Index({
                             <TableHeader>
                                 <TableRow>
                                     <TableHead>{t.app.vocabulary.word}</TableHead>
-                                    <TableHead>{t.app.reader.meaning}</TableHead>
+                                    <TableHead className="hidden sm:table-cell">{t.app.reader.meaning}</TableHead>
                                     <TableHead className="hidden md:table-cell">{t.app.vocabulary.due}</TableHead>
-                                    <TableHead className="w-32">{t.app.vocabulary.status}</TableHead>
+                                    <TableHead className="w-32 min-w-32">{t.app.vocabulary.status}</TableHead>
                                     <TableHead className="w-10" />
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
                                 {rows.map((term) => (
                                     <TableRow key={term.id}>
-                                        <TableCell lang={term.language} className="font-medium">
-                                            {term.text}
+                                        <TableCell
+                                            lang={term.language}
+                                            className="w-full max-w-0 font-medium whitespace-normal sm:w-auto sm:max-w-none"
+                                        >
+                                            <span className="break-words">{term.text}</span>
                                             {term.lemma && (
                                                 <span className="ms-2 text-xs font-normal text-muted-foreground">
                                                     ← {term.lemma.text}
                                                 </span>
                                             )}
+                                            {term.meaning && (
+                                                <span className="block truncate text-xs font-normal text-muted-foreground sm:hidden">
+                                                    {term.meaning}
+                                                </span>
+                                            )}
                                         </TableCell>
-                                        <TableCell className="max-w-72 truncate text-muted-foreground">
+                                        <TableCell className="hidden max-w-72 truncate text-muted-foreground sm:table-cell">
                                             {term.meaning}
                                         </TableCell>
                                         <TableCell className="hidden text-muted-foreground md:table-cell">

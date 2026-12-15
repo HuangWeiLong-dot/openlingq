@@ -54,7 +54,7 @@ function SiteHeader() {
 
     const actions = auth.user ? (
         <Button variant="ghost" render={<Link href="/dashboard" />} nativeButton={false}>
-            {t.nav.dashboard}
+            {t.nav.goToDashboard}
             <HugeiconsIcon icon={ArrowRight01Icon} data-icon="inline-end" />
         </Button>
     ) : (

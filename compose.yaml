@@ -2,7 +2,7 @@
 # Set APP_KEY first: `docker compose run --rm app ./openlingq key:generate --show`.
 
 x-app: &app
-    build: .
+    image: openlingq:local
     restart: unless-stopped
     env_file: .env
     environment:
@@ -17,13 +17,21 @@ x-app: &app
 services:
     app:
         <<: *app
+        build: .
+        # Only this machine can reach it: put a reverse proxy (Caddy, nginx) in
+        # front for HTTPS, or change it to '8000:8000' to open it to the network.
         ports:
-            - '8000:8000'
+            - '127.0.0.1:8000:8000'
 
     # Imports (articles, videos, books, transcription) run in the background.
     worker:
         <<: *app
         command: ['./openlingq', 'queue:work']
+        depends_on:
+            app:
+                condition: service_started
+            db:
+                condition: service_healthy
 
     db:
         image: postgres:18-alpine

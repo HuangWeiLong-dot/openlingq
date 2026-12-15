@@ -210,7 +210,7 @@ const en = {
         vocabulary: {
             all: 'All',
             search: 'Search words or meanings',
-            count: '{count} words',
+            count: { one: '{count} word', other: '{count} words' },
             hint: "Every word and phrase you've saved in this language.",
             page: 'Page {page} of {pages}',
             previous: 'Previous',
@@ -351,6 +351,7 @@ const en = {
         signIn: 'Sign in',
         getStarted: 'Get started',
         dashboard: 'Dashboard',
+        goToDashboard: 'Go to dashboard',
         openMenu: 'Open menu',
         closeMenu: 'Close menu',
     },

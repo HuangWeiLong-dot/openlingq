@@ -25,6 +25,7 @@ import AppLayout from '@/layouts/app-layout';
 import { save } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
 import { tokenize } from '@/lib/tokenize';
+import { cn } from '@/lib/utils';
 import type { Language } from '@/types/inertia';
 
 interface Lesson {
@@ -121,7 +122,8 @@ function Processing() {
 
 function Reader({ lesson, sentences, terms: initialTerms, language, hasAudio, previous, next }: Props) {
     const { t, format, number } = useI18n();
-    const isMobile = useIsMobile();
+    // Below lg the side panel is hidden, so the word opens in a bottom drawer instead.
+    const isMobile = useIsMobile(1024);
     const [terms, setTerms] = useState(() => new Map(initialTerms.map((term) => [term.text, term])));
     const [selection, setSelection] = useState<Selection | null>(null);
     const [completed, setCompleted] = useState(lesson.completed_at !== null);
@@ -185,6 +187,20 @@ function Reader({ lesson, sentences, terms: initialTerms, language, hasAudio, pr
               .join(joiner)
         : '';
     const selectedTerm = terms.get(selectedText);
+    const drawerOpen = isMobile && !!selectedText;
+
+    useEffect(() => {
+        const word = drawerOpen ? document.querySelector('[data-selected]') : null;
+        if (!word) {
+            return;
+        }
+        // Keep the tapped word in sight between the header (or the sticky video) and the drawer.
+        const top = (lesson.youtube_id ? videoRef.current?.getBoundingClientRect().bottom : undefined) ?? 56;
+        const rect = word.getBoundingClientRect();
+        if (rect.top < top || rect.bottom > window.innerHeight * 0.4) {
+            window.scrollBy({ top: rect.top - top - 16, behavior: 'smooth' });
+        }
+    }, [drawerOpen, selection, lesson.youtube_id]);
     const selectedStatus: WordStatus = selectedTerm?.status ?? 'new';
 
     const select = useCallback((next: Selection, extend: boolean) => {
@@ -377,7 +393,13 @@ function Reader({ lesson, sentences, terms: initialTerms, language, hasAudio, pr
     );
 
     return (
-        <div className="mx-auto grid w-full max-w-6xl gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div
+            className={cn(
+                'mx-auto grid w-full max-w-6xl gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]',
+                // Room to scroll the last lines above the drawer.
+                drawerOpen && 'pb-[60svh]',
+            )}
+        >
             <div className="flex min-w-0 flex-col gap-6">
                 {lesson.youtube_id && (
                     <div className="sticky top-16 z-[5] overflow-hidden rounded-xl bg-black shadow-sm">
@@ -487,10 +509,17 @@ function Reader({ lesson, sentences, terms: initialTerms, language, hasAudio, pr
             </aside>
 
             {isMobile && (
-                <Drawer open={!!selectedText} onOpenChange={(open) => !open && setSelection(null)} modal={false}>
-                    <DrawerContent className="max-h-[75svh] overflow-y-auto p-2">
+                <Drawer
+                    open={drawerOpen}
+                    onOpenChange={(open) => !open && setSelection(null)}
+                    modal={false}
+                    showSwipeHandle
+                >
+                    <DrawerContent className="max-h-[60svh] md:mx-auto md:w-full md:max-w-xl">
                         <DrawerTitle className="sr-only">{selectedText}</DrawerTitle>
-                        {panel}
+                        <div className="overflow-y-auto overscroll-contain p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+                            {panel}
+                        </div>
                     </DrawerContent>
                 </Drawer>
             )}
