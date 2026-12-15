@@ -19,6 +19,12 @@ struct DecodingTests {
         #expect(instance.registration)
         #expect(instance.language("ja")?.spaceless == true)
         #expect(instance.language("ar")?.rtl == true)
+        #expect(instance.offersGoogle)
+    }
+
+    @Test func anInstanceWithoutProvidersOffersNoGoogle() throws {
+        let instance = try JSON.decoder.decode(Instance.self, from: Data(#"{"name":"OpenLingQ","registration":true,"languages":[]}"#.utf8))
+        #expect(!instance.offersGoogle)
     }
 
     @Test func decodesASignIn() throws {

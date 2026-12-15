@@ -67,6 +67,11 @@ TEST_RUNNER_OLQ_E2E_EMAIL=… TEST_RUNNER_OLQ_E2E_PASSWORD=… \
 xcodebuild test … -only-testing:OpenLingQUITests
 ```
 
+Set `TEST_RUNNER_OLQ_GOOGLE_SERVER` to a server with Google sign-in turned on
+(and `TEST_RUNNER_OLQ_E2E_SERVER` to one without) to check that "Continue with
+Google" shows only where it should; it never signs in to Google. The screenshot
+test uses the same variable for the sign-in screen with Google.
+
 ### Screenshots
 
 `OpenLingQUITests/ScreenshotTests.swift` walks through every screen and saves

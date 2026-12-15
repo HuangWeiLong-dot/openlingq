@@ -39,6 +39,16 @@ final class AppModel {
     func signIn(server: URL, instance: Instance, email: String, password: String) async throws(APIError) {
         let client = APIClient(server: server)
         let signedIn = try await client.signIn(email: email, password: password, deviceName: UIDevice.current.name)
+        finishSignIn(server: server, instance: instance, signedIn: signedIn)
+    }
+
+    /// Trades the code from Sign in with Google's browser session for a token.
+    func signInWithGoogle(server: URL, instance: Instance, code: String, verifier: String) async throws(APIError) {
+        let signedIn = try await APIClient(server: server).signInWithGoogle(code: code, verifier: verifier)
+        finishSignIn(server: server, instance: instance, signedIn: signedIn)
+    }
+
+    private func finishSignIn(server: URL, instance: Instance, signedIn: SignedIn) {
         UserDefaults.standard.set(server, forKey: Keys.server)
         Keychain.setToken(signedIn.token, for: server)
         Self.saveInstance(instance)

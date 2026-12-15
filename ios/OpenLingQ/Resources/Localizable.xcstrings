@@ -813,6 +813,22 @@
         }
       }
     },
+    "Continue with Google": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar con Google"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer avec Google"
+          }
+        }
+      }
+    },
     "Couldn't load": {
       "localizations": {
         "es": {
@@ -825,6 +841,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chargement impossible"
+          }
+        }
+      }
+    },
+    "Couldn't open the sign-in page.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo abrir la página de inicio de sesión."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d'ouvrir la page de connexion."
           }
         }
       }
@@ -2282,6 +2314,22 @@
         }
       }
     },
+    "Sign in with Google didn't finish. Please try again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El inicio de sesión con Google no se completó. Inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion avec Google n'a pas abouti. Réessayez."
+          }
+        }
+      }
+    },
     "Sign out": {
       "localizations": {
         "es": {
@@ -3107,6 +3155,22 @@
     },
     "https://www.youtube.com/watch?v=…": {
       "shouldTranslate": false
+    },
+    "or": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ou"
+          }
+        }
+      }
     },
     "you@example.com": {
       "shouldTranslate": false

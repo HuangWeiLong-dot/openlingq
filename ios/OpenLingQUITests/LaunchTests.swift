@@ -95,6 +95,46 @@ final class LaunchTests: XCTestCase {
         }
     }
 
+    /// "Continue with Google" shows only for servers with Google, and closing the
+    /// browser session shows no error. Needs TEST_RUNNER_OLQ_GOOGLE_SERVER (with
+    /// Google) and TEST_RUNNER_OLQ_E2E_SERVER (without). It never signs in to Google.
+    func testGoogleButtonFollowsTheServer() throws {
+        let env = ProcessInfo.processInfo.environment
+        guard let google = env["OLQ_GOOGLE_SERVER"], let plain = env["OLQ_E2E_SERVER"] else {
+            throw XCTSkip("No servers with and without Google configured")
+        }
+        var app = openSignIn(plain)
+        XCTAssertFalse(app.buttons["google"].exists)
+
+        app = openSignIn(google)
+        let button = app.buttons["google"]
+        XCTAssertTrue(button.waitForExistence(timeout: 5))
+        button.tap()
+
+        // iOS asks before opening the browser session; cancelling it is not an error.
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let cancel = springboard.buttons["Cancel"]
+        XCTAssertTrue(cancel.waitForExistence(timeout: 10))
+        cancel.tap()
+        let enabled = expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: button)
+        wait(for: [enabled], timeout: 5)
+        XCTAssertFalse(app.images["exclamationmark.triangle"].exists)
+        XCTAssertTrue(app.textFields["email"].exists)
+    }
+
+    private func openSignIn(_ server: String) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-OLQReset", "YES"]
+        app.launch()
+        let address = app.textFields["server-address"]
+        XCTAssertTrue(address.waitForExistence(timeout: 10))
+        address.tap()
+        address.typeText(server)
+        app.buttons["server-continue"].tap()
+        XCTAssertTrue(app.textFields["email"].waitForExistence(timeout: 15))
+        return app
+    }
+
     /// iOS offers to save the password after signing in; it may show in the app or in SpringBoard.
     private func dismissSavePasswordPrompt() {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")

@@ -17,7 +17,16 @@ struct Language: Codable, Hashable, Identifiable, Sendable {
 struct Instance: Codable, Sendable {
     let name: String
     let registration: Bool
+    /// Missing from servers older than Sign in with Google, and from instances saved by older versions of the app.
+    let providers: Providers?
     let languages: [Language]
+
+    struct Providers: Codable, Sendable {
+        let google: Bool
+    }
+
+    /// Whether the server offers Sign in with Google.
+    var offersGoogle: Bool { providers?.google ?? false }
 
     func language(_ code: String?) -> Language? {
         languages.first { $0.code == code }

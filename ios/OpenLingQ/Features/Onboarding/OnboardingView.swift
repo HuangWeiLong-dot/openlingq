@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// The server address, then email and password.
 struct OnboardingView: View {
@@ -113,6 +114,8 @@ struct SignInView: View {
     @State private var email = ""
     @State private var password = ""
     @State private var signingIn = false
+    @State private var googling = false
+    @State private var browser = GoogleBrowserSession()
     @State private var error: String?
     @State private var web: IdentifiedURL?
     @FocusState private var field: Field?
@@ -121,6 +124,40 @@ struct SignInView: View {
 
     var body: some View {
         Form {
+            if instance.offersGoogle {
+                Section {
+                    Button(action: signInWithGoogle) {
+                        HStack(spacing: 10) {
+                            if googling {
+                                ProgressView()
+                            } else {
+                                Image("GoogleG")
+                                    .renderingMode(.original)
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: 18, height: 18)
+                                    .accessibilityHidden(true)
+                            }
+                            Text("Continue with Google").fontWeight(.semibold)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
+                    }
+                    // Neutral, like the form's rows: the brand colour is for the password sign-in.
+                    .buttonStyle(.borderedProminent)
+                    .tint(Color(.secondarySystemGroupedBackground))
+                    .foregroundStyle(.primary)
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                    .disabled(signingIn || googling)
+                    .accessibilityIdentifier("google")
+                } header: {
+                    Text("Welcome back")
+                } footer: {
+                    OrDivider().padding(.top, 18)
+                }
+            }
+
             Section {
                 TextField("you@example.com", text: $email)
                     .textContentType(.username)
@@ -138,7 +175,7 @@ struct SignInView: View {
                     .onSubmit(signIn)
                     .accessibilityIdentifier("password")
             } header: {
-                Text("Welcome back")
+                if !instance.offersGoogle { Text("Welcome back") }
             } footer: {
                 Text(server.host() ?? server.absoluteString)
             }
@@ -161,7 +198,7 @@ struct SignInView: View {
                 .brandProminent()
                 .listRowInsets(EdgeInsets())
                 .listRowBackground(Color.clear)
-                .disabled(email.isEmpty || password.isEmpty || signingIn)
+                .disabled(email.isEmpty || password.isEmpty || signingIn || googling)
                 .accessibilityIdentifier("sign-in")
             }
 
@@ -193,5 +230,52 @@ struct SignInView: View {
                 self.error = error.localizedDescription
             }
         }
+    }
+
+    /// Opens Google in a browser session, then trades the code it brings back for a token.
+    private func signInWithGoogle() {
+        field = nil
+        googling = true
+        error = nil
+        let verifier = PKCE.verifier()
+        let url = APIClient(server: server).googleRedirectURL(challenge: PKCE.challenge(for: verifier), deviceName: UIDevice.current.name)
+        Task {
+            defer { googling = false }
+            do {
+                guard let callback = try await browser.start(url) else { return }
+                switch GoogleCallback(url: callback) {
+                case .code(let code):
+                    try await app.signInWithGoogle(server: server, instance: instance, code: code, verifier: verifier)
+                case .failed(let message):
+                    error = message
+                case .cancelled:
+                    break
+                case nil:
+                    error = String(localized: "Sign in with Google didn't finish. Please try again.")
+                }
+            } catch {
+                self.error = error.localizedDescription
+            }
+        }
+    }
+}
+
+/// A line, "or", a line: between Sign in with Google and the password form.
+private struct OrDivider: View {
+    var body: some View {
+        HStack(spacing: 12) {
+            line
+            Text("or")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            line
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private var line: some View {
+        Rectangle()
+            .fill(.separator)
+            .frame(height: 1)
     }
 }

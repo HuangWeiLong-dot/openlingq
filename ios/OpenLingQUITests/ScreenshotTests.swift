@@ -45,6 +45,26 @@ final class ScreenshotTests: XCTestCase {
     func test7Settings() { settingsScreens() }
     func test8French() { frenchScreen() }
 
+    /// The sign-in screen of a server with Google (TEST_RUNNER_OLQ_GOOGLE_SERVER), light and dark.
+    func test9Google() throws {
+        guard let server = ProcessInfo.processInfo.environment["OLQ_GOOGLE_SERVER"] else {
+            throw XCTSkip("No server with Google configured")
+        }
+        defer { XCUIDevice.shared.appearance = .light }
+        for (appearance, name) in [(XCUIDevice.Appearance.light, "47-sign-in-google"), (.dark, "48-sign-in-google-dark")] {
+            XCUIDevice.shared.appearance = appearance
+            let app = launch(["-OLQReset", "YES"], signIn: false)
+            let address = app.textFields["server-address"]
+            wait(for: address)
+            address.tap()
+            address.typeText(server)
+            app.buttons["server-continue"].tap()
+            wait(for: app.buttons["google"])
+            settle()
+            shot(name)
+        }
+    }
+
     func testIPadReader() {
         let app = launch(["-OLQTab", "library", "-OLQLesson", "10", "-OLQWord", "naranjo"])
         wait(for: app.staticTexts["word-title"])
