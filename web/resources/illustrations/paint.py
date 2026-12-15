@@ -1,6 +1,8 @@
 """Paint the watercolor charms in public/illustrations from the programs in this folder.
 
-    HALO=~/src/halo/competition/watercolor python3 paint.py [name.wc ...]
+    HALO=~/src/halo/competition/watercolor python3 paint.py [name.wc ...] [--sheet sheet.png]
+
+--sheet also lays the painted charms side by side in one picture, to review them at a glance.
 
 It needs numpy, scipy and pillow, and the renderer from xikronz/halo (branch ft-inkling-watercolor).
 """
@@ -44,8 +46,31 @@ def charm(image: Image.Image) -> Image.Image:
     return cut
 
 
+def contact_sheet(charms: dict[str, Image.Image], path: Path, cell: int = 320, columns: int = 4):
+    from PIL import ImageDraw
+
+    rows = (len(charms) + columns - 1) // columns
+    sheet = Image.new("RGB", (columns * cell, rows * (cell + 24)), (236, 236, 232))
+    draw = ImageDraw.Draw(sheet)
+    for index, (name, image) in enumerate(charms.items()):
+        x, y = index % columns * cell, index // columns * (cell + 24)
+        fitted = image.copy()
+        fitted.thumbnail((cell - 24, cell - 24))
+        sheet.paste(fitted, (x + (cell - fitted.width) // 2, y + (cell - fitted.height) // 2), fitted)
+        draw.text((x + 8, y + cell + 4), name, fill="black")
+    sheet.save(path)
+
+
 if __name__ == "__main__":
-    sources = [Path(arg) for arg in sys.argv[1:]] or sorted(HERE.glob("*.wc"))
+    args = sys.argv[1:]
+    sheet = Path(args.pop(args.index("--sheet") + 1)) if "--sheet" in args else None
+    args = [arg for arg in args if arg != "--sheet"]
+    sources = [Path(arg) for arg in args] or sorted(HERE.glob("*.wc"))
+    painted = {}
     for source in sources:
-        charm(paint(source)).save(OUT / f"{source.stem}.webp", quality=88, method=6)
+        painted[source.stem] = charm(paint(source))
+        painted[source.stem].save(OUT / f"{source.stem}.webp", quality=88, method=6)
         print("painted", source.stem)
+    if sheet:
+        contact_sheet(painted, sheet)
+        print("sheet", sheet)

@@ -1,6 +1,6 @@
 # Illustrations
 
-The little watercolors on the site (the hero, sign-in, onboarding, the dashboard and the empty pages) are painted, not drawn. Each `.wc` file here is a short program for the deterministic watercolor renderer of [xikronz/halo](https://github.com/xikronz/halo/tree/ft-inkling-watercolor/competition/watercolor), which paints it on simulated damp paper. `paint.py` paints every program, cuts the painting out of its sheet with a margin of paper, like a paper charm, and writes it to `public/illustrations/<name>.webp`. The React side is `components/illustration.tsx`.
+The little watercolors on the site (the hero, sign-in, onboarding, the dashboard and the empty pages) are painted, not drawn. Each `.wc` file here is a short program for the deterministic watercolor renderer of [xikronz/halo](https://github.com/xikronz/halo/tree/ft-inkling-watercolor/competition/watercolor), which paints it on simulated damp paper. `paint.py` paints every program, cuts the painting out of its sheet with a margin of paper, like a paper charm, and writes it to `public/illustrations/<name>.webp`. The React side is `components/illustration.tsx`. The skill `.agents/skills/watercolor-illustrations` has the craft notes: what works, sizes and where each one is used.
 
 ## Repainting
 
