@@ -1,0 +1,10 @@
+{
+    "title": "Asistentes de IA",
+    "icon": "bot",
+    "pages": [
+        "index",
+        "clients",
+        "tools",
+        "prompts"
+    ]
+}

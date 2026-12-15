@@ -1,0 +1,63 @@
+---
+title: Self-hosting
+description: Run your own OpenLingQ server with Docker Compose or a single binary.
+---
+
+OpenLingQ is free to self-host under the AGPL-3.0 license. Every feature works on your own server: nothing is kept for a hosted plan.
+
+## What you run
+
+An OpenLingQ install has four parts:
+
+| Part | What it does |
+| --- | --- |
+| App server | Serves the web app, the API and the MCP endpoint at `/mcp`. It listens on port `8000`. |
+| Queue worker | Runs imports in the background: web articles, YouTube videos and audio transcription. It's the same program, started with `queue:work`. |
+| PostgreSQL | Holds accounts, lessons, words, review history and the job queue. |
+| Storage | The `storage/` directory, where uploaded recordings are kept. |
+
+Without a worker, imports of articles, videos and recordings stay in processing forever. Pasted texts and EPUB books are imported during the request, so they work without one.
+
+There is no scheduler or cron entry to set up.
+
+## Requirements
+
+- A Linux server (or any machine that runs Docker), with enough disk for the database and uploaded recordings.
+- PostgreSQL. The Docker Compose file runs PostgreSQL 18 for you.
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) and a JavaScript runtime such as Deno, for YouTube imports. Both are in the Docker image.
+- An OpenAI-compatible speech-to-text API, for audio and podcast imports. See [Transcription](/docs/self-hosting/transcription).
+- A domain name and a reverse proxy for HTTPS, if other people or other devices will use it. Offline reading needs HTTPS, because browsers only run its service worker on secure origins (or on `localhost`).
+
+## Docker or binary
+
+Use Docker Compose unless you have a reason not to. One command starts the app, the worker and PostgreSQL, migrations run on every start, and the image already holds yt-dlp, Deno and ffmpeg.
+
+Build the single binary when you already run PostgreSQL, or want to manage processes with systemd yourself. You then install yt-dlp and Deno on the server.
+
+<Cards>
+
+<Card title="Docker Compose" href="/docs/self-hosting/docker" icon="server">
+
+Run the app, the worker and PostgreSQL with one command.
+
+</Card>
+
+<Card title="Single binary" href="/docs/self-hosting/binary" icon="code">
+
+Build OpenLingQ and run it under systemd.
+
+</Card>
+
+<Card title="Environment variables" href="/docs/self-hosting/configuration" icon="settings">
+
+Every setting your server reads.
+
+</Card>
+
+<Card title="Backups" href="/docs/self-hosting/backups" icon="database">
+
+Back up the database and uploaded recordings.
+
+</Card>
+
+</Cards>

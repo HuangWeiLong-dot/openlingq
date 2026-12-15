@@ -1,0 +1,135 @@
+---
+title: Contributing
+description: Set up OpenLingQ on your machine, run the tests and send a pull request.
+---
+
+OpenLingQ is open source under the [AGPL-3.0](https://github.com/alexisbcz/openlingq/blob/main/LICENSE). Code, design, translations and feedback are all welcome. The code is on [GitHub](https://github.com/alexisbcz/openlingq), and the project talks on [Discord](https://discord.gg/G7SZgjTDQr): say hi there before starting on something big.
+
+## Stack
+
+| Part | Technology |
+| --- | --- |
+| Backend | [Laravel for Go](https://go.laravel.com) v0.3.0 (Go) |
+| Database | PostgreSQL |
+| Frontend | [Inertia](https://inertiajs.com) v3, React 19, TypeScript |
+| Styling | Tailwind CSS v4, shadcn components on Base UI |
+| Build | Vite+ (the `vp` command) |
+
+The Go server answers each page with Inertia, and React draws it in the browser.
+
+## Local setup
+
+You need Go 1.27, Node.js (`^22.18.0`, `^24.11.0` or 26 and later) and a PostgreSQL server.
+
+<Steps>
+
+<Step>
+
+### Clone the repository
+
+```bash
+git clone https://github.com/alexisbcz/openlingq.git
+cd openlingq
+npm install
+```
+
+</Step>
+
+<Step>
+
+### Create your .env file
+
+```bash
+cp .env.example .env
+go run . key:generate
+```
+
+`key:generate` writes a random `APP_KEY` to `.env`, which encrypts cookies and sessions. If you have the `laravel` CLI installed, `laravel key:generate` does the same; this works for every `go run .` command on this page.
+
+</Step>
+
+<Step>
+
+### Create the database
+
+By default, `.env` connects to a local PostgreSQL database named `laravel`:
+
+```dotenv title=".env"
+DATABASE_URL=postgres://postgres@127.0.0.1/laravel
+```
+
+Change it if your server uses another user, password or port. Then run the migrations, and the seeder if you want a ready-made account:
+
+```bash
+go run . migrate
+go run . db:seed
+```
+
+`migrate` offers to create the database if it doesn't exist. The seeder creates `test@example.com`, with the password `password`, studying Spanish, with one lesson to read.
+
+</Step>
+
+<Step>
+
+### Start the app
+
+```bash
+npm run dev
+```
+
+This starts three processes together: the Go server (rebuilt by Air when a `.go` file or `.env` changes), a queue worker for imports, and the Vite dev server. Open [http://localhost:8000](http://localhost:8000).
+
+</Step>
+
+</Steps>
+
+Most of the app works with this setup. YouTube imports need [yt-dlp](/docs/self-hosting/youtube), and audio imports need a [transcription service](/docs/self-hosting/transcription).
+
+## Running the tests
+
+```bash
+go test ./...
+```
+
+Filter by name with `-run`, for example `go test ./tests/feature -run MCP`. Feature tests live in `tests/feature` and make real HTTP requests against the app, built with `tests.New(t)`.
+
+The tests need the PostgreSQL server from your `DATABASE_URL`, but never touch that database: each test package uses its own copy (`laravel_test_1`, `laravel_test_2`, and so on), built from the migrations, and each test's writes are rolled back. The database user must be allowed to create databases.
+
+One test reads real YouTube videos with your installed yt-dlp. It is skipped unless you set `OPENLINGQ_LIVE_YOUTUBE=1`.
+
+## Before you open a pull request
+
+Run the checks listed in [AGENTS.md](https://github.com/alexisbcz/openlingq/blob/main/AGENTS.md), then the tests:
+
+```bash
+go vet ./...
+gofmt -w .
+npm run types:check
+npm run check
+npm run build
+go test ./...
+```
+
+`npm run check` lints and checks the formatting of the frontend; `npm run check:fix` applies the fixes it can. Add or update tests for the behavior you change, and read [Project layout and conventions](/docs/contributing/project-layout) to match the existing code.
+
+<Cards>
+
+<Card title="Project layout" href="/docs/contributing/project-layout" icon="code">
+
+Where things live, conventions, translations and these docs.
+
+</Card>
+
+<Card title="GitHub" href="https://github.com/alexisbcz/openlingq" icon="globe">
+
+Issues, pull requests and the source code.
+
+</Card>
+
+<Card title="Discord" href="https://discord.gg/G7SZgjTDQr" icon="help">
+
+Ask questions and discuss what to build next.
+
+</Card>
+
+</Cards>

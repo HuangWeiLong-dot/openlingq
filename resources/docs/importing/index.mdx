@@ -1,0 +1,114 @@
+---
+title: Importing
+description: Every way to add something to read, and how pasting a text works.
+---
+
+Everything you read in OpenLingQ is a lesson you added yourself. Click **Import** in the sidebar (or the **Import** button in your [Library](/lessons)) to open [/lessons/create](/lessons/create). It has one tab per kind of content.
+
+## Import types
+
+| Type | Tab | What you need | Limits |
+| --- | --- | --- | --- |
+| [Text](#paste-a-text) | **Text** | A title and the text | Up to 200,000 characters, title up to 255 |
+| [Web article](/docs/importing/web-articles) | **Article** | The article's address | A public `http://` or `https://` page |
+| [YouTube video](/docs/importing/youtube) | **YouTube** | A YouTube link | The video needs subtitles in the language you pick |
+| [E-book](/docs/importing/books) | **E-book** | A DRM-free `.epub` file | Up to 50 MB |
+| [Recording](/docs/importing/audio) | **Podcast** | A title and an audio file | Up to 100 MB, and the server must have transcription set up |
+
+Every form also has a **Language** menu. It starts on the language you are studying, and you can pick any language OpenLingQ supports (see [Languages and word splitting](/docs/reading/languages)). The language decides how the text is split into words and which dictionary opens when you look one up.
+
+<Callout title="Your library shows one language at a time">
+
+The [Library](/lessons) lists the lessons and books of the language you are studying. If you import something in another language, switch to that language from the language menu in the sidebar to find it.
+
+</Callout>
+
+### What happens after you import
+
+Pasted texts and e-books are ready at once. Articles, videos and recordings are fetched or transcribed in the background: OpenLingQ opens the new lesson right away and shows **Preparing this lesson…** until it is done. You don't need to stay on the page, and it updates by itself.
+
+If an import goes wrong, the lesson shows **This import failed** with the reason, for example that a video has no subtitles in that language. Delete it with the trash icon at the top of the lesson and try again with another source or language.
+
+Deleting a lesson never deletes your words: the meanings and statuses you saved stay in your [vocabulary](/vocabulary).
+
+## Paste a text
+
+Use this for anything you can copy: a song, a story, an email, a chapter you already have as text.
+
+<Steps>
+
+<Step>
+
+### Open the Text tab
+
+Click **Import** in the sidebar. The **Text** tab (**Paste a text**) is open by default.
+
+</Step>
+
+<Step>
+
+### Fill in the form
+
+- **Title**: required, up to 255 characters. You see it in your library and at the top of the reader.
+- **Text**: required, up to 200,000 characters. Each line becomes a paragraph; empty lines are skipped, and extra spaces inside a line are collapsed.
+- **Language**: the language the text is written in.
+
+</Step>
+
+<Step>
+
+### Create the lesson
+
+Click **Create lesson**. OpenLingQ splits the text into paragraphs and sentences and opens it in the [reader](/docs/reading).
+
+</Step>
+
+</Steps>
+
+If the form refuses the text, the message tells you why:
+
+| Message | What to do |
+| --- | --- |
+| Please give the lesson a title. | Fill in **Title**. |
+| The title must be at most 255 characters. | Shorten the title. |
+| Please paste the text you'd like to read. | Paste something in **Text**. |
+| This text is too long for one lesson. Split it into a few. | Keep each lesson under 200,000 characters. |
+| Please choose a language. | Pick a language in the menu. |
+
+### How sentences are split
+
+A sentence ends after `.`, `!`, `?` or `…` when a space or the end of the paragraph follows, so a number like `3.5` stays whole. Chinese and Japanese punctuation (`。`, `！`, `？`) ends a sentence right away, without a space. Sentences matter when you save a word: the sentence it came from is kept as its example.
+
+### From an AI assistant
+
+An assistant connected over MCP can create the same kind of lesson for you, from text it writes or finds. See [AI assistants](/docs/mcp).
+
+## Next steps
+
+<Cards>
+
+<Card title="Web articles" href="/docs/importing/web-articles" icon="globe">
+
+Read any public article without the menus and ads.
+
+</Card>
+
+<Card title="YouTube videos" href="/docs/importing/youtube" icon="youtube">
+
+Turn subtitles into a lesson synced to the video.
+
+</Card>
+
+<Card title="Audio and podcasts" href="/docs/importing/audio" icon="headphones">
+
+Transcribe a recording and read along.
+
+</Card>
+
+<Card title="EPUB books" href="/docs/importing/books" icon="book">
+
+Import a whole book, one lesson per chapter.
+
+</Card>
+
+</Cards>

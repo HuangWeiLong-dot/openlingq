@@ -1,0 +1,114 @@
+---
+title: Importar
+description: Todas las formas de añadir algo que leer, y cómo funciona pegar un texto.
+---
+
+Todo lo que lees en OpenLingQ es una lección que has añadido tú. Haz clic en **Importar** en la barra lateral (o en el botón **Importar** de tu [Biblioteca](/lessons)) para abrir [/lessons/create](/lessons/create). Tiene una pestaña por cada tipo de contenido.
+
+## Tipos de importación
+
+| Tipo | Pestaña | Qué necesitas | Límites |
+| --- | --- | --- | --- |
+| [Texto](#pegar-un-texto) | **Texto** | Un título y el texto | Hasta 200 000 caracteres, título de hasta 255 |
+| [Artículo de la web](/docs/importing/web-articles) | **Artículo** | La dirección del artículo | Una página pública `http://` o `https://` |
+| [Vídeo de YouTube](/docs/importing/youtube) | **YouTube** | Un enlace de YouTube | El vídeo necesita subtítulos en el idioma que elijas |
+| [Libro electrónico](/docs/importing/books) | **Libro** | Un archivo `.epub` sin DRM | Hasta 50 MB |
+| [Grabación](/docs/importing/audio) | **Pódcast** | Un título y un archivo de audio | Hasta 100 MB, y el servidor debe tener configurada la transcripción |
+
+Cada formulario tiene también un menú **Idioma**. Empieza en el idioma que estudias, y puedes elegir cualquier idioma que admita OpenLingQ (consulta [Idiomas y división en palabras](/docs/reading/languages)). El idioma decide cómo se divide el texto en palabras y qué diccionario se abre cuando buscas una.
+
+<Callout title="Tu biblioteca muestra un idioma cada vez">
+
+La [Biblioteca](/lessons) lista las lecciones y los libros del idioma que estudias. Si importas algo en otro idioma, cambia a ese idioma desde el menú de idioma de la barra lateral para encontrarlo.
+
+</Callout>
+
+### Qué pasa después de importar
+
+Los textos pegados y los libros electrónicos están listos al instante. Los artículos, los vídeos y las grabaciones se descargan o se transcriben en segundo plano: OpenLingQ abre la nueva lección enseguida y muestra **Preparando la lección…** hasta que termina. No hace falta que te quedes en la página, y se actualiza sola.
+
+Si una importación sale mal, la lección muestra **La importación ha fallado** con el motivo, por ejemplo que un vídeo no tiene subtítulos en ese idioma. El motivo aparece en inglés. Elimina la lección con el icono de la papelera de la parte superior y vuelve a intentarlo con otra fuente u otro idioma.
+
+Eliminar una lección nunca elimina tus palabras: los significados y estados que guardaste se quedan en tu [vocabulario](/vocabulary).
+
+## Pegar un texto
+
+Úsalo para todo lo que puedas copiar: una canción, un cuento, un correo, un capítulo que ya tienes en texto.
+
+<Steps>
+
+<Step>
+
+### Abre la pestaña Texto
+
+Haz clic en **Importar** en la barra lateral. La pestaña **Texto** (**Pega un texto**) está abierta por defecto.
+
+</Step>
+
+<Step>
+
+### Rellena el formulario
+
+- **Título**: obligatorio, hasta 255 caracteres. Lo ves en tu biblioteca y en la parte superior del lector.
+- **Texto**: obligatorio, hasta 200 000 caracteres. Cada línea se convierte en un párrafo; las líneas vacías se omiten y los espacios de más dentro de una línea se reducen a uno.
+- **Idioma**: el idioma en que está escrito el texto.
+
+</Step>
+
+<Step>
+
+### Crea la lección
+
+Haz clic en **Crear lección**. OpenLingQ divide el texto en párrafos y frases y lo abre en el [lector](/docs/reading).
+
+</Step>
+
+</Steps>
+
+Si el formulario rechaza el texto, el mensaje te dice por qué:
+
+| Mensaje | Qué hacer |
+| --- | --- |
+| Ponle un título a la lección. | Rellena **Título**. |
+| El título debe tener como máximo 255 caracteres. | Acorta el título. |
+| Pega el texto que quieres leer. | Pega algo en **Texto**. |
+| Este texto es demasiado largo para una lección. Divídelo en varias. | Mantén cada lección por debajo de 200 000 caracteres. |
+| Elige un idioma. | Elige un idioma en el menú. |
+
+### Cómo se dividen las frases
+
+Una frase termina tras `.`, `!`, `?` o `…` cuando les sigue un espacio o el final del párrafo, así que un número como `3.5` se mantiene entero. La puntuación china y japonesa (`。`, `！`, `？`) termina una frase de inmediato, sin espacio. Las frases importan cuando guardas una palabra: la frase de la que procede se conserva como ejemplo.
+
+### Desde un asistente de IA
+
+Un asistente conectado por MCP puede crear este mismo tipo de lección por ti, a partir de un texto que escriba o encuentre. Consulta [Asistentes de IA](/docs/mcp).
+
+## Siguientes pasos
+
+<Cards>
+
+<Card title="Artículos de la web" href="/docs/importing/web-articles" icon="globe">
+
+Lee cualquier artículo público sin menús ni anuncios.
+
+</Card>
+
+<Card title="Vídeos de YouTube" href="/docs/importing/youtube" icon="youtube">
+
+Convierte los subtítulos en una lección sincronizada con el vídeo.
+
+</Card>
+
+<Card title="Audio y pódcasts" href="/docs/importing/audio" icon="headphones">
+
+Transcribe una grabación y lee mientras escuchas.
+
+</Card>
+
+<Card title="Libros EPUB" href="/docs/importing/books" icon="book">
+
+Importa un libro entero, una lección por capítulo.
+
+</Card>
+
+</Cards>

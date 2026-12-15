@@ -1,0 +1,109 @@
+---
+title: Assistants IA
+description: Connectez Claude ou un autre client MCP à votre vocabulaire, pour qu’il écrive des leçons à votre niveau.
+---
+
+OpenLingQ intègre un serveur [Model Context Protocol](https://modelcontextprotocol.io) (MCP). MCP est le standard qui permet aux assistants IA comme Claude, Cursor ou Copilot dans VS Code d’utiliser les outils d’autres applications. Une fois connecté, votre assistant peut voir les mots que vous connaissez et enregistrer des textes comme leçons dans votre bibliothèque.
+
+## Ce qu’un assistant peut faire
+
+| Tâche | Outil |
+| --- | --- |
+| Voir les langues que vous étudiez, combien de mots vous connaissez et apprenez, et combien de révisions vous attendent | [`get_progress`](/docs/mcp/tools#get-progress) |
+| Lire vos mots connus, en cours et ignorés, avec vos sens | [`list_words`](/docs/mcp/tools#list-words) |
+| Lister vos leçons récentes | [`list_lessons`](/docs/mcp/tools#list-lessons) |
+| Lire le texte complet d’une leçon, avec vos mots qui y apparaissent | [`get_lesson`](/docs/mcp/tools#get-lesson) |
+| Enregistrer un texte comme nouvelle leçon à ouvrir dans le lecteur | [`create_lesson`](/docs/mcp/tools#create-lesson) |
+| Marquer des mots ou des expressions comme connus, en cours ou ignorés | [`mark_words`](/docs/mcp/tools#mark-words) |
+
+L’usage type : l’assistant lit vos mots connus, écrit une histoire composée surtout de ces mots (environ 95 %, avec quelques mots nouveaux), puis l’enregistre avec `create_lesson`. Le serveur décrit cette méthode aux assistants dès qu’ils se connectent, donc une consigne courte suffit. Voir les [exemples de prompts](/docs/mcp/prompts).
+
+L’assistant ne peut pas importer de pages web, de vidéos ou de livres à votre place, ni rien supprimer, ni voir vos révisions une par une. Il ne travaille qu’avec des mots et des leçons de texte.
+
+## Créer un jeton
+
+<Steps>
+
+<Step>
+
+### Ouvrir la page Assistants IA
+
+Dans la barre latérale, cliquez sur **Assistants IA**, ou allez sur [/settings/tokens](/settings/tokens).
+
+</Step>
+
+<Step>
+
+### Nommer le jeton
+
+Sous **Jetons d’accès**, saisissez un nom comme `Claude Desktop` et cliquez sur **Créer un jeton**. Donnez à chaque assistant son propre jeton : vous pourrez en révoquer un sans toucher aux autres.
+
+</Step>
+
+<Step>
+
+### Le copier
+
+Le jeton commence par `olq_`, suivi de 40 caractères hexadécimaux.
+
+<Callout type="warn" title="Copiez-le maintenant">
+
+Le jeton n’est affiché qu’une fois. OpenLingQ n’en garde qu’une empreinte (hash) : un jeton perdu ne peut pas être récupéré. Révoquez-le et créez-en un autre.
+
+</Callout>
+
+</Step>
+
+<Step>
+
+### Connecter votre client
+
+Le bloc **Connecter un assistant**, sur la même page, affiche la commande pour Claude Code et une configuration JSON pour les autres clients, déjà remplies avec l’adresse de votre serveur et le nouveau jeton. Pour chaque client, voir [Connecter un client](/docs/mcp/clients).
+
+</Step>
+
+</Steps>
+
+Un jeton agit en votre nom sur le serveur MCP : traitez-le comme un mot de passe. La liste des jetons indique quand chacun a été utilisé pour la dernière fois, ou **Jamais utilisé**.
+
+## Révoquer un jeton
+
+Sur [/settings/tokens](/settings/tokens), cliquez sur l’icône de corbeille à côté du jeton (**Révoquer le jeton**) et confirmez. La révocation est immédiate : la requête suivante avec ce jeton est refusée avec `401 Unauthorized`.
+
+## Le point d’accès
+
+```text
+https://openlingq.example.com/mcp
+```
+
+| | |
+| --- | --- |
+| Transport | Streamable HTTP, sans état. Chaque `POST` porte un message JSON-RPC ou un lot, et reçoit une réponse JSON (les notifications seules reçoivent `202 Accepted`). |
+| Authentification | En-tête `Authorization: Bearer olq_…` sur chaque requête. |
+| Streaming | Aucun. Un `GET` (que les clients utilisent pour ouvrir un flux d’événements) renvoie `405 Method Not Allowed`. |
+| Versions du protocole | `2025-11-25`, `2025-06-18`, `2025-03-26` et `2024-11-05`. Les autres versions reçoivent `2025-06-18`. |
+| Capacités | Des outils uniquement : ni ressources ni prompts. |
+
+Sur un serveur auto-hébergé, le point d’accès est l’adresse de votre serveur suivie de `/mcp`. La page Assistants IA affiche l’URL exacte.
+
+<Cards>
+
+<Card title="Connecter un client" href="/docs/mcp/clients" icon="settings">
+
+Configurations pour Claude Code, Claude Desktop, Cursor, VS Code et Windsurf.
+
+</Card>
+
+<Card title="Référence des outils" href="/docs/mcp/tools" icon="code">
+
+Chaque outil, ses arguments et ce qu’il renvoie.
+
+</Card>
+
+<Card title="Exemples de prompts" href="/docs/mcp/prompts" icon="bot">
+
+Des idées de demandes pour votre assistant.
+
+</Card>
+
+</Cards>

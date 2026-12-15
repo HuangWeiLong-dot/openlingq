@@ -1,0 +1,78 @@
+---
+title: Review
+description: Spaced repetition flashcards for the words you are learning, and export to Anki.
+icon: review
+---
+
+Every word or phrase you mark as Learning becomes a flashcard. OpenLingQ schedules each card with spaced repetition: a word you remember comes back after longer and longer gaps, and a word you forget comes back soon.
+
+## Start a session
+
+The **Review** item in the sidebar shows how many words are due. The [Dashboard](/dashboard) shows the same number with a **Start reviewing** button. Open [Review](/review) to start.
+
+A session holds up to 100 due words in the language you are studying, the longest-waiting first. A word you have only now marked as Learning is due right away.
+
+## Answer a card
+
+<Steps>
+
+<Step>
+
+### Recall the meaning
+
+The card shows the word, and the sentence you first saved it from, with the word highlighted. **First review** marks a card you have never reviewed. Click **Listen** to hear the word.
+
+</Step>
+
+<Step>
+
+### Show the meaning
+
+Click **Show meaning**, or press <Kbd>Space</Kbd> or <Kbd>Enter</Kbd>. The card shows the meaning you saved in the reader (or **No meaning saved.**).
+
+</Step>
+
+<Step>
+
+### Rate yourself
+
+Choose how well you remembered it: **Again**, **Hard**, **Good** or **Easy**, or press <Kbd>1</Kbd> to <Kbd>4</Kbd>. <Kbd>Space</Kbd> answers **Good**.
+
+</Step>
+
+</Steps>
+
+A card you answer **Again** goes to the end of the session, so you see it once more before you finish. The progress bar at the top counts the cards you have answered with anything else. When the queue is empty, you see **Session done**.
+
+## How the schedule works
+
+OpenLingQ uses SM-2, the algorithm Anki's classic scheduler is based on. Each card has an interval (the days until it is due again) and an ease (how fast that interval grows). A new card starts with an ease of 2.5.
+
+| Rating | Next review | Ease |
+| --- | --- | --- |
+| Again | In 10 minutes. The card starts over, as if new | Down by 0.2 |
+| Hard | The current interval × 1.2, at least 1 day | Down by 0.15 |
+| Good | 1 day the first time, 3 days the second, then the current interval × the ease | Unchanged |
+| Easy | 4 days the first time, then the current interval × the ease × 1.3 | Up by 0.15 |
+
+The ease never drops below 1.3. After the first two reviews, **Good** and **Easy** always add at least one day.
+
+For example, a new card answered **Good** every time comes back after 1, 3, 8 and 20 days.
+
+### When a word becomes known
+
+Once a card's interval reaches 30 days, the word becomes Known and leaves your reviews. In the example above, that happens at the fifth **Good** answer. Three **Easy** answers in a row get there too.
+
+You can also take a word out of your reviews at any time by marking it as Known or Ignored, in the reader or on the [Vocabulary](/vocabulary) page.
+
+### Root forms and phrases
+
+A form linked to a root form (*went* linked to *go*) is reviewed through its root form, so you get one card for both. Phrases you are learning get their own cards. See [Root forms](/docs/reading/word-statuses#root-forms).
+
+## Your progress
+
+The [Dashboard](/dashboard) shows how many words you have reviewed today (**Reviewed today**), how many you are learning, and how many you know. The [Vocabulary](/vocabulary) page shows when each learning word is due (**Next review**).
+
+## Export to Anki
+
+To review in Anki instead, download the **Anki deck** from [Export](/settings/export): it holds the words you are learning in your current language, with their meanings and example sentences. Formats and import steps are in [Export your data](/docs/your-data/export).

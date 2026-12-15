@@ -1,0 +1,67 @@
+---
+title: Estados de las palabras
+description: Cómo sigue OpenLingQ cada palabra que encuentras, de nueva a conocida.
+---
+
+Cada palabra y expresión de una lección tiene uno de cuatro estados. El estado decide cómo se ve la palabra en el lector, si vuelve en tus repasos y si cuenta entre tus palabras conocidas.
+
+## Los cuatro estados
+
+| Estado | Tecla | En el lector | En los repasos | Cuenta como conocida |
+| --- | --- | --- | --- | --- |
+| Nueva | <Kbd>0</Kbd> | Resaltado azul | No | No |
+| Aprendiendo | <Kbd>1</Kbd> | Resaltado ámbar | Sí | No |
+| Conocida | <Kbd>2</Kbd> o <Kbd>K</Kbd> | Sin resaltar | No | Sí |
+| Ignorada | <Kbd>X</Kbd> | Sin resaltar | No | No |
+
+Elige un estado con los botones del panel de la palabra, o con las teclas de arriba mientras hay una palabra seleccionada.
+
+No hay niveles numerados entre Aprendiendo y Conocida. Lo bien que conoces una palabra que estás aprendiendo lo sigue su [programación de repasos](/docs/review).
+
+### Palabras nuevas
+
+Una palabra nueva es una que nunca has marcado. OpenLingQ no guarda las palabras nuevas: son las palabras de las que no tiene ningún registro.
+
+Volver a poner una palabra guardada como **Nueva** la olvida: se eliminan su significado, su forma base y su historial de repasos, y el lector la vuelve a mostrar en azul.
+
+### Palabras que estás aprendiendo
+
+Marca una palabra como **Aprendiendo** cuando quieras recordarla. Se vuelve ámbar y queda pendiente de repaso al momento, así que aparece en tu próxima [sesión de repaso](/docs/review).
+
+Si escribes un significado o una forma base para una palabra nueva sin elegir un estado, se guarda como Aprendiendo.
+
+### Palabras conocidas
+
+Marca una palabra como **Conocida** cuando la entiendas. Las palabras conocidas no tienen resaltado y cuentan para **Palabras conocidas** en tu [Panel](/dashboard). El gráfico de ahí muestra cómo ha crecido esa cifra en los últimos 30 días.
+
+Una palabra también pasa a Conocida de otras dos maneras:
+
+- **Terminas una lección.** Todas las palabras que siguen como Nueva pasan a Conocida. Consulta [Terminar una lección](/docs/reading#terminar-una-lección).
+- **Sus repasos maduran.** Cuando el intervalo de repaso de una palabra que estás aprendiendo llega a 30 días, pasa a Conocida y sale de tus repasos.
+
+### Palabras ignoradas
+
+Marca una palabra como **Ignorada** para nombres, números, palabras en otro idioma o cualquier cosa que no quieras seguir. Las palabras ignoradas no tienen resaltado, nunca salen en los repasos y no cuentan como conocidas. En la barra de progreso del lector cuentan como entendidas.
+
+## Formas base
+
+Muchos idiomas cambian la forma de las palabras: *fue* y *sido* son formas de *ser*. En el panel de la palabra, escribe la forma del diccionario en **Forma base**, o haz clic en **Vincular a …** cuando el diccionario sugiera una.
+
+Una vez que una forma está vinculada a su forma base:
+
+- La forma base recibe el mismo estado que la forma que marcaste. Marcar *fue* como Conocida también marca *ser* como Conocida.
+- Todas las formas vinculadas a la misma forma base muestran en el lector el estado de la forma base.
+- Solo repasas la forma base, no cada forma.
+- Tus cifras de palabras conocidas y en aprendizaje cuentan la forma base una sola vez.
+
+El panel de la palabra muestra **Una forma de** y la forma base debajo de una palabra vinculada.
+
+## La página Vocabulario
+
+[Vocabulario](/vocabulary) lista todas las palabras y expresiones que has guardado en el idioma que estudias, de la más reciente a la más antigua, 50 por página. Puedes:
+
+- Filtrar por estado: **Todas**, **Aprendiendo**, **Conocida** o **Ignorada**.
+- Buscar en las palabras y los significados.
+- Ver cuándo toca repasar cada palabra que estás aprendiendo (**Próximo repaso**).
+- Cambiar el estado de una palabra.
+- Eliminar una palabra con **Olvidar la palabra**. El lector la vuelve a mostrar como Nueva.

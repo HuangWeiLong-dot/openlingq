@@ -1,0 +1,171 @@
+---
+title: Connect a client
+description: Setups for Claude Code, Claude Desktop, Cursor, VS Code, Windsurf and any other MCP client.
+---
+
+You need a token from [/settings/tokens](/settings/tokens) (see [Create a token](/docs/mcp#create-a-token)). Replace `olq_…` below with it. The examples already use this server's address, `https://openlingq.example.com/mcp`.
+
+<Tabs>
+
+<Tab value="Claude Code">
+
+Run once in your terminal:
+
+```bash
+claude mcp add --transport http openlingq https://openlingq.example.com/mcp \
+  --header "Authorization: Bearer olq_…"
+```
+
+Add `--scope user` to use it in every project. Check the connection with `/mcp` inside Claude Code.
+
+</Tab>
+
+<Tab value="Claude Desktop">
+
+Open **Settings → Developer → Edit Config** and add the server to `claude_desktop_config.json`. Claude Desktop reaches remote servers that need a header through the `mcp-remote` bridge, which needs Node.js:
+
+```json title="claude_desktop_config.json"
+{
+  "mcpServers": {
+    "openlingq": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://openlingq.example.com/mcp",
+        "--header",
+        "Authorization: Bearer olq_…"
+      ]
+    }
+  }
+}
+```
+
+Restart Claude Desktop. The tools appear under the tools icon in the chat box.
+
+</Tab>
+
+<Tab value="Cursor">
+
+Add to `~/.cursor/mcp.json` (every project) or `.cursor/mcp.json` (one project):
+
+```json title="mcp.json"
+{
+  "mcpServers": {
+    "openlingq": {
+      "url": "https://openlingq.example.com/mcp",
+      "headers": { "Authorization": "Bearer olq_…" }
+    }
+  }
+}
+```
+
+Then enable **openlingq** in Cursor's MCP settings.
+
+</Tab>
+
+<Tab value="VS Code">
+
+Add to `.vscode/mcp.json`. VS Code asks for the token once and stores it securely:
+
+```json title=".vscode/mcp.json"
+{
+  "inputs": [
+    { "type": "promptString", "id": "openlingq-token", "description": "OpenLingQ token", "password": true }
+  ],
+  "servers": {
+    "openlingq": {
+      "type": "http",
+      "url": "https://openlingq.example.com/mcp",
+      "headers": { "Authorization": "Bearer ${input:openlingq-token}" }
+    }
+  }
+}
+```
+
+Use it from Copilot Chat in agent mode.
+
+</Tab>
+
+<Tab value="Windsurf">
+
+Add to `~/.codeium/windsurf/mcp_config.json`:
+
+```json title="mcp_config.json"
+{
+  "mcpServers": {
+    "openlingq": {
+      "serverUrl": "https://openlingq.example.com/mcp",
+      "headers": { "Authorization": "Bearer olq_…" }
+    }
+  }
+}
+```
+
+</Tab>
+
+<Tab value="Other">
+
+Any client that supports the Streamable HTTP transport and custom headers works:
+
+```json title="mcp.json"
+{
+  "mcpServers": {
+    "openlingq": {
+      "type": "http",
+      "url": "https://openlingq.example.com/mcp",
+      "headers": { "Authorization": "Bearer olq_…" }
+    }
+  }
+}
+```
+
+For clients that only run local (stdio) servers, bridge with:
+
+```bash
+npx -y mcp-remote https://openlingq.example.com/mcp --header "Authorization: Bearer olq_…"
+```
+
+</Tab>
+
+</Tabs>
+
+## Check the connection
+
+Ask your assistant something like "What's my progress in OpenLingQ?". It should call `get_progress` and answer with your known and learning word counts. The token's **Last used** date on [/settings/tokens](/settings/tokens) updates on every request.
+
+## Troubleshooting
+
+<Accordions>
+
+<Accordion title="The client says 401 Unauthorized">
+
+The token is missing, mistyped or revoked. The server only reads the `Authorization` header, and the value must be `Bearer` followed by a space and the full token, starting with `olq_`, with no quotes around it. Check that the token still appears on [/settings/tokens](/settings/tokens); if in doubt, create a new one.
+
+</Accordion>
+
+<Accordion title="The client fails with 405 Method Not Allowed">
+
+The server doesn't stream: it answers `GET /mcp` with `405` and only accepts `POST`. Clients that follow the Streamable HTTP transport accept this and carry on. A client set up for the older SSE transport (for example `--transport sse`) can't connect: choose HTTP or Streamable HTTP instead.
+
+</Accordion>
+
+<Accordion title="A tool says the user hasn't chosen a language yet">
+
+Tools default to the language you are studying, and you haven't picked one. Pick one from the language menu in the sidebar (**Choose a language**), or ask the assistant to pass a `language` such as `es`.
+
+</Accordion>
+
+<Accordion title="A tool says the language is unsupported">
+
+The `language` argument must be the two-letter code of a language OpenLingQ supports, like `ja` or `de`. See [Languages and word splitting](/docs/reading/languages).
+
+</Accordion>
+
+<Accordion title="My client doesn't support remote servers">
+
+Use the `mcp-remote` bridge shown in the Claude Desktop and Other tabs: it runs locally over stdio and forwards each request to the endpoint.
+
+</Accordion>
+
+</Accordions>

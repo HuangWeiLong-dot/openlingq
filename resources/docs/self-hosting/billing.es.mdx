@@ -1,0 +1,133 @@
+---
+title: Facturación (instancias alojadas)
+description: Vende suscripciones a una instancia alojada de OpenLingQ con Stripe.
+---
+
+Esta página es para quienes ofrecen OpenLingQ a otras personas y quieren cobrar por ello. Si lo alojas para ti, tu familia o tu clase, sáltatela: sin claves de Stripe no hay facturación en absoluto.
+
+## Qué cambia la facturación
+
+La facturación es un único plan de pago, llamado Cloud, que se cobra al mes o al año a través de Stripe. No desbloquea nada: todas las funciones son iguales con o sin suscripción. Solo añade una forma de pagar:
+
+- un enlace **Suscripción** en la barra lateral de la aplicación, a [Ajustes → Suscripción](/settings/billing), que muestra el plan, su estado, la próxima fecha de renovación y la tarjeta registrada
+- un botón **Suscribirse** en el plan Cloud de la [página de precios](/pricing), en lugar de **Únete a la lista de espera en Discord**. Los visitantes que no han iniciado sesión primero tienen que crear una cuenta; los suscriptores ven **Gestionar la facturación** en su lugar
+- Stripe Checkout para suscribirse, con códigos promocionales permitidos, y el portal de clientes de Stripe para cambiar de plan, actualizar la tarjeta, ver las facturas o cancelar
+
+Una suscripción cuenta como pagada mientras su estado en Stripe sea `active`, `trialing` o `past_due`.
+
+Sin las claves, el enlace de la barra lateral se oculta, la página de precios muestra el botón de Discord, y `/settings/billing`, `/billing/checkout` y `/billing/portal` responden `404`.
+
+## Configurar Stripe
+
+<Steps>
+
+<Step>
+
+### Crea el producto y sus precios
+
+En el panel de Stripe, crea un producto para el plan, con dos precios recurrentes: uno mensual y otro anual. Copia los dos ID de precio (empiezan por `price_`).
+
+</Step>
+
+<Step>
+
+### Ajusta la configuración de la cuenta
+
+Siguiendo [stripe-recommendations](https://github.com/t3dotgg/stripe-recommendations), en lo que se basa la facturación de OpenLingQ:
+
+- activa **Limit customers to one subscription**
+- desactiva Cash App Pay
+
+</Step>
+
+<Step>
+
+### Añade el endpoint de webhook
+
+Añade un endpoint en:
+
+```text
+https://openlingq.example.com/stripe/webhook
+```
+
+Selecciona estos eventos:
+
+```text
+checkout.session.completed
+customer.subscription.created
+customer.subscription.updated
+customer.subscription.deleted
+customer.subscription.paused
+customer.subscription.resumed
+customer.subscription.pending_update_applied
+customer.subscription.pending_update_expired
+customer.subscription.trial_will_end
+invoice.paid
+invoice.payment_failed
+invoice.payment_action_required
+invoice.upcoming
+invoice.marked_uncollectible
+invoice.payment_succeeded
+payment_intent.succeeded
+payment_intent.payment_failed
+payment_intent.canceled
+```
+
+Copia el secreto de firma del endpoint (empieza por `whsec_`).
+
+</Step>
+
+<Step>
+
+### Configura el portal de clientes
+
+En los ajustes del portal de clientes, permite que los clientes actualicen su método de pago, vean sus facturas, cancelen y cambien entre tus dos precios. OpenLingQ abre el portal con tu configuración de portal por defecto, y sus botones **Cambiar en la facturación** y **Cancelar en la facturación** llevan allí.
+
+</Step>
+
+<Step>
+
+### Define las variables de entorno
+
+```dotenv title=".env"
+STRIPE_SECRET_KEY=sk_live_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+STRIPE_PRICE_MONTHLY=price_...
+STRIPE_PRICE_ANNUALLY=price_...
+```
+
+La facturación se activa cuando están definidos `STRIPE_SECRET_KEY` y los dos ID de precio. Reinicia el servidor y el worker.
+
+</Step>
+
+</Steps>
+
+## Fijar los precios mostrados
+
+Los precios que aparecen en la página de precios, en la página de inicio y en Ajustes → Suscripción no vienen de Stripe. Se definen en `resources/js/lib/pricing.ts`, en euros:
+
+```ts title="resources/js/lib/pricing.ts"
+export const CLOUD_PRICES: Record<Billing, number> = { monthly: 12, annually: 100 };
+```
+
+Cámbialos para que coincidan con tus precios de Stripe y vuelve a compilar los assets (`npm run build`, o reconstruye la imagen de Docker).
+
+## Cómo se mantiene sincronizada
+
+OpenLingQ nunca se fía del contenido de un evento de Stripe. Para cada evento de la lista anterior, el webhook comprueba la firma (y rechaza los eventos firmados hace más de 5 minutos), y después pone en cola un job que obtiene de Stripe la última suscripción del cliente y la guarda. El worker debe estar en marcha para que las suscripciones se actualicen. Una sincronización fallida se intenta hasta 5 veces.
+
+Cuando alguien vuelve de Checkout, la aplicación también obtiene la suscripción en el momento, así que el plan nuevo aparece aunque el webhook todavía no haya llegado.
+
+Las peticiones a Stripe fijan la versión de la API `2025-03-31.basil`, así que un cambio de la versión por defecto de tu cuenta no les afecta.
+
+Cada usuario tiene un cliente de Stripe, creado la primera vez que abre Checkout o el portal, con su correo, su nombre y su ID de usuario en los metadatos.
+
+## Pruebas en local
+
+Usa claves del modo de prueba y reenvía los eventos a tu máquina con el CLI de Stripe:
+
+```bash
+stripe listen --forward-to localhost:8000/stripe/webhook
+```
+
+Muestra un secreto de firma `whsec_`: úsalo como `STRIPE_WEBHOOK_SECRET`. Ejecuta también el worker de la cola, ya que los webhooks se procesan como jobs en cola.

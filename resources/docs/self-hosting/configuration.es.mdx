@@ -1,0 +1,332 @@
+---
+title: Variables de entorno
+description: Todas las variables de entorno que lee un servidor de OpenLingQ, con su valor por defecto.
+---
+
+OpenLingQ lee sus ajustes de variables de entorno. Ponlas en un archivo `.env` en la carpeta en la que arranca el servidor (parte del `.env.example` del repositorio), o defínelas en tu gestor de procesos. Una variable definida en el entorno del proceso tiene prioridad sobre la misma variable en `.env`.
+
+Reinicia el servidor y el worker después de un cambio. Con Docker Compose, ejecuta `docker compose up -d` para volver a crear los contenedores.
+
+Los valores por defecto de abajo son los que usa el código cuando una variable no está definida o está vacía. `.env.example` da a algunas otros valores, indicados cuando importa.
+
+## Aplicación
+
+<TypeTable>
+
+<Field name="APP_NAME" type="string" default="Laravel">
+
+El nombre que se muestra en la aplicación y en la página de precios. `.env.example` lo fija en `OpenLingQ`: conserva esa línea.
+
+</Field>
+
+<Field name="APP_ENV" type="string" default="production">
+
+`production` o `local`. En producción, la aplicación solo responde a las peticiones para el host de `APP_URL`, y `migrate` pide confirmación salvo que pases `--force`. `.env.example` fija `local`; la imagen de Docker fija `production`, pero `.env` tiene prioridad.
+
+</Field>
+
+<Field name="APP_KEY" type="string" required>
+
+La clave de cifrado de las cookies y las sesiones. Genera una con `./openlingq key:generate --show`. Cambiarla cierra la sesión de todo el mundo.
+
+</Field>
+
+<Field name="APP_DEBUG" type="boolean" default="false">
+
+Muestra los detalles de los errores y las trazas en las páginas de error. Déjalo en `false` en un servidor. `.env.example` fija `true`.
+
+</Field>
+
+<Field name="APP_URL" type="string" default="http://localhost" required>
+
+La URL pública de tu servidor, como `https://openlingq.example.com`. Docker Compose usa `http://localhost:8000` por defecto.
+
+</Field>
+
+<Field name="APP_BASE_PATH" type="string" default=".">
+
+La carpeta que contiene `public/` y `storage/`, si el binario arranca en otro sitio.
+
+</Field>
+
+<Field name="SERVER_HOST" type="string" default="127.0.0.1">
+
+La dirección en la que escucha el servidor. La imagen de Docker fija `0.0.0.0`.
+
+</Field>
+
+<Field name="SERVER_PORT" type="number" default="8000">
+
+El puerto en el que escucha el servidor.
+
+</Field>
+
+<Field name="BCRYPT_ROUNDS" type="number" default="12">
+
+El coste del hash de las contraseñas.
+
+</Field>
+
+</TypeTable>
+
+## Base de datos
+
+<TypeTable>
+
+<Field name="DATABASE_URL" type="string" required>
+
+La URL de conexión a PostgreSQL, como `postgres://openlingq:secret@127.0.0.1/openlingq`. Docker Compose la define por ti.
+
+</Field>
+
+<Field name="DB_READ_HOSTS" type="string">
+
+Réplicas de lectura, como hosts o URL completas separadas por comas.
+
+</Field>
+
+<Field name="DB_STICKY" type="boolean" default="true">
+
+Con réplicas de lectura, envía al servidor principal las lecturas que siguen a una escritura durante el resto de la petición.
+
+</Field>
+
+<Field name="QUEUE_CONNECTION" type="string" default="database">
+
+Dónde se ponen en cola las importaciones. `database` (el valor por defecto cuando `DATABASE_URL` está definida) guarda la cola en PostgreSQL, así que no necesitas nada más.
+
+</Field>
+
+<Field name="CACHE_STORE" type="string" default="memory">
+
+Dónde vive la caché. `.env.example` fija `database`: consérvalo, para que el servidor y el worker compartan una misma caché.
+
+</Field>
+
+</TypeTable>
+
+## Sesiones
+
+<TypeTable>
+
+<Field name="SESSION_DRIVER" type="string" default="cookie">
+
+Dónde se guardan las sesiones. `.env.example` fija `database`.
+
+</Field>
+
+<Field name="SESSION_LIFETIME" type="number" default="120">
+
+Minutos que dura una sesión inactiva.
+
+</Field>
+
+<Field name="SESSION_ENCRYPT" type="boolean" default="false">
+
+Cifra los datos de sesión almacenados.
+
+</Field>
+
+<Field name="SESSION_SECURE_COOKIE" type="boolean">
+
+Sin definir, la cookie de sesión es solo HTTPS cuando la petición llegó por HTTPS. Fija `true` detrás de un proxy inverso que termina el HTTPS, ya que la aplicación recibe HTTP sin cifrar del proxy.
+
+</Field>
+
+</TypeTable>
+
+## Almacenamiento
+
+Las grabaciones subidas van al disco por defecto. Los libros, los artículos y los subtítulos de YouTube se guardan en la base de datos.
+
+<TypeTable>
+
+<Field name="FILESYSTEM_DISK" type="string" default="local">
+
+`local` guarda los archivos en `storage/app/private`. `s3` usa el bucket S3 de abajo.
+
+</Field>
+
+<Field name="AWS_BUCKET" type="string">
+
+El nombre del bucket. El disco `s3` solo existe si está definida.
+
+</Field>
+
+<Field name="AWS_ACCESS_KEY_ID" type="string">
+
+La clave de acceso. Si ella o el secreto están vacíos, se usa la cadena de credenciales estándar de AWS.
+
+</Field>
+
+<Field name="AWS_SECRET_ACCESS_KEY" type="string">
+
+La clave secreta.
+
+</Field>
+
+<Field name="AWS_DEFAULT_REGION" type="string">
+
+La región del bucket. `.env.example` fija `us-east-1`.
+
+</Field>
+
+<Field name="AWS_ENDPOINT" type="string">
+
+El endpoint de un servicio compatible con S3, como Cloudflare R2 o MinIO. Déjalo vacío para Amazon S3.
+
+</Field>
+
+<Field name="AWS_USE_PATH_STYLE_ENDPOINT" type="boolean" default="false">
+
+Pone el bucket en la ruta de la URL en lugar de en el nombre del host, como necesita MinIO.
+
+</Field>
+
+</TypeTable>
+
+## Inicio de sesión social
+
+Define las dos variables de Google para mostrar **Continuar con Google** en las páginas de inicio de sesión y de registro. Crea un cliente OAuth de tipo **Web application** en la consola de Google Cloud y añade `https://openlingq.example.com/auth/google/callback` como URI de redirección autorizada.
+
+<TypeTable>
+
+<Field name="GOOGLE_CLIENT_ID" type="string">
+
+El ID de cliente OAuth.
+
+</Field>
+
+<Field name="GOOGLE_CLIENT_SECRET" type="string">
+
+El secreto de cliente OAuth.
+
+</Field>
+
+<Field name="GOOGLE_REDIRECT_URI" type="string" default="/auth/google/callback">
+
+La URL de callback. Una ruta se resuelve con el esquema y el host de la petición. Detrás de un proxy inverso, define la URL completa `https://openlingq.example.com/auth/google/callback`, ya que la aplicación recibe HTTP sin cifrar.
+
+</Field>
+
+</TypeTable>
+
+## Transcripción
+
+La usan las importaciones de audio y de pódcasts. Consulta [Transcripción](/docs/self-hosting/transcription).
+
+<TypeTable>
+
+<Field name="TRANSCRIPTION_URL" type="string" default="https://api.openai.com/v1">
+
+La URL base de una API compatible con OpenAI. La aplicación envía las grabaciones a su endpoint `/audio/transcriptions`.
+
+</Field>
+
+<Field name="TRANSCRIPTION_API_KEY" type="string">
+
+La clave de la API, enviada como token bearer. Las importaciones de audio fallan mientras esté vacía.
+
+</Field>
+
+<Field name="TRANSCRIPTION_MODEL" type="string" default="whisper-1">
+
+El nombre del modelo que se envía con cada grabación.
+
+</Field>
+
+</TypeTable>
+
+## YouTube
+
+Consulta [Importaciones de YouTube](/docs/self-hosting/youtube).
+
+<TypeTable>
+
+<Field name="YTDLP_PATH" type="string" default="yt-dlp">
+
+El programa yt-dlp que ejecuta el worker, como un nombre en el `PATH` o una ruta completa.
+
+</Field>
+
+</TypeTable>
+
+## Diccionario
+
+<TypeTable>
+
+<Field name="DICTIONARY_URL" type="string" default="https://en.wiktionary.org/api/rest_v1">
+
+La API REST del Wikcionario a la que llaman las búsquedas de palabras, en `/page/definition/` seguido de la palabra.
+
+</Field>
+
+</TypeTable>
+
+## Facturación
+
+Solo para una instancia alojada que vende suscripciones. Déjalas vacías si alojas tu propio servidor. Consulta [Facturación](/docs/self-hosting/billing).
+
+<TypeTable>
+
+<Field name="STRIPE_SECRET_KEY" type="string">
+
+Tu clave secreta de Stripe.
+
+</Field>
+
+<Field name="STRIPE_WEBHOOK_SECRET" type="string">
+
+El secreto de firma del endpoint de webhook en `/stripe/webhook`.
+
+</Field>
+
+<Field name="STRIPE_PRICE_MONTHLY" type="string">
+
+El ID del precio del plan mensual.
+
+</Field>
+
+<Field name="STRIPE_PRICE_ANNUALLY" type="string">
+
+El ID del precio del plan anual.
+
+</Field>
+
+</TypeTable>
+
+La facturación solo se activa cuando están definidos `STRIPE_SECRET_KEY` y los dos ID de precio.
+
+## Observabilidad
+
+<TypeTable>
+
+<Field name="LOG_CHANNEL" type="string" default="stderr">
+
+Adónde van los logs: `stderr`, `stdout`, `daily` (un archivo al día en `storage/logs`), o varios separados por comas.
+
+</Field>
+
+<Field name="LOG_LEVEL" type="string" default="info">
+
+El nivel mínimo que se registra: `debug`, `info`, `warning` o `error`.
+
+</Field>
+
+<Field name="OTEL_EXPORTER_OTLP_TRACES_ENDPOINT" type="string">
+
+Un endpoint OTLP/HTTP al que enviar las trazas. `.env.example` muestra como ejemplo un endpoint de Sentry. Las trazas están desactivadas mientras esté vacía.
+
+</Field>
+
+<Field name="OTEL_EXPORTER_OTLP_TRACES_HEADERS" type="string">
+
+Cabeceras que se envían con las trazas, como pares `key=value` separados por comas, por ejemplo la cabecera `x-sentry-auth` de Sentry.
+
+</Field>
+
+</TypeTable>
+
+## Otras variables de .env.example
+
+`.env.example` también incluye ajustes de la plantilla inicial del framework que OpenLingQ no usa hoy: Redis, broadcasting con Reverb, correo (OpenLingQ no envía correos), SMS, Slack, SQS e `INERTIA_SSR`. Puedes dejarlos como están.

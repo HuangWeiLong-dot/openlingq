@@ -1,0 +1,171 @@
+---
+title: Conectar un cliente
+description: Configuraciones para Claude Code, Claude Desktop, Cursor, VS Code, Windsurf y cualquier otro cliente MCP.
+---
+
+Necesitas un token de [/settings/tokens](/settings/tokens) (consulta [Crear un token](/docs/mcp#crear-un-token)). Sustituye `olq_…` por él en los ejemplos. Los ejemplos ya usan la dirección de este servidor, `https://openlingq.example.com/mcp`.
+
+<Tabs>
+
+<Tab value="Claude Code">
+
+Ejecuta una vez en tu terminal:
+
+```bash
+claude mcp add --transport http openlingq https://openlingq.example.com/mcp \
+  --header "Authorization: Bearer olq_…"
+```
+
+Añade `--scope user` para usarlo en todos tus proyectos. Comprueba la conexión con `/mcp` dentro de Claude Code.
+
+</Tab>
+
+<Tab value="Claude Desktop">
+
+Abre **Settings → Developer → Edit Config** y añade el servidor a `claude_desktop_config.json`. Claude Desktop accede a los servidores remotos que necesitan una cabecera a través del puente `mcp-remote`, que requiere Node.js:
+
+```json title="claude_desktop_config.json"
+{
+  "mcpServers": {
+    "openlingq": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://openlingq.example.com/mcp",
+        "--header",
+        "Authorization: Bearer olq_…"
+      ]
+    }
+  }
+}
+```
+
+Reinicia Claude Desktop. Las herramientas aparecen bajo el icono de herramientas del cuadro de chat.
+
+</Tab>
+
+<Tab value="Cursor">
+
+Añádelo a `~/.cursor/mcp.json` (todos los proyectos) o a `.cursor/mcp.json` (un proyecto):
+
+```json title="mcp.json"
+{
+  "mcpServers": {
+    "openlingq": {
+      "url": "https://openlingq.example.com/mcp",
+      "headers": { "Authorization": "Bearer olq_…" }
+    }
+  }
+}
+```
+
+Después activa **openlingq** en los ajustes MCP de Cursor.
+
+</Tab>
+
+<Tab value="VS Code">
+
+Añádelo a `.vscode/mcp.json`. VS Code te pide el token una vez y lo guarda de forma segura:
+
+```json title=".vscode/mcp.json"
+{
+  "inputs": [
+    { "type": "promptString", "id": "openlingq-token", "description": "OpenLingQ token", "password": true }
+  ],
+  "servers": {
+    "openlingq": {
+      "type": "http",
+      "url": "https://openlingq.example.com/mcp",
+      "headers": { "Authorization": "Bearer ${input:openlingq-token}" }
+    }
+  }
+}
+```
+
+Úsalo desde Copilot Chat en modo agente.
+
+</Tab>
+
+<Tab value="Windsurf">
+
+Añádelo a `~/.codeium/windsurf/mcp_config.json`:
+
+```json title="mcp_config.json"
+{
+  "mcpServers": {
+    "openlingq": {
+      "serverUrl": "https://openlingq.example.com/mcp",
+      "headers": { "Authorization": "Bearer olq_…" }
+    }
+  }
+}
+```
+
+</Tab>
+
+<Tab value="Otros">
+
+Funciona cualquier cliente compatible con el transporte Streamable HTTP y con cabeceras personalizadas:
+
+```json title="mcp.json"
+{
+  "mcpServers": {
+    "openlingq": {
+      "type": "http",
+      "url": "https://openlingq.example.com/mcp",
+      "headers": { "Authorization": "Bearer olq_…" }
+    }
+  }
+}
+```
+
+Para los clientes que solo ejecutan servidores locales (stdio), usa este puente:
+
+```bash
+npx -y mcp-remote https://openlingq.example.com/mcp --header "Authorization: Bearer olq_…"
+```
+
+</Tab>
+
+</Tabs>
+
+## Comprobar la conexión
+
+Pregúntale a tu asistente algo como «¿Cuál es mi progreso en OpenLingQ?». Debería llamar a `get_progress` y responder con tus cifras de palabras conocidas y en aprendizaje. La fecha **Usado por última vez** del token en [/settings/tokens](/settings/tokens) se actualiza con cada petición.
+
+## Solución de problemas
+
+<Accordions>
+
+<Accordion title="El cliente dice 401 Unauthorized">
+
+Falta el token, está mal escrito o se ha revocado. El servidor solo lee la cabecera `Authorization`, y el valor debe ser `Bearer` seguido de un espacio y el token completo, que empieza por `olq_`, sin comillas. Comprueba que el token sigue apareciendo en [/settings/tokens](/settings/tokens); si tienes dudas, crea uno nuevo.
+
+</Accordion>
+
+<Accordion title="El cliente falla con 405 Method Not Allowed">
+
+El servidor no hace streaming: responde a `GET /mcp` con `405` y solo acepta `POST`. Los clientes que siguen el transporte Streamable HTTP lo aceptan y continúan. Un cliente configurado para el antiguo transporte SSE (por ejemplo `--transport sse`) no puede conectarse: elige HTTP o Streamable HTTP.
+
+</Accordion>
+
+<Accordion title="Una herramienta dice que el usuario aún no ha elegido idioma">
+
+Las herramientas usan por defecto el idioma que estudias, y todavía no has elegido ninguno. Elige uno en el menú de idiomas de la barra lateral (**Elige un idioma**), o pide al asistente que pase un `language` como `es`. El mensaje del servidor está en inglés: "the user hasn't chosen a language yet; pass language".
+
+</Accordion>
+
+<Accordion title="Una herramienta dice que el idioma no es compatible">
+
+El argumento `language` debe ser el código de dos letras de un idioma que OpenLingQ admite, como `ja` o `de`. Consulta [Idiomas y división en palabras](/docs/reading/languages).
+
+</Accordion>
+
+<Accordion title="Mi cliente no admite servidores remotos">
+
+Usa el puente `mcp-remote` que aparece en las pestañas Claude Desktop y Otros: se ejecuta en local por stdio y reenvía cada petición al endpoint.
+
+</Accordion>
+
+</Accordions>

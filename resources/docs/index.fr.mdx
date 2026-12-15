@@ -1,0 +1,111 @@
+---
+title: Introduction
+description: OpenLingQ est une application libre pour apprendre une langue en lisant et en écoutant des contenus qui vous plaisent.
+---
+
+OpenLingQ vous aide à apprendre une langue à partir de vrais contenus. Importez ce que vous avez envie de lire ou d’écouter : un texte, un article du web, une vidéo YouTube, un podcast ou un livre EPUB entier. Cliquez sur les mots que vous ne connaissez pas, et OpenLingQ les retient tous. Chaque nouveau texte vous montre ensuite les mots que vous connaissez déjà et ceux que vous êtes encore en train d’apprendre.
+
+C’est une alternative libre à LingQ, un service commercial fondé sur la même idée.
+
+<Cards>
+
+<Card title="Démarrage rapide" href="/docs/quickstart" icon="rocket">
+
+Votre première leçon en deux minutes.
+
+</Card>
+
+<Card title="Lecture" href="/docs/reading" icon="reading">
+
+Le lecteur, les statuts des mots, le dictionnaire et les raccourcis.
+
+</Card>
+
+<Card title="Importer" href="/docs/importing" icon="import">
+
+Textes, articles, vidéos YouTube, enregistrements et livres.
+
+</Card>
+
+<Card title="Écoute" href="/docs/listening" icon="headphones">
+
+L’audio et la vidéo synchronisés phrase par phrase.
+
+</Card>
+
+<Card title="Révisions" href="/docs/review" icon="review">
+
+La répétition espacée pour les mots que vous apprenez.
+
+</Card>
+
+<Card title="Assistants IA" href="/docs/mcp" icon="bot">
+
+Connectez Claude ou un autre client MCP à votre vocabulaire.
+
+</Card>
+
+<Card title="Auto-hébergement" href="/docs/self-hosting" icon="server">
+
+Faites tourner OpenLingQ sur votre ordinateur ou votre serveur.
+
+</Card>
+
+<Card title="Vos données" href="/docs/your-data/export" icon="database">
+
+Exportez vos mots, vos leçons et vos révisions à tout moment.
+
+</Card>
+
+</Cards>
+
+## Comment ça marche
+
+<Steps>
+
+<Step>
+
+### Choisissez une langue
+
+Choisissez la langue que vous apprenez. Vous pouvez en changer à tout moment depuis la barre latérale.
+
+</Step>
+
+<Step>
+
+### Importez quelque chose à lire
+
+Collez un texte, ou importez un article, une vidéo YouTube, un enregistrement ou un livre EPUB. Chacun devient une leçon.
+
+</Step>
+
+<Step>
+
+### Cliquez sur les mots que vous ne connaissez pas
+
+Le lecteur cherche chaque mot dans le Wiktionary. Marquez-le comme En cours, Connu ou Ignoré, et ajoutez votre propre sens.
+
+</Step>
+
+<Step>
+
+### Terminez la leçon
+
+Les mots sur lesquels vous n’avez pas cliqué deviennent Connus. Les mots en cours reviennent dans vos révisions.
+
+</Step>
+
+</Steps>
+
+## Ce qui change par rapport à LingQ
+
+| Domaine | OpenLingQ |
+| --- | --- |
+| Licence | Logiciel libre, sous licence [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html). Vous pouvez exécuter, modifier et partager le code. |
+| Hébergement | Hébergez-le vous-même avec [Docker Compose](/docs/self-hosting/docker) ou un [exécutable unique](/docs/self-hosting/binary), ou utilisez une instance gérée par quelqu’un d’autre. |
+| Vos données | [Exportez](/docs/your-data/export) vos mots, vos leçons et vos révisions en JSON, en CSV ou en paquet Anki, quand vous voulez. |
+| Assistants IA | Un [serveur MCP](/docs/mcp) intégré permet à Claude et à d’autres assistants de lire vos progrès, de lister vos mots, de créer des leçons et de marquer des mots comme connus. |
+
+## Vos données restent les vôtres
+
+Tout ce que vous enregistrez se trouve dans la base de données du serveur OpenLingQ : sur votre propre machine si vous l’hébergez vous-même. Rien n’est verrouillé. L’[export JSON](/docs/your-data/export) est une sauvegarde complète : vos mots, vos leçons avec leur texte, vos livres et votre historique de révisions.

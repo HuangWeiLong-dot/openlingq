@@ -1,0 +1,164 @@
+---
+title: Docker Compose
+description: Faites tourner OpenLingQ, son worker de file d’attente et PostgreSQL avec Docker Compose.
+---
+
+Le dépôt fournit un `Dockerfile` et un `compose.yaml`. Ensemble, ils construisent l’image et lancent trois services sur une même machine.
+
+## Ce que lance compose.yaml
+
+| Service | Image | Rôle |
+| --- | --- | --- |
+| `app` | `openlingq:local`, construite à partir du `Dockerfile` | Exécute les migrations, puis sert l’application sur le port `8000`. |
+| `worker` | `openlingq:local` | Exécute `./openlingq queue:work` : imports d’articles, de vidéos YouTube et d’audio, et synchronisations Stripe. |
+| `db` | `postgres:18-alpine` | La base de données ; l’utilisateur, le mot de passe et la base s’appellent tous `openlingq`. |
+
+`app` et `worker` partagent les mêmes réglages : les deux lisent votre fichier `.env`, et les deux montent le volume `storage` sur `/app/storage`. Compose leur fixe `DATABASE_URL` à `postgres://openlingq:openlingq@db/openlingq?sslmode=disable`, donc la valeur de `.env` est ignorée.
+
+Deux volumes nommés conservent vos données entre les redémarrages et les reconstructions :
+
+| Volume | Monté sur | Contenu |
+| --- | --- | --- |
+| `storage` | `/app/storage` dans `app` et `worker` | Les enregistrements envoyés. |
+| `db` | `/var/lib/postgresql` dans `db` | Les données PostgreSQL. |
+
+Le port de l’application est publié en `127.0.0.1:8000:8000` : seule la machine elle-même peut l’atteindre. PostgreSQL n’est pas publié du tout.
+
+## Ce que contient l’image
+
+L’image est une Debian bookworm avec :
+
+- l’exécutable `openlingq` et les assets du frontend compilés dans `public/`
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp), dans sa dernière version au moment de la construction, dans `/usr/local/bin/yt-dlp`
+- Deno, le runtime JavaScript dont yt-dlp a besoin pour lire YouTube
+- Python 3 (sur lequel tourne yt-dlp), ffmpeg et les certificats d’autorité
+
+Elle s’exécute avec un utilisateur non privilégié `openlingq`, et définit `APP_ENV=production`, `APP_DEBUG=false`, `SERVER_HOST=0.0.0.0`, `SERVER_PORT=8000` et `LOG_CHANNEL=stderr`. Les valeurs de votre fichier `.env` remplacent celles-ci.
+
+## Premier lancement
+
+<Steps>
+
+<Step>
+
+### Récupérer le code
+
+```bash
+git clone https://github.com/alexisbcz/openlingq.git
+cd openlingq
+```
+
+</Step>
+
+<Step>
+
+### Créer le fichier .env
+
+Compose refuse de démarrer sans lui.
+
+```bash
+cp .env.example .env
+```
+
+`.env.example` est prévu pour le développement. Modifiez ces lignes pour un serveur :
+
+```dotenv title=".env"
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://openlingq.example.com
+```
+
+`APP_URL` doit être l’adresse que les gens tapent dans leur navigateur. En production, OpenLingQ ne répond qu’aux requêtes pour cet hôte (et ses sous-domaines) et renvoie `400 Bad Request` pour tout autre. Gardez `http://localhost:8000` si vous ne l’utilisez que sur cette machine.
+
+Ajoutez dès maintenant une [clé d’API de transcription](/docs/self-hosting/transcription) si vous voulez les imports audio. La page [Variables d’environnement](/docs/self-hosting/configuration) liste tous les autres réglages.
+
+</Step>
+
+<Step>
+
+### Construire l’image et générer une clé
+
+```bash
+docker compose build
+docker compose run --rm app ./openlingq key:generate --show
+```
+
+La seconde commande affiche une clé qui commence par `base64:`. Mettez-la dans `.env` :
+
+```dotenv title=".env"
+APP_KEY=base64:...
+```
+
+</Step>
+
+<Step>
+
+### Démarrer
+
+```bash
+docker compose up -d
+```
+
+Le conteneur `app` exécute `./openlingq migrate --force` à chaque démarrage, puis sert l’application. Il n’y a pas d’étape de migration séparée. Vérifiez qu’il tourne :
+
+```bash
+docker compose ps
+docker compose logs -f app worker
+```
+
+</Step>
+
+<Step>
+
+### Créer votre compte
+
+Ouvrez `http://localhost:8000/register` (ou votre `APP_URL`) et remplissez **Créez votre compte**. Il n’y a pas de compte administrateur : le premier compte est un compte ordinaire, comme tous les autres.
+
+</Step>
+
+</Steps>
+
+<Callout type="warn" title="Les inscriptions sont ouvertes">
+
+Toute personne qui peut atteindre votre serveur peut créer un compte sur `/register`. Aucun réglage ne permet de fermer les inscriptions : gardez le serveur privé (un VPN, ou l’écoute par défaut sur `127.0.0.1`) si vous ne voulez pas que des inconnus l’utilisent.
+
+</Callout>
+
+## HTTPS avec Caddy
+
+Pour utiliser OpenLingQ depuis d’autres appareils, placez un reverse proxy devant. [Caddy](https://caddyserver.com) obtient et renouvelle tout seul un certificat TLS. Installez-le sur la même machine, faites pointer le DNS de votre domaine vers le serveur, et utilisez ce `Caddyfile` :
+
+```text title="/etc/caddy/Caddyfile"
+openlingq.example.com {
+	reverse_proxy 127.0.0.1:8000
+}
+```
+
+Rechargez Caddy, puis définissez l’URL correspondante dans `.env` et recréez les conteneurs pour qu’ils la lisent :
+
+```dotenv title=".env"
+APP_URL=https://openlingq.example.com
+SESSION_SECURE_COOKIE=true
+```
+
+```bash
+docker compose up -d
+```
+
+OpenLingQ ne fait pas confiance aux en-têtes `X-Forwarded-*` d’un proxy : derrière Caddy, il voit des requêtes HTTP simples venant de `127.0.0.1`. `SESSION_SECURE_COOKIE=true` réserve quand même le cookie de session au HTTPS. Si vous utilisez la [connexion avec Google](/docs/self-hosting/configuration#connexion-avec-google), définissez aussi `GOOGLE_REDIRECT_URI` avec l’URL de callback complète en `https://`.
+
+## Ouvrir le port sans proxy
+
+Pour atteindre l’application depuis votre réseau sans proxy (par exemple sur un serveur domestique), changez le mappage de port dans `compose.yaml` en `'8000:8000'` et relancez `docker compose up -d`. Le trafic n’est alors pas chiffré, et la lecture hors ligne ne fonctionnera pas depuis d’autres appareils, puisque les navigateurs ne l’autorisent qu’en HTTPS.
+
+## Commandes courantes
+
+| Tâche | Commande |
+| --- | --- |
+| Suivre les logs | `docker compose logs -f app worker` |
+| Tout arrêter | `docker compose down` |
+| Lancer une commande de l’application | `docker compose exec app ./openlingq <command>` |
+| Lister les commandes de l’application | `docker compose exec app ./openlingq list` |
+| Ouvrir un shell sur la base | `docker compose exec db psql -U openlingq openlingq` |
+
+`docker compose down` conserve les volumes. `docker compose down -v` les supprime, et avec eux tous les comptes, leçons et enregistrements.

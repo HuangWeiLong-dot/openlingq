@@ -1,0 +1,147 @@
+---
+title: Single binary
+description: Build OpenLingQ into one binary and run it with systemd.
+---
+
+OpenLingQ compiles to a single Go binary. Migrations, page templates and these docs are built into it. The frontend assets are not: the binary serves them from a `public/` directory next to it.
+
+## What you need
+
+To build:
+
+- Go 1.27 or later (the version in `go.mod`)
+- Node.js and npm (the `Dockerfile` builds with Node 24)
+
+To run:
+
+- PostgreSQL
+- [yt-dlp](/docs/self-hosting/youtube) and Deno on the `PATH` of the worker, for YouTube imports
+
+## Build it
+
+From a clone of the repository:
+
+```bash
+npm ci
+npm run build
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o openlingq .
+```
+
+`npm run build` writes the assets to `public/build/`. `go build` writes the `openlingq` binary. This is what the `Dockerfile` runs.
+
+If your server has another operating system or processor than the machine you build on, set `GOOS` and `GOARCH`, for example for an x86 Linux server:
+
+```bash
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o openlingq .
+```
+
+## Lay out the server
+
+Copy the binary and `public/` to one directory on the server, and create `storage/` there. For example, in `/srv/openlingq`:
+
+```text
+/srv/openlingq/
+├── openlingq
+├── public/
+├── storage/
+└── .env
+```
+
+The app reads `.env` from the directory it starts in, and writes uploaded recordings to `storage/`. Start it from that directory, or set `APP_BASE_PATH` to it.
+
+Create the `.env` from the repository's `.env.example`, then set at least:
+
+```dotenv title="/srv/openlingq/.env"
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://openlingq.example.com
+DATABASE_URL=postgres://openlingq:secret@127.0.0.1/openlingq
+```
+
+Generate the encryption key and add the line it prints to `.env`:
+
+```bash
+cd /srv/openlingq
+./openlingq key:generate --show
+```
+
+## Run the migrations
+
+```bash
+./openlingq migrate --force
+```
+
+In production, `migrate` asks for confirmation unless you pass `--force`. Run it after every upgrade, before you restart the server.
+
+## Run the server and the worker
+
+The binary does both, depending on how you start it:
+
+| Command | What it runs |
+| --- | --- |
+| `./openlingq` | The web server, on `127.0.0.1:8000` by default (`SERVER_HOST`, `SERVER_PORT`). |
+| `./openlingq queue:work` | The queue worker, which runs imports. |
+
+Run one of each. The server's default address is only reachable from the machine itself: put [Caddy](/docs/self-hosting/docker#https-with-caddy) or another reverse proxy in front of it, or set `SERVER_HOST=0.0.0.0`.
+
+Run `./openlingq list` to see every command.
+
+## systemd units
+
+Create a system user that owns `storage/`:
+
+```bash
+sudo useradd --system --home /srv/openlingq openlingq
+sudo chown -R openlingq /srv/openlingq/storage
+```
+
+The server:
+
+```text title="/etc/systemd/system/openlingq.service"
+[Unit]
+Description=OpenLingQ
+After=network.target postgresql.service
+
+[Service]
+User=openlingq
+WorkingDirectory=/srv/openlingq
+ExecStart=/srv/openlingq/openlingq
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+The worker:
+
+```text title="/etc/systemd/system/openlingq-worker.service"
+[Unit]
+Description=OpenLingQ queue worker
+After=network.target postgresql.service
+
+[Service]
+User=openlingq
+WorkingDirectory=/srv/openlingq
+ExecStart=/srv/openlingq/openlingq queue:work
+Restart=always
+KillSignal=SIGTERM
+TimeoutStopSec=1800
+
+[Install]
+WantedBy=multi-user.target
+```
+
+On `SIGTERM`, the worker stops taking new jobs and finishes the ones it's running. A transcription may take up to 15 minutes, hence the long stop timeout.
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now openlingq openlingq-worker
+```
+
+Then open `/register` on your server to create your account.
+
+<Callout type="warn" title="Registration is open">
+
+Anyone who can reach the server can create an account. There is no setting to turn sign-ups off.
+
+</Callout>

@@ -1,0 +1,164 @@
+---
+title: Docker Compose
+description: Run OpenLingQ, its queue worker and PostgreSQL with Docker Compose.
+---
+
+The repository ships a `Dockerfile` and a `compose.yaml`. Together they build the image and run three services on one machine.
+
+## What compose.yaml runs
+
+| Service | Image | What it does |
+| --- | --- | --- |
+| `app` | `openlingq:local`, built from the `Dockerfile` | Runs the migrations, then serves the app on port `8000`. |
+| `worker` | `openlingq:local` | Runs `./openlingq queue:work`: article, YouTube and audio imports, and Stripe syncs. |
+| `db` | `postgres:18-alpine` | The database, with user, password and database all named `openlingq`. |
+
+`app` and `worker` share the same settings: both read your `.env` file, and both mount the `storage` volume at `/app/storage`. Compose sets `DATABASE_URL` for them to `postgres://openlingq:openlingq@db/openlingq?sslmode=disable`, so the value in `.env` is ignored.
+
+Two named volumes keep your data across restarts and rebuilds:
+
+| Volume | Mounted at | Holds |
+| --- | --- | --- |
+| `storage` | `/app/storage` in `app` and `worker` | Uploaded recordings. |
+| `db` | `/var/lib/postgresql` in `db` | The PostgreSQL data. |
+
+The app's port is published as `127.0.0.1:8000:8000`, so only the machine itself can reach it. PostgreSQL isn't published at all.
+
+## What's in the image
+
+The image is Debian bookworm with:
+
+- the `openlingq` binary and the built frontend assets in `public/`
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp), the latest release at build time, in `/usr/local/bin/yt-dlp`
+- Deno, the JavaScript runtime yt-dlp needs to read YouTube
+- Python 3 (which yt-dlp runs on), ffmpeg and CA certificates
+
+It runs as an unprivileged `openlingq` user, with `APP_ENV=production`, `APP_DEBUG=false`, `SERVER_HOST=0.0.0.0`, `SERVER_PORT=8000` and `LOG_CHANNEL=stderr` set. Values in your `.env` file override these.
+
+## First run
+
+<Steps>
+
+<Step>
+
+### Get the code
+
+```bash
+git clone https://github.com/alexisbcz/openlingq.git
+cd openlingq
+```
+
+</Step>
+
+<Step>
+
+### Create the .env file
+
+Compose refuses to start without it.
+
+```bash
+cp .env.example .env
+```
+
+`.env.example` is set up for development. Change these lines for a server:
+
+```dotenv title=".env"
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://openlingq.example.com
+```
+
+`APP_URL` must be the address people type in their browser. In production, OpenLingQ answers only requests for that host (and its subdomains) and returns `400 Bad Request` for any other. Keep `http://localhost:8000` if you only use it on this machine.
+
+Add a [transcription API key](/docs/self-hosting/transcription) now if you want audio imports. The [environment variables](/docs/self-hosting/configuration) page lists every other setting.
+
+</Step>
+
+<Step>
+
+### Build the image and generate a key
+
+```bash
+docker compose build
+docker compose run --rm app ./openlingq key:generate --show
+```
+
+The second command prints a key starting with `base64:`. Put it in `.env`:
+
+```dotenv title=".env"
+APP_KEY=base64:...
+```
+
+</Step>
+
+<Step>
+
+### Start it
+
+```bash
+docker compose up -d
+```
+
+The `app` container runs `./openlingq migrate --force` every time it starts, then serves. There is no separate migration step. Check that it's up:
+
+```bash
+docker compose ps
+docker compose logs -f app worker
+```
+
+</Step>
+
+<Step>
+
+### Create your account
+
+Open `http://localhost:8000/register` (or your `APP_URL`) and fill in **Create your account**. There is no admin account: the first account is an ordinary one, like every other.
+
+</Step>
+
+</Steps>
+
+<Callout type="warn" title="Registration is open">
+
+Anyone who can reach your server can create an account at `/register`. There is no setting to turn sign-ups off, so keep the server private (a VPN, or the default `127.0.0.1` binding) if you don't want strangers to use it.
+
+</Callout>
+
+## HTTPS with Caddy
+
+To use OpenLingQ from other devices, put a reverse proxy in front of it. [Caddy](https://caddyserver.com) gets and renews a TLS certificate on its own. Install it on the same machine, point your domain's DNS at the server, and use this `Caddyfile`:
+
+```text title="/etc/caddy/Caddyfile"
+openlingq.example.com {
+	reverse_proxy 127.0.0.1:8000
+}
+```
+
+Reload Caddy, then set the matching URL in `.env` and recreate the containers so they read it:
+
+```dotenv title=".env"
+APP_URL=https://openlingq.example.com
+SESSION_SECURE_COOKIE=true
+```
+
+```bash
+docker compose up -d
+```
+
+OpenLingQ doesn't trust `X-Forwarded-*` headers from a proxy, so behind Caddy it sees plain HTTP requests from `127.0.0.1`. `SESSION_SECURE_COOKIE=true` makes the session cookie HTTPS-only anyway. If you use [Google sign-in](/docs/self-hosting/configuration#social-login), also set `GOOGLE_REDIRECT_URI` to the full `https://` callback URL.
+
+## Opening the port without a proxy
+
+To reach the app from your network without a proxy (for example on a home server), change the port mapping in `compose.yaml` to `'8000:8000'` and run `docker compose up -d` again. Traffic is then unencrypted, and offline reading won't work from other devices, since browsers only allow it over HTTPS.
+
+## Everyday commands
+
+| Task | Command |
+| --- | --- |
+| Follow the logs | `docker compose logs -f app worker` |
+| Stop everything | `docker compose down` |
+| Run an app command | `docker compose exec app ./openlingq <command>` |
+| List app commands | `docker compose exec app ./openlingq list` |
+| Open a database shell | `docker compose exec db psql -U openlingq openlingq` |
+
+`docker compose down` keeps the volumes. `docker compose down -v` deletes them, and with them every account, lesson and recording.

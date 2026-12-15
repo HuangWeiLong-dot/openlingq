@@ -1,0 +1,72 @@
+---
+title: Lectura sin conexión y sincronización
+description: Sigue leyendo y guardando palabras sin conexión, instala OpenLingQ como aplicación y úsalo en varios dispositivos.
+---
+
+OpenLingQ guarda las páginas que abres, así puedes volver a leerlas en un avión o en el metro. Las palabras que guardas sin conexión esperan en tu dispositivo y se envían al servidor cuando vuelves a estar en línea.
+
+## Qué funciona sin conexión
+
+La lectura sin conexión funciona con las páginas que **ya has abierto con conexión** en ese dispositivo. Cada vez que abres una de estas páginas con conexión, la copia de tu dispositivo se actualiza:
+
+| Página | Sin conexión |
+| --- | --- |
+| [Panel](/dashboard) | La versión que abriste por última vez |
+| [Biblioteca](/lessons) | La versión que abriste por última vez |
+| Lecciones y capítulos de libros | Cada una que hayas abierto, con su texto y tus palabras tal como estaban entonces |
+| [Vocabulario](/vocabulary) | Las páginas de la lista que hayas abierto |
+| [Repaso](/review) | La sesión de repaso que abriste por última vez |
+
+Esto necesita conexión:
+
+- Las páginas de los libros (la lista de capítulos de un libro). Los capítulos que hayas abierto siguen funcionando.
+- Buscar una palabra en el diccionario: sin conexión, el panel de la palabra no encuentra definiciones. Aun así puedes elegir el estado de la palabra y escribir tu propio significado.
+- Reproducir un vídeo de YouTube o una grabación.
+- Importar, exportar y las páginas de ajustes.
+
+Cuando tu dispositivo no tiene conexión, la parte superior de la página muestra **Sin conexión: los cambios se sincronizarán**.
+
+## Qué se sincroniza al volver a estar en línea
+
+Estos cambios se guardan en tu dispositivo mientras no tienes conexión:
+
+- Elegir el estado, el significado o la forma base de una palabra en el lector, o su estado en el vocabulario.
+- Olvidar una palabra (volver a ponerla como nueva).
+- Responder palabras en un repaso.
+- Terminar una lección, lo que marca como conocidas sus palabras nuevas restantes.
+
+Se envían al servidor en el orden en que los hiciste, en cuanto el navegador vuelve a tener conexión o la próxima vez que abres una página con conexión. Un cambio que el servidor rechaza (por ejemplo, para una palabra que se eliminó entretanto) se descarta.
+
+Otras acciones, como importar o eliminar una lección, necesitan conexión.
+
+<Callout type="warn" title="Sincroniza antes de cerrar sesión">
+
+Los cambios pendientes los guarda el navegador, no están ligados a tu cuenta. Vuelve a conectarte y deja que se sincronicen antes de cerrar sesión, sobre todo en un dispositivo compartido.
+
+</Callout>
+
+## Cerrar sesión
+
+Al cerrar sesión se eliminan de ese navegador las páginas guardadas para leer sin conexión, así la siguiente persona que lo use no puede leer tus lecciones sin conexión. Los archivos propios de la aplicación (scripts y estilos) se quedan, así sigue cargando rápido.
+
+## Instalarlo como aplicación
+
+OpenLingQ se puede instalar como una aplicación en tu móvil o tu ordenador. Así se abre en su propia ventana, sin la barra de direcciones del navegador, y empieza en tu Panel.
+
+- **iPhone y iPad (Safari)**: toca el botón Compartir y luego **Añadir a pantalla de inicio**.
+- **Android (Chrome)**: abre el menú del navegador y elige **Instalar aplicación** o **Añadir a pantalla de inicio**.
+- **Escritorio (Chrome o Edge)**: haz clic en el icono de instalación a la derecha de la barra de direcciones, o busca **Instalar** en el menú del navegador.
+
+La lectura sin conexión funciona igual en la aplicación instalada que en una pestaña del navegador.
+
+<Callout title="¿Tienes tu propio servidor?">
+
+La lectura sin conexión usa un service worker, que los navegadores solo permiten con HTTPS (o en `localhost`), y solo se activa en las compilaciones de producción del frontend, no con el servidor de desarrollo de Vite.
+
+</Callout>
+
+## Varios dispositivos
+
+Todo lo que haces (tus palabras, lecciones, libros, repasos y progreso) se guarda en el servidor, no en tu dispositivo. Inicia sesión con la misma cuenta en tu móvil, tu tableta y tu ordenador, y todos muestran la misma biblioteca y el mismo vocabulario.
+
+Las copias sin conexión son de cada dispositivo: abre una lección en tu móvil con conexión si quieres leerla allí sin conexión. Los cambios hechos sin conexión en un dispositivo aparecen en los demás cuando ese dispositivo se ha sincronizado y recargas la página.

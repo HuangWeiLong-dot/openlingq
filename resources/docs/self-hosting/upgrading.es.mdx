@@ -1,0 +1,117 @@
+---
+title: Actualizar
+description: Actualiza tu servidor de OpenLingQ a una versión nueva.
+---
+
+Todavía no hay imágenes ni binarios publicados: para actualizar, descargas el código nuevo y lo compilas. Las migraciones de la base de datos que lo acompañan se ejecutan solas con Docker, o con un comando con el binario.
+
+<Callout type="warn" title="Haz primero una copia de seguridad">
+
+Las migraciones solo van hacia delante: no hay migraciones inversas para deshacer una. Si una actualización sale mal, la vuelta atrás es la versión anterior del código y una [copia de seguridad](/docs/self-hosting/backups) hecha antes de actualizar.
+
+</Callout>
+
+## Con Docker Compose
+
+<Steps>
+
+<Step>
+
+### Haz una copia de la base de datos
+
+```bash
+docker compose exec -T db pg_dump -U openlingq -Fc openlingq > openlingq-before-upgrade.dump
+```
+
+</Step>
+
+<Step>
+
+### Descarga el código nuevo
+
+```bash
+git pull
+```
+
+Compara `.env.example` con tu `.env` para ver si hay ajustes nuevos: `git diff HEAD@{1} -- .env.example` muestra lo que ha cambiado.
+
+</Step>
+
+<Step>
+
+### Reconstruye y reinicia
+
+```bash
+docker compose build --no-cache
+docker compose up -d
+```
+
+`--no-cache` también descarga la última versión de yt-dlp. Compose vuelve a crear los contenedores `app` y `worker` con la imagen nueva. El contenedor `app` ejecuta `./openlingq migrate --force` antes de empezar a servir, así que las migraciones se ejecutan en este paso. Tus volúmenes se conservan.
+
+</Step>
+
+<Step>
+
+### Compruébalo
+
+```bash
+docker compose ps
+docker compose logs app
+```
+
+Si una migración falla, el servidor no arranca y el contenedor se reinicia una y otra vez. Los logs muestran el error.
+
+</Step>
+
+</Steps>
+
+## Con el binario único
+
+<Steps>
+
+<Step>
+
+### Haz una copia de la versión actual
+
+Vuelca la base de datos con `pg_dump` y guarda una copia del binario actual y de `public/`, para poder volver atrás.
+
+</Step>
+
+<Step>
+
+### Compila la versión nueva
+
+```bash
+git pull
+npm ci
+npm run build
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o openlingq .
+```
+
+</Step>
+
+<Step>
+
+### Sustituye los archivos y migra
+
+Copia el nuevo binario `openlingq` y `public/` al servidor, sustituyendo los antiguos. Después, desde la carpeta de la aplicación:
+
+```bash
+./openlingq migrate --force
+```
+
+</Step>
+
+<Step>
+
+### Reinicia los dos servicios
+
+```bash
+sudo systemctl restart openlingq openlingq-worker
+```
+
+El worker sigue ejecutando el código antiguo hasta que se reinicia. Al recibir `SIGTERM`, primero termina las importaciones en curso.
+
+</Step>
+
+</Steps>

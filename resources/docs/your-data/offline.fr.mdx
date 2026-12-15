@@ -1,0 +1,72 @@
+---
+title: Lecture hors ligne et synchronisation
+description: Continuez à lire et à enregistrer des mots sans connexion, installez OpenLingQ comme une application et utilisez-le sur plusieurs appareils.
+---
+
+OpenLingQ garde les pages que vous ouvrez : vous pouvez les relire dans l’avion ou dans le métro. Les mots que vous enregistrez hors ligne attendent sur votre appareil et sont envoyés au serveur dès que vous êtes de nouveau en ligne.
+
+## Ce qui fonctionne hors ligne
+
+La lecture hors ligne fonctionne pour les pages que vous avez **déjà ouvertes en ligne** sur cet appareil. Chaque fois que vous ouvrez l’une de ces pages en ligne, sa copie sur votre appareil est mise à jour :
+
+| Page | Hors ligne |
+| --- | --- |
+| [Tableau de bord](/dashboard) | La dernière version ouverte |
+| [Bibliothèque](/lessons) | La dernière version ouverte |
+| Leçons et chapitres de livre | Chacun de ceux que vous avez ouverts, avec son texte et vos mots tels qu’ils étaient alors |
+| [Vocabulaire](/vocabulary) | Les pages de la liste que vous avez ouvertes |
+| [Révisions](/review) | La dernière session de révision ouverte |
+
+Ces fonctions ont besoin d’une connexion :
+
+- Les pages de livre (la liste des chapitres d’un livre). Les chapitres que vous avez ouverts fonctionnent quand même.
+- La recherche d’un mot dans le dictionnaire : hors ligne, le panneau du mot ne trouve aucune définition. Vous pouvez quand même choisir le statut du mot et taper votre propre sens.
+- La lecture d’une vidéo YouTube ou d’un enregistrement.
+- L’import, l’export et les pages de réglages.
+
+Quand votre appareil est hors ligne, le haut de la page affiche **Hors ligne : vos changements seront synchronisés**.
+
+## Ce qui se synchronise au retour en ligne
+
+Ces modifications sont gardées sur votre appareil pendant que vous êtes hors ligne :
+
+- Le statut, le sens ou la forme de base d’un mot choisis dans le lecteur, ou son statut changé dans le vocabulaire.
+- L’oubli d’un mot (le repasser en nouveau).
+- Les réponses données pendant une révision.
+- La fin d’une leçon, qui marque ses mots nouveaux restants comme connus.
+
+Elles sont envoyées au serveur dans l’ordre où vous les avez faites, dès que le navigateur est de nouveau en ligne, ou la prochaine fois que vous ouvrez une page avec une connexion. Une modification que le serveur refuse (par exemple pour un mot supprimé entre-temps) est abandonnée.
+
+Les autres actions, comme importer ou supprimer une leçon, ont besoin d’une connexion.
+
+<Callout type="warn" title="Synchronisez avant de vous déconnecter">
+
+Les modifications en attente sont gardées par le navigateur, pas liées à votre compte. Revenez en ligne et laissez-les se synchroniser avant de vous déconnecter, surtout sur un appareil partagé.
+
+</Callout>
+
+## Se déconnecter
+
+Se déconnecter supprime de ce navigateur les pages gardées pour la lecture hors ligne : la personne suivante ne peut pas lire vos leçons hors ligne. Les fichiers de l’application elle-même (scripts et styles) restent, pour qu’elle se charge toujours vite.
+
+## L’installer comme une application
+
+OpenLingQ peut s’installer comme une application sur votre téléphone ou votre ordinateur. Il s’ouvre alors dans sa propre fenêtre, sans la barre d’adresse du navigateur, et démarre sur votre Tableau de bord.
+
+- **iPhone et iPad (Safari)** : touchez le bouton Partager, puis **Sur l’écran d’accueil**.
+- **Android (Chrome)** : ouvrez le menu du navigateur et choisissez **Installer l’application** ou **Ajouter à l’écran d’accueil**.
+- **Ordinateur (Chrome ou Edge)** : cliquez sur l’icône d’installation à droite de la barre d’adresse, ou cherchez **Installer** dans le menu du navigateur.
+
+La lecture hors ligne fonctionne de la même façon dans l’application installée et dans un onglet du navigateur.
+
+<Callout title="Vous gérez votre propre serveur ?">
+
+La lecture hors ligne repose sur un service worker, que les navigateurs n’autorisent qu’en HTTPS (ou sur `localhost`), et elle n’est activée que dans les builds de production du frontend, pas avec le serveur de développement Vite.
+
+</Callout>
+
+## Plusieurs appareils
+
+Tout ce que vous faites (vos mots, vos leçons, vos livres, vos révisions et vos progrès) est stocké sur le serveur, pas sur votre appareil. Connectez-vous avec le même compte sur votre téléphone, votre tablette et votre ordinateur : chacun affiche la même bibliothèque et le même vocabulaire.
+
+Les copies hors ligne sont propres à chaque appareil : ouvrez une leçon en ligne sur votre téléphone si vous voulez la lire hors ligne sur celui-ci. Les modifications faites hors ligne sur un appareil apparaissent sur les autres une fois cet appareil synchronisé et la page rechargée.

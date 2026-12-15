@@ -1,0 +1,100 @@
+---
+title: Exemples de prompts
+description: Des idées de demandes pour votre assistant une fois qu’il est connecté à OpenLingQ.
+---
+
+Une fois votre assistant [connecté](/docs/mcp/clients), parlez-lui naturellement. Ces prompts n’utilisent que ce que les [outils](/docs/mcp/tools) savent faire : lire vos progrès, vos mots et vos leçons, créer des leçons de texte et changer le statut des mots.
+
+## Écrire une leçon à votre niveau
+
+```text
+Regarde les mots espagnols que je connais dans OpenLingQ et écris une petite
+histoire sur une sortie au marché. Utilise surtout des mots que je connais, avec
+environ un mot nouveau sur vingt. Enregistre-la comme leçon.
+```
+
+L’assistant appelle `list_words` avec `status: known`, écrit l’histoire et l’enregistre avec `create_lesson`. Il répond avec le lien de la leçon : ouvrez-le pour lire l’histoire dans OpenLingQ.
+
+```text
+Écris cinq petits dialogues en japonais qui se passent dans un café, avec mes
+mots connus. Enregistre chacun comme une leçon séparée, intitulées "Café 1" à
+"Café 5".
+```
+
+## Pratiquer les mots que vous apprenez
+
+```text
+Liste mes mots en cours d'apprentissage en allemand et écris un texte qui en
+utilise le plus possible, dans des phrases que je peux comprendre. Enregistre-le
+sous le titre "Pratique des mots en cours".
+```
+
+```text
+Parmi mes mots en cours d'apprentissage en anglais, lesquels n'ont pas encore de
+sens ? Propose un sens court en français pour chacun.
+```
+
+L’assistant peut lire les sens mais pas les enregistrer : ajoutez ceux qui vous plaisent dans le lecteur.
+
+## Transformer vos propres textes en leçons
+
+```text
+Voici un e-mail que m'a envoyé ma collègue italienne. Enregistre-le comme leçon
+sous le titre "E-mail de Giulia" : [collez le texte]
+```
+
+```text
+Réécris cet article de presse en portugais plus simple, avec surtout des mots
+que je connais, puis enregistre l'original et la version simplifiée comme
+leçons : [collez le texte]
+```
+
+<Callout type="tip" title="Importer une page web">
+
+Pour importer un article à partir de son lien, utilisez l’[import d’articles du web](/docs/importing/web-articles) d’OpenLingQ : le serveur MCP n’a pas d’outil d’import. Si votre assistant sait lire les pages web lui-même, il peut aussi récupérer le texte et l’enregistrer avec `create_lesson`.
+
+</Callout>
+
+## Suivre vos progrès
+
+```text
+Combien de mots est-ce que je connais dans chaque langue que j'étudie sur
+OpenLingQ ? Combien de révisions m'attendent ?
+```
+
+```text
+Liste mes dix dernières leçons de coréen et dis-moi lesquelles je n'ai pas
+terminées.
+```
+
+## Discuter d’une leçon
+
+```text
+Ouvre ma leçon "Un día en la playa" et explique les mots que j'apprends encore
+dans ce texte, avec une phrase d'exemple pour chacun.
+```
+
+```text
+Lis ma dernière leçon et écris cinq questions de compréhension à son sujet,
+dans la même langue.
+```
+
+L’assistant trouve la leçon avec `list_lessons`, puis lit son texte et vos mots qu’elle contient avec `get_lesson`.
+
+## Mettre à jour vos mots
+
+```text
+Je connais déjà ces mots espagnols, marque-les comme connus : casa, perro,
+comer, hablar, gracias.
+```
+
+```text
+Marque comme ignorés les noms de personnes et de lieux de ma dernière leçon.
+```
+
+```text
+Ajoute "echar de menos" et "darse cuenta" à mes mots espagnols en cours
+d'apprentissage.
+```
+
+Les mots marqués comme en cours sont tout de suite disponibles dans les [Révisions](/docs/review).

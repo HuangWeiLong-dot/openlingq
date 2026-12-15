@@ -1,0 +1,141 @@
+---
+title: Export your data
+description: Download your words, lessons and review history as JSON, CSV or an Anki deck, any time.
+---
+
+Your data is yours. Click **Export** in the sidebar to open [/settings/export](/settings/export) and download it in three formats. Exports are free on every plan and can be downloaded as often as you like.
+
+| Format | Button | File | What's in it |
+| --- | --- | --- | --- |
+| Anki deck | **Anki deck** › **Download** | `openlingq-es-anki-2026-12-15.txt` | Words you're learning in the language you study, with meanings and example sentences |
+| CSV | **Spreadsheet (CSV)** › **Download** | `openlingq-2026-12-15.zip` | Three CSV files: words, lessons, reviews |
+| JSON | **Everything (JSON)** › **Download** | `openlingq-2026-12-15.json` | Everything: words, books, lessons with their text, review history |
+
+The date in the file name is the day of the export; `es` is the code of the language you are studying. Each format also has a direct link you can bookmark: `/exports/anki`, `/exports/csv` and `/exports/json`.
+
+Your uploaded recordings aren't part of any export, and neither are your password, access tokens or billing details.
+
+## Anki deck
+
+The deck holds the words and phrases with the status **Learning** in the language you are currently studying, sorted alphabetically. Known and ignored words are left out. To export another language, switch to it in the sidebar first.
+
+It is a text file in Anki's import format, with headers that set everything up:
+
+| Setting | Value |
+| --- | --- |
+| Note type | `Basic` |
+| Deck | `openlingq::es` (one subdeck per language) |
+| Front | The word or phrase |
+| Back | Your meaning, then the sentence you saved it from, in italics |
+| Tags | `openlingq` and the language code, such as `es` |
+
+In Anki, choose **File › Import** and pick the file. See [Review](/docs/review) for how this fits with OpenLingQ's own reviews.
+
+## CSV
+
+A zip with three files, each with a header row. Dates are in RFC 3339 format (`2026-12-15T09:30:00Z`); an empty cell means no value.
+
+### words.csv
+
+Every word and phrase you have saved, in every language.
+
+| Column | Contents |
+| --- | --- |
+| `language` | Language code, such as `es` |
+| `word` | The word or phrase, lowercased |
+| `status` | `learning`, `known` or `ignored` |
+| `meaning` | Your meaning or note |
+| `lemma` | The root form it is linked to, if any (for example `go` for `went`) |
+| `context` | The sentence you saved it from |
+| `interval_days` | Days until its next review after the last one |
+| `due_at` | When it is due for review |
+| `known_at` | When you marked it known |
+| `created_at` | When you first saved it |
+
+### lessons.csv
+
+Every lesson, including book chapters, in every language.
+
+| Column | Contents |
+| --- | --- |
+| `id` | The lesson's ID |
+| `course_id` | The book it belongs to, or empty |
+| `language` | Language code |
+| `title` | The lesson's title |
+| `kind` | `text`, `article`, `book`, `youtube` or `audio` |
+| `source_url` | The article or video address, or empty |
+| `completed_at` | When you finished it |
+| `text` | The lesson's full text, its sentences joined by spaces |
+
+### reviews.csv
+
+One row per review you have done.
+
+| Column | Contents |
+| --- | --- |
+| `word_id` | The ID of the word reviewed |
+| `rating` | `1` Again, `2` Hard, `3` Good, `4` Easy |
+| `reviewed_at` | When you reviewed it |
+
+## JSON
+
+One file with everything, the most complete export. Use it as a backup or to move your data elsewhere.
+
+```json title="openlingq-2026-12-15.json"
+{
+  "exported_at": "2026-12-15T09:30:00Z",
+  "user": { "name": "Ana", "email": "ana@example.com", "study_language": "es" },
+  "terms": [],
+  "courses": [],
+  "lessons": [],
+  "reviews": []
+}
+```
+
+<TypeTable>
+
+<Field name="exported_at" type="string">
+
+When the export was made.
+
+</Field>
+
+<Field name="user" type="object">
+
+Your `name`, `email` and `study_language`.
+
+</Field>
+
+<Field name="terms" type="array">
+
+Your words and phrases in every language: `id`, `language`, `text`, `status`, `meaning`, `context`, `lemma_id` (and `lemma`, the linked root form, when there is one), the scheduling fields `srs_interval` (days), `srs_ease`, `srs_reps` and `srs_lapses`, and the dates `due_at`, `last_reviewed_at`, `known_at`, `created_at` and `updated_at`.
+
+</Field>
+
+<Field name="courses" type="array">
+
+Your books: `id`, `user_id`, `language`, `title`, `author`, `created_at` and `updated_at`.
+
+</Field>
+
+<Field name="lessons" type="array">
+
+Every lesson and chapter: `id`, `user_id`, `course_id`, `position` (the chapter number in its book), `language`, `title`, `kind`, `status`, `error`, `source_url`, `youtube_id`, `opened_at`, `completed_at`, `created_at`, `updated_at`, and `sentences`.
+
+</Field>
+
+<Field name="lessons[].sentences" type="array">
+
+The lesson's text in order: `id`, `position`, `paragraph`, `text`, and for videos and recordings `start_ms` and `end_ms`, the sentence's place in milliseconds.
+
+</Field>
+
+<Field name="reviews" type="array">
+
+Your review history: `id`, `term_id`, `rating` (`1` Again to `4` Easy) and `reviewed_at`.
+
+</Field>
+
+</TypeTable>
+
+In the JSON export, `term_id` in `reviews` matches the `id` of a word in `terms`, and `course_id` in `lessons` matches the `id` of a book in `courses`.

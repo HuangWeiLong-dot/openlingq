@@ -1,0 +1,67 @@
+---
+title: Statuts des mots
+description: Comment OpenLingQ suit chaque mot que vous rencontrez, de nouveau à connu.
+---
+
+Chaque mot et chaque expression d’une leçon a l’un des quatre statuts. Le statut détermine l’apparence du mot dans le lecteur, son retour ou non dans vos révisions, et sa prise en compte dans vos mots connus.
+
+## Les quatre statuts
+
+| Statut | Touche | Dans le lecteur | Dans les révisions | Compte comme connu |
+| --- | --- | --- | --- | --- |
+| Nouveau | <Kbd>0</Kbd> | Surlignage bleu | Non | Non |
+| En cours | <Kbd>1</Kbd> | Surlignage orange | Oui | Non |
+| Connu | <Kbd>2</Kbd> ou <Kbd>K</Kbd> | Aucun surlignage | Non | Oui |
+| Ignoré | <Kbd>X</Kbd> | Aucun surlignage | Non | Non |
+
+Choisissez un statut avec les boutons du panneau du mot, ou avec les touches ci-dessus quand un mot est sélectionné.
+
+Il n’y a pas de niveaux numérotés entre En cours et Connu. Votre maîtrise d’un mot en cours est suivie par son [calendrier de révision](/docs/review).
+
+### Mots nouveaux
+
+Un mot nouveau est un mot que vous n’avez jamais marqué. OpenLingQ ne stocke pas du tout les mots nouveaux : ce sont les mots dont il n’a aucune trace.
+
+Repasser un mot enregistré en **Nouveau** l’oublie : son sens, sa forme de base et son historique de révisions sont supprimés, et le lecteur l’affiche de nouveau en bleu.
+
+### Mots en cours
+
+Marquez un mot comme **En cours** quand vous voulez le retenir. Il passe en orange et il est à réviser tout de suite : il apparaît donc dans votre prochaine [session de révision](/docs/review).
+
+Si vous saisissez un sens ou une forme de base pour un mot nouveau sans choisir de statut, il est enregistré comme En cours.
+
+### Mots connus
+
+Marquez un mot comme **Connu** quand vous le comprenez. Les mots connus ne sont pas surlignés, et ils comptent dans **Mots connus** sur votre [Tableau de bord](/dashboard). Le graphique qui s’y trouve montre l’évolution de ce nombre sur les 30 derniers jours.
+
+Un mot devient aussi Connu de deux autres façons :
+
+- **Vous terminez une leçon.** Chaque mot encore Nouveau dans cette leçon devient Connu. Consultez [Terminer une leçon](/docs/reading#terminer-une-leçon).
+- **Ses révisions arrivent à maturité.** Dès que l’intervalle de révision d’un mot en cours atteint 30 jours, il devient Connu et quitte vos révisions.
+
+### Mots ignorés
+
+Marquez un mot comme **Ignoré** pour les noms propres, les nombres, les mots d’une autre langue, ou tout ce que vous ne voulez pas suivre. Les mots ignorés ne sont pas surlignés, ne reviennent jamais en révision et ne comptent pas comme connus. Dans la barre de progression du lecteur, ils comptent comme compris.
+
+## Formes de base
+
+Beaucoup de langues changent la forme des mots : *went* et *gone* sont des formes de *go*. Dans le panneau du mot, tapez la forme du dictionnaire dans **Forme de base**, ou cliquez sur **Relier à …** quand le dictionnaire en suggère une.
+
+Une fois une forme reliée à sa forme de base :
+
+- La forme de base prend le statut de la forme que vous avez marquée. Marquer *went* comme Connu marque aussi *go* comme Connu.
+- Toutes les formes reliées à la même forme de base affichent le statut de celle-ci dans le lecteur.
+- Vous ne révisez que la forme de base, pas chaque forme.
+- Vos totaux de mots connus et en cours ne comptent la forme de base qu’une fois.
+
+Sous un mot relié, le panneau du mot affiche **Une forme de** suivi de la forme de base.
+
+## La page Vocabulaire
+
+[Vocabulaire](/vocabulary) liste chaque mot et chaque expression que vous avez enregistrés dans la langue que vous étudiez, du plus récent au plus ancien, 50 par page. Vous pouvez :
+
+- Filtrer par statut : **Tous**, **En cours**, **Connu** ou **Ignoré**.
+- Chercher parmi les mots et les sens.
+- Voir quand chaque mot en cours est à réviser (**Prochaine révision**).
+- Changer le statut d’un mot.
+- Supprimer un mot avec **Oublier le mot**. Le lecteur l’affiche alors de nouveau comme Nouveau.

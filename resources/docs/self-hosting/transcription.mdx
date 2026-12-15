@@ -1,0 +1,96 @@
+---
+title: Transcription
+description: Set up the speech-to-text API that turns imported recordings into lessons.
+---
+
+When someone imports an audio file or a podcast episode, the worker sends the recording to a speech-to-text API and builds the lesson from the transcript, timed sentence by sentence. Any OpenAI-compatible transcription API works: OpenAI, Groq, or a server you run yourself.
+
+## How it's called
+
+The worker posts the recording to `TRANSCRIPTION_URL` followed by `/audio/transcriptions`, with:
+
+- the key in an `Authorization: Bearer` header
+- the model from `TRANSCRIPTION_MODEL`
+- the lesson's language
+- `response_format=verbose_json` and segment timestamps
+
+The API must return `verbose_json` with segments, or the lesson won't be synced to the audio. Whisper models do. A request may take up to 10 minutes.
+
+<TypeTable>
+
+<Field name="TRANSCRIPTION_URL" type="string" default="https://api.openai.com/v1">
+
+The base URL of the API, without `/audio/transcriptions`.
+
+</Field>
+
+<Field name="TRANSCRIPTION_API_KEY" type="string">
+
+The API key. Transcription is off while it is empty.
+
+</Field>
+
+<Field name="TRANSCRIPTION_MODEL" type="string" default="whisper-1">
+
+The model name.
+
+</Field>
+
+</TypeTable>
+
+Restart the worker after you change them: it's the worker that calls the API.
+
+## OpenAI
+
+Create a key in the OpenAI dashboard, then set only the key. The URL and model defaults are OpenAI's:
+
+```dotenv title=".env"
+TRANSCRIPTION_API_KEY=sk-...
+```
+
+OpenAI rejects files larger than 25 MB.
+
+## Groq
+
+Groq runs Whisper behind an OpenAI-compatible API. For example:
+
+```dotenv title=".env"
+TRANSCRIPTION_URL=https://api.groq.com/openai/v1
+TRANSCRIPTION_API_KEY=gsk_...
+TRANSCRIPTION_MODEL=whisper-large-v3-turbo
+```
+
+`whisper-large-v3` is the slower, more accurate alternative. Groq also accepts files of up to 25 MB when they're uploaded directly, as OpenLingQ does.
+
+## A self-hosted server
+
+To keep recordings on your own machines, run an OpenAI-compatible Whisper server such as [Speaches](https://speaches.ai), which is built on faster-whisper. Point `TRANSCRIPTION_URL` at its `/v1` base URL and set `TRANSCRIPTION_MODEL` to a model it has downloaded, for example `Systran/faster-whisper-small`.
+
+```dotenv title=".env"
+TRANSCRIPTION_URL=http://127.0.0.1:8001/v1
+TRANSCRIPTION_API_KEY=local
+TRANSCRIPTION_MODEL=Systran/faster-whisper-small
+```
+
+`TRANSCRIPTION_API_KEY` must not be empty, even if your server doesn't check keys: any value turns transcription on.
+
+<Callout type="info" title="From inside Docker">
+
+In the Docker Compose setup, the worker runs in a container, so `127.0.0.1` is the container itself. Use an address the container can reach, such as the server's LAN address, or add your Whisper server to `compose.yaml` as another service and use its service name as the host.
+
+</Callout>
+
+## When it isn't set up
+
+Without a key, audio imports are still accepted, but each one fails. The lesson shows the reason: "transcription isn't set up: set TRANSCRIPTION_API_KEY (and TRANSCRIPTION_URL for a provider other than OpenAI)". Other imports are not affected.
+
+When the API returns an error, or the recording has no speech it can hear, the lesson fails the same way with that reason. Nothing is retried: import the recording again once the problem is fixed.
+
+## File sizes
+
+| Limit | Size |
+| --- | --- |
+| Largest upload OpenLingQ accepts | 100 MB |
+| Largest file OpenAI and Groq accept by direct upload | 25 MB |
+
+Accepted uploads are audio files, MP4 and WebM. Between 25 MB and 100 MB, only a self-hosted server (or another provider with a higher limit) will transcribe the file. To stay under 25 MB, compress long recordings to a low-bitrate mono MP3 or Opus file before you import them.

@@ -1,0 +1,69 @@
+---
+title: Looking up words
+description: Dictionary definitions, your own meanings, root forms and phrases in the word panel.
+---
+
+Click a word in the reader and the word panel opens with everything about it. On large screens it sits to the right of the text; on phones it slides up from the bottom.
+
+## Dictionary definitions
+
+The **Dictionary** section lists definitions from [Wiktionary](https://en.wiktionary.org), fetched as soon as you select a word:
+
+- Definitions are in English, from the English Wiktionary's entry for the language of the lesson.
+- Each definition shows its part of speech (noun, verb…). The panel shows up to eight.
+- Click a definition to copy it into **Meaning**, if Meaning is still empty. It is saved when you click a status button, or when you press <Kbd>Enter</Kbd> in the field.
+- When Wiktionary has nothing, the panel says **No definitions found. Try the links below.**
+
+The server keeps each lookup for 30 days, so a word you look up twice loads instantly the second time.
+
+<Callout title="Self-hosting">
+
+Lookups go from your server to the Wiktionary REST API. The `DICTIONARY_URL` setting changes the address. See [Environment variables](/docs/self-hosting/configuration).
+
+</Callout>
+
+## Other dictionaries
+
+Below the definitions, links open the selected word in other dictionaries, in a new tab:
+
+| Dictionary | Languages |
+| --- | --- |
+| Jisho | Japanese |
+| MDBG | Chinese |
+| Wiktionary | All |
+| Google Translate | All, translated to English |
+| DeepL | All, translated to English |
+
+## Your own meaning
+
+Type a translation or a note in **Meaning**. It is saved when you leave the field or press <Kbd>Enter</Kbd> (<Kbd>Shift</Kbd> <Kbd>Enter</Kbd> adds a new line). The meaning is what your [reviews](/docs/review) show on the back of the card.
+
+Saving a meaning for a new word marks it as Learning.
+
+## Listening to a word
+
+Click **Listen** next to the word to hear it read aloud. This uses your browser's built-in speech synthesis, so it only appears when your browser supports it, and the voice depends on your system.
+
+## Context sentence
+
+The panel shows the sentence the word appears in. The first time you save a word, that sentence is stored with it and shown as context in your reviews.
+
+## Root forms
+
+When Wiktionary says the word is a form of another word (for example *fue* is a form of *ser*), the panel suggests it: the **Root form** field shows it as a placeholder, and a **Link to …** button links the two in one click. You can also type any root form yourself and press <Kbd>Enter</Kbd>.
+
+A form linked to a root form shares its status, and only the root form is reviewed. See [Root forms](/docs/reading/word-statuses#root-forms).
+
+## Phrases
+
+Save a phrase, such as an idiom or a phrasal verb, the same way as a word:
+
+1. Click the phrase's first word.
+2. <Kbd>Shift</Kbd>-click its last word, in the same sentence. You can also click **Add the next word (phrase)** in the word panel to add one word at a time.
+3. Set a status and a meaning in the word panel.
+
+A phrase is saved as its words, lowercased and without punctuation. Wherever the same words appear in a row in a sentence, in any lesson, the reader underlines them: green once the phrase is known, amber otherwise. The reader underlines phrases of up to eight words.
+
+Clicking a word inside an underlined phrase selects only that word. To open the phrase, select it again with <Kbd>Shift</Kbd>-click.
+
+Phrases work like words everywhere else: they have a status, show up in [Vocabulary](/vocabulary) and come back in your reviews when you are learning them. Wiktionary has entries for many common phrases, so the dictionary may have definitions for them too.

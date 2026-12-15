@@ -1,0 +1,70 @@
+---
+title: EPUB books and courses
+description: Import a whole e-book and read it one chapter at a time, with your progress through the book.
+---
+
+Upload an EPUB file and OpenLingQ turns it into a book in your library, with one lesson per chapter.
+
+## Import a book
+
+<Steps>
+
+<Step>
+
+### Open the E-book tab
+
+Click **Import** in the sidebar and open the **E-book** tab (**Import an e-book**).
+
+</Step>
+
+<Step>
+
+### Choose the file
+
+Pick the book in **EPUB file** and set **Language** to the language it is written in.
+
+</Step>
+
+<Step>
+
+### Import it
+
+Click **Import book**. There is no waiting: once the upload finishes, the book's page opens with its chapters listed.
+
+</Step>
+
+</Steps>
+
+## Files you can import
+
+| Requirement | Value |
+| --- | --- |
+| Format | EPUB (`.epub`), without DRM |
+| Size | Up to 50 MB |
+
+Use a DRM-free EPUB: OpenLingQ can't read the text of a book locked with DRM. A file that isn't a readable EPUB is refused with **This file isn't an EPUB book.**
+
+Only the book's text is saved. The EPUB file itself isn't kept on the server, and images are left out.
+
+## How a book is split
+
+OpenLingQ follows the book's reading order and makes each part of it a chapter:
+
+- **Book title and author** come from the EPUB's metadata. Without a title, the book is named after its first chapter.
+- **Chapter titles** come from each chapter's first heading. A chapter without one is called `Chapter 1`, `Chapter 2`, and so on.
+- **Parts without text**, such as a cover image, are skipped.
+- **Furigana** (ruby annotations over Japanese kanji) is left out, so the text reads as written.
+
+## Read a book
+
+Books are listed under **Books** in your [Library](/lessons), with their number of chapters. Open one to see its page: the author, the chapters in order, and a progress bar with how many chapters you have read (for example `3 of 12 read`).
+
+Click a chapter to read it. A chapter counts as read once you finish it in the reader. When you finish a chapter, **Finish and go to the next** takes you straight to the next one, and the book's title at the top of the reader leads back to its page.
+
+Chapters don't appear in the **Lessons** list of your library: you find them through their book.
+
+## Delete a book
+
+On the book's page, click the trash icon (**Delete book**) at the top and confirm **Delete this book and all its chapters? Your words are kept.** The book and every chapter are deleted; the words you saved while reading stay in your vocabulary.
+
+To delete a single chapter, open it and use the trash icon at the top of the reader. You return to the book's page.

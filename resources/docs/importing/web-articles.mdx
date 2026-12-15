@@ -1,0 +1,65 @@
+---
+title: Web articles
+description: Import a news story or blog post by its address, without menus, ads or comments.
+---
+
+Give OpenLingQ the address of an article and it keeps only the article itself: the title and the paragraphs of the main text.
+
+## Import an article
+
+<Steps>
+
+<Step>
+
+### Copy the address
+
+Open the article in your browser and copy its address from the address bar. It must start with `http://` or `https://`.
+
+</Step>
+
+<Step>
+
+### Paste it on the Article tab
+
+Click **Import** in the sidebar, open the **Article** tab, and paste the address in **Article address**. Pick the article's **Language**.
+
+</Step>
+
+<Step>
+
+### Import it
+
+Click **Import article**. The lesson opens at once and shows **Preparing this lesson…** while the server downloads the page. This usually takes a few seconds, and the page updates by itself.
+
+</Step>
+
+</Steps>
+
+While it is being prepared, the lesson is named after the site (for example `elpais.com`). Once ready, it takes the article's title. The original stays one click away: the **Open the original** icon at the top of the reader opens the page you imported.
+
+## What is kept
+
+The server downloads the page and runs a readability pass over it, the same idea as a browser's reader view:
+
+- **Kept**: the article's title and its main text, paragraph by paragraph (paragraphs, headings, list items, quotes, table cells, captions).
+- **Dropped**: menus, ads, comments and the rest of the page around the article, as well as images. Furigana (ruby annotations over Japanese kanji) is dropped too, so the text reads as written.
+
+If the first paragraph repeats the title, it is removed so you don't read the title twice.
+
+## When an import fails
+
+The form itself refuses an address that isn't a web address or that points at a private network (`localhost`, `*.localhost`, `*.internal`, private and loopback IP addresses), with **Please enter a web address starting with http:// or https://.**
+
+A failed import shows **This import failed** with the reason. The usual causes:
+
+| What you see | Why |
+| --- | --- |
+| `fetching example.com: …` | The site couldn't be reached or answered with an error, for example because it blocks automated requests. |
+| `no article text found on example.com` | The page had no article text the server could find. |
+
+Two things to keep in mind:
+
+- **The server reads the page, not your browser.** It doesn't have your cookies or subscriptions, so it sees what a signed-out visitor sees. A paywalled article usually gives only its first paragraphs, or nothing.
+- **It doesn't run the page's JavaScript.** A page that builds its text in the browser can come back empty.
+
+When an article won't import, select its text in your browser, copy it and [paste it as a text](/docs/importing#paste-a-text) instead.

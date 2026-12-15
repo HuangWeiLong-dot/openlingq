@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { CloudOffIcon } from '@/components/icons';
 
 import { AppSidebar } from '@/components/app-sidebar';
+import { OnboardingBuddy } from '@/components/onboarding-buddy';
 import { Separator } from '@/components/ui/separator';
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { flushQueue } from '@/lib/api';
@@ -22,7 +23,8 @@ interface AppLayoutProps {
 export default function AppLayout({ title, parent, actions, children, className }: AppLayoutProps) {
     const { t } = useI18n();
     const online = useOnline();
-    const { toast } = usePage().flash as { toast?: unknown };
+    const page = usePage();
+    const { toast } = page.flash as { toast?: unknown };
 
     return (
         <SidebarProvider>
@@ -56,6 +58,8 @@ export default function AppLayout({ title, parent, actions, children, className 
                 )}
                 <div className={cn('flex flex-1 flex-col gap-4 p-4 md:p-6', className)}>{children}</div>
             </SidebarInset>
+            {/* The reader keeps the whole screen for the text. */}
+            {page.component !== 'Lessons/Show' && <OnboardingBuddy />}
         </SidebarProvider>
     );
 }

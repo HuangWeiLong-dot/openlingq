@@ -1,0 +1,109 @@
+---
+title: Asistentes de IA
+description: Conecta Claude u otro cliente MCP a tu vocabulario para que escriba lecciones a tu nivel.
+---
+
+OpenLingQ incluye un servidor [Model Context Protocol](https://modelcontextprotocol.io) (MCP). MCP es la forma estándar de que asistentes de IA como Claude, Cursor o Copilot en VS Code usen herramientas de otras aplicaciones. Una vez conectado, tu asistente puede ver qué palabras conoces y guardar textos como lecciones en tu biblioteca.
+
+## Qué puede hacer un asistente
+
+| Tarea | Herramienta |
+| --- | --- |
+| Ver qué idiomas estudias, cuántas palabras conoces y estás aprendiendo, y cuántos repasos tienes pendientes | [`get_progress`](/docs/mcp/tools#get-progress) |
+| Leer tus palabras conocidas, en aprendizaje e ignoradas, con tus significados | [`list_words`](/docs/mcp/tools#list-words) |
+| Listar tus lecciones recientes | [`list_lessons`](/docs/mcp/tools#list-lessons) |
+| Leer el texto completo de una lección, con las palabras tuyas que aparecen en ella | [`get_lesson`](/docs/mcp/tools#get-lesson) |
+| Guardar un texto como una lección nueva que puedes abrir en el lector | [`create_lesson`](/docs/mcp/tools#create-lesson) |
+| Marcar palabras o expresiones como conocidas, en aprendizaje o ignoradas | [`mark_words`](/docs/mcp/tools#mark-words) |
+
+El uso típico: el asistente lee tus palabras conocidas, escribe una historia compuesta casi solo con ellas (alrededor del 95 %, con unas pocas palabras nuevas) y la guarda con `create_lesson`. El servidor explica este flujo a los asistentes cuando se conectan, así que basta con un prompt corto. Consulta los [ejemplos de prompts](/docs/mcp/prompts).
+
+El asistente no puede importar páginas web, vídeos ni libros por ti, borrar nada ni ver tus repasos uno por uno. Solo trabaja con palabras y lecciones de texto.
+
+## Crear un token
+
+<Steps>
+
+<Step>
+
+### Abre la página Asistentes de IA
+
+En la barra lateral, haz clic en **Asistentes de IA**, o ve a [/settings/tokens](/settings/tokens).
+
+</Step>
+
+<Step>
+
+### Ponle un nombre al token
+
+En **Tokens de acceso**, escribe un nombre como `Claude Desktop` y haz clic en **Crear token**. Da a cada asistente su propio token, para poder revocar uno sin tocar los demás.
+
+</Step>
+
+<Step>
+
+### Cópialo
+
+El token empieza por `olq_`, seguido de 40 caracteres hexadecimales.
+
+<Callout type="warn" title="Cópialo ahora">
+
+El token se muestra una sola vez. OpenLingQ solo guarda un hash, así que un token perdido no se puede recuperar: revócalo y crea otro.
+
+</Callout>
+
+</Step>
+
+<Step>
+
+### Conecta tu cliente
+
+El recuadro **Conecta un asistente** de la misma página muestra el comando para Claude Code y una configuración JSON para otros clientes, ya rellenados con la dirección de tu servidor y el token nuevo. Para cada cliente, consulta [Conectar un cliente](/docs/mcp/clients).
+
+</Step>
+
+</Steps>
+
+Un token actúa en tu nombre en el servidor MCP, así que trátalo como una contraseña. La lista de tokens muestra cuándo se usó cada uno por última vez, o **Nunca usado**.
+
+## Revocar un token
+
+En [/settings/tokens](/settings/tokens), haz clic en el icono de la papelera junto al token (**Revocar token**) y confirma. La revocación es inmediata: la siguiente petición con ese token se rechaza con `401 Unauthorized`.
+
+## El endpoint
+
+```text
+https://openlingq.example.com/mcp
+```
+
+| | |
+| --- | --- |
+| Transporte | Streamable HTTP, sin estado. Cada `POST` lleva un mensaje JSON-RPC o un lote, y recibe una respuesta JSON (las notificaciones solas reciben `202 Accepted`). |
+| Autenticación | Cabecera `Authorization: Bearer olq_…` en cada petición. |
+| Streaming | Ninguno. Un `GET` (que los clientes usan para abrir un flujo de eventos) devuelve `405 Method Not Allowed`. |
+| Versiones del protocolo | `2025-11-25`, `2025-06-18`, `2025-03-26` y `2024-11-05`. Las demás versiones reciben `2025-06-18`. |
+| Capacidades | Solo herramientas: ni recursos ni prompts. |
+
+En un servidor propio, el endpoint es la dirección de tu servidor seguida de `/mcp`. La página Asistentes de IA muestra la URL exacta.
+
+<Cards>
+
+<Card title="Conectar un cliente" href="/docs/mcp/clients" icon="settings">
+
+Configuraciones para Claude Code, Claude Desktop, Cursor, VS Code y Windsurf.
+
+</Card>
+
+<Card title="Referencia de herramientas" href="/docs/mcp/tools" icon="code">
+
+Cada herramienta, sus argumentos y lo que devuelve.
+
+</Card>
+
+<Card title="Ejemplos de prompts" href="/docs/mcp/prompts" icon="bot">
+
+Cosas que pedirle a tu asistente.
+
+</Card>
+
+</Cards>

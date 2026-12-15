@@ -1,0 +1,50 @@
+---
+title: Listening
+description: Play a lesson's audio or video sentence by sentence, with replay, loop and playback speed.
+icon: headphones
+---
+
+Lessons imported from a [YouTube video](/docs/importing/youtube) or an [audio recording](/docs/importing/audio) are synced to their recording, sentence by sentence. You can read along, replay a sentence until you catch every word, and click any word to look it up, as in any other lesson.
+
+## Reading along
+
+In a synced lesson:
+
+- Each sentence sits on its own line.
+- The sentence being played is highlighted, and the page scrolls to keep it in view.
+- A play button appears beside a sentence when you hover it. Click it to play from the start of that sentence.
+- YouTube videos stay at the top of the page while you scroll. Recordings play without a visible player: you control them from the bar at the bottom.
+
+## Player controls
+
+The control bar stays at the bottom of the screen.
+
+| Control | What it does |
+| --- | --- |
+| **Previous sentence** | Plays the sentence before the current one |
+| **Replay sentence** | Plays the current sentence again from its start |
+| **Play** / **Pause** | Plays or pauses. If nothing has played yet, starts from the first sentence |
+| **Next sentence** | Plays the sentence after the current one |
+| **Loop sentence** | When on, the current sentence plays again and again until you turn it off |
+| **Playback speed** | Switches between 0.75×, 1× and 1.25× |
+
+Press <Kbd>Space</Kbd> to play or pause, unless you are typing in a field. The speed goes back to 1× when you reload the page.
+
+## Hearing a single word
+
+The **Listen** button in the word panel reads the selected word aloud with your browser's speech synthesis. It doesn't use the lesson's recording, and it only appears when your browser supports speech synthesis.
+
+## How sentences are timed
+
+Each sentence of a synced lesson has a start and an end time, taken from the video's subtitles or the recording's transcript:
+
+- Sound labels such as `[Music]` and the `♪` sign are removed from the text.
+- When the subtitles are punctuated, caption lines are joined into whole sentences, so **Loop sentence** repeats a sentence rather than a fragment of one. A caption line holding several sentences is split, and its time shared between them by length.
+- Joining stops once a sentence would run longer than 20 seconds for YouTube subtitles, or 30 seconds for transcribed recordings, so a very long sentence can be split into several parts.
+- When the subtitles have little or no punctuation, the original caption lines are kept as they are.
+
+Because times are shared by length when a caption line is split, a sentence can start or end slightly early or late.
+
+## Who can hear a recording
+
+The audio file of an imported recording stays on the server. Only you, the owner of the lesson, can play it. Deleting the lesson deletes the file.

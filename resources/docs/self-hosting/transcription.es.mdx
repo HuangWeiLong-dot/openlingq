@@ -1,0 +1,96 @@
+---
+title: Transcripción
+description: Configura la API de voz a texto que convierte las grabaciones importadas en lecciones.
+---
+
+Cuando alguien importa un archivo de audio o un episodio de pódcast, el worker envía la grabación a una API de voz a texto y crea la lección a partir de la transcripción, sincronizada frase a frase. Funciona cualquier API de transcripción compatible con OpenAI: OpenAI, Groq o un servidor que ejecutes tú mismo.
+
+## Cómo se llama a la API
+
+El worker envía la grabación a `TRANSCRIPTION_URL` seguido de `/audio/transcriptions`, con:
+
+- la clave en una cabecera `Authorization: Bearer`
+- el modelo de `TRANSCRIPTION_MODEL`
+- el idioma de la lección
+- `response_format=verbose_json` y marcas de tiempo por segmento
+
+La API debe devolver `verbose_json` con segmentos, o la lección no quedará sincronizada con el audio. Los modelos Whisper lo hacen. Una petición puede tardar hasta 10 minutos.
+
+<TypeTable>
+
+<Field name="TRANSCRIPTION_URL" type="string" default="https://api.openai.com/v1">
+
+La URL base de la API, sin `/audio/transcriptions`.
+
+</Field>
+
+<Field name="TRANSCRIPTION_API_KEY" type="string">
+
+La clave de la API. La transcripción está desactivada mientras esté vacía.
+
+</Field>
+
+<Field name="TRANSCRIPTION_MODEL" type="string" default="whisper-1">
+
+El nombre del modelo.
+
+</Field>
+
+</TypeTable>
+
+Reinicia el worker después de cambiarlas: es el worker quien llama a la API.
+
+## OpenAI
+
+Crea una clave en el panel de OpenAI y define solo la clave. La URL y el modelo por defecto son los de OpenAI:
+
+```dotenv title=".env"
+TRANSCRIPTION_API_KEY=sk-...
+```
+
+OpenAI rechaza los archivos de más de 25 MB.
+
+## Groq
+
+Groq ofrece Whisper a través de una API compatible con OpenAI. Por ejemplo:
+
+```dotenv title=".env"
+TRANSCRIPTION_URL=https://api.groq.com/openai/v1
+TRANSCRIPTION_API_KEY=gsk_...
+TRANSCRIPTION_MODEL=whisper-large-v3-turbo
+```
+
+`whisper-large-v3` es la alternativa más lenta y más precisa. Groq también acepta archivos de hasta 25 MB cuando se suben directamente, como hace OpenLingQ.
+
+## Un servidor propio
+
+Para que las grabaciones no salgan de tus máquinas, ejecuta un servidor Whisper compatible con OpenAI como [Speaches](https://speaches.ai), basado en faster-whisper. Apunta `TRANSCRIPTION_URL` a su URL base `/v1` y fija `TRANSCRIPTION_MODEL` en un modelo que haya descargado, por ejemplo `Systran/faster-whisper-small`.
+
+```dotenv title=".env"
+TRANSCRIPTION_URL=http://127.0.0.1:8001/v1
+TRANSCRIPTION_API_KEY=local
+TRANSCRIPTION_MODEL=Systran/faster-whisper-small
+```
+
+`TRANSCRIPTION_API_KEY` no puede estar vacía, aunque tu servidor no compruebe las claves: cualquier valor activa la transcripción.
+
+<Callout type="info" title="Desde Docker">
+
+En la configuración de Docker Compose, el worker se ejecuta en un contenedor, así que `127.0.0.1` es el propio contenedor. Usa una dirección a la que el contenedor pueda llegar, como la dirección del servidor en la red local, o añade tu servidor Whisper a `compose.yaml` como otro servicio y usa su nombre de servicio como host.
+
+</Callout>
+
+## Cuando no está configurada
+
+Sin clave, las importaciones de audio se siguen aceptando, pero todas fallan. La lección muestra el motivo, en inglés: "transcription isn't set up: set TRANSCRIPTION_API_KEY (and TRANSCRIPTION_URL for a provider other than OpenAI)". Las demás importaciones no se ven afectadas.
+
+Cuando la API devuelve un error, o la grabación no tiene voz que pueda reconocer, la lección falla del mismo modo con ese motivo. No se reintenta nada: vuelve a importar la grabación cuando hayas resuelto el problema.
+
+## Tamaño de los archivos
+
+| Límite | Tamaño |
+| --- | --- |
+| Archivo más grande que acepta OpenLingQ | 100 MB |
+| Archivo más grande que aceptan OpenAI y Groq por subida directa | 25 MB |
+
+Se aceptan archivos de audio, MP4 y WebM. Entre 25 MB y 100 MB, solo un servidor propio (u otro proveedor con un límite mayor) transcribirá el archivo. Para no pasar de 25 MB, comprime las grabaciones largas en un MP3 u Opus mono con una tasa de bits baja antes de importarlas.

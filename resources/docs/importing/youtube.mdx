@@ -1,0 +1,84 @@
+---
+title: YouTube videos
+description: Turn a YouTube video's subtitles into a lesson synced to the video, sentence by sentence.
+---
+
+Import a YouTube video and its subtitles become the lesson. Each sentence keeps its place in the video, so you can read while you watch and replay any line (see [Listening](/docs/listening)).
+
+## Import a video
+
+<Steps>
+
+<Step>
+
+### Copy the link
+
+Copy the video's link from the address bar or YouTube's **Share** button.
+
+</Step>
+
+<Step>
+
+### Paste it on the YouTube tab
+
+Click **Import** in the sidebar, open the **YouTube** tab, and paste the link in **YouTube link**. Set **Language** to the language spoken in the video.
+
+</Step>
+
+<Step>
+
+### Import it
+
+Click **Import video**. The lesson opens at once and shows **Preparing this lesson…** while the server reads the subtitles. When it is ready, the lesson takes the video's title and the video plays above the text.
+
+</Step>
+
+</Steps>
+
+## Supported links
+
+Any link to a single video works, with or without extra parameters such as a start time:
+
+| Link | Example |
+| --- | --- |
+| Watch page | `https://www.youtube.com/watch?v=dQw4w9WgXcQ` |
+| Short link | `https://youtu.be/dQw4w9WgXcQ` |
+| Shorts | `https://www.youtube.com/shorts/dQw4w9WgXcQ` |
+| Live | `https://www.youtube.com/live/dQw4w9WgXcQ` |
+| Embed | `https://www.youtube.com/embed/dQw4w9WgXcQ` |
+
+`m.youtube.com` and `music.youtube.com` links work too. A link that is part of a playlist imports only that one video. Links to channels, playlists or other video sites are refused with **Please enter a YouTube video link.**
+
+## Which subtitles are used
+
+The video needs subtitles in the language you pick. OpenLingQ chooses them in this order:
+
+1. **Subtitles a person wrote** in that language. They are the most accurate, and usually punctuated.
+2. **YouTube's automatic captions**, only when the video is spoken in that language (or YouTube doesn't say which language it is). These are the captions of the original audio (the tracks YouTube files under a `-orig` code, such as `es-orig`).
+
+Automatic captions *translated* from another language are never used: they are machine translations, not what is being said. So an English talk can't be imported as a Spanish lesson, even if YouTube offers Spanish captions for it.
+
+Regional variants count as the same language. For Spanish, `es-419` subtitles are used when there are no plain `es` ones; for Portuguese, `pt-BR` or `pt-PT`. For Chinese, simplified characters come first (`zh-Hans`, `zh-CN`, `zh-SG`), then traditional (`zh-Hant`, `zh-TW`, `zh-HK`). Hebrew subtitles filed under YouTube's old code `iw` are found too.
+
+### How the text is cleaned up
+
+- Sound labels such as `[Music]` or `[Música]` and music notes are removed.
+- Automatic captions repeat each line as the next one starts; the repeats are dropped.
+- When the subtitles are punctuated, caption lines are regrouped into whole sentences (none longer than 20 seconds), so looping replays a sentence rather than a fragment. Unpunctuated automatic captions stay as YouTube cut them.
+
+## When an import fails
+
+The lesson shows **This import failed** and the reason:
+
+| Message | What it means |
+| --- | --- |
+| this video has no subtitles in that language | No written subtitles in the language you picked, and no automatic captions of the original audio in it. Check **Language**, or pick another video. |
+| `yt-dlp couldn't read the video: …` | YouTube refused the video, followed by its own reason, for example that it is private or unavailable. |
+| YouTube is asking this server to prove it isn't a bot. | YouTube is blocking the server. Try again later, or ask the person who runs your server. |
+| `yt-dlp isn't installed (set YTDLP_PATH to its location)` | The server isn't set up for YouTube imports. |
+
+<Callout title="Running your own server?">
+
+OpenLingQ reads YouTube with [yt-dlp](https://github.com/yt-dlp/yt-dlp), which must be installed on the server. YouTube sometimes asks busy servers to sign in before sharing a video; yt-dlp then needs a YouTube account's cookies. See [YouTube imports](/docs/self-hosting/youtube).
+
+</Callout>

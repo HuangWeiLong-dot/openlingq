@@ -7,6 +7,7 @@ import {
     BotIcon as BotGlyph,
     CheckCheckIcon as CheckCheckGlyph,
     CheckIcon as CheckGlyph,
+    ChevronDownIcon as ChevronDownGlyph,
     ChevronLeftIcon as ChevronLeftGlyph,
     ChevronRightIcon as ChevronRightGlyph,
     CircleCheckIcon as CircleCheckGlyph,
@@ -60,6 +61,7 @@ export const BookOpenTextIcon = make(BookOpenTextGlyph);
 export const BotIcon = make(BotGlyph);
 export const CheckCheckIcon = make(CheckCheckGlyph);
 export const CheckIcon = make(CheckGlyph);
+export const ChevronDownIcon = make(ChevronDownGlyph);
 export const ChevronLeftIcon = make(ChevronLeftGlyph);
 export const ChevronRightIcon = make(ChevronRightGlyph);
 export const ChevronsUpDownIcon = make(UnfoldMoreGlyph);

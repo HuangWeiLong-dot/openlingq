@@ -1,0 +1,167 @@
+---
+title: FAQ
+description: Réponses aux questions fréquentes sur OpenLingQ, la lecture, l’import, l’auto-hébergement et vos données.
+icon: help
+---
+
+## Généralités
+
+<Accordions>
+
+<Accordion title="OpenLingQ est-il gratuit ?">
+
+Oui. Le code est libre, sous licence AGPL-3.0 : vous pouvez l’utiliser, le modifier et le partager. L’auto-hébergement est gratuit, et aucune fonctionnalité n’est réservée aux utilisateurs payants. Une offre Cloud hébergée, quand une instance en propose une, utilise le même code : elle paie le serveur, pas des fonctionnalités.
+
+</Accordion>
+
+<Accordion title="Qu’est-ce qui le distingue de LingQ ?">
+
+L’idée est la même : apprendre avec de vrais contenus et suivre les mots que vous connaissez. Mais OpenLingQ est libre, vous pouvez [l’héberger vous-même](/docs/self-hosting), [exporter toutes vos données](/docs/your-data/export), et des assistants IA peuvent [se connecter à votre vocabulaire](/docs/mcp).
+
+</Accordion>
+
+<Accordion title="Quelles langues puis-je apprendre ?">
+
+27 langues, dont l’espagnol, le français, l’allemand, le japonais, le chinois, le coréen, l’arabe, le russe et le thaï. La liste complète se trouve dans [Langues et découpage des mots](/docs/reading/languages).
+
+</Accordion>
+
+<Accordion title="Dans quelles langues l’interface est-elle disponible ?">
+
+Anglais, français et espagnol. OpenLingQ suit la langue de votre navigateur jusqu’à ce que vous en choisissiez une autre avec le sélecteur de langue. D’autres traductions sont les bienvenues : voir [Traductions](/docs/contributing/project-layout#traductions).
+
+</Accordion>
+
+<Accordion title="Puis-je étudier plusieurs langues ?">
+
+Oui. Choisissez la langue que vous étudiez dans la barre latérale, et changez-en quand vous voulez. Vos mots, vos leçons et vos révisions sont conservés séparément pour chaque langue.
+
+</Accordion>
+
+<Accordion title="Où demander de l’aide ou proposer une fonctionnalité ?">
+
+Sur [Discord](https://discord.gg/G7SZgjTDQr), ou en ouvrant une issue sur [GitHub](https://github.com/alexisbcz/openlingq).
+
+</Accordion>
+
+</Accordions>
+
+## Lecture
+
+<Accordions>
+
+<Accordion title="Que deviennent les mots sur lesquels je ne clique pas ?">
+
+Quand vous terminez une leçon, OpenLingQ marque comme Connu les mots sur lesquels vous n’avez pas cliqué, comme le fait LingQ. Le lecteur vous indique combien avant que vous confirmiez. Voir [Statuts des mots](/docs/reading/word-statuses).
+
+</Accordion>
+
+<Accordion title="D’où viennent les définitions ?">
+
+Du Wiktionnaire anglais. Vous pouvez aussi écrire votre propre sens pour chaque mot. Voir [Chercher un mot](/docs/reading/looking-up-words).
+
+</Accordion>
+
+<Accordion title="« went » compte-t-il comme « go » ?">
+
+C’est possible. Reliez un mot à sa forme de base, et la forme de base prend le même statut : marquer « went » comme connu marque aussi « go ». Voir [Chercher un mot](/docs/reading/looking-up-words).
+
+</Accordion>
+
+<Accordion title="Puis-je lire sans connexion ?">
+
+Oui, les leçons que vous avez déjà ouvertes. Les mots enregistrés hors ligne sont conservés et envoyés dès que vous êtes de nouveau en ligne. Voir [Lecture hors ligne et synchronisation](/docs/your-data/offline).
+
+</Accordion>
+
+</Accordions>
+
+## Import
+
+<Accordions>
+
+<Accordion title="Que puis-je importer ?">
+
+Du texte collé, des [articles du web](/docs/importing/web-articles), des [vidéos YouTube](/docs/importing/youtube) sous-titrées, des [fichiers audio](/docs/importing/audio) comme des épisodes de podcast, et des [livres EPUB](/docs/importing/books). Chacun devient une leçon.
+
+</Accordion>
+
+<Accordion title="Pourquoi ma leçon affiche-t-elle Préparation de la leçon… ?">
+
+Les articles, les vidéos, les livres et les enregistrements sont importés en arrière-plan : OpenLingQ les télécharge et les découpe en phrases, et la page se met à jour toute seule une fois l’import terminé. Si cela ne finit jamais sur votre propre serveur, vérifiez que le worker de la file d’attente tourne (le service `worker` dans [Docker Compose](/docs/self-hosting/docker)). Si un import échoue, la leçon affiche **L’import a échoué**, avec la raison.
+
+</Accordion>
+
+<Accordion title="Quelle taille peut faire un fichier envoyé ?">
+
+50 Mo pour un livre EPUB, 100 Mo pour un fichier audio.
+
+</Accordion>
+
+<Accordion title="Mon assistant IA peut-il importer un article pour moi ?">
+
+Pas directement : le serveur MCP n’a pas d’outil d’import. Il peut enregistrer comme leçon n’importe quel texte que vous lui donnez avec `create_lesson`, ou en écrire un à votre niveau. Voir [Exemples de prompts](/docs/mcp/prompts).
+
+</Accordion>
+
+</Accordions>
+
+## Auto-hébergement
+
+<Accordions>
+
+<Accordion title="De quoi ai-je besoin pour faire tourner mon propre serveur ?">
+
+Docker, ou l’exécutable unique et une base PostgreSQL. L’image Docker inclut yt-dlp et ffmpeg pour les imports YouTube. Voir [Docker Compose](/docs/self-hosting/docker) et [Exécutable unique](/docs/self-hosting/binary).
+
+</Accordion>
+
+<Accordion title="Pourquoi les imports audio ne marchent-ils pas sur mon serveur ?">
+
+Les enregistrements sont transcrits par un service de transcription compatible OpenAI (OpenAI, Groq ou un serveur Whisper local), qui a besoin de `TRANSCRIPTION_API_KEY` et parfois de `TRANSCRIPTION_URL`. Voir [Transcription](/docs/self-hosting/transcription).
+
+</Accordion>
+
+<Accordion title="D’autres personnes peuvent-elles s’inscrire sur mon serveur ?">
+
+Oui : toute personne qui peut l’atteindre peut créer un compte, et aucun réglage ne permet de fermer les inscriptions. L’installation Docker Compose n’écoute que sur `127.0.0.1` (la machine elle-même) tant que vous ne changez rien ou ne placez pas de reverse proxy devant.
+
+</Accordion>
+
+<Accordion title="Ai-je besoin de Stripe ?">
+
+Non. La facturation ne concerne que les opérateurs qui vendent une version hébergée. Laissez vides les variables `STRIPE_` et toutes les fonctionnalités marchent. Voir [Facturation](/docs/self-hosting/billing).
+
+</Accordion>
+
+</Accordions>
+
+## Confidentialité et données
+
+<Accordions>
+
+<Accordion title="Où mes données sont-elles stockées ?">
+
+Dans la base PostgreSQL du serveur OpenLingQ que vous utilisez : sur votre propre machine si vous l’hébergez vous-même. Les enregistrements envoyés sont gardés dans le stockage de fichiers du serveur (le dossier `storage` par défaut), pour que vous puissiez les écouter dans le lecteur.
+
+</Accordion>
+
+<Accordion title="Qu’est-ce que le serveur envoie à d’autres services ?">
+
+Pour chercher un mot, le serveur envoie ce mot au Wiktionnaire (ou au `DICTIONARY_URL` que vous avez défini). Pour importer, il télécharge l’article ou la vidéo YouTube demandés, et envoie les enregistrements que vous importez au service de transcription. Les autres services, comme l’e-mail, la connexion Google, Stripe ou le traçage, ne sont contactés que si l’opérateur du serveur les a configurés.
+
+</Accordion>
+
+<Accordion title="Puis-je emporter mes données ?">
+
+Oui, à tout moment : une sauvegarde JSON complète, une archive zip de fichiers CSV, ou un paquet Anki des mots que vous apprenez. Voir [Exporter vos données](/docs/your-data/export).
+
+</Accordion>
+
+<Accordion title="Que peut voir un assistant IA ?">
+
+Uniquement ce que son jeton autorise à travers les [outils MCP](/docs/mcp/tools) : vos progrès, vos mots avec leurs sens, et vos leçons. Il peut créer des leçons de texte et changer le statut des mots, mais ne peut rien supprimer. Révoquez son jeton sur [/settings/tokens](/settings/tokens) pour lui couper l’accès immédiatement.
+
+</Accordion>
+
+</Accordions>

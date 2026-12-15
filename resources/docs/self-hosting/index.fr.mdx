@@ -1,0 +1,63 @@
+---
+title: Auto-hébergement
+description: Faites tourner votre propre serveur OpenLingQ avec Docker Compose ou un exécutable unique.
+---
+
+OpenLingQ est gratuit à héberger vous-même, sous licence AGPL-3.0. Toutes les fonctionnalités marchent sur votre propre serveur : rien n’est réservé à une offre hébergée.
+
+## Ce que vous faites tourner
+
+Une installation d’OpenLingQ compte quatre parties :
+
+| Partie | Rôle |
+| --- | --- |
+| Serveur d’application | Sert l’application web, l’API et le point d’accès MCP à `/mcp`. Il écoute sur le port `8000`. |
+| Worker de file d’attente | Exécute les imports en arrière-plan : articles du web, vidéos YouTube et transcription audio. C’est le même programme, lancé avec `queue:work`. |
+| PostgreSQL | Contient les comptes, les leçons, les mots, l’historique des révisions et la file des jobs. |
+| Stockage | Le dossier `storage/`, où sont gardés les enregistrements envoyés. |
+
+Sans worker, les imports d’articles, de vidéos et d’enregistrements restent en cours de traitement indéfiniment. Les textes collés et les livres EPUB sont importés pendant la requête : ils fonctionnent sans worker.
+
+Aucun planificateur ni aucune entrée cron n’est à configurer.
+
+## Prérequis
+
+- Un serveur Linux (ou toute machine qui fait tourner Docker), avec assez d’espace disque pour la base de données et les enregistrements envoyés.
+- PostgreSQL. Le fichier Docker Compose lance PostgreSQL 18 pour vous.
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) et un runtime JavaScript comme Deno, pour les imports YouTube. Les deux sont dans l’image Docker.
+- Une API de reconnaissance vocale compatible OpenAI, pour les imports audio et de podcasts. Voir [Transcription](/docs/self-hosting/transcription).
+- Un nom de domaine et un reverse proxy pour le HTTPS, si d’autres personnes ou d’autres appareils doivent l’utiliser. La lecture hors ligne a besoin du HTTPS, car les navigateurs n’exécutent son service worker que sur des origines sécurisées (ou sur `localhost`).
+
+## Docker ou exécutable
+
+Utilisez Docker Compose, sauf si vous avez une raison de ne pas le faire. Une seule commande démarre l’application, le worker et PostgreSQL, les migrations s’exécutent à chaque démarrage, et l’image contient déjà yt-dlp, Deno et ffmpeg.
+
+Compilez l’exécutable unique si vous avez déjà un PostgreSQL, ou si vous voulez gérer vous-même les processus avec systemd. Vous installez alors yt-dlp et Deno sur le serveur.
+
+<Cards>
+
+<Card title="Docker Compose" href="/docs/self-hosting/docker" icon="server">
+
+L’application, le worker et PostgreSQL en une seule commande.
+
+</Card>
+
+<Card title="Exécutable unique" href="/docs/self-hosting/binary" icon="code">
+
+Compiler OpenLingQ et le faire tourner sous systemd.
+
+</Card>
+
+<Card title="Variables d’environnement" href="/docs/self-hosting/configuration" icon="settings">
+
+Tous les réglages que lit votre serveur.
+
+</Card>
+
+<Card title="Sauvegardes" href="/docs/self-hosting/backups" icon="database">
+
+Sauvegarder la base de données et les enregistrements envoyés.
+
+</Card>
+
+</Cards>

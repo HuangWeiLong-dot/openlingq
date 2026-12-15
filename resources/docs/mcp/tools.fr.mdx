@@ -1,0 +1,182 @@
+---
+title: Référence des outils
+description: Chaque outil du serveur MCP d’OpenLingQ, avec ses arguments et ce qu’il renvoie.
+---
+
+Le serveur propose six outils. Chacun agit sur le compte auquel appartient le jeton : un assistant ne voit jamais les mots ou les leçons des autres.
+
+## Règles communes
+
+- `language` est un code ISO 639-1 facultatif, comme `es` ou `ja`. Sans lui, un outil utilise la langue que vous étudiez (celle choisie dans la barre latérale). Si vous n’en avez choisi aucune, l’outil échoue avec "the user hasn't chosen a language yet; pass language". Un code qu’OpenLingQ ne prend pas en charge échoue avec `unsupported language`. La liste se trouve dans [Langues et découpage des mots](/docs/reading/languages).
+- Les mots sont enregistrés en minuscules, sans la ponctuation qui les entoure.
+- Un outil renvoie son résultat en JSON, à la fois sous forme de texte et dans `structuredContent`. Quand un outil échoue à cause de ses arguments (un titre manquant, une leçon qui ne vous appartient pas), le résultat contient `isError: true` et un message que l’assistant peut lire pour corriger sa demande.
+
+## `get_progress`
+
+Les progrès de l’utilisateur dans une langue : nombre de mots connus et en cours, révisions dues et leçons. Liste aussi les langues dans lesquelles il a des mots.
+
+<TypeTable>
+
+<Field name="language" type="string" default="votre langue d’étude">
+
+Code ISO 639-1 de la langue, comme `es` ou `ja`.
+
+</Field>
+
+</TypeTable>
+
+Renvoie :
+
+| Champ | Description |
+| --- | --- |
+| `language` | La langue de ces chiffres. |
+| `studying` | La langue que vous étudiez, choisie dans la barre latérale. |
+| `known_words` | Les mots marqués Connu. Les formes reliées à une forme de base ne comptent qu’une fois, via la forme de base. |
+| `learning_words` | Les mots marqués En cours, comptés de la même façon. |
+| `reviews_due` | Les mots en cours qui attendent en ce moment dans les [Révisions](/docs/review). |
+| `lessons` | Les leçons dans cette langue. |
+| `lessons_completed` | Les leçons que vous avez terminées. |
+| `languages` | Toutes les langues dans lesquelles vous avez enregistré des mots, triées par code. |
+
+## `list_words`
+
+Les mots et expressions que l’utilisateur a marqués dans une langue, avec leur statut (connu, en cours ou ignoré) et leur sens. Les mots absents de la liste sont nouveaux pour lui.
+
+<TypeTable>
+
+<Field name="language" type="string" default="votre langue d’étude">
+
+Code ISO 639-1 de la langue.
+
+</Field>
+
+<Field name="status" type="string">
+
+Uniquement les mots qui ont ce statut : `known`, `learning` ou `ignored`. Sans lui, tous les statuts.
+
+</Field>
+
+<Field name="limit" type="integer" default="1000">
+
+Le nombre de mots à renvoyer, de 1 à 5000. Une valeur hors de cet intervalle revient à 1000.
+
+</Field>
+
+<Field name="offset" type="integer" default="0">
+
+Le nombre de mots à sauter, pour parcourir une longue liste page par page.
+
+</Field>
+
+</TypeTable>
+
+Renvoie `language`, `total` (le nombre de mots correspondants, sans tenir compte de `limit` ni de `offset`) et `words`, triés par ordre alphabétique. Chaque mot comporte :
+
+| Champ | Description |
+| --- | --- |
+| `word` | Le mot ou l’expression. |
+| `status` | `known`, `learning` ou `ignored`. |
+| `meaning` | Votre propre sens ou note, si vous en avez écrit un. |
+| `lemma` | La forme de base à laquelle il est relié (`go` pour `went`), s’il y en a une. |
+
+## `list_lessons`
+
+Les leçons les plus récentes de l’utilisateur dans une langue.
+
+<TypeTable>
+
+<Field name="language" type="string" default="votre langue d’étude">
+
+Code ISO 639-1 de la langue.
+
+</Field>
+
+<Field name="limit" type="integer" default="50">
+
+Le nombre de leçons à renvoyer, de 1 à 200. Une valeur hors de cet intervalle revient à 50.
+
+</Field>
+
+</TypeTable>
+
+Renvoie `language` et `lessons`, les plus récentes en premier. Chaque leçon comporte :
+
+| Champ | Description |
+| --- | --- |
+| `id` | L’id de la leçon, pour `get_lesson`. |
+| `title` | Son titre. |
+| `kind` | `text`, `article`, `book`, `youtube` ou `audio`. |
+| `status` | `ready`, `processing` (un import encore en cours) ou `failed`. |
+| `completed` | Si vous l’avez terminée. |
+
+## `get_lesson`
+
+Le texte complet d’une leçon, et les mots de l’utilisateur qui y apparaissent.
+
+<TypeTable>
+
+<Field name="id" type="integer" required>
+
+L’id de la leçon, obtenu avec `list_lessons` ou `create_lesson`. Une leçon d’un autre compte échoue avec `no lesson with id`.
+
+</Field>
+
+</TypeTable>
+
+Renvoie `id`, `title`, `language`, `status`, `text` (des paragraphes séparés par une ligne vide) et `words` : vos mots enregistrés présents dans le texte. Chaque mot comporte `id`, `text`, `status`, `meaning` et `lemma`. Un mot relié à une forme de base prend le statut de celle-ci, et son sens quand il n’en a pas.
+
+## `create_lesson`
+
+Enregistre un texte comme nouvelle leçon que l’utilisateur peut lire dans OpenLingQ. Séparez les paragraphes par des lignes vides.
+
+<TypeTable>
+
+<Field name="title" type="string" required>
+
+Le titre de la leçon, 255 caractères au maximum. Les espaces autour sont supprimés.
+
+</Field>
+
+<Field name="text" type="string" required>
+
+Le texte de la leçon, 200 000 octets au maximum. Chaque ligne devient un paragraphe ; les lignes vides sont ignorées.
+
+</Field>
+
+<Field name="language" type="string" default="votre langue d’étude">
+
+Code ISO 639-1 de la langue du texte.
+
+</Field>
+
+</TypeTable>
+
+La leçon est une leçon de type Texte, prête à lire immédiatement. Renvoie son `id`, son `title`, sa `language` et son `url`, l’adresse de la leçon dans le lecteur.
+
+## `mark_words`
+
+Définit le statut de mots ou d’expressions, par exemple pour enregistrer des mots que l’utilisateur dit déjà connaître.
+
+<TypeTable>
+
+<Field name="words" type="string[]" required>
+
+Les mots ou expressions, 500 au maximum par appel. Les entrées vides une fois la ponctuation retirée sont ignorées.
+
+</Field>
+
+<Field name="status" type="string" required>
+
+`known`, `learning` ou `ignored`.
+
+</Field>
+
+<Field name="language" type="string" default="votre langue d’étude">
+
+Code ISO 639-1 de la langue des mots.
+
+</Field>
+
+</TypeTable>
+
+Un mot que vous n’avez pas encore enregistré est créé ; un mot existant prend le nouveau statut. Un mot qui passe à `learning` est tout de suite disponible dans les [Révisions](/docs/review). Renvoie `language`, `status` et `marked`, le nombre de mots enregistrés.

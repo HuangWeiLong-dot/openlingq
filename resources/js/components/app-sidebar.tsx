@@ -1,3 +1,5 @@
+import { HelpCircleIcon } from '@hugeicons/core-free-icons';
+import { HugeiconsIcon } from '@hugeicons/react';
 import { Link, router, usePage } from '@inertiajs/react';
 import {
     BookOpenTextIcon,
@@ -14,6 +16,7 @@ import {
 } from '@/components/icons';
 
 import { AppLogo } from '@/components/app-logo';
+import { useDocsStrings } from '@/components/docs/strings';
 import { GithubLogo } from '@/components/github-logo';
 import { LanguageSubmenu } from '@/components/language-switcher';
 import { ThemeSwitcher } from '@/components/theme-switcher';
@@ -54,6 +57,7 @@ function useIsActive() {
 export function AppSidebar() {
     const { auth, reviews, billing } = usePage().props;
     const { t } = useI18n();
+    const { docs } = useDocsStrings();
     const isActive = useIsActive();
     const user = auth.user;
 
@@ -124,6 +128,12 @@ export function AppSidebar() {
                                     </SidebarMenuButton>
                                 </SidebarMenuItem>
                             ))}
+                            <SidebarMenuItem>
+                                <SidebarMenuButton size="sm" render={<Link href="/docs" />}>
+                                    <HugeiconsIcon icon={HelpCircleIcon} />
+                                    <span>{docs}</span>
+                                </SidebarMenuButton>
+                            </SidebarMenuItem>
                             <SidebarMenuItem>
                                 <SidebarMenuButton
                                     size="sm"

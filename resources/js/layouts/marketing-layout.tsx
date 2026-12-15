@@ -5,6 +5,7 @@ import { useState, type ReactNode } from 'react';
 
 import { AppLogo } from '@/components/app-logo';
 import { DiscordLogo } from '@/components/discord-logo';
+import { useDocsStrings } from '@/components/docs/strings';
 import { GithubLogo } from '@/components/github-logo';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { ThemeSwitcher } from '@/components/theme-switcher';
@@ -42,6 +43,7 @@ export default function MarketingLayout({ title, description, children }: Market
 function SiteHeader() {
     const { auth } = usePage().props;
     const { t } = useI18n();
+    const { docs } = useDocsStrings();
     const [open, setOpen] = useState(false);
     const path = typeof window === 'undefined' ? '' : window.location.pathname;
 
@@ -49,6 +51,7 @@ function SiteHeader() {
         { label: t.nav.features, href: '/#features' },
         { label: t.nav.roadmap, href: '/#roadmap' },
         { label: t.nav.pricing, href: '/pricing' },
+        { label: docs, href: '/docs' },
         { label: t.nav.github, href: GITHUB_URL },
     ];
 
@@ -80,7 +83,11 @@ function SiteHeader() {
                         <a
                             key={link.href}
                             href={link.href}
-                            aria-current={link.href === path ? 'page' : undefined}
+                            aria-current={
+                                link.href === path || (link.href === '/docs' && path.startsWith('/docs/'))
+                                    ? 'page'
+                                    : undefined
+                            }
                             className="rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
                         >
                             {link.label}
@@ -128,6 +135,7 @@ function SiteHeader() {
 
 function SiteFooter() {
     const { t } = useI18n();
+    const { docs } = useDocsStrings();
 
     const columns: { title: string; links: { label: string; href: string; icon?: ReactNode }[] }[] = [
         {
@@ -136,6 +144,8 @@ function SiteFooter() {
                 { label: t.nav.features, href: '/#features' },
                 { label: t.nav.roadmap, href: '/#roadmap' },
                 { label: t.nav.pricing, href: '/pricing' },
+                { label: docs, href: '/docs' },
+                { label: 'llms.txt', href: '/llms.txt' },
             ],
         },
         {

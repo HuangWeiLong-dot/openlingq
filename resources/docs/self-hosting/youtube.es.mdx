@@ -1,0 +1,93 @@
+---
+title: Importaciones de YouTube (yt-dlp)
+description: Cómo lee el servidor los vídeos de YouTube con yt-dlp, cómo mantenerlo funcionando y cómo pasarle cookies cuando YouTube las pide.
+---
+
+Las importaciones de YouTube se ejecutan en el worker. Para cada vídeo, el worker ejecuta [yt-dlp](https://github.com/yt-dlp/yt-dlp) para leer el título y la lista de pistas de subtítulos, y después descarga los subtítulos en el idioma de la lección. Nunca descarga el vídeo en sí.
+
+El worker ejecuta yt-dlp así:
+
+```bash
+yt-dlp --dump-single-json --skip-download --no-warnings --no-playlist "https://www.youtube.com/watch?v=<id>"
+```
+
+Los subtítulos escritos por una persona tienen prioridad. Los subtítulos automáticos solo se usan cuando YouTube indica que el vídeo está hablado en el idioma de la lección, ya que los demás son traducciones automáticas.
+
+## Instalar yt-dlp
+
+La [imagen de Docker](/docs/self-hosting/docker#qué-incluye-la-imagen) lo incluye todo: yt-dlp, Python 3 para ejecutarlo y Deno. yt-dlp necesita un runtime de JavaScript para ser totalmente compatible con YouTube, y usa Deno cuando lo encuentra en el `PATH`.
+
+Con el [binario único](/docs/self-hosting/binary), instala los dos en el servidor, donde el worker pueda encontrarlos:
+
+- yt-dlp, desde sus [versiones publicadas](https://github.com/yt-dlp/yt-dlp/releases): el archivo `yt-dlp` necesita Python 3, el archivo `yt-dlp_linux` es autónomo
+- [Deno](https://deno.land)
+
+Si yt-dlp no está en el `PATH` del worker, indica su ubicación:
+
+```dotenv title=".env"
+YTDLP_PATH=/usr/local/bin/yt-dlp
+```
+
+Cuando el worker no puede arrancar yt-dlp, la lección falla con "yt-dlp isn't installed (set YTDLP_PATH to its location)".
+
+## Mantenerlo actualizado
+
+YouTube cambia a menudo, y las versiones antiguas de yt-dlp dejan de funcionar. Cuando las importaciones empiezan a fallar con vídeos que sí tienen subtítulos, actualiza yt-dlp primero.
+
+La imagen de Docker descarga la última versión de yt-dlp al construirse, y Docker guarda ese paso en caché. Reconstruye sin la caché para obtener una versión nueva:
+
+```bash
+docker compose build --no-cache
+docker compose up -d
+```
+
+Con el binario único, un yt-dlp instalado desde sus archivos de versión se actualiza solo:
+
+```bash
+sudo yt-dlp -U
+```
+
+## La comprobación antibots
+
+A veces YouTube se niega a compartir un vídeo con un servidor y le pide que inicie sesión, sobre todo desde direcciones IP de centros de datos que hacen muchas peticiones. La lección falla entonces con "YouTube is asking this server to prove it isn't a bot. Try again later, or give yt-dlp a YouTube account's cookies".
+
+OpenLingQ no tiene ningún ajuste propio para las cookies. yt-dlp lee su propio archivo de configuración, y el yt-dlp del worker lo usa como cualquier otro. Pon en él una línea `--cookies` que apunte a un archivo de cookies exportado desde un navegador con la sesión de YouTube iniciada (en formato Netscape, como lo escriben las extensiones de exportación de cookies). Usa una cuenta de YouTube aparte, no la personal.
+
+yt-dlp vuelve a escribir las cookies en ese archivo después de cada ejecución, así que el usuario del worker debe poder escribir en él.
+
+### Cookies con Docker Compose
+
+Guarda el archivo de cookies en el volumen `storage`, donde el worker puede escribir. Desde la carpeta que contiene `compose.yaml`, cópialo a través del worker, para que pertenezca al usuario del contenedor:
+
+```bash
+docker compose exec -T worker sh -c 'cat > /app/storage/youtube-cookies.txt' < cookies.txt
+```
+
+Crea un archivo de configuración de yt-dlp junto a `compose.yaml`:
+
+```text title="yt-dlp.conf"
+--cookies /app/storage/youtube-cookies.txt
+```
+
+Móntalo como configuración de sistema de yt-dlp en el worker, con un `compose.override.yaml` (Compose lo lee junto con `compose.yaml` automáticamente):
+
+```yaml title="compose.override.yaml"
+services:
+    worker:
+        volumes:
+            - ./yt-dlp.conf:/etc/yt-dlp.conf:ro
+```
+
+```bash
+docker compose up -d
+```
+
+### Cookies con el binario único
+
+Escribe el archivo de configuración en la carpeta personal del usuario con el que se ejecuta el worker, en `~/.config/yt-dlp/config`, o para todo el sistema en `/etc/yt-dlp.conf`:
+
+```text title="/etc/yt-dlp.conf"
+--cookies /srv/openlingq/storage/youtube-cookies.txt
+```
+
+Asegúrate de que ese usuario puede escribir en el archivo de cookies. Las cookies exportadas caducan: cuando vuelva la comprobación antibots, exporta unas nuevas.

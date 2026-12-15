@@ -1,0 +1,73 @@
+---
+title: Audio and podcasts
+description: Upload a podcast episode or any recording, and read its transcript in sync with the audio.
+---
+
+Upload a recording and OpenLingQ transcribes it into a lesson. Each sentence keeps its timing, so you can read along, loop a sentence or replay it (see [Listening](/docs/listening)).
+
+<Callout type="warn" title="Needs transcription on the server">
+
+Transcription is done by a speech-to-text service that the person running your server sets up. Without it, recordings upload but fail with `transcription isn't set up`. If you run the server, see [Transcription](/docs/self-hosting/transcription).
+
+</Callout>
+
+## Import a recording
+
+<Steps>
+
+<Step>
+
+### Get the audio file
+
+You need the file itself. For a podcast, download the episode from its website or your podcast app. OpenLingQ doesn't subscribe to podcast feeds: you upload episodes one at a time.
+
+</Step>
+
+<Step>
+
+### Fill in the Podcast tab
+
+Click **Import** in the sidebar and open the **Podcast** tab (**Import a recording**):
+
+- **Title**: required, up to 255 characters. The lesson keeps this title.
+- **Audio file**: the recording.
+- **Language**: the language spoken in the recording. It is passed to the transcriber, so pick the right one.
+
+</Step>
+
+<Step>
+
+### Transcribe it
+
+Click **Transcribe**. The form shows the upload's progress, then the lesson opens and shows **Preparing this lesson…** until the transcript is ready. Transcription usually takes a minute or two; the page updates by itself.
+
+</Step>
+
+</Steps>
+
+## Files you can upload
+
+| Requirement | Value |
+| --- | --- |
+| Formats | Audio files such as MP3, M4A, OGG, Opus, WAV or WebM. MP4 and WebM videos are accepted too. |
+| Size | Up to 100 MB. The transcription service your server uses may accept less. |
+
+The server checks what the file really contains, not its name: a photo renamed `episode.mp3` is refused with **This file must be an audio recording of at most 100 MB.**
+
+The recording is stored on the server so you can play it in the reader. Only you can play it, and deleting the lesson deletes the file.
+
+## How the transcript is made
+
+The recording is sent to the server's speech-to-text service with the language you picked. The service answers with the text and when each part was said. OpenLingQ then regroups the parts into whole sentences when the transcript is punctuated, with no sentence longer than 30 seconds.
+
+## When transcription fails
+
+The lesson shows **This import failed** and the reason:
+
+| Message | What it means |
+| --- | --- |
+| `transcription isn't set up: …` | The server has no speech-to-text service configured. Ask the person who runs it. |
+| `transcribing: …` | The service refused the file or couldn't be reached, for example because the file is larger than it accepts. |
+| the recording has no speech the transcriber could hear | The transcript came back empty: the file is silent, music only, or too noisy. |
+
+A failed lesson keeps its uploaded file until you delete the lesson.

@@ -1,0 +1,65 @@
+---
+title: Artículos de la web
+description: Importa una noticia o una entrada de blog por su dirección, sin menús, anuncios ni comentarios.
+---
+
+Dale a OpenLingQ la dirección de un artículo y se queda solo con el artículo: el título y los párrafos del texto principal.
+
+## Importar un artículo
+
+<Steps>
+
+<Step>
+
+### Copia la dirección
+
+Abre el artículo en tu navegador y copia su dirección de la barra de direcciones. Debe empezar por `http://` o `https://`.
+
+</Step>
+
+<Step>
+
+### Pégala en la pestaña Artículo
+
+Haz clic en **Importar** en la barra lateral, abre la pestaña **Artículo** y pega la dirección en **Dirección del artículo**. Elige el **Idioma** del artículo.
+
+</Step>
+
+<Step>
+
+### Impórtalo
+
+Haz clic en **Importar artículo**. La lección se abre al instante y muestra **Preparando la lección…** mientras el servidor descarga la página. Suele tardar unos segundos, y la página se actualiza sola.
+
+</Step>
+
+</Steps>
+
+Mientras se prepara, la lección lleva el nombre del sitio (por ejemplo `elpais.com`). Cuando está lista, toma el título del artículo. El original sigue a un clic: el icono **Abrir el original** de la parte superior del lector abre la página que importaste.
+
+## Qué se conserva
+
+El servidor descarga la página y le aplica un filtro de legibilidad, la misma idea que la vista de lectura de un navegador:
+
+- **Se conserva**: el título del artículo y su texto principal, párrafo a párrafo (párrafos, títulos, elementos de listas, citas, celdas de tablas, pies de foto).
+- **Se descarta**: los menús, los anuncios, los comentarios y el resto de la página alrededor del artículo, además de las imágenes. Los furigana (anotaciones ruby sobre los kanji japoneses) también se descartan, así el texto se lee tal como está escrito.
+
+Si el primer párrafo repite el título, se elimina para que no leas el título dos veces.
+
+## Cuando una importación falla
+
+El propio formulario rechaza una dirección que no sea una dirección web o que apunte a una red privada (`localhost`, `*.localhost`, `*.internal`, direcciones IP privadas y de bucle local), con **Introduce una dirección web que empiece por http:// o https://.**
+
+Una importación fallida muestra **La importación ha fallado** con el motivo. Las causas habituales:
+
+| Qué ves | Por qué |
+| --- | --- |
+| `fetching example.com: …` | No se pudo acceder al sitio o respondió con un error, por ejemplo porque bloquea las peticiones automáticas. |
+| `no article text found on example.com` | La página no tenía texto de artículo que el servidor pudiera encontrar. |
+
+Dos cosas que conviene tener en cuenta:
+
+- **Quien lee la página es el servidor, no tu navegador.** No tiene tus cookies ni tus suscripciones, así que ve lo mismo que un visitante sin sesión iniciada. Un artículo de pago suele dar solo sus primeros párrafos, o nada.
+- **No ejecuta el JavaScript de la página.** Una página que construye su texto en el navegador puede quedar vacía.
+
+Cuando un artículo no se deja importar, selecciona su texto en el navegador, cópialo y [pégalo como texto](/docs/importing#pegar-un-texto).

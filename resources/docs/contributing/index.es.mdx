@@ -1,0 +1,135 @@
+---
+title: Contribuir
+description: Instala OpenLingQ en tu máquina, ejecuta los tests y envía una pull request.
+---
+
+OpenLingQ es de código abierto bajo la licencia [AGPL-3.0](https://github.com/alexisbcz/openlingq/blob/main/LICENSE). El código, el diseño, las traducciones y los comentarios son bienvenidos. El código está en [GitHub](https://github.com/alexisbcz/openlingq), y el proyecto se comunica en [Discord](https://discord.gg/G7SZgjTDQr): pasa a saludar antes de empezar algo grande.
+
+## Tecnologías
+
+| Parte | Tecnología |
+| --- | --- |
+| Backend | [Laravel for Go](https://go.laravel.com) v0.3.0 (Go) |
+| Base de datos | PostgreSQL |
+| Frontend | [Inertia](https://inertiajs.com) v3, React 19, TypeScript |
+| Estilos | Tailwind CSS v4, componentes shadcn sobre Base UI |
+| Compilación | Vite+ (el comando `vp`) |
+
+El servidor Go responde a cada página con Inertia, y React la dibuja en el navegador.
+
+## Instalación local
+
+Necesitas Go 1.27, Node.js (`^22.18.0`, `^24.11.0` o 26 y posteriores) y un servidor PostgreSQL.
+
+<Steps>
+
+<Step>
+
+### Clona el repositorio
+
+```bash
+git clone https://github.com/alexisbcz/openlingq.git
+cd openlingq
+npm install
+```
+
+</Step>
+
+<Step>
+
+### Crea tu archivo .env
+
+```bash
+cp .env.example .env
+go run . key:generate
+```
+
+`key:generate` escribe una `APP_KEY` aleatoria en `.env`, que cifra las cookies y las sesiones. Si tienes instalado el CLI `laravel`, `laravel key:generate` hace lo mismo; esto vale para todos los comandos `go run .` de esta página.
+
+</Step>
+
+<Step>
+
+### Crea la base de datos
+
+Por defecto, `.env` se conecta a una base de datos PostgreSQL local llamada `laravel`:
+
+```dotenv title=".env"
+DATABASE_URL=postgres://postgres@127.0.0.1/laravel
+```
+
+Cámbiala si tu servidor usa otro usuario, otra contraseña u otro puerto. Después ejecuta las migraciones, y el seeder si quieres una cuenta lista para usar:
+
+```bash
+go run . migrate
+go run . db:seed
+```
+
+`migrate` se ofrece a crear la base de datos si no existe. El seeder crea `test@example.com`, con la contraseña `password`, que estudia español y tiene una lección para leer.
+
+</Step>
+
+<Step>
+
+### Arranca la aplicación
+
+```bash
+npm run dev
+```
+
+Esto arranca tres procesos a la vez: el servidor Go (que Air recompila cuando cambia un archivo `.go` o el `.env`), un worker de la cola para las importaciones y el servidor de desarrollo de Vite. Abre [http://localhost:8000](http://localhost:8000).
+
+</Step>
+
+</Steps>
+
+Con esta instalación funciona casi toda la aplicación. Las importaciones de YouTube necesitan [yt-dlp](/docs/self-hosting/youtube), y las de audio, un [servicio de transcripción](/docs/self-hosting/transcription).
+
+## Ejecutar los tests
+
+```bash
+go test ./...
+```
+
+Filtra por nombre con `-run`, por ejemplo `go test ./tests/feature -run MCP`. Los tests de funcionalidad están en `tests/feature` y hacen peticiones HTTP reales a la aplicación, creada con `tests.New(t)`.
+
+Los tests necesitan el servidor PostgreSQL de tu `DATABASE_URL`, pero nunca tocan esa base de datos: cada paquete de tests usa su propia copia (`laravel_test_1`, `laravel_test_2`, etc.), creada a partir de las migraciones, y lo que escribe cada test se deshace al final. El usuario de la base de datos debe tener permiso para crear bases de datos.
+
+Un test lee vídeos reales de YouTube con el yt-dlp que tengas instalado. Se omite salvo que definas `OPENLINGQ_LIVE_YOUTUBE=1`.
+
+## Antes de abrir una pull request
+
+Ejecuta las comprobaciones de [AGENTS.md](https://github.com/alexisbcz/openlingq/blob/main/AGENTS.md) y después los tests:
+
+```bash
+go vet ./...
+gofmt -w .
+npm run types:check
+npm run check
+npm run build
+go test ./...
+```
+
+`npm run check` revisa el código y el formato del frontend; `npm run check:fix` aplica las correcciones que puede. Añade o actualiza tests para el comportamiento que cambies, y lee [Estructura del proyecto y convenciones](/docs/contributing/project-layout) para seguir el estilo del código existente.
+
+<Cards>
+
+<Card title="Estructura del proyecto" href="/docs/contributing/project-layout" icon="code">
+
+Dónde está cada cosa, convenciones, traducciones y esta documentación.
+
+</Card>
+
+<Card title="GitHub" href="https://github.com/alexisbcz/openlingq" icon="globe">
+
+Issues, pull requests y el código fuente.
+
+</Card>
+
+<Card title="Discord" href="https://discord.gg/G7SZgjTDQr" icon="help">
+
+Haz preguntas y comenta qué construir a continuación.
+
+</Card>
+
+</Cards>

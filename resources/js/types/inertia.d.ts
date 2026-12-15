@@ -22,6 +22,25 @@ export interface User {
     updated_at: string;
 }
 
+export type OnboardingStepKey = 'language' | 'import' | 'lookup' | 'known' | 'review' | 'assistant';
+
+export interface OnboardingStep {
+    key: OnboardingStepKey;
+    href: string;
+    done: boolean;
+}
+
+/** The setup guide, worked out on the server from what the reader has done. */
+export interface Onboarding {
+    steps: OnboardingStep[];
+    extras: OnboardingStep[];
+    done: number;
+    total: number;
+    complete: boolean;
+    known: number;
+    lessons: number;
+}
+
 declare module '@inertiajs/core' {
     export interface InertiaConfig {
         flashDataType: {
@@ -35,6 +54,8 @@ declare module '@inertiajs/core' {
             languages: Language[];
             reviews: { due: number };
             billing: { enabled: boolean; paid: boolean };
+            /** Missing for guests and once the reader has put the guide away. */
+            onboarding?: Onboarding;
             status?: string | null;
             auth: {
                 user: User | null;

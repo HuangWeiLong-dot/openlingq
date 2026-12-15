@@ -1,0 +1,182 @@
+---
+title: Referencia de herramientas
+description: Todas las herramientas del servidor MCP de OpenLingQ, con sus argumentos y lo que devuelven.
+---
+
+El servidor tiene seis herramientas. Cada una actúa sobre la cuenta dueña del token: un asistente nunca ve las palabras ni las lecciones de otras personas.
+
+## Reglas comunes
+
+- `language` es un código ISO 639-1 opcional, como `es` o `ja`. Sin él, la herramienta usa el idioma que estudias (el elegido en la barra lateral). Si no has elegido ninguno, la herramienta falla con "the user hasn't chosen a language yet; pass language". Un código que OpenLingQ no admite falla con `unsupported language`. Consulta la lista en [Idiomas y división en palabras](/docs/reading/languages).
+- Las palabras se guardan en minúsculas, sin la puntuación que las rodea.
+- Una herramienta devuelve su resultado en JSON, como texto y como `structuredContent`. Cuando una herramienta falla por sus argumentos (un título que falta, una lección que no es tuya), el resultado lleva `isError: true` y un mensaje que el asistente puede leer para actuar en consecuencia.
+
+## `get_progress`
+
+El progreso del usuario en un idioma: cifras de palabras conocidas y en aprendizaje, repasos pendientes y lecciones. También lista los idiomas en los que tiene palabras.
+
+<TypeTable>
+
+<Field name="language" type="string" default="tu idioma de estudio">
+
+Código ISO 639-1 del idioma, como `es` o `ja`.
+
+</Field>
+
+</TypeTable>
+
+Devuelve:
+
+| Campo | Descripción |
+| --- | --- |
+| `language` | El idioma de estas cifras. |
+| `studying` | El idioma que estudias, el de la barra lateral. |
+| `known_words` | Palabras marcadas como Conocida. Las formas vinculadas a una forma base cuentan una sola vez, a través de la forma base. |
+| `learning_words` | Palabras marcadas como Aprendiendo, contadas de la misma manera. |
+| `reviews_due` | Palabras en aprendizaje que esperan ahora en [Repaso](/docs/review). |
+| `lessons` | Lecciones en este idioma. |
+| `lessons_completed` | Lecciones que has terminado. |
+| `languages` | Todos los idiomas en los que tienes palabras guardadas, ordenados por código. |
+
+## `list_words`
+
+Las palabras y expresiones que el usuario ha marcado en un idioma, con su estado (conocida, en aprendizaje o ignorada) y su significado. Las palabras que no aparecen son nuevas para el usuario.
+
+<TypeTable>
+
+<Field name="language" type="string" default="tu idioma de estudio">
+
+Código ISO 639-1 del idioma.
+
+</Field>
+
+<Field name="status" type="string">
+
+Solo las palabras con este estado: `known`, `learning` o `ignored`. Sin él, todos los estados.
+
+</Field>
+
+<Field name="limit" type="integer" default="1000">
+
+Cuántas palabras devolver, de 1 a 5000. Un valor fuera de ese rango se sustituye por 1000.
+
+</Field>
+
+<Field name="offset" type="integer" default="0">
+
+Cuántas palabras saltar, para recorrer una lista larga por páginas.
+
+</Field>
+
+</TypeTable>
+
+Devuelve `language`, `total` (cuántas palabras coinciden, sin tener en cuenta `limit` ni `offset`) y `words`, en orden alfabético. Cada palabra tiene:
+
+| Campo | Descripción |
+| --- | --- |
+| `word` | La palabra o expresión. |
+| `status` | `known`, `learning` o `ignored`. |
+| `meaning` | Tu propio significado o nota, si escribiste uno. |
+| `lemma` | La forma base a la que está vinculada (`go` para `went`), si la hay. |
+
+## `list_lessons`
+
+Las lecciones más recientes del usuario en un idioma.
+
+<TypeTable>
+
+<Field name="language" type="string" default="tu idioma de estudio">
+
+Código ISO 639-1 del idioma.
+
+</Field>
+
+<Field name="limit" type="integer" default="50">
+
+Cuántas lecciones devolver, de 1 a 200. Un valor fuera de ese rango se sustituye por 50.
+
+</Field>
+
+</TypeTable>
+
+Devuelve `language` y `lessons`, de la más reciente a la más antigua. Cada lección tiene:
+
+| Campo | Descripción |
+| --- | --- |
+| `id` | El id de la lección, para `get_lesson`. |
+| `title` | Su título. |
+| `kind` | `text`, `article`, `book`, `youtube` o `audio`. |
+| `status` | `ready`, `processing` (una importación todavía en curso) o `failed`. |
+| `completed` | Si la has terminado. |
+
+## `get_lesson`
+
+El texto completo de una lección y las palabras del usuario que aparecen en ella.
+
+<TypeTable>
+
+<Field name="id" type="integer" required>
+
+El id de la lección, de `list_lessons` o `create_lesson`. Una lección de otra cuenta falla con `no lesson with id`.
+
+</Field>
+
+</TypeTable>
+
+Devuelve `id`, `title`, `language`, `status`, `text` (párrafos separados por una línea en blanco) y `words`: tus palabras guardadas que aparecen en el texto. Cada palabra tiene `id`, `text`, `status`, `meaning` y `lemma`. Una palabra vinculada a una forma base toma el estado de la forma base, y también su significado cuando no tiene uno propio.
+
+## `create_lesson`
+
+Guarda un texto como una lección nueva que el usuario puede leer en OpenLingQ. Separa los párrafos con líneas en blanco.
+
+<TypeTable>
+
+<Field name="title" type="string" required>
+
+El título de la lección, como máximo 255 caracteres. Se eliminan los espacios de alrededor.
+
+</Field>
+
+<Field name="text" type="string" required>
+
+El texto de la lección, como máximo 200 000 bytes. Cada línea se convierte en un párrafo; las líneas vacías se omiten.
+
+</Field>
+
+<Field name="language" type="string" default="tu idioma de estudio">
+
+Código ISO 639-1 del idioma del texto.
+
+</Field>
+
+</TypeTable>
+
+La lección es de tipo Texto y se puede leer al instante. Devuelve su `id`, `title`, `language` y `url`, la dirección de la lección en el lector.
+
+## `mark_words`
+
+Establece el estado de palabras o expresiones, por ejemplo para registrar las palabras que el usuario dice que ya conoce.
+
+<TypeTable>
+
+<Field name="words" type="string[]" required>
+
+Las palabras o expresiones, como máximo 500 por llamada. Las entradas que quedan vacías al quitar la puntuación se omiten.
+
+</Field>
+
+<Field name="status" type="string" required>
+
+`known`, `learning` o `ignored`.
+
+</Field>
+
+<Field name="language" type="string" default="tu idioma de estudio">
+
+Código ISO 639-1 del idioma de las palabras.
+
+</Field>
+
+</TypeTable>
+
+Una palabra que aún no has guardado se crea; una que ya tienes recibe el estado nuevo. Una palabra que pasa a `learning` queda pendiente en [Repaso](/docs/review) de inmediato. Devuelve `language`, `status` y `marked`, el número de palabras guardadas.

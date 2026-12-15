@@ -1,0 +1,147 @@
+---
+title: Binario único
+description: Compila OpenLingQ en un solo binario y ejecútalo con systemd.
+---
+
+OpenLingQ se compila en un único binario de Go. Las migraciones, las plantillas de las páginas y esta documentación van dentro. Los assets del frontend no: el binario los sirve desde una carpeta `public/` situada a su lado.
+
+## Qué necesitas
+
+Para compilar:
+
+- Go 1.27 o posterior (la versión de `go.mod`)
+- Node.js y npm (el `Dockerfile` compila con Node 24)
+
+Para ejecutar:
+
+- PostgreSQL
+- [yt-dlp](/docs/self-hosting/youtube) y Deno en el `PATH` del worker, para las importaciones de YouTube
+
+## Compílalo
+
+Desde un clon del repositorio:
+
+```bash
+npm ci
+npm run build
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o openlingq .
+```
+
+`npm run build` escribe los assets en `public/build/`. `go build` genera el binario `openlingq`. Es lo mismo que ejecuta el `Dockerfile`.
+
+Si tu servidor tiene otro sistema operativo u otro procesador que la máquina en la que compilas, define `GOOS` y `GOARCH`, por ejemplo para un servidor Linux x86:
+
+```bash
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o openlingq .
+```
+
+## Organiza el servidor
+
+Copia el binario y `public/` a una misma carpeta del servidor, y crea ahí `storage/`. Por ejemplo, en `/srv/openlingq`:
+
+```text
+/srv/openlingq/
+├── openlingq
+├── public/
+├── storage/
+└── .env
+```
+
+La aplicación lee `.env` de la carpeta en la que arranca, y guarda las grabaciones subidas en `storage/`. Arráncala desde esa carpeta o define `APP_BASE_PATH` con su ruta.
+
+Crea el `.env` a partir del `.env.example` del repositorio y define al menos:
+
+```dotenv title="/srv/openlingq/.env"
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://openlingq.example.com
+DATABASE_URL=postgres://openlingq:secret@127.0.0.1/openlingq
+```
+
+Genera la clave de cifrado y añade a `.env` la línea que muestra:
+
+```bash
+cd /srv/openlingq
+./openlingq key:generate --show
+```
+
+## Ejecuta las migraciones
+
+```bash
+./openlingq migrate --force
+```
+
+En producción, `migrate` pide confirmación salvo que pases `--force`. Ejecútalo después de cada actualización, antes de reiniciar el servidor.
+
+## Ejecuta el servidor y el worker
+
+El binario hace las dos cosas, según cómo lo arranques:
+
+| Comando | Qué ejecuta |
+| --- | --- |
+| `./openlingq` | El servidor web, en `127.0.0.1:8000` por defecto (`SERVER_HOST`, `SERVER_PORT`). |
+| `./openlingq queue:work` | El worker de la cola, que ejecuta las importaciones. |
+
+Ejecuta uno de cada. La dirección por defecto del servidor solo es accesible desde la propia máquina: pon [Caddy](/docs/self-hosting/docker#https-con-caddy) u otro proxy inverso delante, o define `SERVER_HOST=0.0.0.0`.
+
+Ejecuta `./openlingq list` para ver todos los comandos.
+
+## Unidades de systemd
+
+Crea un usuario de sistema que sea dueño de `storage/`:
+
+```bash
+sudo useradd --system --home /srv/openlingq openlingq
+sudo chown -R openlingq /srv/openlingq/storage
+```
+
+El servidor:
+
+```text title="/etc/systemd/system/openlingq.service"
+[Unit]
+Description=OpenLingQ
+After=network.target postgresql.service
+
+[Service]
+User=openlingq
+WorkingDirectory=/srv/openlingq
+ExecStart=/srv/openlingq/openlingq
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+El worker:
+
+```text title="/etc/systemd/system/openlingq-worker.service"
+[Unit]
+Description=OpenLingQ queue worker
+After=network.target postgresql.service
+
+[Service]
+User=openlingq
+WorkingDirectory=/srv/openlingq
+ExecStart=/srv/openlingq/openlingq queue:work
+Restart=always
+KillSignal=SIGTERM
+TimeoutStopSec=1800
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Al recibir `SIGTERM`, el worker deja de aceptar jobs nuevos y termina los que está ejecutando. Una transcripción puede tardar hasta 15 minutos, de ahí el tiempo de parada tan largo.
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now openlingq openlingq-worker
+```
+
+Después abre `/register` en tu servidor para crear tu cuenta.
+
+<Callout type="warn" title="El registro está abierto">
+
+Cualquiera que pueda acceder al servidor puede crear una cuenta. No hay ningún ajuste para desactivar los registros.
+
+</Callout>

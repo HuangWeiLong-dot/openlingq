@@ -16,12 +16,17 @@ import (
 	"app/handlers/checkouts"
 	"app/handlers/courses"
 	"app/handlers/dashboard"
+	"app/handlers/docsearch"
+	"app/handlers/docspages"
 	"app/handlers/exports"
 	"app/handlers/lessonaudio"
 	"app/handlers/lessoncompletions"
 	"app/handlers/lessons"
+	"app/handlers/llmsfull"
+	"app/handlers/llmstxt"
 	"app/handlers/locale"
 	"app/handlers/lookups"
+	"app/handlers/onboardingdismissals"
 	"app/handlers/pricing"
 	"app/handlers/registrations"
 	"app/handlers/reviews"
@@ -39,6 +44,12 @@ func Web(route *routing.Router, cfg *config.Config) {
 	route.Get("/pricing", pricing.Show).Name("pricing")
 	route.Post("/locale", locale.Update).Name("locale")
 
+	route.Get("/docs", docspages.Show).Name("docs")
+	route.Get("/docs/search.json", docsearch.Show).Name("docs.search")
+	route.Get("/docs/{slug...}", docspages.Show).Name("docs.show")
+	route.Get("/llms.txt", llmstxt.Show).Name("llms")
+	route.Get("/llms-full.txt", llmsfull.Show).Name("llms.full")
+
 	route.Middleware(auth.RedirectIfAuthenticated{}).Group(func(route *routing.Router) {
 		route.Get("/login", sessions.Create).Name("login")
 		route.Post("/login", sessions.Store)
@@ -54,6 +65,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 		route.Get("/dashboard", dashboard.Show).Name("dashboard")
 		route.Put("/study-language", studylanguages.Update).Name("study-language.update")
 		route.Post("/logout", sessions.Destroy).Name("logout")
+		route.Post("/onboarding/dismissal", onboardingdismissals.Store).Name("onboarding.dismissal.store")
 
 		route.Middleware(studylanguages.Chosen{}).Group(func(route *routing.Router) {
 			route.Get("/lessons", lessons.Index).Name("lessons.index")

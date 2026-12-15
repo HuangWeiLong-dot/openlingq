@@ -1,0 +1,73 @@
+---
+title: Audio et podcasts
+description: Importez un épisode de podcast ou n’importe quel enregistrement, et lisez sa transcription synchronisée avec l’audio.
+---
+
+Importez un enregistrement : OpenLingQ le transcrit en leçon. Chaque phrase garde son minutage, ce qui vous permet de lire en écoutant, de répéter une phrase en boucle ou de la réécouter (voir [Écoute](/docs/listening)).
+
+<Callout type="warn" title="La transcription doit être configurée sur le serveur">
+
+La transcription est assurée par un service de reconnaissance vocale que la personne qui gère votre serveur configure. Sans lui, les enregistrements s’importent mais échouent avec `transcription isn't set up`. Si vous gérez le serveur, consultez [Transcription](/docs/self-hosting/transcription).
+
+</Callout>
+
+## Importer un enregistrement
+
+<Steps>
+
+<Step>
+
+### Procurez-vous le fichier audio
+
+Il vous faut le fichier lui-même. Pour un podcast, téléchargez l’épisode depuis son site ou votre application de podcasts. OpenLingQ ne s’abonne pas aux flux de podcasts : vous importez les épisodes un par un.
+
+</Step>
+
+<Step>
+
+### Remplissez l’onglet Podcast
+
+Cliquez sur **Importer** dans la barre latérale et ouvrez l’onglet **Podcast** (**Importer un enregistrement**) :
+
+- **Titre** : obligatoire, jusqu’à 255 caractères. La leçon garde ce titre.
+- **Fichier audio** : l’enregistrement.
+- **Langue** : la langue parlée dans l’enregistrement. Elle est transmise au service de transcription : choisissez la bonne.
+
+</Step>
+
+<Step>
+
+### Transcrivez-le
+
+Cliquez sur **Transcrire**. Le formulaire affiche la progression de l’envoi, puis la leçon s’ouvre et affiche **Préparation de la leçon…** jusqu’à ce que la transcription soit prête. La transcription prend en général une ou deux minutes ; la page se met à jour toute seule.
+
+</Step>
+
+</Steps>
+
+## Fichiers acceptés
+
+| Exigence | Valeur |
+| --- | --- |
+| Formats | Des fichiers audio comme MP3, M4A, OGG, Opus, WAV ou WebM. Les vidéos MP4 et WebM sont acceptées aussi. |
+| Taille | Jusqu’à 100 Mo. Le service de transcription utilisé par votre serveur peut accepter moins. |
+
+Le serveur vérifie ce que le fichier contient réellement, pas son nom : une photo renommée `episode.mp3` est refusée avec **Ce fichier doit être un enregistrement audio de 100 Mo au plus.**
+
+L’enregistrement est stocké sur le serveur pour que vous puissiez l’écouter dans le lecteur. Vous seul pouvez l’écouter, et supprimer la leçon supprime le fichier.
+
+## Comment la transcription est faite
+
+L’enregistrement est envoyé au service de reconnaissance vocale du serveur avec la langue que vous avez choisie. Le service renvoie le texte et le moment où chaque partie a été prononcée. OpenLingQ regroupe ensuite ces parties en phrases complètes quand la transcription est ponctuée, sans qu’aucune phrase ne dépasse 30 secondes.
+
+## Quand la transcription échoue
+
+La leçon affiche **L'import a échoué** et la raison :
+
+| Message | Ce que cela signifie |
+| --- | --- |
+| `transcription isn't set up: …` | Aucun service de reconnaissance vocale n’est configuré sur le serveur. Contactez la personne qui le gère. |
+| `transcribing: …` | Le service a refusé le fichier ou était injoignable, par exemple parce que le fichier dépasse la taille qu’il accepte. |
+| the recording has no speech the transcriber could hear | La transcription est revenue vide : le fichier est silencieux, ne contient que de la musique ou est trop bruité. |
+
+Une leçon en échec garde son fichier importé jusqu’à ce que vous la supprimiez.

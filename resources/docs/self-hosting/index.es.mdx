@@ -1,0 +1,63 @@
+---
+title: Alojamiento propio
+description: Ejecuta tu propio servidor de OpenLingQ con Docker Compose o con un binario único.
+---
+
+Puedes alojar OpenLingQ gratis bajo la licencia AGPL-3.0. Todas las funciones están disponibles en tu propio servidor: nada se reserva a un plan alojado.
+
+## Qué se ejecuta
+
+Una instalación de OpenLingQ tiene cuatro partes:
+
+| Parte | Qué hace |
+| --- | --- |
+| Servidor de la aplicación | Sirve la aplicación web, la API y el endpoint MCP en `/mcp`. Escucha en el puerto `8000`. |
+| Worker de la cola | Ejecuta las importaciones en segundo plano: artículos de la web, vídeos de YouTube y transcripción de audio. Es el mismo programa, arrancado con `queue:work`. |
+| PostgreSQL | Guarda las cuentas, las lecciones, las palabras, el historial de repasos y la cola de jobs. |
+| Almacenamiento | La carpeta `storage/`, donde se guardan las grabaciones subidas. |
+
+Sin worker, las importaciones de artículos, vídeos y grabaciones se quedan en proceso para siempre. Los textos pegados y los libros EPUB se importan durante la petición, así que funcionan sin él.
+
+No hay que configurar ningún programador ni entrada de cron.
+
+## Requisitos
+
+- Un servidor Linux (o cualquier máquina que ejecute Docker), con disco suficiente para la base de datos y las grabaciones subidas.
+- PostgreSQL. El archivo de Docker Compose ejecuta PostgreSQL 18 por ti.
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) y un runtime de JavaScript como Deno, para las importaciones de YouTube. Ambos están en la imagen de Docker.
+- Una API de voz a texto compatible con OpenAI, para las importaciones de audio y pódcasts. Consulta [Transcripción](/docs/self-hosting/transcription).
+- Un nombre de dominio y un proxy inverso para HTTPS, si lo van a usar otras personas u otros dispositivos. La lectura sin conexión necesita HTTPS, porque los navegadores solo ejecutan su service worker en orígenes seguros (o en `localhost`).
+
+## Docker o binario
+
+Usa Docker Compose salvo que tengas un motivo para no hacerlo. Un solo comando arranca la aplicación, el worker y PostgreSQL, las migraciones se ejecutan en cada arranque, y la imagen ya incluye yt-dlp, Deno y ffmpeg.
+
+Compila el binario único si ya tienes PostgreSQL o quieres gestionar tú mismo los procesos con systemd. En ese caso, instalas yt-dlp y Deno en el servidor.
+
+<Cards>
+
+<Card title="Docker Compose" href="/docs/self-hosting/docker" icon="server">
+
+Ejecuta la aplicación, el worker y PostgreSQL con un solo comando.
+
+</Card>
+
+<Card title="Binario único" href="/docs/self-hosting/binary" icon="code">
+
+Compila OpenLingQ y ejecútalo con systemd.
+
+</Card>
+
+<Card title="Variables de entorno" href="/docs/self-hosting/configuration" icon="settings">
+
+Todos los ajustes que lee tu servidor.
+
+</Card>
+
+<Card title="Copias de seguridad" href="/docs/self-hosting/backups" icon="database">
+
+Haz copias de la base de datos y de las grabaciones subidas.
+
+</Card>
+
+</Cards>

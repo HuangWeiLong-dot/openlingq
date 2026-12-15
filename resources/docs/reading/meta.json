@@ -1,0 +1,11 @@
+{
+    "title": "Reading",
+    "icon": "reading",
+    "pages": [
+        "index",
+        "word-statuses",
+        "looking-up-words",
+        "keyboard-shortcuts",
+        "languages"
+    ]
+}

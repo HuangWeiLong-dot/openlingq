@@ -1,0 +1,21 @@
+{
+    "title": "Documentación",
+    "pages": [
+        "---Primeros pasos---",
+        "index",
+        "quickstart",
+        "---Aprender---",
+        "reading",
+        "importing",
+        "listening",
+        "review",
+        "your-data",
+        "---Integraciones---",
+        "mcp",
+        "---Tu propio servidor---",
+        "self-hosting",
+        "contributing",
+        "---Ayuda---",
+        "faq"
+    ]
+}

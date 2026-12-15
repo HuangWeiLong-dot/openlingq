@@ -1,0 +1,70 @@
+---
+title: Libros EPUB y cursos
+description: Importa un libro electrónico entero y léelo capítulo a capítulo, siguiendo tu progreso en el libro.
+---
+
+Sube un archivo EPUB y OpenLingQ lo convierte en un libro de tu biblioteca, con una lección por capítulo.
+
+## Importar un libro
+
+<Steps>
+
+<Step>
+
+### Abre la pestaña Libro
+
+Haz clic en **Importar** en la barra lateral y abre la pestaña **Libro** (**Importa un libro electrónico**).
+
+</Step>
+
+<Step>
+
+### Elige el archivo
+
+Selecciona el libro en **Archivo EPUB** y pon en **Idioma** el idioma en que está escrito.
+
+</Step>
+
+<Step>
+
+### Impórtalo
+
+Haz clic en **Importar libro**. No hay que esperar: en cuanto termina la subida, se abre la página del libro con sus capítulos.
+
+</Step>
+
+</Steps>
+
+## Archivos que puedes importar
+
+| Requisito | Valor |
+| --- | --- |
+| Formato | EPUB (`.epub`), sin DRM |
+| Tamaño | Hasta 50 MB |
+
+Usa un EPUB sin DRM: OpenLingQ no puede leer el texto de un libro protegido con DRM. Un archivo que no es un EPUB legible se rechaza con **Este archivo no es un libro EPUB.**
+
+Solo se guarda el texto del libro. El archivo EPUB no se conserva en el servidor, y las imágenes se omiten.
+
+## Cómo se divide un libro
+
+OpenLingQ sigue el orden de lectura del libro y convierte cada parte en un capítulo:
+
+- **El título y el autor del libro** salen de los metadatos del EPUB. Sin título, el libro toma el nombre de su primer capítulo.
+- **Los títulos de los capítulos** salen del primer encabezado de cada capítulo. Un capítulo sin encabezado se llama `Chapter 1`, `Chapter 2`, etc.
+- **Las partes sin texto**, como una imagen de portada, se omiten.
+- **Los furigana** (anotaciones ruby sobre los kanji japoneses) se omiten, así el texto se lee tal como está escrito.
+
+## Leer un libro
+
+Los libros aparecen en **Libros** en tu [Biblioteca](/lessons), con su número de capítulos. Abre uno para ver su página: el autor, los capítulos en orden y una barra de progreso con cuántos capítulos has leído (por ejemplo `3 de 12 leídos`).
+
+Haz clic en un capítulo para leerlo. Un capítulo cuenta como leído cuando lo terminas en el lector. Al terminar un capítulo, **Terminar y pasar a la siguiente** te lleva directamente al siguiente, y el título del libro, en la parte superior del lector, te devuelve a su página.
+
+Los capítulos no aparecen en la lista **Lecciones** de tu biblioteca: los encuentras a través de su libro.
+
+## Eliminar un libro
+
+En la página del libro, haz clic en el icono de la papelera (**Eliminar el libro**) de la parte superior y confirma **¿Eliminar este libro y todos sus capítulos? Tus palabras se conservan.** Se eliminan el libro y todos sus capítulos; las palabras que guardaste al leerlo se quedan en tu vocabulario.
+
+Para eliminar un solo capítulo, ábrelo y usa el icono de la papelera de la parte superior del lector. Vuelves a la página del libro.

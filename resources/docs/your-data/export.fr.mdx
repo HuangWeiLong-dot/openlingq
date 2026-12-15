@@ -1,0 +1,141 @@
+---
+title: Exporter vos données
+description: Téléchargez vos mots, vos leçons et votre historique de révisions en JSON, en CSV ou en paquet Anki, à tout moment.
+---
+
+Vos données vous appartiennent. Cliquez sur **Exporter** dans la barre latérale pour ouvrir [/settings/export](/settings/export) et les télécharger dans trois formats. Les exports sont gratuits avec toutes les formules et peuvent être téléchargés aussi souvent que vous le voulez.
+
+| Format | Bouton | Fichier | Contenu |
+| --- | --- | --- | --- |
+| Paquet Anki | **Paquet Anki** › **Télécharger** | `openlingq-es-anki-2026-12-15.txt` | Les mots en cours dans la langue que vous étudiez, avec leur sens et des phrases d’exemple |
+| CSV | **Tableur (CSV)** › **Télécharger** | `openlingq-2026-12-15.zip` | Trois fichiers CSV : mots, leçons, révisions |
+| JSON | **Tout (JSON)** › **Télécharger** | `openlingq-2026-12-15.json` | Tout : mots, livres, leçons avec leur texte, historique de révisions |
+
+La date dans le nom du fichier est celle de l’export ; `es` est le code de la langue que vous étudiez. Chaque format a aussi un lien direct que vous pouvez mettre en favori : `/exports/anki`, `/exports/csv` et `/exports/json`.
+
+Vos enregistrements importés ne font partie d’aucun export, pas plus que votre mot de passe, vos jetons d’accès ou vos informations de facturation.
+
+## Paquet Anki
+
+Le paquet contient les mots et les expressions au statut **En cours** dans la langue que vous étudiez actuellement, triés par ordre alphabétique. Les mots connus et ignorés sont exclus. Pour exporter une autre langue, passez d’abord à cette langue dans la barre latérale.
+
+C’est un fichier texte au format d’import d’Anki, avec des en-têtes qui configurent tout :
+
+| Réglage | Valeur |
+| --- | --- |
+| Type de note | `Basic` |
+| Paquet | `openlingq::es` (un sous-paquet par langue) |
+| Recto | Le mot ou l’expression |
+| Verso | Votre sens, puis la phrase d’où vous l’avez enregistré, en italique |
+| Étiquettes | `openlingq` et le code de la langue, comme `es` |
+
+Dans Anki, choisissez **Fichier › Importer** et sélectionnez le fichier. Consultez [Révisions](/docs/review) pour savoir comment cela s’articule avec les révisions d’OpenLingQ.
+
+## CSV
+
+Un zip avec trois fichiers, chacun avec une ligne d’en-tête. Les dates sont au format RFC 3339 (`2026-12-15T09:30:00Z`) ; une cellule vide signifie qu’il n’y a pas de valeur.
+
+### words.csv
+
+Chaque mot et chaque expression que vous avez enregistrés, dans toutes les langues.
+
+| Colonne | Contenu |
+| --- | --- |
+| `language` | Code de la langue, comme `es` |
+| `word` | Le mot ou l’expression, en minuscules |
+| `status` | `learning`, `known` ou `ignored` |
+| `meaning` | Votre sens ou votre note |
+| `lemma` | La forme de base à laquelle il est relié, s’il y en a une (par exemple `go` pour `went`) |
+| `context` | La phrase d’où vous l’avez enregistré |
+| `interval_days` | Le nombre de jours entre la dernière révision et la suivante |
+| `due_at` | Quand il est à réviser |
+| `known_at` | Quand vous l’avez marqué comme connu |
+| `created_at` | Quand vous l’avez enregistré pour la première fois |
+
+### lessons.csv
+
+Chaque leçon, chapitres de livre compris, dans toutes les langues.
+
+| Colonne | Contenu |
+| --- | --- |
+| `id` | L’identifiant de la leçon |
+| `course_id` | Le livre auquel elle appartient, ou vide |
+| `language` | Code de la langue |
+| `title` | Le titre de la leçon |
+| `kind` | `text`, `article`, `book`, `youtube` ou `audio` |
+| `source_url` | L’adresse de l’article ou de la vidéo, ou vide |
+| `completed_at` | Quand vous l’avez terminée |
+| `text` | Le texte complet de la leçon, ses phrases séparées par des espaces |
+
+### reviews.csv
+
+Une ligne par révision effectuée.
+
+| Colonne | Contenu |
+| --- | --- |
+| `word_id` | L’identifiant du mot révisé |
+| `rating` | `1` À revoir, `2` Difficile, `3` Bien, `4` Facile |
+| `reviewed_at` | Quand vous l’avez révisé |
+
+## JSON
+
+Un seul fichier avec tout : l’export le plus complet. Utilisez-le comme sauvegarde ou pour déplacer vos données ailleurs.
+
+```json title="openlingq-2026-12-15.json"
+{
+  "exported_at": "2026-12-15T09:30:00Z",
+  "user": { "name": "Ana", "email": "ana@example.com", "study_language": "es" },
+  "terms": [],
+  "courses": [],
+  "lessons": [],
+  "reviews": []
+}
+```
+
+<TypeTable>
+
+<Field name="exported_at" type="string">
+
+La date de l’export.
+
+</Field>
+
+<Field name="user" type="object">
+
+Vos `name`, `email` et `study_language`.
+
+</Field>
+
+<Field name="terms" type="array">
+
+Vos mots et expressions dans toutes les langues : `id`, `language`, `text`, `status`, `meaning`, `context`, `lemma_id` (et `lemma`, la forme de base reliée, s’il y en a une), les champs de planification `srs_interval` (en jours), `srs_ease`, `srs_reps` et `srs_lapses`, et les dates `due_at`, `last_reviewed_at`, `known_at`, `created_at` et `updated_at`.
+
+</Field>
+
+<Field name="courses" type="array">
+
+Vos livres : `id`, `user_id`, `language`, `title`, `author`, `created_at` et `updated_at`.
+
+</Field>
+
+<Field name="lessons" type="array">
+
+Chaque leçon et chaque chapitre : `id`, `user_id`, `course_id`, `position` (le numéro du chapitre dans son livre), `language`, `title`, `kind`, `status`, `error`, `source_url`, `youtube_id`, `opened_at`, `completed_at`, `created_at`, `updated_at` et `sentences`.
+
+</Field>
+
+<Field name="lessons[].sentences" type="array">
+
+Le texte de la leçon dans l’ordre : `id`, `position`, `paragraph`, `text` et, pour les vidéos et les enregistrements, `start_ms` et `end_ms`, la place de la phrase en millisecondes.
+
+</Field>
+
+<Field name="reviews" type="array">
+
+Votre historique de révisions : `id`, `term_id`, `rating` (de `1` À revoir à `4` Facile) et `reviewed_at`.
+
+</Field>
+
+</TypeTable>
+
+Dans l’export JSON, `term_id` dans `reviews` correspond à l’`id` d’un mot dans `terms`, et `course_id` dans `lessons` correspond à l’`id` d’un livre dans `courses`.

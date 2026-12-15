@@ -1,0 +1,77 @@
+---
+title: Repaso
+description: Tarjetas de repetición espaciada para las palabras que estás aprendiendo, y exportación a Anki.
+---
+
+Cada palabra o expresión que marcas como Aprendiendo se convierte en una tarjeta. OpenLingQ programa cada tarjeta con repetición espaciada: una palabra que recuerdas vuelve tras intervalos cada vez más largos, y una que olvidas vuelve pronto.
+
+## Empezar una sesión
+
+El elemento **Repaso** de la barra lateral muestra cuántas palabras tocan. El [Panel](/dashboard) muestra el mismo número con un botón **Empezar el repaso**. Abre [Repaso](/review) para empezar.
+
+Una sesión incluye hasta 100 palabras pendientes del idioma que estudias, empezando por las que llevan más tiempo esperando. Una palabra que acabas de marcar como Aprendiendo está pendiente de inmediato.
+
+## Responder una tarjeta
+
+<Steps>
+
+<Step>
+
+### Recuerda el significado
+
+La tarjeta muestra la palabra y la frase de la que la guardaste por primera vez, con la palabra resaltada. **Primer repaso** indica una tarjeta que nunca has repasado. Haz clic en **Escuchar** para oír la palabra.
+
+</Step>
+
+<Step>
+
+### Muestra el significado
+
+Haz clic en **Ver significado**, o pulsa <Kbd>Espacio</Kbd> o <Kbd>Enter</Kbd>. La tarjeta muestra el significado que guardaste en el lector (o **Sin significado guardado.**).
+
+</Step>
+
+<Step>
+
+### Puntúate
+
+Elige lo bien que la recordabas: **Otra vez**, **Difícil**, **Bien** o **Fácil**, o pulsa de <Kbd>1</Kbd> a <Kbd>4</Kbd>. <Kbd>Espacio</Kbd> responde **Bien**.
+
+</Step>
+
+</Steps>
+
+Una tarjeta que respondes con **Otra vez** pasa al final de la sesión, así la ves una vez más antes de terminar. La barra de progreso de arriba cuenta las tarjetas que has respondido con cualquier otra opción. Cuando la cola se vacía, ves **Sesión terminada**.
+
+## Cómo funciona la programación
+
+OpenLingQ usa SM-2, el algoritmo en el que se basa el programador clásico de Anki. Cada tarjeta tiene un intervalo (los días hasta que vuelve a tocar) y una facilidad (lo rápido que crece ese intervalo). Una tarjeta nueva empieza con una facilidad de 2,5.
+
+| Respuesta | Próximo repaso | Facilidad |
+| --- | --- | --- |
+| Otra vez | En 10 minutos. La tarjeta vuelve a empezar, como si fuera nueva | Baja 0,2 |
+| Difícil | El intervalo actual × 1,2, como mínimo 1 día | Baja 0,15 |
+| Bien | 1 día la primera vez, 3 días la segunda, después el intervalo actual × la facilidad | Sin cambios |
+| Fácil | 4 días la primera vez, después el intervalo actual × la facilidad × 1,3 | Sube 0,15 |
+
+La facilidad nunca baja de 1,3. A partir del tercer repaso, **Bien** y **Fácil** siempre añaden al menos un día.
+
+Por ejemplo, una tarjeta nueva respondida con **Bien** cada vez vuelve a los 1, 3, 8 y 20 días.
+
+### Cuándo una palabra pasa a conocida
+
+Cuando el intervalo de una tarjeta llega a 30 días, la palabra pasa a Conocida y sale de tus repasos. En el ejemplo anterior, eso ocurre con la quinta respuesta **Bien**. Tres respuestas **Fácil** seguidas también lo consiguen.
+
+También puedes sacar una palabra de tus repasos en cualquier momento marcándola como Conocida o Ignorada, en el lector o en la página [Vocabulario](/vocabulary).
+
+### Formas base y expresiones
+
+Una forma vinculada a una forma base (*fue* vinculada a *ser*) se repasa a través de su forma base, así tienes una sola tarjeta para ambas. Las expresiones que estás aprendiendo tienen sus propias tarjetas. Consulta [Formas base](/docs/reading/word-statuses#formas-base).
+
+## Tu progreso
+
+El [Panel](/dashboard) muestra cuántas palabras has repasado hoy (**Repasadas hoy**), cuántas estás aprendiendo y cuántas conoces. La página [Vocabulario](/vocabulary) muestra cuándo toca repasar cada palabra que estás aprendiendo (**Próximo repaso**).
+
+## Exportar a Anki
+
+Si prefieres repasar en Anki, descarga el **Mazo de Anki** desde [Exportar](/settings/export): contiene las palabras que estás aprendiendo en tu idioma actual, con sus significados y frases de ejemplo. Los formatos y los pasos para importarlo están en [Exportar tus datos](/docs/your-data/export).

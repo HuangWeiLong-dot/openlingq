@@ -1,0 +1,70 @@
+---
+title: Livres EPUB et cours
+description: Importez un livre numérique entier et lisez-le chapitre par chapitre, en suivant votre progression dans le livre.
+---
+
+Importez un fichier EPUB : OpenLingQ en fait un livre dans votre bibliothèque, avec une leçon par chapitre.
+
+## Importer un livre
+
+<Steps>
+
+<Step>
+
+### Ouvrez l’onglet Livre
+
+Cliquez sur **Importer** dans la barre latérale et ouvrez l’onglet **Livre** (**Importer un livre numérique**).
+
+</Step>
+
+<Step>
+
+### Choisissez le fichier
+
+Choisissez le livre dans **Fichier EPUB** et réglez **Langue** sur la langue dans laquelle il est écrit.
+
+</Step>
+
+<Step>
+
+### Importez-le
+
+Cliquez sur **Importer le livre**. Pas d’attente : dès la fin de l’envoi, la page du livre s’ouvre avec la liste de ses chapitres.
+
+</Step>
+
+</Steps>
+
+## Fichiers acceptés
+
+| Exigence | Valeur |
+| --- | --- |
+| Format | EPUB (`.epub`), sans DRM |
+| Taille | Jusqu’à 50 Mo |
+
+Utilisez un EPUB sans DRM : OpenLingQ ne peut pas lire le texte d’un livre protégé par DRM. Un fichier qui n’est pas un EPUB lisible est refusé avec **Ce fichier n’est pas un livre EPUB.**
+
+Seul le texte du livre est enregistré. Le fichier EPUB lui-même n’est pas conservé sur le serveur, et les images sont laissées de côté.
+
+## Comment un livre est découpé
+
+OpenLingQ suit l’ordre de lecture du livre et fait de chacune de ses parties un chapitre :
+
+- **Le titre et l’auteur du livre** viennent des métadonnées de l’EPUB. Sans titre, le livre prend le nom de son premier chapitre.
+- **Les titres des chapitres** viennent du premier intertitre de chaque chapitre. Un chapitre qui n’en a pas s’appelle `Chapter 1`, `Chapter 2`, et ainsi de suite.
+- **Les parties sans texte**, comme une image de couverture, sont ignorées.
+- **Les furigana** (annotations ruby au-dessus des kanji japonais) sont retirés : le texte se lit tel qu’il est écrit.
+
+## Lire un livre
+
+Les livres sont listés sous **Livres** dans votre [Bibliothèque](/lessons), avec leur nombre de chapitres. Ouvrez-en un pour voir sa page : l’auteur, les chapitres dans l’ordre et une barre de progression qui indique combien de chapitres vous avez lus (par exemple `3 sur 12 lus`).
+
+Cliquez sur un chapitre pour le lire. Un chapitre compte comme lu dès que vous le terminez dans le lecteur. Quand vous terminez un chapitre, **Terminer et passer à la suite** vous emmène directement au suivant, et le titre du livre en haut du lecteur ramène à sa page.
+
+Les chapitres n’apparaissent pas dans la liste **Leçons** de votre bibliothèque : vous les retrouvez à travers leur livre.
+
+## Supprimer un livre
+
+Sur la page du livre, cliquez sur l’icône de corbeille (**Supprimer le livre**) en haut, puis confirmez **Supprimer ce livre et tous ses chapitres ? Vos mots sont conservés.** Le livre et tous ses chapitres sont supprimés ; les mots que vous avez enregistrés pendant la lecture restent dans votre vocabulaire.
+
+Pour supprimer un seul chapitre, ouvrez-le et utilisez l’icône de corbeille en haut du lecteur. Vous revenez alors à la page du livre.

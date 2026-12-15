@@ -1,0 +1,65 @@
+---
+title: Articles du web
+description: Importez un article de presse ou de blog à partir de son adresse, sans menus, publicités ni commentaires.
+---
+
+Donnez à OpenLingQ l’adresse d’un article : il ne garde que l’article lui-même, c’est-à-dire le titre et les paragraphes du texte principal.
+
+## Importer un article
+
+<Steps>
+
+<Step>
+
+### Copiez l’adresse
+
+Ouvrez l’article dans votre navigateur et copiez son adresse depuis la barre d’adresse. Elle doit commencer par `http://` ou `https://`.
+
+</Step>
+
+<Step>
+
+### Collez-la dans l’onglet Article
+
+Cliquez sur **Importer** dans la barre latérale, ouvrez l’onglet **Article** et collez l’adresse dans **Adresse de l'article**. Choisissez la **Langue** de l’article.
+
+</Step>
+
+<Step>
+
+### Importez-le
+
+Cliquez sur **Importer l'article**. La leçon s’ouvre aussitôt et affiche **Préparation de la leçon…** pendant que le serveur télécharge la page. Cela prend en général quelques secondes, et la page se met à jour toute seule.
+
+</Step>
+
+</Steps>
+
+Pendant la préparation, la leçon porte le nom du site (par exemple `elpais.com`). Une fois prête, elle prend le titre de l’article. L’original reste à un clic : l’icône **Ouvrir l'original** en haut du lecteur ouvre la page que vous avez importée.
+
+## Ce qui est conservé
+
+Le serveur télécharge la page et en extrait le contenu lisible, sur le même principe que le mode lecture d’un navigateur :
+
+- **Conservé** : le titre de l’article et son texte principal, paragraphe par paragraphe (paragraphes, intertitres, éléments de liste, citations, cellules de tableau, légendes).
+- **Retiré** : les menus, les publicités, les commentaires et le reste de la page autour de l’article, ainsi que les images. Les furigana (annotations ruby au-dessus des kanji japonais) sont retirés aussi : le texte se lit tel qu’il est écrit.
+
+Si le premier paragraphe répète le titre, il est supprimé pour que vous ne lisiez pas le titre deux fois.
+
+## Quand un import échoue
+
+Le formulaire refuse d’emblée une adresse qui n’est pas une adresse web ou qui pointe vers un réseau privé (`localhost`, `*.localhost`, `*.internal`, adresses IP privées et de bouclage), avec **Veuillez saisir une adresse web commençant par http:// ou https://.**
+
+Un import qui a échoué affiche **L'import a échoué** avec la raison. Les causes habituelles :
+
+| Ce que vous voyez | Pourquoi |
+| --- | --- |
+| `fetching example.com: …` | Le site était injoignable ou a répondu par une erreur, par exemple parce qu’il bloque les requêtes automatisées. |
+| `no article text found on example.com` | La page ne contenait aucun texte d’article que le serveur ait pu trouver. |
+
+Deux choses à garder en tête :
+
+- **C’est le serveur qui lit la page, pas votre navigateur.** Il n’a ni vos cookies ni vos abonnements : il voit ce que voit un visiteur non connecté. Un article payant ne livre en général que ses premiers paragraphes, voire rien.
+- **Il n’exécute pas le JavaScript de la page.** Une page qui construit son texte dans le navigateur peut revenir vide.
+
+Quand un article refuse de s’importer, sélectionnez son texte dans votre navigateur, copiez-le et [collez-le comme texte](/docs/importing#coller-un-texte).

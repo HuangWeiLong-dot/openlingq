@@ -284,6 +284,64 @@ const fr: Dictionary = {
         },
         onboarding: {
             hint: 'Quelle langue apprenez-vous ? Vous pourrez en changer à tout moment depuis la barre latérale.',
+            label: 'Premiers pas',
+            greeting: 'Bonjour {name}',
+            greetingAnonymous: 'Bonjour',
+            buddy: 'Votre compagnon de lecture',
+            encouragement: {
+                language: 'Commençons à lire. Cela prend environ cinq minutes.',
+                import: 'Bon début. Trouvez maintenant un texte qui vous plaît.',
+                lookup: 'Bien. Ouvrez-le et touchez un mot que vous ne connaissez pas.',
+                known: 'Voilà le principe. Marquez maintenant les mots que vous connaissez déjà.',
+                review: 'Presque fini. Une courte révision, et c’est prêt.',
+            },
+            progress: '{done} sur {total}',
+            hide: 'Masquer',
+            show: 'Afficher le guide de démarrage',
+            dismiss: 'Ne plus afficher',
+            extras: 'En plus',
+            steps: {
+                language: {
+                    title: 'Choisissez la langue que vous apprenez',
+                    hint: 'Tout le reste en découle. Vous pourrez en changer.',
+                    action: 'Choisir',
+                },
+                import: {
+                    title: 'Importez votre première leçon',
+                    hint: 'Collez un texte, le lien d’un article ou une vidéo YouTube.',
+                    action: 'Importer',
+                },
+                lookup: {
+                    title: 'Lisez-la et cherchez un mot',
+                    hint: 'Touchez un mot inconnu et enregistrez-le comme à apprendre.',
+                    action: 'Commencer à lire',
+                },
+                known: {
+                    title: 'Marquez 10 mots comme connus',
+                    hint: {
+                        zero: 'Terminez une leçon, ou appuyez sur K sur les mots que vous connaissez.',
+                        one: '{count} mot pour l’instant. Terminer une leçon marque les autres comme connus.',
+                        other: '{count} mots pour l’instant. Terminer une leçon marque les autres comme connus.',
+                    },
+                    action: 'Continuer la lecture',
+                },
+                review: {
+                    title: 'Faites votre première révision',
+                    hint: 'Vos mots reviennent juste avant que vous ne les oubliiez.',
+                    action: 'Réviser',
+                },
+                assistant: {
+                    title: 'Connectez un assistant IA',
+                    hint: 'Laissez Claude ou un autre client MCP créer des leçons à votre goût.',
+                    action: 'Connecter',
+                },
+            },
+            ready: {
+                title: 'Tout est prêt',
+                hint: 'À partir d’ici, il suffit de lire. Vos mots suivent tout seuls.',
+                known: { one: '{count} mot connu', other: '{count} mots connus' },
+                close: 'Fermer',
+            },
         },
         stats: {
             known: 'Mots connus',

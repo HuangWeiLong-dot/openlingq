@@ -1,0 +1,77 @@
+---
+title: Backups
+description: Back up and restore the OpenLingQ database and uploaded recordings.
+---
+
+An OpenLingQ server keeps its data in two places. Back up both.
+
+| What | Where | Holds |
+| --- | --- | --- |
+| The database | PostgreSQL | Accounts, lessons and their text, books and courses, words and their statuses, review history, API tokens, subscriptions. |
+| Storage | `storage/` (the `storage` volume with Docker) | Uploaded audio recordings, in `storage/app/private/audio`. Log files too, if `LOG_CHANNEL` includes `daily`. |
+
+Imported books, articles and YouTube subtitles are stored in the database, not as files. If you set `FILESYSTEM_DISK=s3`, recordings are in your bucket instead of `storage/`: back the bucket up with your provider's tools.
+
+Your users can also [export their own data](/docs/your-data/export) as CSV or JSON, but that isn't a server backup.
+
+## With Docker Compose
+
+Run these from the directory that holds `compose.yaml`. The database service is `db`, and its user and database are both `openlingq`.
+
+### Back up the database
+
+```bash
+docker compose exec -T db pg_dump -U openlingq -Fc openlingq > openlingq.dump
+```
+
+`-Fc` writes PostgreSQL's compressed custom format, which `pg_restore` reads. `-T` keeps Docker from adding a terminal, which would corrupt the file.
+
+### Back up storage
+
+```bash
+docker compose exec -T app tar czf - -C /app/storage . > storage.tar.gz
+```
+
+### Run it every night
+
+A cron entry on the host, for example:
+
+```text title="crontab"
+0 3 * * * cd /srv/openlingq && docker compose exec -T db pg_dump -U openlingq -Fc openlingq > backups/openlingq-$(date +\%F).dump
+```
+
+Copy the files to another machine: a backup on the same disk doesn't survive the disk.
+
+### Restore
+
+Stop the app and the worker, so nothing writes while you restore, but keep the database running:
+
+```bash
+docker compose stop app worker
+docker compose exec -T db pg_restore -U openlingq -d openlingq --clean --if-exists --no-owner < openlingq.dump
+```
+
+`--clean --if-exists` drops the existing tables before it recreates them. Then restore the recordings and start again:
+
+```bash
+docker compose start app
+docker compose exec -T app tar xzf - -C /app/storage < storage.tar.gz
+docker compose start worker
+```
+
+The `tar` runs as the container's user, so the restored files belong to it.
+
+## With the single binary
+
+Use the same tools against your own database and directory:
+
+```bash
+pg_dump -Fc "postgres://openlingq:secret@127.0.0.1/openlingq" > openlingq.dump
+tar czf storage.tar.gz -C /srv/openlingq storage
+```
+
+To restore, stop both services, run `pg_restore --clean --if-exists --no-owner -d` with your database URL, extract the archive back into `/srv/openlingq`, and start the services again. Use a `pg_dump` from the same PostgreSQL major version as the server, or newer.
+
+## Restoring to a new server
+
+A backup holds everything except your `.env`. Keep a copy of it somewhere safe, above all `APP_KEY`. With a different key, everyone is signed out. API tokens are stored as hashes and keep working.

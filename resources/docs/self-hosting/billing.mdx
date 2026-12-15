@@ -1,0 +1,133 @@
+---
+title: Billing (hosted operators)
+description: Sell subscriptions to a hosted OpenLingQ instance with Stripe.
+---
+
+This page is for people who run OpenLingQ for others and want to charge for it. If you self-host for yourself, your family or your class, skip it: without Stripe keys there is no billing at all.
+
+## What billing changes
+
+Billing is a single paid plan, called Cloud, billed monthly or yearly through Stripe. It unlocks nothing: every feature works the same with or without a subscription. It only adds a way to pay:
+
+- a **Billing** link in the app's sidebar, to [Settings → Billing](/settings/billing), which shows the plan, its status, the next renewal date and the card on file
+- a **Subscribe** button on the Cloud plan of the [pricing page](/pricing), in place of **Join the waitlist on Discord**. Visitors who aren't signed in are sent to create an account first; subscribers see **Manage billing** instead
+- Stripe Checkout to subscribe, with promotion codes allowed, and Stripe's customer portal to switch plan, update the card, see invoices or cancel
+
+A subscription counts as paid while its Stripe status is `active`, `trialing` or `past_due`.
+
+Without the keys, the sidebar link is hidden, the pricing page shows the Discord button, and `/settings/billing`, `/billing/checkout` and `/billing/portal` answer `404`.
+
+## Set up Stripe
+
+<Steps>
+
+<Step>
+
+### Create the product and its prices
+
+In the Stripe dashboard, create a product for the plan, with two recurring prices: one billed monthly, one billed yearly. Copy both price IDs (they start with `price_`).
+
+</Step>
+
+<Step>
+
+### Adjust the account settings
+
+Following [stripe-recommendations](https://github.com/t3dotgg/stripe-recommendations), which OpenLingQ's billing is built on:
+
+- enable **Limit customers to one subscription**
+- turn off Cash App Pay
+
+</Step>
+
+<Step>
+
+### Add the webhook endpoint
+
+Add an endpoint at:
+
+```text
+https://openlingq.example.com/stripe/webhook
+```
+
+Select these events:
+
+```text
+checkout.session.completed
+customer.subscription.created
+customer.subscription.updated
+customer.subscription.deleted
+customer.subscription.paused
+customer.subscription.resumed
+customer.subscription.pending_update_applied
+customer.subscription.pending_update_expired
+customer.subscription.trial_will_end
+invoice.paid
+invoice.payment_failed
+invoice.payment_action_required
+invoice.upcoming
+invoice.marked_uncollectible
+invoice.payment_succeeded
+payment_intent.succeeded
+payment_intent.payment_failed
+payment_intent.canceled
+```
+
+Copy the endpoint's signing secret (it starts with `whsec_`).
+
+</Step>
+
+<Step>
+
+### Set up the customer portal
+
+In the customer portal settings, let customers update their payment method, see their invoices, cancel, and switch between your two prices. OpenLingQ opens the portal with your default portal configuration, and its **Switch in billing** and **Cancel in billing** buttons send people there.
+
+</Step>
+
+<Step>
+
+### Set the environment variables
+
+```dotenv title=".env"
+STRIPE_SECRET_KEY=sk_live_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+STRIPE_PRICE_MONTHLY=price_...
+STRIPE_PRICE_ANNUALLY=price_...
+```
+
+Billing turns on when `STRIPE_SECRET_KEY` and both price IDs are set. Restart the server and the worker.
+
+</Step>
+
+</Steps>
+
+## Set the displayed prices
+
+The prices shown on the pricing page, the home page and Settings → Billing don't come from Stripe. They're set in `resources/js/lib/pricing.ts`, in euros:
+
+```ts title="resources/js/lib/pricing.ts"
+export const CLOUD_PRICES: Record<Billing, number> = { monthly: 12, annually: 100 };
+```
+
+Change them to match your Stripe prices, then rebuild the assets (`npm run build`, or rebuild the Docker image).
+
+## How it stays in sync
+
+OpenLingQ never trusts the content of a Stripe event. For each event in the list above, the webhook checks the signature (and rejects events signed more than 5 minutes ago), then queues a job that fetches the customer's latest subscription from Stripe and saves it. The worker must be running for subscriptions to update. A failed sync is tried up to 5 times.
+
+When someone comes back from Checkout, the app also fetches the subscription right away, so the new plan shows even if the webhook hasn't arrived yet.
+
+Requests to Stripe pin the API version `2025-03-31.basil`, so a change of your account's default version doesn't affect them.
+
+Each user gets one Stripe customer, created the first time they open Checkout or the portal, with their email, name and user ID in its metadata.
+
+## Testing locally
+
+Use test-mode keys, and forward events to your machine with the Stripe CLI:
+
+```bash
+stripe listen --forward-to localhost:8000/stripe/webhook
+```
+
+It prints a `whsec_` signing secret: use it as `STRIPE_WEBHOOK_SECRET`. Run the queue worker too, since webhooks are processed as queued jobs.

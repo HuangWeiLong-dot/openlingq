@@ -2,10 +2,14 @@ package services
 
 import (
 	"context"
+	"os"
 
 	laravel "go.laravel.com"
 	"go.laravel.com/config"
 	"go.laravel.com/httpclient"
+
+	"app/docs"
+	"app/resources"
 )
 
 type Services struct {
@@ -15,6 +19,7 @@ type Services struct {
 	// DictionaryURL is the Wiktionary REST API that word lookups use.
 	DictionaryURL string
 	Stripe        Stripe
+	Docs          *docs.Library
 }
 
 // Stripe sells the hosted version. Self-hosted installs leave it unset, and
@@ -52,6 +57,7 @@ func New(env *config.Env, app *laravel.App) Services {
 			Model: env.String("TRANSCRIPTION_MODEL", "whisper-1"),
 		},
 		YTDLP:         env.String("YTDLP_PATH", "yt-dlp"),
+		Docs:          docsLibrary(env),
 		DictionaryURL: env.String("DICTIONARY_URL", "https://en.wiktionary.org/api/rest_v1"),
 		Stripe: Stripe{
 			API: httpclient.BaseURL("https://api.stripe.com/v1").
@@ -67,6 +73,20 @@ func New(env *config.Env, app *laravel.App) Services {
 			},
 		},
 	}
+}
+
+// docsLibrary reads the documentation embedded in the binary, or, during local
+// development, from resources/docs on every request, so edits show up
+// without rebuilding the server.
+func docsLibrary(env *config.Env) *docs.Library {
+	const dir = "resources/docs"
+	if env.String("APP_ENV", "production") == string(config.Local) {
+		if info, err := os.Stat(dir); err == nil && info.IsDir() {
+			return docs.NewLibrary(os.DirFS(dir), true)
+		}
+	}
+
+	return docs.NewLibrary(resources.Docs, false)
 }
 
 func From(ctx context.Context) *Services {

@@ -1,0 +1,84 @@
+---
+title: Vídeos de YouTube
+description: Convierte los subtítulos de un vídeo de YouTube en una lección sincronizada con el vídeo, frase a frase.
+---
+
+Importa un vídeo de YouTube y sus subtítulos se convierten en la lección. Cada frase conserva su lugar en el vídeo, así puedes leer mientras lo ves y repetir cualquier línea (consulta [Escucha](/docs/listening)).
+
+## Importar un vídeo
+
+<Steps>
+
+<Step>
+
+### Copia el enlace
+
+Copia el enlace del vídeo desde la barra de direcciones o con el botón **Compartir** de YouTube.
+
+</Step>
+
+<Step>
+
+### Pégalo en la pestaña YouTube
+
+Haz clic en **Importar** en la barra lateral, abre la pestaña **YouTube** y pega el enlace en **Enlace de YouTube**. Pon en **Idioma** el idioma que se habla en el vídeo.
+
+</Step>
+
+<Step>
+
+### Impórtalo
+
+Haz clic en **Importar vídeo**. La lección se abre al instante y muestra **Preparando la lección…** mientras el servidor lee los subtítulos. Cuando está lista, la lección toma el título del vídeo y el vídeo se reproduce encima del texto.
+
+</Step>
+
+</Steps>
+
+## Enlaces admitidos
+
+Sirve cualquier enlace a un solo vídeo, con o sin parámetros adicionales como un tiempo de inicio:
+
+| Enlace | Ejemplo |
+| --- | --- |
+| Página del vídeo | `https://www.youtube.com/watch?v=dQw4w9WgXcQ` |
+| Enlace corto | `https://youtu.be/dQw4w9WgXcQ` |
+| Shorts | `https://www.youtube.com/shorts/dQw4w9WgXcQ` |
+| Directo | `https://www.youtube.com/live/dQw4w9WgXcQ` |
+| Insertado | `https://www.youtube.com/embed/dQw4w9WgXcQ` |
+
+Los enlaces de `m.youtube.com` y `music.youtube.com` también funcionan. Un enlace que forma parte de una lista de reproducción importa solo ese vídeo. Los enlaces a canales, listas de reproducción u otros sitios de vídeo se rechazan con **Introduce el enlace de un vídeo de YouTube.**
+
+## Qué subtítulos se usan
+
+El vídeo necesita subtítulos en el idioma que elijas. OpenLingQ los elige en este orden:
+
+1. **Subtítulos escritos por una persona** en ese idioma. Son los más precisos y suelen tener puntuación.
+2. **Los subtítulos automáticos de YouTube**, solo cuando el vídeo se habla en ese idioma (o YouTube no indica en qué idioma está). Son los subtítulos del audio original (las pistas que YouTube guarda con un código `-orig`, como `es-orig`).
+
+Los subtítulos automáticos *traducidos* de otro idioma nunca se usan: son traducciones automáticas, no lo que se dice. Por eso una charla en inglés no se puede importar como lección de español, aunque YouTube ofrezca subtítulos en español para ella.
+
+Las variantes regionales cuentan como el mismo idioma. Para el español, se usan los subtítulos `es-419` cuando no hay `es` sin más; para el portugués, `pt-BR` o `pt-PT`. Para el chino, primero van los caracteres simplificados (`zh-Hans`, `zh-CN`, `zh-SG`) y después los tradicionales (`zh-Hant`, `zh-TW`, `zh-HK`). También se encuentran los subtítulos en hebreo guardados con el antiguo código de YouTube, `iw`.
+
+### Cómo se limpia el texto
+
+- Se eliminan las etiquetas de sonido como `[Music]` o `[Música]` y las notas musicales.
+- Los subtítulos automáticos repiten cada línea cuando empieza la siguiente; las repeticiones se descartan.
+- Cuando los subtítulos tienen puntuación, las líneas se reagrupan en frases completas (ninguna de más de 20 segundos), así el bucle repite una frase y no un fragmento. Los subtítulos automáticos sin puntuación se quedan tal como los cortó YouTube.
+
+## Cuando una importación falla
+
+La lección muestra **La importación ha fallado** y el motivo, en inglés:
+
+| Mensaje | Qué significa |
+| --- | --- |
+| this video has no subtitles in that language | No hay subtítulos escritos en el idioma que elegiste, ni subtítulos automáticos del audio original en ese idioma. Revisa **Idioma** o elige otro vídeo. |
+| `yt-dlp couldn't read the video: …` | YouTube rechazó el vídeo, seguido de su propio motivo, por ejemplo que es privado o no está disponible. |
+| YouTube is asking this server to prove it isn't a bot. | YouTube está bloqueando el servidor. Vuelve a intentarlo más tarde o pregunta a quien gestiona tu servidor. |
+| `yt-dlp isn't installed (set YTDLP_PATH to its location)` | El servidor no está configurado para importar de YouTube. |
+
+<Callout title="¿Tienes tu propio servidor?">
+
+OpenLingQ lee YouTube con [yt-dlp](https://github.com/yt-dlp/yt-dlp), que debe estar instalado en el servidor. A veces YouTube pide a los servidores con mucho tráfico que inicien sesión antes de compartir un vídeo; entonces yt-dlp necesita las cookies de una cuenta de YouTube. Consulta [Importaciones de YouTube](/docs/self-hosting/youtube).
+
+</Callout>

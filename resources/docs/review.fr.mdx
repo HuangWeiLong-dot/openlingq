@@ -1,0 +1,77 @@
+---
+title: Révisions
+description: Des cartes de répétition espacée pour les mots que vous apprenez, et un export vers Anki.
+---
+
+Chaque mot ou expression que vous marquez comme En cours devient une carte. OpenLingQ planifie chaque carte par répétition espacée : un mot dont vous vous souvenez revient après des intervalles de plus en plus longs, et un mot que vous oubliez revient vite.
+
+## Commencer une session
+
+L’élément **Révisions** de la barre latérale indique combien de mots sont à réviser. Le [Tableau de bord](/dashboard) affiche le même nombre avec un bouton **Commencer**. Ouvrez [Révisions](/review) pour commencer.
+
+Une session contient jusqu’à 100 mots à réviser dans la langue que vous étudiez, en commençant par ceux qui attendent depuis le plus longtemps. Un mot que vous venez de marquer comme En cours est à réviser tout de suite.
+
+## Répondre à une carte
+
+<Steps>
+
+<Step>
+
+### Rappelez-vous le sens
+
+La carte affiche le mot et la phrase dans laquelle vous l’avez enregistré pour la première fois, avec le mot surligné. **Première révision** signale une carte que vous n’avez encore jamais révisée. Cliquez sur **Écouter** pour entendre le mot.
+
+</Step>
+
+<Step>
+
+### Affichez le sens
+
+Cliquez sur **Voir le sens**, ou appuyez sur <Kbd>Espace</Kbd> ou <Kbd>Entrée</Kbd>. La carte affiche le sens que vous avez enregistré dans le lecteur (ou **Aucun sens enregistré.**).
+
+</Step>
+
+<Step>
+
+### Évaluez-vous
+
+Indiquez dans quelle mesure vous vous en souveniez : **À revoir**, **Difficile**, **Bien** ou **Facile**, ou appuyez sur <Kbd>1</Kbd> à <Kbd>4</Kbd>. <Kbd>Espace</Kbd> répond **Bien**.
+
+</Step>
+
+</Steps>
+
+Une carte à laquelle vous répondez **À revoir** passe à la fin de la session : vous la revoyez une fois avant de terminer. La barre de progression en haut compte les cartes auxquelles vous avez donné une autre réponse. Quand la file est vide, vous voyez **Session terminée**.
+
+## Comment fonctionne la planification
+
+OpenLingQ utilise SM-2, l’algorithme sur lequel repose le planificateur classique d’Anki. Chaque carte a un intervalle (le nombre de jours avant sa prochaine révision) et une facilité (la vitesse à laquelle cet intervalle grandit). Une nouvelle carte commence avec une facilité de 2,5.
+
+| Réponse | Prochaine révision | Facilité |
+| --- | --- | --- |
+| À revoir | Dans 10 minutes. La carte repart de zéro, comme si elle était nouvelle | Baisse de 0,2 |
+| Difficile | L’intervalle actuel × 1,2, au moins 1 jour | Baisse de 0,15 |
+| Bien | 1 jour la première fois, 3 jours la deuxième, puis l’intervalle actuel × la facilité | Inchangée |
+| Facile | 4 jours la première fois, puis l’intervalle actuel × la facilité × 1,3 | Hausse de 0,15 |
+
+La facilité ne descend jamais sous 1,3. Après les deux premières révisions, **Bien** et **Facile** ajoutent toujours au moins un jour.
+
+Par exemple, une nouvelle carte à laquelle vous répondez **Bien** à chaque fois revient après 1, 3, 8 puis 20 jours.
+
+### Quand un mot devient connu
+
+Dès que l’intervalle d’une carte atteint 30 jours, le mot devient Connu et quitte vos révisions. Dans l’exemple ci-dessus, cela arrive à la cinquième réponse **Bien**. Trois réponses **Facile** d’affilée y mènent aussi.
+
+Vous pouvez aussi retirer un mot de vos révisions à tout moment en le marquant comme Connu ou Ignoré, dans le lecteur ou sur la page [Vocabulaire](/vocabulary).
+
+### Formes de base et expressions
+
+Une forme reliée à une forme de base (*went* reliée à *go*) est révisée à travers sa forme de base : vous n’avez qu’une carte pour les deux. Les expressions que vous apprenez ont leurs propres cartes. Consultez [Formes de base](/docs/reading/word-statuses#formes-de-base).
+
+## Vos progrès
+
+Le [Tableau de bord](/dashboard) indique combien de mots vous avez révisés aujourd’hui (**Révisés aujourd'hui**), combien vous en apprenez et combien vous en connaissez. La page [Vocabulaire](/vocabulary) indique quand chaque mot en cours est à réviser (**Prochaine révision**).
+
+## Exporter vers Anki
+
+Pour réviser plutôt dans Anki, téléchargez le **Paquet Anki** depuis [Exporter](/settings/export) : il contient les mots que vous apprenez dans votre langue actuelle, avec leur sens et des phrases d’exemple. Les formats et la marche à suivre pour l’import sont décrits dans [Exporter vos données](/docs/your-data/export).

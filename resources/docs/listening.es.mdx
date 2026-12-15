@@ -1,0 +1,49 @@
+---
+title: Escucha
+description: Reproduce el audio o el vídeo de una lección frase a frase, con repetición, bucle y velocidad de reproducción.
+---
+
+Las lecciones importadas de un [vídeo de YouTube](/docs/importing/youtube) o de una [grabación de audio](/docs/importing/audio) están sincronizadas con su grabación, frase a frase. Puedes leer mientras escuchas, repetir una frase hasta entender cada palabra y hacer clic en cualquier palabra para buscarla, como en cualquier otra lección.
+
+## Leer mientras escuchas
+
+En una lección sincronizada:
+
+- Cada frase va en su propia línea.
+- La frase que se está reproduciendo aparece resaltada, y la página se desplaza para que siga a la vista.
+- Al pasar el ratón por una frase aparece a su lado un botón de reproducción. Haz clic en él para reproducir desde el inicio de esa frase.
+- Los vídeos de YouTube se quedan en la parte superior de la página mientras te desplazas. Las grabaciones se reproducen sin un reproductor visible: las controlas desde la barra inferior.
+
+## Controles del reproductor
+
+La barra de controles se queda en la parte inferior de la pantalla.
+
+| Control | Qué hace |
+| --- | --- |
+| **Frase anterior** | Reproduce la frase anterior a la actual |
+| **Repetir la frase** | Vuelve a reproducir la frase actual desde su inicio |
+| **Reproducir** / **Pausa** | Reproduce o pausa. Si todavía no se ha reproducido nada, empieza por la primera frase |
+| **Frase siguiente** | Reproduce la frase posterior a la actual |
+| **Repetir en bucle** | Cuando está activado, la frase actual se repite una y otra vez hasta que lo desactives |
+| **Velocidad** | Alterna entre 0.75×, 1× y 1.25× |
+
+Pulsa <Kbd>Espacio</Kbd> para reproducir o pausar, salvo mientras escribes en un campo. La velocidad vuelve a 1× al recargar la página.
+
+## Escuchar una sola palabra
+
+El botón **Escuchar** del panel de la palabra lee en voz alta la palabra seleccionada con la síntesis de voz de tu navegador. No usa la grabación de la lección, y solo aparece si tu navegador admite síntesis de voz.
+
+## Cómo se sincronizan las frases
+
+Cada frase de una lección sincronizada tiene una hora de inicio y de fin, tomadas de los subtítulos del vídeo o de la transcripción de la grabación:
+
+- Las etiquetas de sonido como `[Music]` y el signo `♪` se eliminan del texto.
+- Cuando los subtítulos tienen puntuación, las líneas se unen en frases completas, así **Repetir en bucle** repite una frase y no un fragmento. Una línea que contiene varias frases se divide, y su tiempo se reparte entre ellas según su longitud.
+- La unión se detiene cuando una frase pasaría de 20 segundos en los subtítulos de YouTube, o de 30 segundos en las grabaciones transcritas, así que una frase muy larga puede quedar dividida en varias partes.
+- Cuando los subtítulos tienen poca o ninguna puntuación, las líneas originales se mantienen tal cual.
+
+Como el tiempo se reparte según la longitud al dividir una línea, una frase puede empezar o terminar un poco antes o después de lo debido.
+
+## Quién puede escuchar una grabación
+
+El archivo de audio de una grabación importada se queda en el servidor. Solo tú, como propietario de la lección, puedes reproducirlo. Al eliminar la lección se elimina el archivo.

@@ -717,33 +717,19 @@ export function PricingTeaser() {
                             className={cn(
                                 'relative flex h-full flex-col rounded-2xl p-7',
                                 featured
-                                    ? 'bg-neutral-950 text-white shadow-[0_30px_60px_-20px_rgb(234_179_8/0.35)] ring-1 ring-yellow-500/40 dark:bg-neutral-900'
+                                    ? 'bg-card shadow-[0_30px_60px_-24px_rgb(234_179_8/0.35)] ring-2 ring-yellow-400'
                                     : 'border border-foreground/[0.08] bg-card',
                             )}
                         >
-                            {featured && (
-                                <span className="absolute -top-3 right-6 rounded-full bg-[linear-gradient(#fde047,#facc15)] px-2.5 py-0.5 text-[11px] font-semibold text-yellow-950">
-                                    {t.pricing.popular}
-                                </span>
-                            )}
                             <p className="text-sm font-semibold">{plan.name}</p>
                             <p className="mt-3 flex flex-wrap items-baseline gap-x-2">
                                 <span className="text-4xl font-semibold tracking-[-0.05em]">{plan.price}</span>
-                                {plan.period && (
-                                    <span
-                                        className={cn(
-                                            'text-sm',
-                                            featured ? 'text-neutral-400' : 'text-muted-foreground',
-                                        )}
-                                    >
-                                        {plan.period}
-                                    </span>
-                                )}
+                                {plan.period && <span className="text-sm text-muted-foreground">{plan.period}</span>}
                             </p>
-                            {plan.note && <p className="mt-1 text-[13px] text-yellow-300/90">{plan.note}</p>}
-                            <p className={cn('mt-2 text-sm', featured ? 'text-neutral-400' : 'text-muted-foreground')}>
-                                {plan.featuresIntro}
-                            </p>
+                            {plan.note && (
+                                <p className="mt-1 text-[13px] text-yellow-700 dark:text-yellow-300">{plan.note}</p>
+                            )}
+                            <p className="mt-2 text-sm text-muted-foreground">{plan.featuresIntro}</p>
                             <ul className="mt-6 flex flex-1 flex-col gap-2.5">
                                 {plan.features.map((feature) => (
                                     <li key={feature} className="flex items-center gap-2.5 text-sm">
@@ -751,7 +737,7 @@ export function PricingTeaser() {
                                             icon={Tick02Icon}
                                             className={cn(
                                                 'size-4 shrink-0',
-                                                featured ? 'text-yellow-400' : 'text-emerald-500',
+                                                featured ? 'text-yellow-500' : 'text-emerald-500',
                                             )}
                                         />
                                         {feature}

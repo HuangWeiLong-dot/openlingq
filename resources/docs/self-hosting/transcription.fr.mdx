@@ -1,0 +1,96 @@
+---
+title: Transcription
+description: Configurez l’API de reconnaissance vocale qui transforme les enregistrements importés en leçons.
+---
+
+Quand quelqu’un importe un fichier audio ou un épisode de podcast, le worker envoie l’enregistrement à une API de reconnaissance vocale et construit la leçon à partir de la transcription, synchronisée phrase par phrase. Toute API de transcription compatible OpenAI fonctionne : OpenAI, Groq, ou un serveur que vous faites tourner vous-même.
+
+## Comment l’API est appelée
+
+Le worker envoie l’enregistrement à `TRANSCRIPTION_URL` suivi de `/audio/transcriptions`, avec :
+
+- la clé dans un en-tête `Authorization: Bearer`
+- le modèle indiqué par `TRANSCRIPTION_MODEL`
+- la langue de la leçon
+- `response_format=verbose_json` et l’horodatage des segments
+
+L’API doit renvoyer du `verbose_json` avec des segments, sinon la leçon ne sera pas synchronisée avec l’audio. C’est le cas des modèles Whisper. Une requête peut prendre jusqu’à 10 minutes.
+
+<TypeTable>
+
+<Field name="TRANSCRIPTION_URL" type="string" default="https://api.openai.com/v1">
+
+L’URL de base de l’API, sans `/audio/transcriptions`.
+
+</Field>
+
+<Field name="TRANSCRIPTION_API_KEY" type="string">
+
+La clé d’API. La transcription est désactivée tant qu’elle est vide.
+
+</Field>
+
+<Field name="TRANSCRIPTION_MODEL" type="string" default="whisper-1">
+
+Le nom du modèle.
+
+</Field>
+
+</TypeTable>
+
+Redémarrez le worker après les avoir modifiées : c’est lui qui appelle l’API.
+
+## OpenAI
+
+Créez une clé dans le tableau de bord d’OpenAI, puis définissez seulement la clé. Les valeurs par défaut de l’URL et du modèle sont celles d’OpenAI :
+
+```dotenv title=".env"
+TRANSCRIPTION_API_KEY=sk-...
+```
+
+OpenAI refuse les fichiers de plus de 25 Mo.
+
+## Groq
+
+Groq fait tourner Whisper derrière une API compatible OpenAI. Par exemple :
+
+```dotenv title=".env"
+TRANSCRIPTION_URL=https://api.groq.com/openai/v1
+TRANSCRIPTION_API_KEY=gsk_...
+TRANSCRIPTION_MODEL=whisper-large-v3-turbo
+```
+
+`whisper-large-v3` est l’alternative plus lente et plus précise. Groq accepte lui aussi des fichiers de 25 Mo au maximum quand ils sont envoyés directement, comme le fait OpenLingQ.
+
+## Un serveur auto-hébergé
+
+Pour garder les enregistrements sur vos propres machines, faites tourner un serveur Whisper compatible OpenAI comme [Speaches](https://speaches.ai), qui repose sur faster-whisper. Faites pointer `TRANSCRIPTION_URL` vers son URL de base `/v1` et réglez `TRANSCRIPTION_MODEL` sur un modèle qu’il a téléchargé, par exemple `Systran/faster-whisper-small`.
+
+```dotenv title=".env"
+TRANSCRIPTION_URL=http://127.0.0.1:8001/v1
+TRANSCRIPTION_API_KEY=local
+TRANSCRIPTION_MODEL=Systran/faster-whisper-small
+```
+
+`TRANSCRIPTION_API_KEY` ne doit pas être vide, même si votre serveur ne vérifie pas les clés : n’importe quelle valeur active la transcription.
+
+<Callout type="info" title="Depuis Docker">
+
+Avec Docker Compose, le worker tourne dans un conteneur : `127.0.0.1` désigne donc le conteneur lui-même. Utilisez une adresse que le conteneur peut atteindre, comme l’adresse du serveur sur le réseau local, ou ajoutez votre serveur Whisper comme service supplémentaire dans `compose.yaml` et utilisez son nom de service comme hôte.
+
+</Callout>
+
+## Quand rien n’est configuré
+
+Sans clé, les imports audio sont quand même acceptés, mais chacun échoue. La leçon affiche la raison : "transcription isn't set up: set TRANSCRIPTION_API_KEY (and TRANSCRIPTION_URL for a provider other than OpenAI)". Les autres imports ne sont pas concernés.
+
+Quand l’API renvoie une erreur, ou que l’enregistrement ne contient aucune parole qu’elle puisse entendre, la leçon échoue de la même façon, avec cette raison. Rien n’est retenté : importez de nouveau l’enregistrement une fois le problème réglé.
+
+## Tailles de fichiers
+
+| Limite | Taille |
+| --- | --- |
+| Plus gros fichier qu’accepte OpenLingQ | 100 Mo |
+| Plus gros fichier qu’acceptent OpenAI et Groq en envoi direct | 25 Mo |
+
+Les fichiers acceptés sont les fichiers audio, MP4 et WebM. Entre 25 Mo et 100 Mo, seul un serveur auto-hébergé (ou un autre fournisseur avec une limite plus haute) transcrira le fichier. Pour rester sous 25 Mo, compressez les longs enregistrements en MP3 ou en Opus mono à faible débit avant de les importer.

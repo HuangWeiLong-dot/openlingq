@@ -284,6 +284,65 @@ const en = {
         },
         onboarding: {
             hint: 'Which language are you learning? You can switch at any time from the sidebar.',
+            label: 'Getting started',
+            greeting: 'Hi {name}',
+            greetingAnonymous: 'Hi there',
+            buddy: 'Your reading buddy',
+            // What to say while each step is the next one.
+            encouragement: {
+                language: "Let's get you reading. It takes about five minutes.",
+                import: 'Good start. Now find something you would enjoy reading.',
+                lookup: "Nice. Open it and tap a word you don't know.",
+                known: "That's the whole idea. Now mark the words you already know.",
+                review: 'Nearly there. One short review and you are set.',
+            },
+            progress: '{done} of {total}',
+            hide: 'Hide',
+            show: 'Show the setup guide',
+            dismiss: "Don't show again",
+            extras: 'Extras',
+            steps: {
+                language: {
+                    title: "Pick the language you're learning",
+                    hint: 'Everything else follows from it. You can switch later.',
+                    action: 'Choose',
+                },
+                import: {
+                    title: 'Import your first lesson',
+                    hint: 'Paste a text, an article link or a YouTube video.',
+                    action: 'Import',
+                },
+                lookup: {
+                    title: 'Read it and look up a word',
+                    hint: 'Tap a word you don’t know and save it as learning.',
+                    action: 'Start reading',
+                },
+                known: {
+                    title: 'Mark 10 words as known',
+                    hint: {
+                        zero: 'Finish a lesson, or press K on words you already know.',
+                        one: '{count} word so far. Finishing a lesson marks the rest as known.',
+                        other: '{count} words so far. Finishing a lesson marks the rest as known.',
+                    },
+                    action: 'Keep reading',
+                },
+                review: {
+                    title: 'Do your first review',
+                    hint: 'The words you save come back just before you would forget them.',
+                    action: 'Review',
+                },
+                assistant: {
+                    title: 'Connect an AI assistant',
+                    hint: 'Let Claude or another MCP client make lessons from what you like.',
+                    action: 'Connect',
+                },
+            },
+            ready: {
+                title: "You're all set",
+                hint: 'From here on, it is just reading. Your words keep up on their own.',
+                known: { one: '{count} word known', other: '{count} words known' },
+                close: 'Close',
+            },
         },
         stats: {
             known: 'Known words',

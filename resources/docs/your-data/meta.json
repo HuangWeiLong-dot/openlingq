@@ -1,0 +1,8 @@
+{
+    "title": "Your data",
+    "icon": "database",
+    "pages": [
+        "export",
+        "offline"
+    ]
+}

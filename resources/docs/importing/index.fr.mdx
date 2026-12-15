@@ -1,0 +1,114 @@
+---
+title: Importer
+description: Toutes les façons d’ajouter quelque chose à lire, et le fonctionnement du collage d’un texte.
+---
+
+Tout ce que vous lisez dans OpenLingQ est une leçon que vous avez ajoutée vous-même. Cliquez sur **Importer** dans la barre latérale (ou sur le bouton **Importer** de votre [Bibliothèque](/lessons)) pour ouvrir [/lessons/create](/lessons/create). La page a un onglet par type de contenu.
+
+## Types d’import
+
+| Type | Onglet | Ce qu’il vous faut | Limites |
+| --- | --- | --- | --- |
+| [Texte](#coller-un-texte) | **Texte** | Un titre et le texte | Jusqu’à 200 000 caractères, titre jusqu’à 255 |
+| [Article du web](/docs/importing/web-articles) | **Article** | L’adresse de l’article | Une page publique en `http://` ou `https://` |
+| [Vidéo YouTube](/docs/importing/youtube) | **YouTube** | Un lien YouTube | La vidéo doit avoir des sous-titres dans la langue choisie |
+| [Livre numérique](/docs/importing/books) | **Livre** | Un fichier `.epub` sans DRM | Jusqu’à 50 Mo |
+| [Enregistrement](/docs/importing/audio) | **Podcast** | Un titre et un fichier audio | Jusqu’à 100 Mo, et la transcription doit être configurée sur le serveur |
+
+Chaque formulaire a aussi un menu **Langue**. Il est réglé par défaut sur la langue que vous étudiez, et vous pouvez choisir n’importe quelle langue prise en charge par OpenLingQ (voir [Langues et découpage des mots](/docs/reading/languages)). La langue détermine comment le texte est découpé en mots et quel dictionnaire s’ouvre quand vous cherchez un mot.
+
+<Callout title="Votre bibliothèque affiche une langue à la fois">
+
+La [Bibliothèque](/lessons) liste les leçons et les livres de la langue que vous étudiez. Si vous importez quelque chose dans une autre langue, passez à cette langue depuis le menu des langues de la barre latérale pour le retrouver.
+
+</Callout>
+
+### Ce qui se passe après l’import
+
+Les textes collés et les livres numériques sont prêts tout de suite. Les articles, les vidéos et les enregistrements sont récupérés ou transcrits en arrière-plan : OpenLingQ ouvre aussitôt la nouvelle leçon et affiche **Préparation de la leçon…** jusqu’à ce qu’elle soit prête. Inutile de rester sur la page, et elle se met à jour toute seule.
+
+Si un import échoue, la leçon affiche **L'import a échoué** avec la raison, par exemple qu’une vidéo n’a pas de sous-titres dans cette langue. Supprimez-la avec l’icône de corbeille en haut de la leçon et réessayez avec une autre source ou une autre langue.
+
+Supprimer une leçon ne supprime jamais vos mots : les sens et les statuts que vous avez enregistrés restent dans votre [vocabulaire](/vocabulary).
+
+## Coller un texte
+
+Utilisez cette option pour tout ce que vous pouvez copier : une chanson, une histoire, un e-mail, un chapitre que vous avez déjà sous forme de texte.
+
+<Steps>
+
+<Step>
+
+### Ouvrez l’onglet Texte
+
+Cliquez sur **Importer** dans la barre latérale. L’onglet **Texte** (**Coller un texte**) est ouvert par défaut.
+
+</Step>
+
+<Step>
+
+### Remplissez le formulaire
+
+- **Titre** : obligatoire, jusqu’à 255 caractères. Il apparaît dans votre bibliothèque et en haut du lecteur.
+- **Texte** : obligatoire, jusqu’à 200 000 caractères. Chaque ligne devient un paragraphe ; les lignes vides sont ignorées, et les espaces en trop à l’intérieur d’une ligne sont réduites à une seule.
+- **Langue** : la langue dans laquelle le texte est écrit.
+
+</Step>
+
+<Step>
+
+### Créez la leçon
+
+Cliquez sur **Créer la leçon**. OpenLingQ découpe le texte en paragraphes et en phrases et l’ouvre dans le [lecteur](/docs/reading).
+
+</Step>
+
+</Steps>
+
+Si le formulaire refuse le texte, le message vous indique pourquoi :
+
+| Message | Que faire |
+| --- | --- |
+| Veuillez donner un titre à la leçon. | Remplissez **Titre**. |
+| Le titre doit comporter au plus 255 caractères. | Raccourcissez le titre. |
+| Veuillez coller le texte que vous voulez lire. | Collez quelque chose dans **Texte**. |
+| Ce texte est trop long pour une seule leçon. Découpez-le en plusieurs. | Limitez chaque leçon à 200 000 caractères. |
+| Veuillez choisir une langue. | Choisissez une langue dans le menu. |
+
+### Comment les phrases sont découpées
+
+Une phrase se termine après `.`, `!`, `?` ou `…` quand une espace ou la fin du paragraphe suit : un nombre comme `3.5` reste donc entier. La ponctuation chinoise et japonaise (`。`, `！`, `？`) termine une phrase immédiatement, sans espace. Les phrases comptent quand vous enregistrez un mot : la phrase d’où il vient est conservée comme exemple.
+
+### Depuis un assistant IA
+
+Un assistant connecté par MCP peut créer le même type de leçon pour vous, à partir d’un texte qu’il écrit ou qu’il trouve. Consultez [Assistants IA](/docs/mcp).
+
+## Et ensuite
+
+<Cards>
+
+<Card title="Articles du web" href="/docs/importing/web-articles" icon="globe">
+
+Lisez n’importe quel article public sans menus ni publicités.
+
+</Card>
+
+<Card title="Vidéos YouTube" href="/docs/importing/youtube" icon="youtube">
+
+Transformez des sous-titres en leçon synchronisée avec la vidéo.
+
+</Card>
+
+<Card title="Audio et podcasts" href="/docs/importing/audio" icon="headphones">
+
+Transcrivez un enregistrement et lisez en écoutant.
+
+</Card>
+
+<Card title="Livres EPUB" href="/docs/importing/books" icon="book">
+
+Importez un livre entier, une leçon par chapitre.
+
+</Card>
+
+</Cards>

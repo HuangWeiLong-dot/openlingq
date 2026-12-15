@@ -1,0 +1,167 @@
+---
+title: FAQ
+description: Answers to common questions about OpenLingQ, reading, importing, self-hosting and your data.
+icon: help
+---
+
+## General
+
+<Accordions>
+
+<Accordion title="Is OpenLingQ free?">
+
+Yes. The code is open source under the AGPL-3.0: you can run it, change it and share it. Self-hosting is free, and no feature is kept for paying users. A hosted Cloud plan, when an instance offers one, runs the same code; it pays for the server, not for features.
+
+</Accordion>
+
+<Accordion title="How is it different from LingQ?">
+
+Same idea: learn from real content and keep track of the words you know. But OpenLingQ is open source, you can [host it yourself](/docs/self-hosting), you can [export all your data](/docs/your-data/export), and AI assistants can [connect to your vocabulary](/docs/mcp).
+
+</Accordion>
+
+<Accordion title="Which languages can I learn?">
+
+27 languages, including Spanish, French, German, Japanese, Chinese, Korean, Arabic, Russian and Thai. See [Languages and word splitting](/docs/reading/languages) for the full list.
+
+</Accordion>
+
+<Accordion title="Which languages is the interface in?">
+
+English, French and Spanish. OpenLingQ follows your browser's language until you pick another one with the language switcher. More translations are welcome: see [Translations](/docs/contributing/project-layout#translations).
+
+</Accordion>
+
+<Accordion title="Can I study several languages?">
+
+Yes. Pick the language you are studying from the sidebar and switch at any time. Your words, lessons and reviews are kept separately for each language.
+
+</Accordion>
+
+<Accordion title="Where can I ask for help or suggest a feature?">
+
+On [Discord](https://discord.gg/G7SZgjTDQr), or with an issue on [GitHub](https://github.com/alexisbcz/openlingq).
+
+</Accordion>
+
+</Accordions>
+
+## Reading
+
+<Accordions>
+
+<Accordion title="What happens to the words I don't click?">
+
+When you finish a lesson, OpenLingQ marks the words you didn't click as Known, as LingQ does. The reader tells you how many before you confirm. See [Word statuses](/docs/reading/word-statuses).
+
+</Accordion>
+
+<Accordion title="Where do the definitions come from?">
+
+From Wiktionary, in English. You can also write your own meaning for every word. See [Looking up words](/docs/reading/looking-up-words).
+
+</Accordion>
+
+<Accordion title="Does “went” count as “go”?">
+
+It can. Link a word to its root form, and the root gets the same status: marking “went” as known also marks “go”. See [Looking up words](/docs/reading/looking-up-words).
+
+</Accordion>
+
+<Accordion title="Can I read without a connection?">
+
+Yes, the lessons you have already opened. Words you save offline are kept and sent when you are back online. See [Offline reading and sync](/docs/your-data/offline).
+
+</Accordion>
+
+</Accordions>
+
+## Importing
+
+<Accordions>
+
+<Accordion title="What can I import?">
+
+Pasted text, [web articles](/docs/importing/web-articles), [YouTube videos](/docs/importing/youtube) with subtitles, [audio files](/docs/importing/audio) such as podcast episodes, and [EPUB books](/docs/importing/books). Each one becomes a lesson.
+
+</Accordion>
+
+<Accordion title="Why does my lesson say Preparing this lesson…?">
+
+Articles, videos, books and recordings are imported in the background: OpenLingQ downloads them and splits them into sentences, and the page updates by itself when it is done. If it never finishes on your own server, check that the queue worker is running (the `worker` service in [Docker Compose](/docs/self-hosting/docker)). If an import fails, the lesson says **This import failed**, with the reason.
+
+</Accordion>
+
+<Accordion title="How large can an upload be?">
+
+50 MB for an EPUB book, 100 MB for an audio file.
+
+</Accordion>
+
+<Accordion title="Can my AI assistant import an article for me?">
+
+Not directly: the MCP server has no import tool. It can save any text you give it as a lesson with `create_lesson`, or write one at your level. See [Example prompts](/docs/mcp/prompts).
+
+</Accordion>
+
+</Accordions>
+
+## Self-hosting
+
+<Accordions>
+
+<Accordion title="What do I need to run my own server?">
+
+Docker, or the single binary and a PostgreSQL database. The Docker image includes yt-dlp and ffmpeg for YouTube imports. See [Docker Compose](/docs/self-hosting/docker) and [Single binary](/docs/self-hosting/binary).
+
+</Accordion>
+
+<Accordion title="Why don't audio imports work on my server?">
+
+Recordings are transcribed by an OpenAI-compatible transcription service (OpenAI, Groq or a local Whisper server), and that needs `TRANSCRIPTION_API_KEY` and possibly `TRANSCRIPTION_URL`. See [Transcription](/docs/self-hosting/transcription).
+
+</Accordion>
+
+<Accordion title="Can other people sign up on my server?">
+
+Yes: anyone who can reach it can create an account, and there is no setting to turn sign-ups off. The Docker Compose setup only listens on `127.0.0.1` (this machine) until you change it or put a reverse proxy in front.
+
+</Accordion>
+
+<Accordion title="Do I need Stripe?">
+
+No. Billing is only for operators who sell a hosted version. Leave the `STRIPE_` variables empty and every feature works. See [Billing](/docs/self-hosting/billing).
+
+</Accordion>
+
+</Accordions>
+
+## Privacy and data
+
+<Accordions>
+
+<Accordion title="Where is my data stored?">
+
+In the PostgreSQL database of the OpenLingQ server you use: on your own machine if you self-host. Uploaded recordings are kept in the server's file storage (the `storage` folder by default), so you can listen to them in the reader.
+
+</Accordion>
+
+<Accordion title="What does the server send to other services?">
+
+To look a word up, the server sends the word to Wiktionary (or the `DICTIONARY_URL` you set). To import, it downloads the article or YouTube video you asked for, and sends the recordings you upload to the transcription service. Other services, like email, Google sign-in, Stripe or tracing, are only contacted when the server's operator sets them up.
+
+</Accordion>
+
+<Accordion title="Can I take my data with me?">
+
+Yes, at any time: a JSON backup of everything, a zip of CSV files, or an Anki deck of the words you are learning. See [Export your data](/docs/your-data/export).
+
+</Accordion>
+
+<Accordion title="What can an AI assistant see?">
+
+Only what its token allows through the [MCP tools](/docs/mcp/tools): your progress, your words with their meanings, and your lessons. It can create text lessons and change word statuses, but not delete anything. Revoke its token on [/settings/tokens](/settings/tokens) to cut it off at once.
+
+</Accordion>
+
+</Accordions>

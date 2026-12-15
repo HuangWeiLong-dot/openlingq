@@ -104,12 +104,7 @@ export default function Pricing() {
                                     {p.plans.selfHosted.cta}
                                 </a>
                             </PlanCard>
-                            <PlanCard
-                                id="cloud"
-                                plan={cloud}
-                                icons={ICONS.cloud}
-                                badge={billingEnabled ? undefined : p.popular}
-                            >
+                            <PlanCard id="cloud" plan={cloud} icons={ICONS.cloud}>
                                 {billingEnabled ? (
                                     <CloudCheckout interval={billing} />
                                 ) : (

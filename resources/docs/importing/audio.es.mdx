@@ -1,0 +1,73 @@
+---
+title: Audio y pódcasts
+description: Sube un episodio de pódcast o cualquier grabación y lee su transcripción sincronizada con el audio.
+---
+
+Sube una grabación y OpenLingQ la transcribe en una lección. Cada frase conserva su tiempo, así puedes leer mientras escuchas, repetir una frase en bucle o volver a oírla (consulta [Escucha](/docs/listening)).
+
+<Callout type="warn" title="Requiere transcripción en el servidor">
+
+La transcripción la hace un servicio de voz a texto que configura quien gestiona tu servidor. Sin él, las grabaciones se suben pero fallan con `transcription isn't set up`. Si gestionas el servidor, consulta [Transcripción](/docs/self-hosting/transcription).
+
+</Callout>
+
+## Importar una grabación
+
+<Steps>
+
+<Step>
+
+### Consigue el archivo de audio
+
+Necesitas el archivo en sí. Para un pódcast, descarga el episodio desde su web o tu aplicación de pódcasts. OpenLingQ no se suscribe a feeds de pódcasts: subes los episodios de uno en uno.
+
+</Step>
+
+<Step>
+
+### Rellena la pestaña Pódcast
+
+Haz clic en **Importar** en la barra lateral y abre la pestaña **Pódcast** (**Importa una grabación**):
+
+- **Título**: obligatorio, hasta 255 caracteres. La lección conserva este título.
+- **Archivo de audio**: la grabación.
+- **Idioma**: el idioma que se habla en la grabación. Se envía al servicio de transcripción, así que elige el correcto.
+
+</Step>
+
+<Step>
+
+### Transcríbela
+
+Haz clic en **Transcribir**. El formulario muestra el progreso de la subida; después se abre la lección y muestra **Preparando la lección…** hasta que la transcripción está lista. Suele tardar uno o dos minutos; la página se actualiza sola.
+
+</Step>
+
+</Steps>
+
+## Archivos que puedes subir
+
+| Requisito | Valor |
+| --- | --- |
+| Formatos | Archivos de audio como MP3, M4A, OGG, Opus, WAV o WebM. También se aceptan vídeos MP4 y WebM. |
+| Tamaño | Hasta 100 MB. El servicio de transcripción de tu servidor puede aceptar menos. |
+
+El servidor comprueba lo que contiene realmente el archivo, no su nombre: una foto renombrada como `episode.mp3` se rechaza con **Este archivo debe ser una grabación de audio de 100 MB como máximo.**
+
+La grabación se guarda en el servidor para que puedas reproducirla en el lector. Solo tú puedes reproducirla, y al eliminar la lección se elimina el archivo.
+
+## Cómo se hace la transcripción
+
+La grabación se envía al servicio de voz a texto del servidor junto con el idioma que elegiste. El servicio responde con el texto y el momento en que se dijo cada parte. Después, OpenLingQ reagrupa las partes en frases completas cuando la transcripción tiene puntuación, sin ninguna frase de más de 30 segundos.
+
+## Cuando la transcripción falla
+
+La lección muestra **La importación ha fallado** y el motivo, en inglés:
+
+| Mensaje | Qué significa |
+| --- | --- |
+| `transcription isn't set up: …` | El servidor no tiene configurado ningún servicio de voz a texto. Pregunta a quien lo gestiona. |
+| `transcribing: …` | El servicio rechazó el archivo o no se pudo contactar con él, por ejemplo porque el archivo es más grande de lo que acepta. |
+| the recording has no speech the transcriber could hear | La transcripción llegó vacía: el archivo está en silencio, solo tiene música o tiene demasiado ruido. |
+
+Una lección fallida conserva el archivo subido hasta que eliminas la lección.

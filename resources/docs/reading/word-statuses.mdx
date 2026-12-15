@@ -1,0 +1,67 @@
+---
+title: Word statuses
+description: How OpenLingQ tracks every word you meet, from new to known.
+---
+
+Every word and phrase in a lesson has one of four statuses. The status decides how the word looks in the reader, whether it comes back in your reviews, and whether it counts toward your known words.
+
+## The four statuses
+
+| Status | Key | In the reader | In reviews | Counts as known |
+| --- | --- | --- | --- | --- |
+| New | <Kbd>0</Kbd> | Blue highlight | No | No |
+| Learning | <Kbd>1</Kbd> | Amber highlight | Yes | No |
+| Known | <Kbd>2</Kbd> or <Kbd>K</Kbd> | No highlight | No | Yes |
+| Ignored | <Kbd>X</Kbd> | No highlight | No | No |
+
+Set a status with the buttons in the word panel, or with the keys above while a word is selected.
+
+There are no numbered levels between Learning and Known. How well you know a word you are learning is tracked by its [review schedule](/docs/review).
+
+### New words
+
+A new word is one you have never marked. OpenLingQ doesn't store new words at all: they are the words it has no record of.
+
+Setting a saved word back to **New** forgets it: its meaning, root form and review history are deleted, and the reader shows it in blue again.
+
+### Learning words
+
+Mark a word as **Learning** when you want to remember it. It turns amber, and it is due for review right away, so it appears in your next [review session](/docs/review).
+
+If you type a meaning or a root form for a new word without choosing a status, it is saved as Learning.
+
+### Known words
+
+Mark a word as **Known** when you understand it. Known words have no highlight, and they count toward **Known words** on your [Dashboard](/dashboard). The chart there shows how that number grew over the last 30 days.
+
+A word also becomes Known in two other ways:
+
+- **You finish a lesson.** Every word still New in it becomes Known. See [Finishing a lesson](/docs/reading#finishing-a-lesson).
+- **Its reviews mature.** Once a learning word's review interval reaches 30 days, it becomes Known and leaves your reviews.
+
+### Ignored words
+
+Mark a word as **Ignored** for names, numbers, words in another language, or anything you don't want to track. Ignored words have no highlight, never come up in reviews, and don't count as known. In the reader's progress bar, they count as understood.
+
+## Root forms
+
+Many languages change a word's form: *went* and *gone* are forms of *go*. In the word panel, type the dictionary form in **Root form**, or click **Link to …** when the dictionary suggests one.
+
+Once a form is linked to its root form:
+
+- The root form gets the same status as the form you marked. Marking *went* as Known also marks *go* as Known.
+- Every form linked to the same root form shows the root form's status in the reader.
+- You review the root form only, not each form.
+- Your known and learning counts count the root form once.
+
+The word panel shows **A form of** and the root form under a linked word.
+
+## The Vocabulary page
+
+[Vocabulary](/vocabulary) lists every word and phrase you have saved in the language you are studying, newest first, 50 per page. You can:
+
+- Filter by status: **All**, **Learning**, **Known** or **Ignored**.
+- Search words and meanings.
+- See when each learning word is due (**Next review**).
+- Change a word's status.
+- Delete a word with **Forget word**. The reader then shows it as New again.

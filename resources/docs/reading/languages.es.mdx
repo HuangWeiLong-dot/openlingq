@@ -1,0 +1,76 @@
+---
+title: Idiomas y división en palabras
+description: Los idiomas que puedes estudiar y cómo divide el lector su texto en frases y palabras.
+---
+
+## Idiomas disponibles
+
+Puedes estudiar cualquiera de estos 27 idiomas. Elige uno en el [Panel](/dashboard) la primera vez que inicies sesión y cámbialo cuando quieras desde el menú de idioma de la barra lateral. Cada lección tiene además su propio idioma, que eliges al importarla.
+
+| Idioma | Código | Notas |
+| --- | --- | --- |
+| Alemán | `de` | |
+| Árabe | `ar` | De derecha a izquierda |
+| Checo | `cs` | |
+| Chino | `zh` | Sin espacios entre palabras |
+| Coreano | `ko` | |
+| Danés | `da` | |
+| Español | `es` | |
+| Finés | `fi` | |
+| Francés | `fr` | |
+| Griego | `el` | |
+| Hebreo | `he` | De derecha a izquierda |
+| Hindi | `hi` | |
+| Indonesio | `id` | |
+| Inglés | `en` | |
+| Italiano | `it` | |
+| Japonés | `ja` | Sin espacios entre palabras |
+| Neerlandés | `nl` | |
+| Noruego | `no` | |
+| Polaco | `pl` | |
+| Portugués | `pt` | |
+| Rumano | `ro` | |
+| Ruso | `ru` | |
+| Sueco | `sv` | |
+| Tailandés | `th` | Sin espacios entre palabras |
+| Turco | `tr` | |
+| Ucraniano | `uk` | |
+| Vietnamita | `vi` | |
+
+Tus palabras, repasos y estadísticas se guardan por idioma. Las páginas [Biblioteca](/lessons), [Vocabulario](/vocabulary) y [Repaso](/review) muestran el idioma que estudias en ese momento.
+
+## Frases
+
+Al importar un texto, OpenLingQ lo divide en párrafos y frases:
+
+- Cada línea del texto es un párrafo. Las líneas en blanco se omiten.
+- Una frase termina tras `.`, `!`, `?` o `…` seguidos de un espacio, así que números como `3.5` se mantienen enteros. Las comillas y los paréntesis de cierre se quedan con la frase que cierran.
+- Una frase termina justo después de `。`, `！` o `？`, con o sin espacio, como en chino y japonés.
+- Un texto sin ninguno de estos signos queda como una sola frase.
+
+Las lecciones creadas a partir de subtítulos de YouTube o de grabaciones transcritas se dividen de otra forma, para que cada frase conserve su lugar en la grabación. Consulta [Cómo se sincronizan las frases](/docs/listening#cómo-se-sincronizan-las-frases).
+
+## Palabras
+
+El lector divide cada frase en palabras en tu navegador, con su segmentador de palabras integrado (`Intl.Segmenter`) para el idioma de la lección. Esto importa sobre todo en los idiomas sin espacios entre palabras:
+
+- **El chino, el japonés y el tailandés** se dividen con el diccionario del navegador, así haces clic en palabras reales y no en caracteres sueltos o líneas enteras.
+- **El coreano** y los demás idiomas se dividen por los espacios y los signos de puntuación.
+
+Una palabra es cualquier segmento que contiene una letra o un dígito. La puntuación y los espacios entre palabras no se pueden pulsar.
+
+Las palabras se guardan en minúsculas, sin la puntuación que las rodea, así que *Casa*, *casa* y *casa,* son la misma palabra. En chino, japonés y tailandés, las palabras de una expresión se unen sin espacios; en los demás idiomas, con un espacio.
+
+<Callout title="El resultado depende de tu navegador">
+
+El segmentador de palabras viene con tu navegador, así que la división puede variar un poco entre navegadores y versiones, sobre todo en chino, japonés y tailandés.
+
+</Callout>
+
+## Idiomas de derecha a izquierda
+
+Las lecciones en árabe y hebreo se muestran de derecha a izquierda. Las flechas siguen el orden de lectura: <Kbd>→</Kbd> selecciona la palabra siguiente del texto, aunque en estos idiomas esté a la izquierda.
+
+## Furigana en japonés
+
+Cuando un artículo o un libro EPUB tiene furigana (anotaciones ruby sobre los kanji), la importación los elimina, así el texto se lee tal como está escrito.

@@ -1,0 +1,167 @@
+---
+title: Preguntas frecuentes
+description: Respuestas a las preguntas habituales sobre OpenLingQ, la lectura, la importación, el alojamiento propio y tus datos.
+icon: help
+---
+
+## General
+
+<Accordions>
+
+<Accordion title="¿OpenLingQ es gratis?">
+
+Sí. El código es de código abierto bajo la licencia AGPL-3.0: puedes ejecutarlo, modificarlo y compartirlo. Alojarlo tú mismo es gratis, y ninguna función se reserva a los usuarios de pago. El plan Cloud alojado, cuando una instancia lo ofrece, ejecuta el mismo código: se paga el servidor, no las funciones.
+
+</Accordion>
+
+<Accordion title="¿En qué se diferencia de LingQ?">
+
+La idea es la misma: aprender con contenido real y llevar la cuenta de las palabras que conoces. Pero OpenLingQ es de código abierto, puedes [alojarlo tú mismo](/docs/self-hosting), puedes [exportar todos tus datos](/docs/your-data/export) y los asistentes de IA pueden [conectarse a tu vocabulario](/docs/mcp).
+
+</Accordion>
+
+<Accordion title="¿Qué idiomas puedo aprender?">
+
+27 idiomas, entre ellos español, francés, alemán, japonés, chino, coreano, árabe, ruso y tailandés. Consulta [Idiomas y división en palabras](/docs/reading/languages) para ver la lista completa.
+
+</Accordion>
+
+<Accordion title="¿En qué idiomas está la interfaz?">
+
+En inglés, francés y español. OpenLingQ usa el idioma de tu navegador hasta que eliges otro con el selector de idioma. Más traducciones son bienvenidas: consulta [Traducciones](/docs/contributing/project-layout#traducciones).
+
+</Accordion>
+
+<Accordion title="¿Puedo estudiar varios idiomas?">
+
+Sí. Elige el idioma que estudias en la barra lateral y cámbialo cuando quieras. Tus palabras, lecciones y repasos se guardan por separado para cada idioma.
+
+</Accordion>
+
+<Accordion title="¿Dónde puedo pedir ayuda o sugerir una función?">
+
+En [Discord](https://discord.gg/G7SZgjTDQr), o abriendo una issue en [GitHub](https://github.com/alexisbcz/openlingq).
+
+</Accordion>
+
+</Accordions>
+
+## Lectura
+
+<Accordions>
+
+<Accordion title="¿Qué pasa con las palabras en las que no hago clic?">
+
+Al terminar una lección, OpenLingQ marca como Conocidas las palabras en las que no hiciste clic, como hace LingQ. El lector te dice cuántas son antes de que confirmes. Consulta [Estados de las palabras](/docs/reading/word-statuses).
+
+</Accordion>
+
+<Accordion title="¿De dónde vienen las definiciones?">
+
+Del Wikcionario, en inglés. También puedes escribir tu propio significado para cada palabra. Consulta [Buscar palabras](/docs/reading/looking-up-words).
+
+</Accordion>
+
+<Accordion title="¿«Fue» cuenta como «ser»?">
+
+Puede contar. Vincula una palabra a su forma base y la forma base recibe el mismo estado: marcar «fue» como conocida también marca «ser». Consulta [Buscar palabras](/docs/reading/looking-up-words).
+
+</Accordion>
+
+<Accordion title="¿Puedo leer sin conexión?">
+
+Sí, las lecciones que ya has abierto. Las palabras que guardas sin conexión se conservan y se envían cuando vuelves a estar en línea. Consulta [Lectura sin conexión y sincronización](/docs/your-data/offline).
+
+</Accordion>
+
+</Accordions>
+
+## Importación
+
+<Accordions>
+
+<Accordion title="¿Qué puedo importar?">
+
+Texto pegado, [artículos de la web](/docs/importing/web-articles), [vídeos de YouTube](/docs/importing/youtube) con subtítulos, [archivos de audio](/docs/importing/audio) como episodios de pódcast y [libros EPUB](/docs/importing/books). Cada uno se convierte en una lección.
+
+</Accordion>
+
+<Accordion title="¿Por qué mi lección dice Preparando la lección…?">
+
+Los artículos, vídeos, libros y grabaciones se importan en segundo plano: OpenLingQ los descarga y los divide en frases, y la página se actualiza sola cuando termina. Si nunca termina en tu propio servidor, comprueba que el worker de la cola está en marcha (el servicio `worker` en [Docker Compose](/docs/self-hosting/docker)). Si una importación falla, la lección muestra **La importación ha fallado**, con el motivo.
+
+</Accordion>
+
+<Accordion title="¿Qué tamaño puede tener un archivo subido?">
+
+50 MB para un libro EPUB, 100 MB para un archivo de audio.
+
+</Accordion>
+
+<Accordion title="¿Puede mi asistente de IA importar un artículo por mí?">
+
+No directamente: el servidor MCP no tiene herramienta de importación. Puede guardar como lección cualquier texto que le des con `create_lesson`, o escribir uno a tu nivel. Consulta [Ejemplos de prompts](/docs/mcp/prompts).
+
+</Accordion>
+
+</Accordions>
+
+## Alojamiento propio
+
+<Accordions>
+
+<Accordion title="¿Qué necesito para tener mi propio servidor?">
+
+Docker, o el binario único y una base de datos PostgreSQL. La imagen de Docker incluye yt-dlp y ffmpeg para importar de YouTube. Consulta [Docker Compose](/docs/self-hosting/docker) y [Binario único](/docs/self-hosting/binary).
+
+</Accordion>
+
+<Accordion title="¿Por qué no funcionan las importaciones de audio en mi servidor?">
+
+Las grabaciones las transcribe un servicio de transcripción compatible con OpenAI (OpenAI, Groq o un servidor Whisper local), y para eso hace falta `TRANSCRIPTION_API_KEY` y, a veces, `TRANSCRIPTION_URL`. Consulta [Transcripción](/docs/self-hosting/transcription).
+
+</Accordion>
+
+<Accordion title="¿Pueden otras personas registrarse en mi servidor?">
+
+Sí: cualquiera que pueda acceder a él puede crear una cuenta, y no hay ningún ajuste para desactivar los registros. La configuración de Docker Compose solo escucha en `127.0.0.1` (esta máquina) hasta que la cambias o pones un proxy inverso delante.
+
+</Accordion>
+
+<Accordion title="¿Necesito Stripe?">
+
+No. La facturación solo sirve a quienes venden una versión alojada. Deja vacías las variables `STRIPE_` y todas las funciones siguen disponibles. Consulta [Facturación](/docs/self-hosting/billing).
+
+</Accordion>
+
+</Accordions>
+
+## Privacidad y datos
+
+<Accordions>
+
+<Accordion title="¿Dónde se guardan mis datos?">
+
+En la base de datos PostgreSQL del servidor de OpenLingQ que usas: en tu propia máquina si lo alojas tú. Las grabaciones subidas se guardan en el almacenamiento de archivos del servidor (la carpeta `storage` por defecto), para que puedas escucharlas en el lector.
+
+</Accordion>
+
+<Accordion title="¿Qué envía el servidor a otros servicios?">
+
+Para buscar una palabra, el servidor envía la palabra al Wikcionario (o a la `DICTIONARY_URL` que configures). Para importar, descarga el artículo o el vídeo de YouTube que pediste, y envía las grabaciones que subes al servicio de transcripción. Otros servicios, como el correo, el inicio de sesión con Google, Stripe o el trazado, solo se contactan si el administrador del servidor los configura.
+
+</Accordion>
+
+<Accordion title="¿Puedo llevarme mis datos?">
+
+Sí, en cualquier momento: una copia de seguridad en JSON de todo, un zip de archivos CSV o un mazo de Anki con las palabras que estás aprendiendo. Consulta [Exportar tus datos](/docs/your-data/export).
+
+</Accordion>
+
+<Accordion title="¿Qué puede ver un asistente de IA?">
+
+Solo lo que su token le permite a través de las [herramientas MCP](/docs/mcp/tools): tu progreso, tus palabras con sus significados y tus lecciones. Puede crear lecciones de texto y cambiar el estado de las palabras, pero no borrar nada. Revoca su token en [/settings/tokens](/settings/tokens) para cortarle el acceso al instante.
+
+</Accordion>
+
+</Accordions>

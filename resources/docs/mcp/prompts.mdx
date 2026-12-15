@@ -1,0 +1,95 @@
+---
+title: Example prompts
+description: Things to ask your assistant once it is connected to OpenLingQ.
+---
+
+Once your assistant is [connected](/docs/mcp/clients), ask in plain language. These prompts only use what the [tools](/docs/mcp/tools) can do: read your progress, words and lessons, create text lessons and set word statuses.
+
+## Write a lesson at your level
+
+```text
+Look at the Spanish words I know in OpenLingQ and write a short story about a
+trip to the market. Use mostly words I know, with about one new word in twenty.
+Save it as a lesson.
+```
+
+The assistant calls `list_words` with `status: known`, writes the story and saves it with `create_lesson`. It replies with the lesson's link: open it to read the story in OpenLingQ.
+
+```text
+Write five short dialogues at a café in Japanese, using my known words. Save
+each one as its own lesson, titled "Café 1" to "Café 5".
+```
+
+## Practice your learning words
+
+```text
+List my learning words in German and write a text that uses as many of them as
+possible, in sentences I can understand. Save it as "Learning words practice".
+```
+
+```text
+Which of my French learning words have no meaning yet? Suggest a short English
+meaning for each.
+```
+
+The assistant can read meanings but can't save them: add the ones you like in the reader.
+
+## Turn your own text into a lesson
+
+```text
+Here is an email my Italian colleague sent me. Save it as a lesson called
+"Email from Giulia": [paste the text]
+```
+
+```text
+Rewrite this news article in simpler Portuguese, using mostly words I know,
+then save both the original and the simple version as lessons: [paste the text]
+```
+
+<Callout type="tip" title="Importing a web page">
+
+To import an article from its link, use OpenLingQ's own [web article import](/docs/importing/web-articles): the MCP server has no import tool. If your assistant can read web pages itself, it can also fetch the text and save it with `create_lesson`.
+
+</Callout>
+
+## Check your progress
+
+```text
+How many words do I know in each language I study in OpenLingQ? How many
+reviews are due?
+```
+
+```text
+List my last ten Korean lessons and tell me which ones I haven't finished.
+```
+
+## Talk about a lesson
+
+```text
+Open my lesson "Un día en la playa" and explain the words I'm still learning
+in it, with an example sentence for each.
+```
+
+```text
+Read my latest lesson and write five comprehension questions about it, in the
+same language.
+```
+
+The assistant finds the lesson with `list_lessons`, then reads its text and your words in it with `get_lesson`.
+
+## Update your words
+
+```text
+I already know these Spanish words, mark them as known: casa, perro, comer,
+hablar, gracias.
+```
+
+```text
+Mark the names of people and places in my latest lesson as ignored.
+```
+
+```text
+Add "echar de menos" and "darse cuenta" to my Spanish learning words.
+```
+
+Words marked as learning are due in [Review](/docs/review) right away.

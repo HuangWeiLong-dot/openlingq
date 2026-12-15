@@ -1,0 +1,98 @@
+---
+title: Ejemplos de prompts
+description: Cosas que pedirle a tu asistente una vez conectado a OpenLingQ.
+---
+
+Una vez que tu asistente está [conectado](/docs/mcp/clients), pídele las cosas con tus propias palabras. Estos prompts solo usan lo que las [herramientas](/docs/mcp/tools) permiten hacer: leer tu progreso, tus palabras y tus lecciones, crear lecciones de texto y cambiar el estado de las palabras.
+
+## Escribir una lección a tu nivel
+
+```text
+Mira las palabras en inglés que conozco en OpenLingQ y escribe una historia
+corta sobre una visita al mercado. Usa sobre todo palabras que conozco, con
+más o menos una palabra nueva de cada veinte. Guárdala como lección.
+```
+
+El asistente llama a `list_words` con `status: known`, escribe la historia y la guarda con `create_lesson`. Responde con el enlace a la lección: ábrelo para leer la historia en OpenLingQ.
+
+```text
+Escribe cinco diálogos cortos en una cafetería, en japonés, con mis palabras
+conocidas. Guarda cada uno como una lección, con los títulos "Cafetería 1" a
+"Cafetería 5".
+```
+
+## Practicar las palabras que estás aprendiendo
+
+```text
+Lista mis palabras en aprendizaje en alemán y escribe un texto que use todas
+las posibles, en frases que pueda entender. Guárdalo como "Práctica de
+palabras en aprendizaje".
+```
+
+```text
+¿Cuáles de mis palabras en aprendizaje en francés todavía no tienen
+significado? Sugiere un significado breve en español para cada una.
+```
+
+El asistente puede leer los significados, pero no guardarlos: añade los que te gusten en el lector.
+
+## Convertir tu propio texto en una lección
+
+```text
+Este es un correo que me ha enviado mi compañera italiana. Guárdalo como una
+lección llamada "Correo de Giulia": [pega el texto]
+```
+
+```text
+Reescribe este artículo de prensa en un portugués más sencillo, usando sobre
+todo palabras que conozco, y guarda como lecciones el original y la versión
+sencilla: [pega el texto]
+```
+
+<Callout type="tip" title="Importar una página web">
+
+Para importar un artículo a partir de su enlace, usa la [importación de artículos de la web](/docs/importing/web-articles) de OpenLingQ: el servidor MCP no tiene herramienta de importación. Si tu asistente puede leer páginas web por su cuenta, también puede obtener el texto y guardarlo con `create_lesson`.
+
+</Callout>
+
+## Consultar tu progreso
+
+```text
+¿Cuántas palabras conozco en cada idioma que estudio en OpenLingQ? ¿Cuántos
+repasos tengo pendientes?
+```
+
+```text
+Lista mis diez últimas lecciones de coreano y dime cuáles no he terminado.
+```
+
+## Hablar de una lección
+
+```text
+Abre mi lección "A day at the beach" y explícame las palabras que todavía
+estoy aprendiendo en ella, con una frase de ejemplo para cada una.
+```
+
+```text
+Lee mi última lección y escribe cinco preguntas de comprensión sobre ella, en
+el mismo idioma.
+```
+
+El asistente encuentra la lección con `list_lessons` y después lee su texto y tus palabras en ella con `get_lesson`.
+
+## Actualizar tus palabras
+
+```text
+Ya conozco estas palabras en inglés, márcalas como conocidas: house, dog, eat,
+speak, thanks.
+```
+
+```text
+Marca como ignorados los nombres de personas y lugares de mi última lección.
+```
+
+```text
+Añade "give up" y "look forward to" a mis palabras en aprendizaje en inglés.
+```
+
+Las palabras marcadas como en aprendizaje quedan pendientes en [Repaso](/docs/review) de inmediato.

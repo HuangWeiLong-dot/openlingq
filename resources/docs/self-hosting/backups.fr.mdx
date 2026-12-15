@@ -1,0 +1,77 @@
+---
+title: Sauvegardes
+description: Sauvegardez et restaurez la base de données d’OpenLingQ et les enregistrements envoyés.
+---
+
+Un serveur OpenLingQ garde ses données à deux endroits. Sauvegardez les deux.
+
+| Quoi | Où | Contenu |
+| --- | --- | --- |
+| La base de données | PostgreSQL | Les comptes, les leçons et leur texte, les livres et les cours, les mots et leurs statuts, l’historique des révisions, les jetons d’API, les abonnements. |
+| Le stockage | `storage/` (le volume `storage` avec Docker) | Les enregistrements audio envoyés, dans `storage/app/private/audio`. Les fichiers de logs aussi, si `LOG_CHANNEL` inclut `daily`. |
+
+Les livres, les articles et les sous-titres YouTube importés sont stockés dans la base de données, pas sous forme de fichiers. Si vous avez défini `FILESYSTEM_DISK=s3`, les enregistrements sont dans votre bucket et non dans `storage/` : sauvegardez le bucket avec les outils de votre fournisseur.
+
+Vos utilisateurs peuvent aussi [exporter leurs propres données](/docs/your-data/export) en CSV ou en JSON, mais ce n’est pas une sauvegarde du serveur.
+
+## Avec Docker Compose
+
+Lancez ces commandes depuis le dossier qui contient `compose.yaml`. Le service de base de données s’appelle `db`, et son utilisateur comme sa base s’appellent `openlingq`.
+
+### Sauvegarder la base de données
+
+```bash
+docker compose exec -T db pg_dump -U openlingq -Fc openlingq > openlingq.dump
+```
+
+`-Fc` écrit au format personnalisé compressé de PostgreSQL, que lit `pg_restore`. `-T` empêche Docker d’allouer un terminal, ce qui corromprait le fichier.
+
+### Sauvegarder le stockage
+
+```bash
+docker compose exec -T app tar czf - -C /app/storage . > storage.tar.gz
+```
+
+### Lancer la sauvegarde chaque nuit
+
+Une entrée cron sur l’hôte, par exemple :
+
+```text title="crontab"
+0 3 * * * cd /srv/openlingq && docker compose exec -T db pg_dump -U openlingq -Fc openlingq > backups/openlingq-$(date +\%F).dump
+```
+
+Copiez les fichiers sur une autre machine : une sauvegarde sur le même disque ne survit pas à la perte du disque.
+
+### Restaurer
+
+Arrêtez l’application et le worker, pour que rien n’écrive pendant la restauration, mais laissez tourner la base de données :
+
+```bash
+docker compose stop app worker
+docker compose exec -T db pg_restore -U openlingq -d openlingq --clean --if-exists --no-owner < openlingq.dump
+```
+
+`--clean --if-exists` supprime les tables existantes avant de les recréer. Restaurez ensuite les enregistrements et redémarrez :
+
+```bash
+docker compose start app
+docker compose exec -T app tar xzf - -C /app/storage < storage.tar.gz
+docker compose start worker
+```
+
+Le `tar` s’exécute avec l’utilisateur du conteneur, donc les fichiers restaurés lui appartiennent.
+
+## Avec l’exécutable unique
+
+Utilisez les mêmes outils sur votre propre base de données et votre propre dossier :
+
+```bash
+pg_dump -Fc "postgres://openlingq:secret@127.0.0.1/openlingq" > openlingq.dump
+tar czf storage.tar.gz -C /srv/openlingq storage
+```
+
+Pour restaurer, arrêtez les deux services, lancez `pg_restore --clean --if-exists --no-owner -d` avec l’URL de votre base, extrayez l’archive dans `/srv/openlingq`, puis redémarrez les services. Utilisez un `pg_dump` de la même version majeure de PostgreSQL que le serveur, ou plus récente.
+
+## Restaurer sur un nouveau serveur
+
+Une sauvegarde contient tout sauf votre `.env`. Gardez-en une copie en lieu sûr, et surtout `APP_KEY`. Avec une autre clé, tout le monde est déconnecté. Les jetons d’API sont stockés sous forme d’empreintes et continuent de fonctionner.

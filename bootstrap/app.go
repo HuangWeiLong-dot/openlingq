@@ -1,6 +1,8 @@
 package bootstrap
 
 import (
+	"context"
+
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
 	"go.laravel.com/config"
@@ -20,6 +22,7 @@ import (
 	"app/jobs"
 	"app/listeners"
 	"app/models"
+	"app/onboarding"
 	"app/resources"
 	"app/routes"
 	"app/services"
@@ -98,7 +101,7 @@ func share(r *web.Request) (inertia.Props, error) {
 		plan["paid"] = sub.Paid()
 	}
 
-	return inertia.Props{
+	props := inertia.Props{
 		"billing":     plan,
 		"languages":   languages.All,
 		"reviews.due": due,
@@ -108,7 +111,17 @@ func share(r *web.Request) (inertia.Props, error) {
 		"auth.user":   models.CurrentUser(r),
 		// Which social logins are configured, so pages only offer those.
 		"auth.providers.google": cfg.Social.Google != nil && cfg.Social.Google.ClientID != "",
-	}, nil
+	}
+
+	// Lazy, so the guide is read after the handler runs and skipped by
+	// partial reloads that don't ask for it.
+	if user := models.CurrentUser(r); user != nil && user.OnboardingDismissedAt == nil {
+		props["onboarding"] = inertia.Lazy(func(ctx context.Context) (onboarding.Guide, error) {
+			return onboarding.For(ctx, user)
+		})
+	}
+
+	return props, nil
 }
 
 // socialVideo adds the og:video tags for public/og.mp4 (rendered by `npm run og`).

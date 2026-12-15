@@ -1,0 +1,72 @@
+---
+title: Offline reading and sync
+description: Keep reading and saving words without a connection, install OpenLingQ as an app, and use it on several devices.
+---
+
+OpenLingQ keeps the pages you open, so you can read them again on a plane or in the metro. Words you save while offline wait on your device and are sent to the server when you're back online.
+
+## What works offline
+
+Offline reading works for pages you have **already opened while online** on that device. Each time you open one of these pages online, the copy on your device is refreshed:
+
+| Page | Offline |
+| --- | --- |
+| [Dashboard](/dashboard) | The version you last opened |
+| [Library](/lessons) | The version you last opened |
+| Lessons and book chapters | Each one you have opened, with its text and your words as they were then |
+| [Vocabulary](/vocabulary) | The pages of the list you have opened |
+| [Review](/review) | The review session you last opened |
+
+These need a connection:
+
+- Book pages (the list of a book's chapters). Chapters you have opened still work.
+- Looking up a word in the dictionary: offline, the word panel finds no definitions. You can still set the word's status and type your own meaning.
+- Playing a YouTube video or a recording.
+- Importing, exporting, and the settings pages.
+
+When your device is offline, the top of the page shows **Offline: changes will sync**.
+
+## What syncs when you're back online
+
+These changes are saved on your device while you're offline:
+
+- Setting a word's status, meaning or root form in the reader, or its status in the vocabulary.
+- Forgetting a word (setting it back to new).
+- Rating words in a review.
+- Finishing a lesson, which marks its remaining new words as known.
+
+They are sent to the server in the order you made them, as soon as the browser is back online, or the next time you open a page with a connection. A change the server refuses (for example, for a word that was deleted in the meantime) is dropped.
+
+Other actions, such as importing or deleting a lesson, need a connection.
+
+<Callout type="warn" title="Sync before you sign out">
+
+Waiting changes are kept by the browser, not tied to your account. Go back online and let them sync before you sign out, especially on a shared device.
+
+</Callout>
+
+## Signing out
+
+Signing out deletes the pages kept for offline reading from that browser, so the next person using it can't read your lessons offline. The app's own files (scripts and styles) stay, so it still loads quickly.
+
+## Install it as an app
+
+OpenLingQ can be installed like an app on your phone or computer. It then opens in its own window, without the browser's address bar, and starts on your Dashboard.
+
+- **iPhone and iPad (Safari)**: tap the Share button, then **Add to Home Screen**.
+- **Android (Chrome)**: open the browser menu and choose **Install app** or **Add to Home screen**.
+- **Desktop (Chrome or Edge)**: click the install icon at the right of the address bar, or find **Install** in the browser menu.
+
+Offline reading works the same way in the installed app and in a browser tab.
+
+<Callout title="Running your own server?">
+
+Offline reading uses a service worker, which browsers only allow on HTTPS (or on `localhost`), and it is turned on only in production builds of the frontend, not with the Vite dev server.
+
+</Callout>
+
+## Several devices
+
+Everything you do (your words, lessons, books, reviews and progress) is stored on the server, not on your device. Sign in with the same account on your phone, tablet and computer and each one shows the same library and vocabulary.
+
+Offline copies are kept per device: open a lesson on your phone while online if you want to read it there offline. Changes made offline on one device appear on the others once that device has synced and you reload the page.

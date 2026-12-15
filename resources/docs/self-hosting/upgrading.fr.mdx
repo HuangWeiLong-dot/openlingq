@@ -1,0 +1,117 @@
+---
+title: Mettre à jour
+description: Passez votre serveur OpenLingQ à une nouvelle version.
+---
+
+Il n’existe pas encore d’images publiées ni d’exécutables de release : pour mettre à jour, vous récupérez le nouveau code et vous le compilez. Les migrations de base de données qui l’accompagnent s’exécutent toutes seules avec Docker, ou avec une seule commande avec l’exécutable.
+
+<Callout type="warn" title="Sauvegardez d’abord">
+
+Les migrations ne vont que vers l’avant : il n’existe pas de migration inverse pour en annuler une. Si une mise à jour tourne mal, le retour en arrière passe par la version précédente du code et une [sauvegarde](/docs/self-hosting/backups) faite avant la mise à jour.
+
+</Callout>
+
+## Avec Docker Compose
+
+<Steps>
+
+<Step>
+
+### Sauvegarder la base de données
+
+```bash
+docker compose exec -T db pg_dump -U openlingq -Fc openlingq > openlingq-before-upgrade.dump
+```
+
+</Step>
+
+<Step>
+
+### Récupérer le nouveau code
+
+```bash
+git pull
+```
+
+Comparez `.env.example` avec votre `.env` pour repérer les nouveaux réglages : `git diff HEAD@{1} -- .env.example` montre ce qui a changé.
+
+</Step>
+
+<Step>
+
+### Reconstruire et redémarrer
+
+```bash
+docker compose build --no-cache
+docker compose up -d
+```
+
+`--no-cache` récupère aussi la dernière version de yt-dlp. Compose recrée les conteneurs `app` et `worker` avec la nouvelle image. Le conteneur `app` exécute `./openlingq migrate --force` avant de servir l’application : c’est à ce moment que les migrations s’exécutent. Vos volumes sont conservés.
+
+</Step>
+
+<Step>
+
+### Vérifier
+
+```bash
+docker compose ps
+docker compose logs app
+```
+
+Si une migration échoue, le serveur ne démarre pas et le conteneur redémarre en boucle. Les logs affichent l’erreur.
+
+</Step>
+
+</Steps>
+
+## Avec l’exécutable unique
+
+<Steps>
+
+<Step>
+
+### Sauvegarder la version actuelle
+
+Faites un dump de la base avec `pg_dump` et gardez une copie de l’exécutable actuel et de `public/`, pour pouvoir revenir en arrière.
+
+</Step>
+
+<Step>
+
+### Compiler la nouvelle version
+
+```bash
+git pull
+npm ci
+npm run build
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o openlingq .
+```
+
+</Step>
+
+<Step>
+
+### Remplacer les fichiers et migrer
+
+Copiez le nouvel exécutable `openlingq` et `public/` sur le serveur, à la place des anciens. Puis, depuis le dossier de l’application :
+
+```bash
+./openlingq migrate --force
+```
+
+</Step>
+
+<Step>
+
+### Redémarrer les deux services
+
+```bash
+sudo systemctl restart openlingq openlingq-worker
+```
+
+Le worker continue d’exécuter l’ancien code jusqu’à son redémarrage. À la réception de `SIGTERM`, il termine d’abord les imports en cours.
+
+</Step>
+
+</Steps>

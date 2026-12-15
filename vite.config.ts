@@ -1,8 +1,13 @@
 import inertia from '@inertiajs/vite';
+import mdx from '@mdx-js/rollup';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
+import remarkFrontmatter from 'remark-frontmatter';
+import remarkGfm from 'remark-gfm';
 import { defineConfig, lazyPlugins } from 'vite-plus';
+
+import { rehypeCodeTitles, rehypeHeadingIds } from './resources/js/components/docs/mdx-plugins';
 
 export default defineConfig({
     lint: {
@@ -25,7 +30,8 @@ export default defineConfig({
         printWidth: 120,
         tabWidth: 4,
         singleQuote: true,
-        ignorePatterns: ['**/*.md', 'resources/views/**'],
+        // The docs' MDX keeps the layout docs/markdown.go reads.
+        ignorePatterns: ['**/*.md', 'resources/views/**', 'resources/docs/**'],
     },
     plugins: lazyPlugins(() => [
         laravel({
@@ -34,6 +40,14 @@ export default defineConfig({
             detectTls: false,
         }),
         inertia(),
+        // The documentation's pages (resources/docs), compiled to React components.
+        {
+            enforce: 'pre',
+            ...mdx({
+                remarkPlugins: [remarkFrontmatter, remarkGfm],
+                rehypePlugins: [rehypeHeadingIds, rehypeCodeTitles],
+            }),
+        },
         react(),
         tailwindcss(),
     ]),

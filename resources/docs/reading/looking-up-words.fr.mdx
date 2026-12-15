@@ -1,0 +1,69 @@
+---
+title: Chercher un mot
+description: Les définitions du dictionnaire, vos propres sens, les formes de base et les expressions dans le panneau du mot.
+---
+
+Cliquez sur un mot dans le lecteur : le panneau du mot s’ouvre avec tout ce qui le concerne. Sur les grands écrans, il se trouve à droite du texte ; sur les téléphones, il monte depuis le bas de l’écran.
+
+## Définitions du dictionnaire
+
+La section **Dictionnaire** liste des définitions tirées du [Wiktionary](https://en.wiktionary.org), récupérées dès que vous sélectionnez un mot :
+
+- Les définitions sont en anglais : elles viennent de l’entrée du Wiktionary anglais pour la langue de la leçon.
+- Chaque définition indique sa nature (nom, verbe…). Le panneau en affiche jusqu’à huit.
+- Cliquez sur une définition pour la copier dans **Sens**, si Sens est encore vide. Elle est enregistrée quand vous cliquez sur un bouton de statut, ou quand vous appuyez sur <Kbd>Entrée</Kbd> dans le champ.
+- Quand le Wiktionary n’a rien, le panneau affiche **Aucune définition trouvée. Essayez les liens ci-dessous.**
+
+Le serveur garde chaque recherche pendant 30 jours : un mot que vous cherchez deux fois s’affiche instantanément la seconde fois.
+
+<Callout title="Auto-hébergement">
+
+Les recherches partent de votre serveur vers l’API REST du Wiktionary. Le paramètre `DICTIONARY_URL` change cette adresse. Consultez [Variables d’environnement](/docs/self-hosting/configuration).
+
+</Callout>
+
+## Autres dictionnaires
+
+Sous les définitions, des liens ouvrent le mot sélectionné dans d’autres dictionnaires, dans un nouvel onglet :
+
+| Dictionnaire | Langues |
+| --- | --- |
+| Jisho | Japonais |
+| MDBG | Chinois |
+| Wiktionary | Toutes |
+| Google Translate | Toutes, traduites en anglais |
+| DeepL | Toutes, traduites en anglais |
+
+## Votre propre sens
+
+Tapez une traduction ou une note dans **Sens**. Elle est enregistrée quand vous quittez le champ ou appuyez sur <Kbd>Entrée</Kbd> (<Kbd>Maj</Kbd> <Kbd>Entrée</Kbd> ajoute une ligne). Le sens est ce que vos [révisions](/docs/review) affichent au dos de la carte.
+
+Enregistrer un sens pour un mot nouveau le marque comme En cours.
+
+## Écouter un mot
+
+Cliquez sur **Écouter** à côté du mot pour l’entendre à voix haute. Cette fonction utilise la synthèse vocale intégrée à votre navigateur : elle n’apparaît que si votre navigateur la prend en charge, et la voix dépend de votre système.
+
+## Phrase de contexte
+
+Le panneau affiche la phrase dans laquelle le mot apparaît. La première fois que vous enregistrez un mot, cette phrase est stockée avec lui et affichée comme contexte dans vos révisions.
+
+## Formes de base
+
+Quand le Wiktionary indique que le mot est une forme d’un autre mot (par exemple, *fue* est une forme de *ser*), le panneau vous le suggère : le champ **Forme de base** l’affiche en texte indicatif, et un bouton **Relier à …** relie les deux en un clic. Vous pouvez aussi taper vous-même n’importe quelle forme de base et appuyer sur <Kbd>Entrée</Kbd>.
+
+Une forme reliée à une forme de base partage son statut, et seule la forme de base est révisée. Consultez [Formes de base](/docs/reading/word-statuses#formes-de-base).
+
+## Expressions
+
+Enregistrez une expression, comme une locution idiomatique ou un verbe à particule, de la même façon qu’un mot :
+
+1. Cliquez sur le premier mot de l’expression.
+2. Faites <Kbd>Maj</Kbd>-clic sur son dernier mot, dans la même phrase. Vous pouvez aussi cliquer sur **Ajouter le mot suivant (expression)** dans le panneau du mot pour ajouter un mot à la fois.
+3. Choisissez un statut et un sens dans le panneau du mot.
+
+Une expression est enregistrée sous la forme de ses mots, en minuscules et sans ponctuation. Partout où les mêmes mots se suivent dans une phrase, dans n’importe quelle leçon, le lecteur les souligne : en vert une fois l’expression connue, en orange sinon. Le lecteur souligne les expressions de huit mots au plus.
+
+Cliquer sur un mot à l’intérieur d’une expression soulignée ne sélectionne que ce mot. Pour ouvrir l’expression, sélectionnez-la de nouveau avec <Kbd>Maj</Kbd>-clic.
+
+Ailleurs, les expressions fonctionnent comme les mots : elles ont un statut, apparaissent dans [Vocabulaire](/vocabulary) et reviennent dans vos révisions quand vous les apprenez. Le Wiktionary a des entrées pour beaucoup d’expressions courantes : le dictionnaire peut donc aussi avoir des définitions pour elles.

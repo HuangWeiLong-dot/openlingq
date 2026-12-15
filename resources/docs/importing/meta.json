@@ -1,0 +1,11 @@
+{
+    "title": "Importing",
+    "icon": "import",
+    "pages": [
+        "index",
+        "web-articles",
+        "youtube",
+        "audio",
+        "books"
+    ]
+}

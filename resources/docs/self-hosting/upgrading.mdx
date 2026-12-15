@@ -1,0 +1,117 @@
+---
+title: Upgrading
+description: Update your OpenLingQ server to a new version.
+---
+
+There are no published images or release binaries yet: you upgrade by pulling the new code and building it. The database migrations that come with it run on their own with Docker, or with one command with the binary.
+
+<Callout type="warn" title="Back up first">
+
+Migrations are forward-only: there are no down migrations to undo one. If an upgrade goes wrong, the way back is the previous version of the code and a [backup](/docs/self-hosting/backups) taken before you upgraded.
+
+</Callout>
+
+## With Docker Compose
+
+<Steps>
+
+<Step>
+
+### Back up the database
+
+```bash
+docker compose exec -T db pg_dump -U openlingq -Fc openlingq > openlingq-before-upgrade.dump
+```
+
+</Step>
+
+<Step>
+
+### Pull the new code
+
+```bash
+git pull
+```
+
+Compare `.env.example` with your `.env` for new settings: `git diff HEAD@{1} -- .env.example` shows what changed.
+
+</Step>
+
+<Step>
+
+### Rebuild and restart
+
+```bash
+docker compose build --no-cache
+docker compose up -d
+```
+
+`--no-cache` also fetches the latest yt-dlp. Compose recreates the `app` and `worker` containers with the new image. The `app` container runs `./openlingq migrate --force` before it starts serving, so the migrations run here. Your volumes are kept.
+
+</Step>
+
+<Step>
+
+### Check it
+
+```bash
+docker compose ps
+docker compose logs app
+```
+
+If a migration fails, the server doesn't start, and the container keeps restarting. The logs show the error.
+
+</Step>
+
+</Steps>
+
+## With the single binary
+
+<Steps>
+
+<Step>
+
+### Back up the current version
+
+Dump the database with `pg_dump` and keep a copy of the current binary and `public/`, so you can go back.
+
+</Step>
+
+<Step>
+
+### Build the new version
+
+```bash
+git pull
+npm ci
+npm run build
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o openlingq .
+```
+
+</Step>
+
+<Step>
+
+### Replace the files and migrate
+
+Copy the new `openlingq` binary and `public/` to the server, replacing the old ones. Then, from the app's directory:
+
+```bash
+./openlingq migrate --force
+```
+
+</Step>
+
+<Step>
+
+### Restart both services
+
+```bash
+sudo systemctl restart openlingq openlingq-worker
+```
+
+The worker keeps running the old code until it restarts. On `SIGTERM` it finishes the imports in progress first.
+
+</Step>
+
+</Steps>

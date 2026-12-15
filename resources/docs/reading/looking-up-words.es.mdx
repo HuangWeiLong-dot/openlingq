@@ -1,0 +1,69 @@
+---
+title: Buscar palabras
+description: Definiciones del diccionario, tus propios significados, formas base y expresiones en el panel de la palabra.
+---
+
+Haz clic en una palabra en el lector y se abre el panel de la palabra con todo lo que hay sobre ella. En pantallas grandes está a la derecha del texto; en los móviles sube desde abajo.
+
+## Definiciones del diccionario
+
+La sección **Diccionario** muestra definiciones del [Wikcionario](https://en.wiktionary.org), que se cargan en cuanto seleccionas una palabra:
+
+- Las definiciones están en inglés, tomadas de la entrada del Wikcionario en inglés para el idioma de la lección.
+- Cada definición muestra su categoría gramatical (sustantivo, verbo…). El panel muestra hasta ocho.
+- Haz clic en una definición para copiarla en **Significado**, si Significado todavía está vacío. Se guarda cuando haces clic en un botón de estado o pulsas <Kbd>Enter</Kbd> en el campo.
+- Cuando el Wikcionario no tiene nada, el panel dice **No hay definiciones. Prueba los enlaces de abajo.**
+
+El servidor guarda cada búsqueda durante 30 días, así que una palabra que buscas dos veces carga al instante la segunda vez.
+
+<Callout title="Alojarlo tú mismo">
+
+Las búsquedas van de tu servidor a la API REST del Wikcionario. El ajuste `DICTIONARY_URL` cambia la dirección. Consulta [Variables de entorno](/docs/self-hosting/configuration).
+
+</Callout>
+
+## Otros diccionarios
+
+Debajo de las definiciones, unos enlaces abren la palabra seleccionada en otros diccionarios, en una pestaña nueva:
+
+| Diccionario | Idiomas |
+| --- | --- |
+| Jisho | Japonés |
+| MDBG | Chino |
+| Wiktionary | Todos |
+| Google Translate | Todos, traducidos al inglés |
+| DeepL | Todos, traducidos al inglés |
+
+## Tu propio significado
+
+Escribe una traducción o una nota en **Significado**. Se guarda cuando sales del campo o pulsas <Kbd>Enter</Kbd> (<Kbd>Mayús</Kbd> <Kbd>Enter</Kbd> añade una línea nueva). El significado es lo que tus [repasos](/docs/review) muestran en el reverso de la tarjeta.
+
+Guardar un significado para una palabra nueva la marca como Aprendiendo.
+
+## Escuchar una palabra
+
+Haz clic en **Escuchar**, junto a la palabra, para oírla en voz alta. Usa la síntesis de voz integrada de tu navegador, así que solo aparece si tu navegador la admite, y la voz depende de tu sistema.
+
+## Frase de contexto
+
+El panel muestra la frase en la que aparece la palabra. La primera vez que guardas una palabra, esa frase se guarda con ella y se muestra como contexto en tus repasos.
+
+## Formas base
+
+Cuando el Wikcionario indica que la palabra es una forma de otra (por ejemplo, *fue* es una forma de *ser*), el panel te la sugiere: el campo **Forma base** la muestra como texto de ejemplo, y un botón **Vincular a …** une las dos con un clic. También puedes escribir tú cualquier forma base y pulsar <Kbd>Enter</Kbd>.
+
+Una forma vinculada a una forma base comparte su estado, y solo se repasa la forma base. Consulta [Formas base](/docs/reading/word-statuses#formas-base).
+
+## Expresiones
+
+Guarda una expresión, como una frase hecha o un verbo con partícula, igual que una palabra:
+
+1. Haz clic en la primera palabra de la expresión.
+2. Haz <Kbd>Mayús</Kbd>-clic en su última palabra, dentro de la misma frase. También puedes hacer clic en **Añadir la palabra siguiente (expresión)** en el panel de la palabra para añadir una palabra cada vez.
+3. Elige un estado y un significado en el panel de la palabra.
+
+Una expresión se guarda como sus palabras, en minúsculas y sin puntuación. Allí donde esas mismas palabras aparecen seguidas en una frase, en cualquier lección, el lector las subraya: en verde cuando la expresión es conocida, en ámbar si no. El lector subraya expresiones de hasta ocho palabras.
+
+Al hacer clic en una palabra dentro de una expresión subrayada se selecciona solo esa palabra. Para abrir la expresión, vuelve a seleccionarla con <Kbd>Mayús</Kbd>-clic.
+
+Las expresiones funcionan como las palabras en todo lo demás: tienen un estado, aparecen en [Vocabulario](/vocabulary) y vuelven en tus repasos cuando las estás aprendiendo. El Wikcionario tiene entradas para muchas expresiones comunes, así que el diccionario también puede tener definiciones para ellas.

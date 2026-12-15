@@ -1,0 +1,49 @@
+---
+title: Écoute
+description: Écoutez l’audio ou la vidéo d’une leçon phrase par phrase, avec réécoute, boucle et vitesse de lecture.
+---
+
+Les leçons importées depuis une [vidéo YouTube](/docs/importing/youtube) ou un [enregistrement audio](/docs/importing/audio) sont synchronisées avec leur enregistrement, phrase par phrase. Vous pouvez lire en écoutant, réécouter une phrase jusqu’à saisir chaque mot, et cliquer sur n’importe quel mot pour le chercher, comme dans toute autre leçon.
+
+## Lire en écoutant
+
+Dans une leçon synchronisée :
+
+- Chaque phrase occupe sa propre ligne.
+- La phrase en cours de lecture est surlignée, et la page défile pour la garder visible.
+- Un bouton de lecture apparaît à côté d’une phrase quand vous la survolez. Cliquez dessus pour lire depuis le début de cette phrase.
+- Les vidéos YouTube restent en haut de la page pendant que vous faites défiler. Les enregistrements se lisent sans lecteur visible : vous les contrôlez depuis la barre en bas de l’écran.
+
+## Commandes du lecteur
+
+La barre de commandes reste en bas de l’écran.
+
+| Commande | Effet |
+| --- | --- |
+| **Phrase précédente** | Lit la phrase qui précède la phrase en cours |
+| **Réécouter la phrase** | Relit la phrase en cours depuis son début |
+| **Lecture** / **Pause** | Lance ou met en pause la lecture. Si rien n’a encore été lu, commence à la première phrase |
+| **Phrase suivante** | Lit la phrase qui suit la phrase en cours |
+| **Répéter la phrase** | Une fois activé, la phrase en cours est relue en boucle jusqu’à ce que vous le désactiviez |
+| **Vitesse de lecture** | Passe de 0,75× à 1× puis à 1,25× |
+
+Appuyez sur <Kbd>Espace</Kbd> pour lancer ou mettre en pause la lecture, sauf si vous êtes en train de taper dans un champ. La vitesse revient à 1× quand vous rechargez la page.
+
+## Écouter un mot seul
+
+Le bouton **Écouter** du panneau du mot lit le mot sélectionné à voix haute grâce à la synthèse vocale de votre navigateur. Il n’utilise pas l’enregistrement de la leçon, et n’apparaît que si votre navigateur prend en charge la synthèse vocale.
+
+## Le minutage des phrases
+
+Chaque phrase d’une leçon synchronisée a une heure de début et de fin, tirées des sous-titres de la vidéo ou de la transcription de l’enregistrement :
+
+- Les indications sonores comme `[Music]` et le signe `♪` sont retirées du texte.
+- Quand les sous-titres sont ponctués, les lignes de sous-titres sont réunies en phrases complètes : **Répéter la phrase** répète donc une phrase entière plutôt qu’un fragment. Une ligne de sous-titres qui contient plusieurs phrases est découpée, et sa durée est répartie entre elles selon leur longueur.
+- Le regroupement s’arrête dès qu’une phrase dépasserait 20 secondes pour les sous-titres YouTube, ou 30 secondes pour les enregistrements transcrits : une très longue phrase peut donc être découpée en plusieurs parties.
+- Quand les sous-titres n’ont pas ou presque pas de ponctuation, les lignes de sous-titres d’origine sont conservées telles quelles.
+
+Comme la durée est répartie selon la longueur quand une ligne de sous-titres est découpée, une phrase peut commencer ou se terminer un peu trop tôt ou trop tard.
+
+## Qui peut écouter un enregistrement
+
+Le fichier audio d’un enregistrement importé reste sur le serveur. Vous seul, propriétaire de la leçon, pouvez l’écouter. Supprimer la leçon supprime le fichier.

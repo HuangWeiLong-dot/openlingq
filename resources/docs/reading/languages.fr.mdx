@@ -1,0 +1,76 @@
+---
+title: Langues et découpage des mots
+description: Les langues que vous pouvez étudier, et la façon dont le lecteur découpe leur texte en phrases et en mots.
+---
+
+## Langues prises en charge
+
+Vous pouvez étudier ces 27 langues. Choisissez-en une sur le [Tableau de bord](/dashboard) lors de votre première connexion, et changez-en à tout moment depuis le menu des langues de la barre latérale. Chaque leçon a aussi sa propre langue, choisie au moment de l’import.
+
+| Langue | Code | Remarques |
+| --- | --- | --- |
+| Allemand | `de` | |
+| Anglais | `en` | |
+| Arabe | `ar` | De droite à gauche |
+| Chinois | `zh` | Pas d’espaces entre les mots |
+| Coréen | `ko` | |
+| Danois | `da` | |
+| Espagnol | `es` | |
+| Finnois | `fi` | |
+| Français | `fr` | |
+| Grec | `el` | |
+| Hébreu | `he` | De droite à gauche |
+| Hindi | `hi` | |
+| Indonésien | `id` | |
+| Italien | `it` | |
+| Japonais | `ja` | Pas d’espaces entre les mots |
+| Néerlandais | `nl` | |
+| Norvégien | `no` | |
+| Polonais | `pl` | |
+| Portugais | `pt` | |
+| Roumain | `ro` | |
+| Russe | `ru` | |
+| Suédois | `sv` | |
+| Tchèque | `cs` | |
+| Thaï | `th` | Pas d’espaces entre les mots |
+| Turc | `tr` | |
+| Ukrainien | `uk` | |
+| Vietnamien | `vi` | |
+
+Vos mots, vos révisions et vos statistiques sont séparés par langue. Les pages [Bibliothèque](/lessons), [Vocabulaire](/vocabulary) et [Révisions](/review) affichent la langue que vous étudiez en ce moment.
+
+## Phrases
+
+Quand vous importez un texte, OpenLingQ le découpe en paragraphes et en phrases :
+
+- Chaque ligne du texte est un paragraphe. Les lignes vides sont ignorées.
+- Une phrase se termine après `.`, `!`, `?` ou `…` suivi d’une espace : les nombres comme `3.5` restent entiers. Les guillemets et parenthèses fermants restent avec la phrase qu’ils ferment.
+- Une phrase se termine juste après `。`, `！` ou `？`, avec ou sans espace, comme en chinois et en japonais.
+- Un texte sans aucun de ces signes reste une seule phrase.
+
+Les leçons créées à partir de sous-titres YouTube ou d’enregistrements transcrits sont découpées autrement, pour que chaque phrase garde sa place dans l’enregistrement. Consultez [Le minutage des phrases](/docs/listening#le-minutage-des-phrases).
+
+## Mots
+
+Le lecteur découpe chaque phrase en mots dans votre navigateur, avec son outil de segmentation intégré (`Intl.Segmenter`) pour la langue de la leçon. C’est surtout important pour les langues sans espaces entre les mots :
+
+- **Le chinois, le japonais et le thaï** sont découpés avec le dictionnaire du navigateur : vous cliquez sur de vrais mots plutôt que sur des caractères isolés ou des lignes entières.
+- **Le coréen** et les autres langues sont découpés aux espaces et à la ponctuation.
+
+Un mot est tout segment qui contient une lettre ou un chiffre. La ponctuation et les espaces entre les mots ne sont pas cliquables.
+
+Les mots sont enregistrés en minuscules, sans la ponctuation qui les entoure : *Casa*, *casa* et *casa,* sont le même mot. En chinois, en japonais et en thaï, les mots d’une expression sont accolés sans espace ; dans les autres langues, ils sont séparés par une espace.
+
+<Callout title="Le résultat dépend de votre navigateur">
+
+L’outil de segmentation est fourni par votre navigateur : le découpage peut donc varier légèrement d’un navigateur ou d’une version à l’autre, surtout pour le chinois, le japonais et le thaï.
+
+</Callout>
+
+## Langues de droite à gauche
+
+Les leçons en arabe et en hébreu s’affichent de droite à gauche. Les flèches suivent l’ordre de lecture : <Kbd>→</Kbd> sélectionne le mot suivant dans le texte, même si, dans ces langues, il se trouve à gauche.
+
+## Furigana en japonais
+
+Quand un article ou un livre EPUB contient des furigana (annotations ruby au-dessus des kanji), l’import les retire : le texte se lit tel qu’il est écrit.

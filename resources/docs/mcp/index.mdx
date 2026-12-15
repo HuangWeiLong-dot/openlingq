@@ -1,0 +1,109 @@
+---
+title: AI assistants
+description: Connect Claude or another MCP client to your vocabulary, so it can write lessons at your level.
+---
+
+OpenLingQ has a built-in [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server. MCP is the standard way for AI assistants such as Claude, Cursor or VS Code's Copilot to use tools from other apps. Once connected, your assistant can see which words you know and save texts as lessons in your library.
+
+## What an assistant can do
+
+| Task | Tool |
+| --- | --- |
+| See which languages you study, how many words you know and are learning, and how many reviews are due | [`get_progress`](/docs/mcp/tools#get-progress) |
+| Read your known, learning and ignored words, with your meanings | [`list_words`](/docs/mcp/tools#list-words) |
+| List your recent lessons | [`list_lessons`](/docs/mcp/tools#list-lessons) |
+| Read a lesson's full text, with your words that appear in it | [`get_lesson`](/docs/mcp/tools#get-lesson) |
+| Save a text as a new lesson you can open in the reader | [`create_lesson`](/docs/mcp/tools#create-lesson) |
+| Mark words or phrases as known, learning or ignored | [`mark_words`](/docs/mcp/tools#mark-words) |
+
+The typical use: the assistant reads your known words, writes a story made mostly of them (about 95%, with a few new words), and saves it with `create_lesson`. The server tells assistants about this workflow when they connect, so a short prompt is enough. See [example prompts](/docs/mcp/prompts).
+
+The assistant cannot import web pages, videos or books for you, delete anything, or see your reviews one by one. It only works with words and text lessons.
+
+## Create a token
+
+<Steps>
+
+<Step>
+
+### Open the AI assistants page
+
+In the sidebar, click **AI assistants**, or go to [/settings/tokens](/settings/tokens).
+
+</Step>
+
+<Step>
+
+### Name the token
+
+Under **Access tokens**, type a name such as `Claude Desktop` and click **Create token**. Give each assistant its own token, so you can revoke one without the others.
+
+</Step>
+
+<Step>
+
+### Copy it
+
+The token starts with `olq_`, followed by 40 hexadecimal characters.
+
+<Callout type="warn" title="Copy it now">
+
+The token is shown once. OpenLingQ only keeps a hash of it, so a lost token can't be recovered: revoke it and create another.
+
+</Callout>
+
+</Step>
+
+<Step>
+
+### Connect your client
+
+The **Connect an assistant** box on the same page shows the command for Claude Code and a JSON config for other clients, already filled in with your server's address and the new token. For every client, see [Connect a client](/docs/mcp/clients).
+
+</Step>
+
+</Steps>
+
+A token acts as you on the MCP server, so treat it like a password. The list of tokens shows when each one was last used, or **Never used**.
+
+## Revoke a token
+
+On [/settings/tokens](/settings/tokens), click the trash icon next to the token (**Revoke token**) and confirm. Revoking takes effect at once: the next request with that token is refused with `401 Unauthorized`.
+
+## The endpoint
+
+```text
+https://openlingq.example.com/mcp
+```
+
+| | |
+| --- | --- |
+| Transport | Streamable HTTP, stateless. Each `POST` carries one JSON-RPC message or a batch, and gets a JSON response (notifications alone get `202 Accepted`). |
+| Authentication | `Authorization: Bearer olq_…` header on every request. |
+| Streaming | None. A `GET` (which clients use to open an event stream) returns `405 Method Not Allowed`. |
+| Protocol versions | `2025-11-25`, `2025-06-18`, `2025-03-26` and `2024-11-05`. Other versions get `2025-06-18`. |
+| Capabilities | Tools only: no resources and no prompts. |
+
+On a self-hosted server, the endpoint is your server's address followed by `/mcp`. The AI assistants page shows the exact URL.
+
+<Cards>
+
+<Card title="Connect a client" href="/docs/mcp/clients" icon="settings">
+
+Setups for Claude Code, Claude Desktop, Cursor, VS Code and Windsurf.
+
+</Card>
+
+<Card title="Tools reference" href="/docs/mcp/tools" icon="code">
+
+Every tool, its arguments and what it returns.
+
+</Card>
+
+<Card title="Example prompts" href="/docs/mcp/prompts" icon="bot">
+
+Things to ask your assistant.
+
+</Card>
+
+</Cards>

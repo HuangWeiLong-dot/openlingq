@@ -1,0 +1,182 @@
+---
+title: Tools reference
+description: Every tool of the OpenLingQ MCP server, with its arguments and what it returns.
+---
+
+The server has six tools. Each one acts on the account that owns the token: an assistant never sees other people's words or lessons.
+
+## Common rules
+
+- `language` is an optional ISO 639-1 code, like `es` or `ja`. Without it, a tool uses the language you are studying (the one picked in the sidebar). If you haven't picked one, the tool fails with "the user hasn't chosen a language yet; pass language". A code OpenLingQ doesn't support fails with `unsupported language`. See [Languages and word splitting](/docs/reading/languages) for the list.
+- Words are saved in lower case, without the punctuation around them.
+- A tool returns its result as JSON, both as text and as `structuredContent`. When a tool fails because of its arguments (a missing title, a lesson that isn't yours), the result has `isError: true` and a message the assistant can read and act on.
+
+## `get_progress`
+
+The user's progress in a language: known and learning word counts, reviews due, and lessons. Also lists the languages they have words in.
+
+<TypeTable>
+
+<Field name="language" type="string" default="your study language">
+
+ISO 639-1 code of the language, like `es` or `ja`.
+
+</Field>
+
+</TypeTable>
+
+Returns:
+
+| Field | Description |
+| --- | --- |
+| `language` | The language of these numbers. |
+| `studying` | The language you are studying, from the sidebar. |
+| `known_words` | Words marked Known. Forms linked to a root form count once, through the root. |
+| `learning_words` | Words marked Learning, counted the same way. |
+| `reviews_due` | Learning words waiting in [Review](/docs/review) now. |
+| `lessons` | Lessons in this language. |
+| `lessons_completed` | Lessons you finished. |
+| `languages` | Every language you have saved words in, sorted by code. |
+
+## `list_words`
+
+The words and phrases the user has marked in a language, with their status (known, learning or ignored) and meaning. Words not listed are new to the user.
+
+<TypeTable>
+
+<Field name="language" type="string" default="your study language">
+
+ISO 639-1 code of the language.
+
+</Field>
+
+<Field name="status" type="string">
+
+Only words with this status: `known`, `learning` or `ignored`. Without it, every status.
+
+</Field>
+
+<Field name="limit" type="integer" default="1000">
+
+How many words to return, from 1 to 5000. A value outside that range falls back to 1000.
+
+</Field>
+
+<Field name="offset" type="integer" default="0">
+
+How many words to skip, to page through a long list.
+
+</Field>
+
+</TypeTable>
+
+Returns `language`, `total` (how many words match, ignoring `limit` and `offset`) and `words`, sorted alphabetically. Each word has:
+
+| Field | Description |
+| --- | --- |
+| `word` | The word or phrase. |
+| `status` | `known`, `learning` or `ignored`. |
+| `meaning` | Your own meaning or note, when you wrote one. |
+| `lemma` | The root form it is linked to (`go` for `went`), when there is one. |
+
+## `list_lessons`
+
+The user's most recent lessons in a language.
+
+<TypeTable>
+
+<Field name="language" type="string" default="your study language">
+
+ISO 639-1 code of the language.
+
+</Field>
+
+<Field name="limit" type="integer" default="50">
+
+How many lessons to return, from 1 to 200. A value outside that range falls back to 50.
+
+</Field>
+
+</TypeTable>
+
+Returns `language` and `lessons`, newest first. Each lesson has:
+
+| Field | Description |
+| --- | --- |
+| `id` | The lesson's id, for `get_lesson`. |
+| `title` | Its title. |
+| `kind` | `text`, `article`, `book`, `youtube` or `audio`. |
+| `status` | `ready`, `processing` (an import still running) or `failed`. |
+| `completed` | Whether you finished it. |
+
+## `get_lesson`
+
+A lesson's full text, and the user's words that appear in it.
+
+<TypeTable>
+
+<Field name="id" type="integer" required>
+
+The lesson's id, from `list_lessons` or `create_lesson`. A lesson of another account fails with `no lesson with id`.
+
+</Field>
+
+</TypeTable>
+
+Returns `id`, `title`, `language`, `status`, `text` (paragraphs separated by a blank line) and `words`: your saved words found in the text. Each word has `id`, `text`, `status`, `meaning` and `lemma`. A word linked to a root form takes the root's status, and its meaning when it has none of its own.
+
+## `create_lesson`
+
+Saves a text as a new lesson the user can read in openlingq. Separate paragraphs with blank lines.
+
+<TypeTable>
+
+<Field name="title" type="string" required>
+
+The lesson's title, at most 255 characters. Spaces around it are removed.
+
+</Field>
+
+<Field name="text" type="string" required>
+
+The lesson's text, at most 200,000 bytes. Each line becomes a paragraph; empty lines are skipped.
+
+</Field>
+
+<Field name="language" type="string" default="your study language">
+
+ISO 639-1 code of the text's language.
+
+</Field>
+
+</TypeTable>
+
+The lesson is a Text lesson, ready to read at once. Returns its `id`, `title`, `language` and `url`, the address of the lesson in the reader.
+
+## `mark_words`
+
+Sets the status of words or phrases, for example to record words the user says they already know.
+
+<TypeTable>
+
+<Field name="words" type="string[]" required>
+
+The words or phrases, at most 500 per call. Entries that are empty after removing punctuation are skipped.
+
+</Field>
+
+<Field name="status" type="string" required>
+
+`known`, `learning` or `ignored`.
+
+</Field>
+
+<Field name="language" type="string" default="your study language">
+
+ISO 639-1 code of the words' language.
+
+</Field>
+
+</TypeTable>
+
+A word you haven't saved yet is created; one you have gets the new status. A word that becomes `learning` is due in [Review](/docs/review) right away. Returns `language`, `status` and `marked`, the number of words saved.

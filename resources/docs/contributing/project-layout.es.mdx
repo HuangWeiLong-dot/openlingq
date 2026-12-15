@@ -1,0 +1,99 @@
+---
+title: Estructura del proyecto y convenciones
+description: Dónde está el código, cómo se escribe, cómo funcionan las traducciones y cómo se construye esta documentación.
+---
+
+OpenLingQ sigue la estructura estándar de una aplicación Laravel for Go, más algunos paquetes propios para la lectura y el aprendizaje.
+
+## Estructura de carpetas
+
+| Ruta | Función |
+| --- | --- |
+| `bootstrap/app.go` | Opciones de la aplicación: rutas, middleware, driver de base de datos, migraciones, seeders, comandos, tareas programadas, listeners, jobs y servicios. |
+| `routes/` | Definición de las rutas. `web.go` tiene las páginas, `api.go` las rutas `/api`, y su función `Bare` las rutas sin sesión ni comprobación CSRF: `/mcp` y `/stripe/webhook`. |
+| `handlers/` | Handlers de las peticiones, un paquete por recurso (`lessons`, `terms`, `articleimports`, `apitokens`, `mcp`…). |
+| `models/` | Modelos de la base de datos, y `CurrentUser`. |
+| `actions/` | Operaciones de dominio compartidas: crear lecciones y dividirlas en frases, guardar palabras, terminar lecciones, repasos y estadísticas de progreso. |
+| `reading/` | Convierte texto, HTML y subtítulos en los párrafos y frases que forman una lección. |
+| `importers/` | Convierte fuentes externas en lecciones: artículos de la web, libros EPUB, vídeos de YouTube (con yt-dlp) y grabaciones (con transcripción). |
+| `dictionary/` | Busca palabras en el Wikcionario. |
+| `srs/` | Programa los repasos con SM-2, el algoritmo en el que se basa el programador clásico de Anki. |
+| `mcpserver/` | El protocolo del servidor MCP y sus [herramientas](/docs/mcp/tools). |
+| `billing/` | Facturación con Stripe para una instalación alojada. No se usa si Stripe no está configurado. |
+| `i18n/` | Elige el idioma de la interfaz para cada petición y contiene los mensajes que escribe el propio servidor, como los errores de validación. |
+| `support/languages/` | Los idiomas que se pueden estudiar, y cuáles se escriben de derecha a izquierda o sin espacios. |
+| `services/` | Servicios de la aplicación, creados en `services.New` y leídos con `services.From(ctx)`. |
+| `jobs/` | Jobs en cola: importaciones y sincronización con Stripe. |
+| `commands/` | Comandos de consola y tareas programadas. |
+| `events/`, `listeners/` | Eventos de la aplicación y sus listeners. |
+| `database/` | Migraciones, seeders y factories. |
+| `resources/js/pages/` | Páginas React de Inertia. |
+| `resources/js/components/` | Componentes React, entre ellos el lector en `reader/` y los componentes shadcn en `ui/`. |
+| `resources/js/lib/` | Utilidades del frontend: división en palabras (`tokenize.ts`), el cliente de la API que funciona sin conexión (`api.ts`) y las traducciones (`i18n/`). |
+| `resources/docs/` | Esta documentación, en MDX. |
+| `public/` | Archivos estáticos, entre ellos el service worker (`sw.js`) para la lectura sin conexión. |
+| `tests/feature/` | Tests de funcionalidad, creados con `tests.New(t)`. |
+
+## Convenciones
+
+Las reglas completas están en [AGENTS.md](https://github.com/alexisbcz/openlingq/blob/main/AGENTS.md). En resumen:
+
+- Consulta la documentación instalada de Laravel for Go antes de usar una API del framework. No la deduzcas de Laravel PHP ni de otros frameworks de Go.
+- Mira primero los archivos vecinos y sigue sus patrones. Deja la política de autorización de un modelo junto al modelo, y agrupa los conjuntos pequeños de eventos o listeners.
+- Mantén los handlers ligeros y orientados a recursos, con las acciones estándar: `Index`, `Show`, `Create`, `Store`, `Edit`, `Update`, `Destroy`. Una operación que no encaja recibe su propio paquete de subrecurso (terminar una lección es `lessoncompletions.Store`, no `lessons.Complete`).
+- Escribe Go directo e idiomático, con nombres de dominio claros y funciones cortas. Nada de repositorios especulativos ni envoltorios. Comenta solo un porqué que no sea evidente.
+- Prueba el comportamiento de la aplicación con tests HTTP de funcionalidad (`client.Get`, `client.Post`…) y fakes de los subsistemas. Prueba los jobs, los listeners y el código programado directamente. No pruebes el framework.
+
+El repositorio también incluye skills para agentes de programación en `.agents/skills/`, una por área (base de datos y modelos, validación, autenticación, colas, tests, el frontend Inertia, actualizaciones).
+
+## Traducciones
+
+La interfaz está en inglés, francés y español. El inglés es la fuente; todos los demás idiomas deben tener todos los mensajes.
+
+- Los mensajes del servidor (errores de validación y similares) están en `i18n/messages.go`: un valor `Messages` por idioma.
+- Los mensajes del frontend están en `resources/js/lib/i18n/dictionaries/`, un archivo por idioma (`en.ts`, `fr.ts`, `es.ts`). Los demás idiomas se tipan a partir de `en.ts`, así que una clave que falta hace fallar `npm run types:check`.
+
+El servidor elige el idioma a partir de la cookie que fija el selector de idioma, después del `Accept-Language` del navegador y, si no, usa el inglés. Las URL no cambian con el idioma.
+
+Para añadir un idioma a la interfaz:
+
+<Steps>
+
+<Step>
+
+### Añádelo en el servidor
+
+En `i18n/i18n.go`, añade una constante `Locale` y agrégala a `Locales` y al mapa `dictionaries`. En `i18n/messages.go`, escribe su valor `Messages`, junto a `fr` y `es`, con todos los campos rellenos. `TestEveryLanguageHasEveryMessage` comprueba que no falte ninguno.
+
+</Step>
+
+<Step>
+
+### Añádelo en el frontend
+
+En `resources/js/lib/i18n/config.ts`, añade el código a `LOCALES` y su nombre y etiqueta BCP 47 a `LOCALE_INFO`. Después añade `resources/js/lib/i18n/dictionaries/<code>.ts`, copiado de `en.ts` y traducido.
+
+</Step>
+
+<Step>
+
+### Compruébalo
+
+Ejecuta `npm run types:check` y `go test ./i18n`.
+
+</Step>
+
+</Steps>
+
+## Cómo funciona esta documentación
+
+Cada página es un archivo MDX en `resources/docs/`. `reading/word-statuses.mdx` se sirve en `/docs/reading/word-statuses`, y el `index.mdx` de una carpeta en la ruta de la carpeta. Cada página empieza con un frontmatter con un `title` y una `description` de una frase.
+
+- Un `meta.json` en cada carpeta da nombre a la sección y ordena sus páginas. Las páginas que no lista van después, en orden alfabético.
+- Las traducciones están junto al archivo en inglés: `word-statuses.fr.mdx`, `word-statuses.es.mdx`, y `meta.fr.json` para el título traducido de una sección. Una página sin traducción muestra la versión en inglés.
+- Escribe `https://openlingq.example.com` como dirección del servidor: se sustituye por la dirección real de la instancia que muestra la documentación.
+- Enlaza a otras páginas con rutas absolutas sin extensión, como `/docs/mcp/tools`.
+
+Además de Markdown, las páginas pueden usar estos componentes: `Callout` (con un `type` `info`, `tip`, `warn` o `error`), `Steps` y `Step`, `Tabs` y `Tab`, `Cards` y `Card`, `Accordions` y `Accordion`, `TypeTable` y `Field` para tablas de referencia, y `Kbd` para las teclas. Las props son cadenas simples: nada de expresiones JSX, imports ni HTML en bruto.
+
+La documentación se sirve en `/docs`. Para los agentes de IA, cada página también está disponible en Markdown en `/docs/<slug>.md`, la lista de páginas en `/llms.txt` y todas las páginas en un solo archivo en `/llms-full.txt`.

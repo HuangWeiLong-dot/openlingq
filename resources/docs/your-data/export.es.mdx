@@ -1,0 +1,141 @@
+---
+title: Exportar tus datos
+description: Descarga tus palabras, lecciones e historial de repasos en JSON, CSV o como mazo de Anki, cuando quieras.
+---
+
+Tus datos son tuyos. Haz clic en **Exportar** en la barra lateral para abrir [/settings/export](/settings/export) y descargarlos en tres formatos. Las exportaciones son gratis en todos los planes y puedes descargarlas tantas veces como quieras.
+
+| Formato | Botón | Archivo | Qué contiene |
+| --- | --- | --- | --- |
+| Mazo de Anki | **Mazo de Anki** › **Descargar** | `openlingq-es-anki-2026-12-15.txt` | Las palabras que estás aprendiendo en el idioma que estudias, con significados y frases de ejemplo |
+| CSV | **Hoja de cálculo (CSV)** › **Descargar** | `openlingq-2026-12-15.zip` | Tres archivos CSV: palabras, lecciones, repasos |
+| JSON | **Todo (JSON)** › **Descargar** | `openlingq-2026-12-15.json` | Todo: palabras, libros, lecciones con su texto, historial de repasos |
+
+La fecha del nombre del archivo es el día de la exportación; `es` es el código del idioma que estudias. Cada formato tiene además un enlace directo que puedes guardar en marcadores: `/exports/anki`, `/exports/csv` y `/exports/json`.
+
+Tus grabaciones subidas no forman parte de ninguna exportación, ni tampoco tu contraseña, tus tokens de acceso o tus datos de pago.
+
+## Mazo de Anki
+
+El mazo contiene las palabras y expresiones con el estado **Aprendiendo** en el idioma que estudias ahora, ordenadas alfabéticamente. Las palabras conocidas e ignoradas se quedan fuera. Para exportar otro idioma, cámbialo antes en la barra lateral.
+
+Es un archivo de texto en el formato de importación de Anki, con cabeceras que lo configuran todo:
+
+| Ajuste | Valor |
+| --- | --- |
+| Tipo de nota | `Basic` |
+| Mazo | `openlingq::es` (un submazo por idioma) |
+| Anverso | La palabra o la expresión |
+| Reverso | Tu significado y, después, la frase de la que la guardaste, en cursiva |
+| Etiquetas | `openlingq` y el código del idioma, como `es` |
+
+En Anki, elige **Archivo › Importar** y selecciona el archivo. Consulta [Repaso](/docs/review) para ver cómo encaja con los repasos de OpenLingQ.
+
+## CSV
+
+Un zip con tres archivos, cada uno con una fila de cabecera. Las fechas están en formato RFC 3339 (`2026-12-15T09:30:00Z`); una celda vacía significa que no hay valor.
+
+### words.csv
+
+Todas las palabras y expresiones que has guardado, en todos los idiomas.
+
+| Columna | Contenido |
+| --- | --- |
+| `language` | Código del idioma, como `es` |
+| `word` | La palabra o la expresión, en minúsculas |
+| `status` | `learning`, `known` o `ignored` |
+| `meaning` | Tu significado o nota |
+| `lemma` | La forma base a la que está vinculada, si la hay (por ejemplo `go` para `went`) |
+| `context` | La frase de la que la guardaste |
+| `interval_days` | Días hasta su próximo repaso desde el último |
+| `due_at` | Cuándo toca repasarla |
+| `known_at` | Cuándo la marcaste como conocida |
+| `created_at` | Cuándo la guardaste por primera vez |
+
+### lessons.csv
+
+Todas las lecciones, incluidos los capítulos de libros, en todos los idiomas.
+
+| Columna | Contenido |
+| --- | --- |
+| `id` | El ID de la lección |
+| `course_id` | El libro al que pertenece, o vacío |
+| `language` | Código del idioma |
+| `title` | El título de la lección |
+| `kind` | `text`, `article`, `book`, `youtube` o `audio` |
+| `source_url` | La dirección del artículo o del vídeo, o vacío |
+| `completed_at` | Cuándo la terminaste |
+| `text` | El texto completo de la lección, con sus frases unidas por espacios |
+
+### reviews.csv
+
+Una fila por cada repaso que has hecho.
+
+| Columna | Contenido |
+| --- | --- |
+| `word_id` | El ID de la palabra repasada |
+| `rating` | `1` Otra vez, `2` Difícil, `3` Bien, `4` Fácil |
+| `reviewed_at` | Cuándo la repasaste |
+
+## JSON
+
+Un solo archivo con todo, la exportación más completa. Úsalo como copia de seguridad o para llevar tus datos a otro sitio.
+
+```json title="openlingq-2026-12-15.json"
+{
+  "exported_at": "2026-12-15T09:30:00Z",
+  "user": { "name": "Ana", "email": "ana@example.com", "study_language": "es" },
+  "terms": [],
+  "courses": [],
+  "lessons": [],
+  "reviews": []
+}
+```
+
+<TypeTable>
+
+<Field name="exported_at" type="string">
+
+Cuándo se hizo la exportación.
+
+</Field>
+
+<Field name="user" type="object">
+
+Tu `name`, tu `email` y tu `study_language`.
+
+</Field>
+
+<Field name="terms" type="array">
+
+Tus palabras y expresiones en todos los idiomas: `id`, `language`, `text`, `status`, `meaning`, `context`, `lemma_id` (y `lemma`, la forma base vinculada, cuando la hay), los campos de programación `srs_interval` (días), `srs_ease`, `srs_reps` y `srs_lapses`, y las fechas `due_at`, `last_reviewed_at`, `known_at`, `created_at` y `updated_at`.
+
+</Field>
+
+<Field name="courses" type="array">
+
+Tus libros: `id`, `user_id`, `language`, `title`, `author`, `created_at` y `updated_at`.
+
+</Field>
+
+<Field name="lessons" type="array">
+
+Cada lección y capítulo: `id`, `user_id`, `course_id`, `position` (el número del capítulo en su libro), `language`, `title`, `kind`, `status`, `error`, `source_url`, `youtube_id`, `opened_at`, `completed_at`, `created_at`, `updated_at` y `sentences`.
+
+</Field>
+
+<Field name="lessons[].sentences" type="array">
+
+El texto de la lección en orden: `id`, `position`, `paragraph`, `text` y, en vídeos y grabaciones, `start_ms` y `end_ms`, la posición de la frase en milisegundos.
+
+</Field>
+
+<Field name="reviews" type="array">
+
+Tu historial de repasos: `id`, `term_id`, `rating` (de `1` Otra vez a `4` Fácil) y `reviewed_at`.
+
+</Field>
+
+</TypeTable>
+
+En la exportación JSON, `term_id` en `reviews` corresponde al `id` de una palabra de `terms`, y `course_id` en `lessons` corresponde al `id` de un libro de `courses`.

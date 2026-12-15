@@ -94,7 +94,7 @@ export default function Index({ cards }: { cards: Card[] }) {
 
     useEffect(() => {
         if (total > 0 && !card) {
-            router.reload({ only: ['reviews'] });
+            router.reload({ only: ['reviews', 'onboarding'] });
         }
     }, [card, total]);
 

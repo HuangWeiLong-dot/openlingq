@@ -1,0 +1,147 @@
+---
+title: Exécutable unique
+description: Compilez OpenLingQ en un seul exécutable et faites-le tourner avec systemd.
+---
+
+OpenLingQ se compile en un seul exécutable Go. Les migrations, les gabarits de page et cette documentation y sont intégrés. Les assets du frontend ne le sont pas : l’exécutable les sert depuis un dossier `public/` placé à côté de lui.
+
+## Ce dont vous avez besoin
+
+Pour compiler :
+
+- Go 1.27 ou plus récent (la version indiquée dans `go.mod`)
+- Node.js et npm (le `Dockerfile` compile avec Node 24)
+
+Pour faire tourner :
+
+- PostgreSQL
+- [yt-dlp](/docs/self-hosting/youtube) et Deno dans le `PATH` du worker, pour les imports YouTube
+
+## Compiler
+
+Depuis un clone du dépôt :
+
+```bash
+npm ci
+npm run build
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o openlingq .
+```
+
+`npm run build` écrit les assets dans `public/build/`. `go build` produit l’exécutable `openlingq`. C’est ce que fait le `Dockerfile`.
+
+Si votre serveur a un autre système d’exploitation ou un autre processeur que la machine sur laquelle vous compilez, définissez `GOOS` et `GOARCH`, par exemple pour un serveur Linux x86 :
+
+```bash
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o openlingq .
+```
+
+## Organiser le serveur
+
+Copiez l’exécutable et `public/` dans un même dossier du serveur, et créez-y `storage/`. Par exemple, dans `/srv/openlingq` :
+
+```text
+/srv/openlingq/
+├── openlingq
+├── public/
+├── storage/
+└── .env
+```
+
+L’application lit `.env` dans le dossier où elle démarre, et écrit les enregistrements envoyés dans `storage/`. Lancez-la depuis ce dossier, ou définissez `APP_BASE_PATH` sur ce dossier.
+
+Créez le `.env` à partir du `.env.example` du dépôt, puis définissez au moins :
+
+```dotenv title="/srv/openlingq/.env"
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://openlingq.example.com
+DATABASE_URL=postgres://openlingq:secret@127.0.0.1/openlingq
+```
+
+Générez la clé de chiffrement et ajoutez à `.env` la ligne affichée :
+
+```bash
+cd /srv/openlingq
+./openlingq key:generate --show
+```
+
+## Exécuter les migrations
+
+```bash
+./openlingq migrate --force
+```
+
+En production, `migrate` demande une confirmation, sauf si vous passez `--force`. Lancez-la après chaque mise à jour, avant de redémarrer le serveur.
+
+## Lancer le serveur et le worker
+
+L’exécutable fait les deux, selon la façon dont vous le lancez :
+
+| Commande | Ce qu’elle lance |
+| --- | --- |
+| `./openlingq` | Le serveur web, sur `127.0.0.1:8000` par défaut (`SERVER_HOST`, `SERVER_PORT`). |
+| `./openlingq queue:work` | Le worker de file d’attente, qui exécute les imports. |
+
+Lancez-en un de chaque. L’adresse par défaut du serveur n’est accessible que depuis la machine elle-même : placez [Caddy](/docs/self-hosting/docker#https-avec-caddy) ou un autre reverse proxy devant, ou définissez `SERVER_HOST=0.0.0.0`.
+
+Lancez `./openlingq list` pour voir toutes les commandes.
+
+## Unités systemd
+
+Créez un utilisateur système propriétaire de `storage/` :
+
+```bash
+sudo useradd --system --home /srv/openlingq openlingq
+sudo chown -R openlingq /srv/openlingq/storage
+```
+
+Le serveur :
+
+```text title="/etc/systemd/system/openlingq.service"
+[Unit]
+Description=OpenLingQ
+After=network.target postgresql.service
+
+[Service]
+User=openlingq
+WorkingDirectory=/srv/openlingq
+ExecStart=/srv/openlingq/openlingq
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Le worker :
+
+```text title="/etc/systemd/system/openlingq-worker.service"
+[Unit]
+Description=OpenLingQ queue worker
+After=network.target postgresql.service
+
+[Service]
+User=openlingq
+WorkingDirectory=/srv/openlingq
+ExecStart=/srv/openlingq/openlingq queue:work
+Restart=always
+KillSignal=SIGTERM
+TimeoutStopSec=1800
+
+[Install]
+WantedBy=multi-user.target
+```
+
+À la réception de `SIGTERM`, le worker ne prend plus de nouveaux jobs et termine ceux en cours. Une transcription peut prendre jusqu’à 15 minutes, d’où le long délai d’arrêt.
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now openlingq openlingq-worker
+```
+
+Ouvrez ensuite `/register` sur votre serveur pour créer votre compte.
+
+<Callout type="warn" title="Les inscriptions sont ouvertes">
+
+Toute personne qui peut atteindre le serveur peut créer un compte. Aucun réglage ne permet de fermer les inscriptions.
+
+</Callout>

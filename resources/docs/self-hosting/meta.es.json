@@ -1,0 +1,15 @@
+{
+    "title": "Alojamiento propio",
+    "icon": "server",
+    "pages": [
+        "index",
+        "docker",
+        "binary",
+        "configuration",
+        "transcription",
+        "youtube",
+        "backups",
+        "upgrading",
+        "billing"
+    ]
+}

@@ -285,6 +285,64 @@ const es: Dictionary = {
         },
         onboarding: {
             hint: '¿Qué idioma estás aprendiendo? Puedes cambiarlo cuando quieras desde la barra lateral.',
+            label: 'Primeros pasos',
+            greeting: 'Hola, {name}',
+            greetingAnonymous: 'Hola',
+            buddy: 'Tu compañero de lectura',
+            encouragement: {
+                language: 'Vamos a empezar a leer. Son unos cinco minutos.',
+                import: 'Buen comienzo. Ahora busca algo que te apetezca leer.',
+                lookup: 'Bien. Ábrelo y toca una palabra que no conozcas.',
+                known: 'Así funciona. Ahora marca las palabras que ya conoces.',
+                review: 'Casi está. Un repaso corto y listo.',
+            },
+            progress: '{done} de {total}',
+            hide: 'Ocultar',
+            show: 'Mostrar la guía de inicio',
+            dismiss: 'No volver a mostrar',
+            extras: 'Extras',
+            steps: {
+                language: {
+                    title: 'Elige el idioma que aprendes',
+                    hint: 'Todo lo demás parte de ahí. Puedes cambiarlo luego.',
+                    action: 'Elegir',
+                },
+                import: {
+                    title: 'Importa tu primera lección',
+                    hint: 'Pega un texto, el enlace de un artículo o un vídeo de YouTube.',
+                    action: 'Importar',
+                },
+                lookup: {
+                    title: 'Léela y busca una palabra',
+                    hint: 'Toca una palabra que no conozcas y guárdala para aprender.',
+                    action: 'Empezar a leer',
+                },
+                known: {
+                    title: 'Marca 10 palabras como conocidas',
+                    hint: {
+                        zero: 'Termina una lección, o pulsa K en las palabras que ya conoces.',
+                        one: '{count} palabra por ahora. Terminar una lección marca el resto como conocidas.',
+                        other: '{count} palabras por ahora. Terminar una lección marca el resto como conocidas.',
+                    },
+                    action: 'Seguir leyendo',
+                },
+                review: {
+                    title: 'Haz tu primer repaso',
+                    hint: 'Tus palabras vuelven justo antes de que las olvides.',
+                    action: 'Repasar',
+                },
+                assistant: {
+                    title: 'Conecta un asistente de IA',
+                    hint: 'Deja que Claude u otro cliente MCP cree lecciones a tu gusto.',
+                    action: 'Conectar',
+                },
+            },
+            ready: {
+                title: 'Todo listo',
+                hint: 'A partir de aquí, solo queda leer. Tus palabras se ponen al día solas.',
+                known: { one: '{count} palabra conocida', other: '{count} palabras conocidas' },
+                close: 'Cerrar',
+            },
         },
         stats: {
             known: 'Palabras conocidas',
