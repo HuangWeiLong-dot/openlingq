@@ -10,8 +10,10 @@ import com.openlingq.app.data.Lesson
 import com.openlingq.app.data.LessonKind
 import com.openlingq.app.data.LessonStatus
 import com.openlingq.app.data.Library
+import com.openlingq.app.data.MineSentence
 import com.openlingq.app.data.Reader
 import com.openlingq.app.data.SaveTerm
+import com.openlingq.app.data.Term
 import com.openlingq.app.data.TermPage
 import com.openlingq.app.data.TermStatus
 import org.junit.Assert.assertEquals
@@ -78,6 +80,7 @@ class JsonTest {
         assertNotNull(page.data.first().dueAt ?: page.data.last().dueAt)
         val cards = ApiJson.decodeFromString(Cards.serializer(), fixture("reviews.json"))
         assertTrue(cards.cards.all { it.status == TermStatus.Learning })
+        assertTrue(cards.cards.all { it.sentences.isEmpty() })
         val entry = ApiJson.decodeFromString(Entry.serializer(), fixture("lookup.json"))
         assertEquals("Noun", entry.definitions.first().partOfSpeech)
     }
@@ -88,6 +91,26 @@ class JsonTest {
         assertEquals("""{"language":"es","text":"zorro","status":"known"}""", keep)
         val clear = ApiJson.encodeToString(SaveTerm.serializer(), SaveTerm("es", "zorro", TermStatus.Learning, meaning = ""))
         assertEquals("""{"language":"es","text":"zorro","status":"learning","meaning":""}""", clear)
+    }
+
+    @Test
+    fun reviewCardsCarryMinedSentences() {
+        val card = ApiJson.decodeFromString(
+            Term.serializer(),
+            """{"id":3,"language":"es","text":"zorro","status":"learning","srs_reps":2,"sentences":[
+                {"id":5,"term_id":3,"text":"Un zorro hambriento.","phrase":"zorro","translation":null,"own":false,
+                 "created_at":"2026-12-15T13:54:17Z","updated_at":"2026-12-15T13:54:17Z"}]}""",
+        )
+        val mined = card.sentences.single()
+        assertEquals(3L, mined.termId)
+        assertEquals("zorro", mined.phrase)
+        assertEquals(null, mined.translation)
+    }
+
+    @Test
+    fun miningLeavesOutAnEmptyTranslation() {
+        val body = ApiJson.encodeToString(MineSentence.serializer(), MineSentence("es", "zorro", "Un zorro.", phrase = "zorro"))
+        assertEquals("""{"language":"es","text":"zorro","sentence":"Un zorro.","phrase":"zorro","own":false}""", body)
     }
 
     @Test

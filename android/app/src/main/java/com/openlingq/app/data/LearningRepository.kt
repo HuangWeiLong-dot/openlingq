@@ -90,6 +90,17 @@ class LearningRepository(private val container: AppContainer) {
         submit("DELETE", "terms/$id", null) { api.deleteTerm(id).requireSuccess() }
     }
 
+    /** Mines a sentence from a lesson; null when it was queued to send later. */
+    suspend fun mine(sentence: MineSentence): Mined? =
+        submit("POST", "sentences", ApiJson.encodeToString(MineSentence.serializer(), sentence)) { api.mine(sentence) }
+
+    /** Adds a sentence the learner wrote. Never queued: the server checks that it uses the phrase. */
+    suspend fun addOwnSentence(sentence: MineSentence): Mined = api.mine(sentence.copy(own = true))
+
+    suspend fun deleteSentence(id: Long) {
+        submit("DELETE", "sentences/$id", null) { api.deleteSentence(id).requireSuccess() }
+    }
+
     suspend fun answer(termId: Long, rating: Int): Term? {
         val answer = Answer(termId, rating)
         if (rating > 1) setDue(_dueCount.value - 1)

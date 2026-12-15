@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
@@ -20,6 +21,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.BookmarkAdd
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -45,7 +48,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.openlingq.app.R
@@ -54,6 +61,7 @@ import com.openlingq.app.data.TermStatus
 import com.openlingq.app.data.TermView
 import com.openlingq.app.reading.WordStatus
 import com.openlingq.app.reading.asWordStatus
+import com.openlingq.app.reading.gapOf
 import com.openlingq.app.ui.components.Speaker
 import com.openlingq.app.ui.components.openInBrowser
 import com.openlingq.app.ui.components.statusName
@@ -89,6 +97,8 @@ fun WordSheet(
     onSave: (WordDraft) -> Unit,
     onDismiss: (WordDraft) -> Unit,
     onExtend: (() -> Unit)?,
+    phrase: String,
+    onMine: (translation: String, done: (Boolean) -> Unit) -> Unit,
 ) {
     var draft by remember(text) { mutableStateOf(WordDraft.of(term)) }
     // A saved change from elsewhere (a lemma link, say) replaces an untouched draft.
@@ -173,7 +183,7 @@ fun WordSheet(
                 }
             }
 
-            if (context.isNotBlank()) Quote(context)
+            if (context.isNotBlank()) MineSentence(context, phrase, onMine)
 
             if (onExtend != null) {
                 TextButton(colors = neutralTextButtonColors(), onClick = onExtend) {
@@ -261,15 +271,71 @@ private fun Definitions(entry: Entry?, onUse: (String) -> Unit) {
     }
 }
 
+private enum class Mining { Idle, Open, Saving, Saved }
+
+/** Step one of sentence mining: save the line the phrase was read in, for reviews that hide the phrase. */
 @Composable
-private fun Quote(context: String) {
+private fun MineSentence(context: String, phrase: String, onMine: (String, (Boolean) -> Unit) -> Unit) {
+    var mining by remember(context, phrase) { mutableStateOf(Mining.Idle) }
+    var translation by remember(context, phrase) { mutableStateOf("") }
+    val focus = LocalFocusManager.current
+    val save = {
+        focus.clearFocus()
+        mining = Mining.Saving
+        onMine(translation) { saved -> mining = if (saved) Mining.Saved else Mining.Open }
+    }
     Row(Modifier.height(IntrinsicSize.Min)) {
         Surface(color = MaterialTheme.colorScheme.outlineVariant, modifier = Modifier.width(2.dp).fillMaxHeight()) {}
-        Text(
-            context,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(start = 12.dp),
-        )
+        Column(Modifier.padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            val gap = gapOf(context, phrase)
+            Text(
+                buildAnnotatedString {
+                    if (gap == null) {
+                        append(context)
+                    } else {
+                        append(gap.before)
+                        withStyle(SpanStyle(color = MaterialTheme.colorScheme.onSurface, textDecoration = TextDecoration.Underline)) {
+                            append(gap.phrase)
+                        }
+                        append(gap.after)
+                    }
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            when (mining) {
+                Mining.Idle -> OutlinedButton(colors = neutralOutlinedButtonColors(), onClick = { mining = Mining.Open }) {
+                    Icon(Icons.Outlined.BookmarkAdd, null, Modifier.size(18.dp))
+                    Text(stringResource(R.string.mine_sentence), Modifier.padding(start = 8.dp))
+                }
+                Mining.Open, Mining.Saving -> {
+                    Text(
+                        stringResource(R.string.mine_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    OutlinedTextField(
+                        colors = fieldColors(),
+                        value = translation,
+                        onValueChange = { translation = it },
+                        label = { Text(stringResource(R.string.mine_translation)) },
+                        placeholder = { Text(stringResource(R.string.mine_translation_placeholder)) },
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = { if (mining == Mining.Open) save() }),
+                        maxLines = 3,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Button(onClick = save, enabled = mining == Mining.Open) { Text(stringResource(R.string.mine_save)) }
+                }
+                Mining.Saved -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Icon(Icons.Outlined.Check, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        stringResource(R.string.mine_saved),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
     }
 }

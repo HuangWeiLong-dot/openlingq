@@ -190,6 +190,8 @@ fun ReaderScreen(id: Long, onBack: () -> Unit, onOpenLesson: (Long) -> Unit) {
                 model.clearSelection()
             },
             onExtend = if (state.text?.extend(selection) != null) model::extendToNextWord else null,
+            phrase = state.text?.phraseOf(selection).orEmpty(),
+            onMine = model::mine,
         )
     }
 }

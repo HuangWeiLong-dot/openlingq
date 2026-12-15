@@ -13,12 +13,20 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.Celebration
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Style
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -31,32 +39,51 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.openlingq.app.R
+import com.openlingq.app.data.MinedSentence
 import com.openlingq.app.data.Term
+import com.openlingq.app.reading.gap
+import com.openlingq.app.reading.reviewSentence
 import com.openlingq.app.ui.components.EmptyState
 import com.openlingq.app.ui.components.ErrorState
 import com.openlingq.app.ui.components.Loading
 import com.openlingq.app.ui.components.Readable
 import com.openlingq.app.ui.components.rememberSpeaker
 import com.openlingq.app.ui.theme.LocalWordColors
+import com.openlingq.app.ui.theme.fieldColors
 import com.openlingq.app.ui.theme.neutralOutlinedButtonColors
+import com.openlingq.app.ui.theme.neutralTextButtonColors
 import com.openlingq.app.ui.theme.neutralTonalButtonColors
 import com.openlingq.app.ui.theme.trackColor
 
@@ -70,7 +97,7 @@ fun ReviewScreen(onKeepReading: () -> Unit, model: ReviewViewModel = viewModel()
     }
 
     Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.review_title)) }) }) { padding ->
-        Box(Modifier.padding(padding).fillMaxSize()) {
+        Box(Modifier.padding(padding).fillMaxSize().imePadding()) {
             val card = state.card
             when {
                 state.loading -> Loading()
@@ -86,7 +113,14 @@ fun ReviewScreen(onKeepReading: () -> Unit, model: ReviewViewModel = viewModel()
                     pluralStringResource(R.plurals.review_finished_hint, state.done, state.done),
                 ) { Button(onClick = onKeepReading) { Text(stringResource(R.string.review_keep_reading)) } }
                 else -> Readable(maxWidth = 560) {
-                    Session(state, card, onReveal = model::reveal, onRate = model::rate)
+                    Session(
+                        state,
+                        card,
+                        onReveal = model::reveal,
+                        onRate = model::rate,
+                        onRemoveSentence = model::removeSentence,
+                        onAddSentence = model::addSentence,
+                    )
                 }
             }
         }
@@ -94,8 +128,16 @@ fun ReviewScreen(onKeepReading: () -> Unit, model: ReviewViewModel = viewModel()
 }
 
 @Composable
-private fun Session(state: ReviewState, card: Term, onReveal: () -> Unit, onRate: (Int) -> Unit) {
+private fun Session(
+    state: ReviewState,
+    card: Term,
+    onReveal: () -> Unit,
+    onRate: (Int) -> Unit,
+    onRemoveSentence: (Long) -> Unit,
+    onAddSentence: (Term, String, (String?) -> Unit) -> Unit,
+) {
     val speaker = rememberSpeaker()
+    val sentence = card.reviewSentence()
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             LinearProgressIndicator(
@@ -121,10 +163,14 @@ private fun Session(state: ReviewState, card: Term, onReveal: () -> Unit, onRate
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         ) {
             AnimatedContent(
-                targetState = card.id to state.revealed,
+                targetState = Triple(card.id, sentence?.id, state.revealed),
                 transitionSpec = { fadeIn() togetherWith fadeOut() },
                 label = "card",
-            ) { (_, revealed) ->
+            ) { (_, _, revealed) ->
+                if (sentence != null) {
+                    Cloze(card, sentence, revealed, onRemove = { onRemoveSentence(sentence.id) }, onAdd = onAddSentence)
+                    return@AnimatedContent
+                }
                 Column(
                     Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -193,7 +239,7 @@ private fun Session(state: ReviewState, card: Term, onReveal: () -> Unit, onRate
         }
         if (!state.revealed) {
             Button(onClick = onReveal, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Text(stringResource(R.string.review_reveal))
+                Text(stringResource(if (sentence != null) R.string.review_check else R.string.review_reveal))
             }
         }
     }
@@ -218,4 +264,147 @@ private fun Context(context: String, word: String) {
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
     )
+}
+
+/** Steps two and three of sentence mining: recall the hidden phrase, then use it in a sentence of your own. */
+@Composable
+private fun Cloze(
+    card: Term,
+    sentence: MinedSentence,
+    revealed: Boolean,
+    onRemove: () -> Unit,
+    onAdd: (Term, String, (String?) -> Unit) -> Unit,
+) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(stringResource(R.string.review_cloze), style = MaterialTheme.typography.titleMedium)
+            Text(
+                stringResource(R.string.review_cloze_hint),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        GappedSentence(sentence, revealed)
+        sentence.translation?.takeIf { it.isNotBlank() }?.let {
+            Text(it, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (revealed) {
+            Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    buildAnnotatedString {
+                        withStyle(SpanStyle(fontWeight = FontWeight.Medium)) { append(card.text) }
+                        card.meaning?.let { withStyle(SpanStyle(color = MaterialTheme.colorScheme.onSurfaceVariant)) { append(" · $it") } }
+                    },
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                )
+            }
+            YourTurn(card, onAdd)
+            TextButton(colors = neutralTextButtonColors(), onClick = onRemove) {
+                Icon(Icons.Outlined.Delete, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    stringResource(R.string.review_remove_sentence),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 8.dp),
+                )
+            }
+        }
+    }
+}
+
+/** The sentence with its phrase hidden behind a line about as long, or highlighted once checked. */
+@Composable
+private fun GappedSentence(sentence: MinedSentence, revealed: Boolean) {
+    val gap = sentence.gap()
+    val highlight = LocalWordColors.current.learning
+    val line = MaterialTheme.colorScheme.onSurfaceVariant
+    val blank = mapOf(
+        "gap" to InlineTextContent(
+            Placeholder((maxOf(3, gap?.phrase?.length ?: 0) * 0.55f).em, 1.em, PlaceholderVerticalAlign.TextBottom),
+        ) {
+            Box(
+                Modifier.fillMaxSize().drawBehind {
+                    val y = size.height - 1.dp.toPx()
+                    drawLine(line, Offset(0f, y), Offset(size.width, y), strokeWidth = 2.dp.toPx())
+                },
+            )
+        },
+    )
+    Text(
+        buildAnnotatedString {
+            if (gap == null) {
+                append(sentence.text)
+            } else {
+                append(gap.before)
+                if (revealed) {
+                    withStyle(SpanStyle(background = highlight)) { append(gap.phrase) }
+                } else {
+                    appendInlineContent("gap", "…")
+                }
+                append(gap.after)
+            }
+        },
+        inlineContent = blank,
+        style = MaterialTheme.typography.headlineSmall,
+    )
+}
+
+/** Step three: write a new sentence with the phrase, which later reviews ask about too. */
+@Composable
+private fun YourTurn(card: Term, onAdd: (Term, String, (String?) -> Unit) -> Unit) {
+    var text by remember(card.id) { mutableStateOf("") }
+    var error by remember(card.id) { mutableStateOf<String?>(null) }
+    var sending by remember(card.id) { mutableStateOf(false) }
+    var added by remember(card.id) { mutableStateOf(false) }
+    val focus = LocalFocusManager.current
+    if (added) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Icon(Icons.Outlined.Check, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.review_added), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        return
+    }
+    val add = {
+        focus.clearFocus()
+        sending = true
+        error = null
+        onAdd(card, text) { problem ->
+            sending = false
+            error = problem
+            added = problem == null
+        }
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(stringResource(R.string.review_your_turn), style = MaterialTheme.typography.titleSmall)
+            Text(
+                stringResource(R.string.review_your_turn_hint, card.text),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedTextField(
+                colors = fieldColors(),
+                value = text,
+                onValueChange = {
+                    text = it
+                    error = null
+                },
+                placeholder = { Text(stringResource(R.string.review_your_sentence)) },
+                isError = error != null,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { if (text.isNotBlank() && !sending) add() }),
+                singleLine = true,
+                modifier = Modifier.weight(1f),
+            )
+            OutlinedButton(colors = neutralOutlinedButtonColors(), onClick = add, enabled = text.isNotBlank() && !sending) {
+                Text(stringResource(R.string.review_add_sentence))
+            }
+        }
+        error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+    }
 }

@@ -148,6 +148,12 @@
     <string name="dictionary">Dictionnaire</string>
     <string name="no_definitions">Aucune définition trouvée. Essayez les liens ci-dessous.</string>
     <string name="extend_phrase">Ajouter le mot suivant (expression)</string>
+    <string name="mine_sentence">Miner cette phrase</string>
+    <string name="mine_hint">Enregistrez la phrase pour vous entraîner avec l’expression : les révisions la cachent et vous la demandent.</string>
+    <string name="mine_translation">Traduction (facultatif)</string>
+    <string name="mine_translation_placeholder">Ce que veut dire la phrase</string>
+    <string name="mine_save">Enregistrer la phrase</string>
+    <string name="mine_saved">Enregistrée pour les révisions</string>
 
     <string name="audio_play">Lecture</string>
     <string name="audio_pause">Pause</string>
@@ -187,6 +193,15 @@
     <string name="review_easy">Facile</string>
     <string name="review_progress">%1$d sur %2$d</string>
     <string name="review_srs_hint">Répétition espacée : chaque mot revient juste avant que vous ne l\'oubliiez.</string>
+    <string name="review_cloze">Complétez le trou</string>
+    <string name="review_cloze_hint">Dites les mots manquants avant de vérifier.</string>
+    <string name="review_check">Vérifier</string>
+    <string name="review_your_turn">Posez une autre question</string>
+    <string name="review_your_turn_hint">Écrivez une nouvelle phrase avec « %1$s ». Les prochaines révisions l’utiliseront aussi.</string>
+    <string name="review_your_sentence">Votre phrase</string>
+    <string name="review_add_sentence">Ajouter</string>
+    <string name="review_added">Ajoutée : elle reviendra lors d’une prochaine révision.</string>
+    <string name="review_remove_sentence">Retirer cette phrase</string>
 
     <string name="settings_account">Compte</string>
     <string name="settings_study_language">J\'apprends</string>

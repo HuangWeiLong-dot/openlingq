@@ -148,6 +148,12 @@
     <string name="dictionary">Diccionario</string>
     <string name="no_definitions">No hay definiciones. Prueba los enlaces de abajo.</string>
     <string name="extend_phrase">Añadir la palabra siguiente (expresión)</string>
+    <string name="mine_sentence">Minar esta frase</string>
+    <string name="mine_hint">Guarda la frase para practicar la expresión: los repasos la ocultan y te la piden.</string>
+    <string name="mine_translation">Traducción (opcional)</string>
+    <string name="mine_translation_placeholder">Lo que significa la frase</string>
+    <string name="mine_save">Guardar la frase</string>
+    <string name="mine_saved">Guardada para repasar</string>
 
     <string name="audio_play">Reproducir</string>
     <string name="audio_pause">Pausa</string>
@@ -187,6 +193,15 @@
     <string name="review_easy">Fácil</string>
     <string name="review_progress">%1$d de %2$d</string>
     <string name="review_srs_hint">Repetición espaciada: cada palabra vuelve justo antes de que la olvides.</string>
+    <string name="review_cloze">Completa el hueco</string>
+    <string name="review_cloze_hint">Di las palabras que faltan antes de comprobar.</string>
+    <string name="review_check">Comprobar</string>
+    <string name="review_your_turn">Haz otra pregunta</string>
+    <string name="review_your_turn_hint">Escribe una frase nueva con «%1$s». Los próximos repasos también la usarán.</string>
+    <string name="review_your_sentence">Tu frase</string>
+    <string name="review_add_sentence">Añadir</string>
+    <string name="review_added">Añadida: volverá en un próximo repaso.</string>
+    <string name="review_remove_sentence">Quitar esta frase</string>
 
     <string name="settings_account">Cuenta</string>
     <string name="settings_study_language">Estoy aprendiendo</string>

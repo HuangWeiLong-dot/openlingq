@@ -180,7 +180,35 @@ data class Term(
     val srsInterval: Int = 0,
     val srsReps: Int = 0,
     val dueAt: String? = null,
+    /** Sentences mined for the card; only review cards carry them. */
+    val sentences: List<MinedSentence> = emptyList(),
 )
+
+/** A sentence saved to practise a word or phrase: reviews hide [phrase] and ask for it. */
+@Serializable
+data class MinedSentence(
+    val id: Long,
+    val termId: Long = 0,
+    val text: String,
+    /** The words to hide, exactly as [text] writes them. */
+    val phrase: String,
+    val translation: String? = null,
+    val own: Boolean = false,
+)
+
+/** A sentence to mine for the word or phrase saved as [text]. */
+@Serializable
+data class MineSentence(
+    val language: String,
+    val text: String,
+    val sentence: String,
+    val phrase: String? = null,
+    val translation: String? = null,
+    val own: Boolean = false,
+)
+
+@Serializable
+data class Mined(val sentence: MinedSentence, val term: TermView)
 
 @Serializable
 data class TermPage(

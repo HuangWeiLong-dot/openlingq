@@ -86,6 +86,12 @@ interface Api {
     @POST("reviews")
     suspend fun answer(@Body answer: Answer): Term
 
+    @POST("sentences")
+    suspend fun mine(@Body sentence: MineSentence): Mined
+
+    @DELETE("sentences/{id}")
+    suspend fun deleteSentence(@Path("id") id: Long): Response<Unit>
+
     companion object {
         fun create(server: String, client: OkHttpClient): Api = Retrofit.Builder()
             .baseUrl(ServerAddress.apiBase(server))

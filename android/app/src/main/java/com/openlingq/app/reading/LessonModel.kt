@@ -62,6 +62,11 @@ class LessonText(sentences: List<Sentence>, language: String, val spaceless: Boo
         .filter { it.isWord }
         .joinToString(joiner) { it.key }
 
+    /** The selected words exactly as the sentence writes them, with what lies between them. */
+    fun phraseOf(selection: Selection): String = sentences[selection.sentence].tokens
+        .subList(selection.start, selection.end + 1)
+        .joinToString("") { it.text }
+
     fun phrases(terms: Map<String, TermView>): List<TermView> =
         terms.values.filter { term -> tokenizer.tokenize(term.text).count { it.isWord } > 1 }
 

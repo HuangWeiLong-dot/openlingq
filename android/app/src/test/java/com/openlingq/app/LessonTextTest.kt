@@ -55,10 +55,19 @@ class LessonTextTest {
         val selection = Selection(sentence = 0, start = 0, end = 0)
         val phrase = text.extend(text.extend(selection)!!)!!
         assertEquals("una tarde de", text.textOf(phrase))
+        assertEquals("Una tarde de", text.phraseOf(phrase))
 
         val saved = TermView(9, "una tarde", TermStatus.Learning)
         val matches = text.phraseMatches(text.sentences[0], text.phrases(mapOf(saved.text to saved)))
         assertEquals(setOf(0, 2), matches.keys)
+    }
+
+    @Test
+    fun minedPhrasesKeepThePunctuationBetweenWords() {
+        val lesson = LessonText(listOf(Sentence(1, 0, 0, "Sí, claro que sí.")), "es", spaceless = false)
+        val selection = lesson.extend(Selection(0, 0, 0))!!
+        assertEquals("sí claro", lesson.textOf(selection))
+        assertEquals("Sí, claro", lesson.phraseOf(selection))
     }
 
     @Test

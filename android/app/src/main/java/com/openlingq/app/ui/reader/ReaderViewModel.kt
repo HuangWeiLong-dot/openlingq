@@ -6,6 +6,7 @@ import com.openlingq.app.AppContainer
 import com.openlingq.app.R
 import com.openlingq.app.data.Entry
 import com.openlingq.app.data.LessonStatus
+import com.openlingq.app.data.MineSentence
 import com.openlingq.app.data.Reader
 import com.openlingq.app.data.SaveTerm
 import com.openlingq.app.data.ServerAddress
@@ -178,6 +179,40 @@ class ReaderViewModel(private val container: AppContainer, private val id: Long)
         val current = _state.value.terms[text]
         if (draft.meaning.trim() == current?.meaning.orEmpty() && draft.lemma.trim() == current?.lemma.orEmpty()) return
         save(text, current?.status ?: TermStatus.Learning, draft)
+    }
+
+    /**
+     * Mines the selected sentence for the selected words, which become learning.
+     * [done] hears whether it was saved, or queued to send later.
+     */
+    fun mine(translation: String, done: (Boolean) -> Unit) {
+        val state = _state.value
+        val reader = state.reader ?: return
+        val selection = state.selection ?: return
+        val lesson = state.text ?: return
+        val text = state.selectedText
+        val current = state.terms[text]
+        if (current?.status != TermStatus.Learning) {
+            setTerms { it + (text to TermView(current?.id ?: 0, text, TermStatus.Learning, current?.meaning, current?.lemma)) }
+        }
+        val sentence = MineSentence(
+            language = reader.lesson.language,
+            text = text,
+            sentence = lesson.sentences[selection.sentence].sentence.text,
+            phrase = lesson.phraseOf(selection),
+            translation = translation.trim().ifEmpty { null },
+        )
+        viewModelScope.launch {
+            try {
+                val mined = learning.mine(sentence)
+                if (mined != null) setTerms { it + (mined.term.text to mined.term) }
+                done(true)
+            } catch (e: Exception) {
+                setTerms { if (current == null) it - text else it + (text to current) }
+                _events.tryEmit(ReaderEvent.Message(e.userMessage(container.context)))
+                done(false)
+            }
+        }
     }
 
     /** Forgets a word, so it shows as new again. */

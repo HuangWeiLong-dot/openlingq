@@ -156,6 +156,12 @@
     <string name="dictionary">Dictionary</string>
     <string name="no_definitions">No definitions found. Try the links below.</string>
     <string name="extend_phrase">Add the next word (phrase)</string>
+    <string name="mine_sentence">Mine this sentence</string>
+    <string name="mine_hint">Save the line to practise the phrase in it: reviews hide the phrase and ask you for it.</string>
+    <string name="mine_translation">Translation (optional)</string>
+    <string name="mine_translation_placeholder">What the sentence means</string>
+    <string name="mine_save">Save sentence</string>
+    <string name="mine_saved">Saved for review</string>
 
     <!-- Audio -->
     <string name="audio_play">Play</string>
@@ -196,6 +202,15 @@
     <string name="review_easy">Easy</string>
     <string name="review_progress">%1$d of %2$d</string>
     <string name="review_srs_hint">Spaced repetition: each word returns just before you\'d forget it.</string>
+    <string name="review_cloze">Fill the gap</string>
+    <string name="review_cloze_hint">Say the missing words before you check.</string>
+    <string name="review_check">Check</string>
+    <string name="review_your_turn">Ask a different question</string>
+    <string name="review_your_turn_hint">Write a new sentence with “%1$s”. Later reviews will use it too.</string>
+    <string name="review_your_sentence">Your sentence</string>
+    <string name="review_add_sentence">Add</string>
+    <string name="review_added">Added: it comes back in a later review.</string>
+    <string name="review_remove_sentence">Remove this sentence</string>
 
     <!-- Settings -->
     <string name="settings_account">Account</string>

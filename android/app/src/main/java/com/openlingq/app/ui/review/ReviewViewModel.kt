@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.openlingq.app.OpenLingQApp
+import com.openlingq.app.data.MineSentence
 import com.openlingq.app.data.Term
 import com.openlingq.app.ui.components.userMessage
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -58,6 +59,26 @@ class ReviewViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun reveal() = _state.update { it.copy(revealed = true) }
+
+    /** Drops a mined sentence for good; the card's other sentences, or the plain card, take over. */
+    fun removeSentence(id: Long) {
+        viewModelScope.launch { runCatching { learning.deleteSentence(id) } }
+        _state.update { state ->
+            state.copy(queue = state.queue.map { card -> card.copy(sentences = card.sentences.filter { it.id != id }) })
+        }
+    }
+
+    /** Adds a sentence of the learner's own to the card; [done] hears the server's complaint, or null once added. */
+    fun addSentence(card: Term, sentence: String, done: (String?) -> Unit) {
+        viewModelScope.launch {
+            try {
+                learning.addOwnSentence(MineSentence(card.language, card.text, sentence.trim()))
+                done(null)
+            } catch (e: Exception) {
+                done(e.userMessage(getApplication()))
+            }
+        }
+    }
 
     fun rate(rating: Int) {
         val card = _state.value.card ?: return
