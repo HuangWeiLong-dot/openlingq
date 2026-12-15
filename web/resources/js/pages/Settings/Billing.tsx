@@ -234,7 +234,7 @@ export default function Billing({ subscription, paid, customer }: Props) {
                                         key={plan.id}
                                         className={cn(
                                             'flex flex-col justify-between gap-6 rounded-xl bg-card p-4 text-sm ring-1 ring-foreground/[0.08] dark:bg-white/[0.04]',
-                                            isCurrent && 'ring-2 ring-sky-500',
+                                            isCurrent && 'ring-2 ring-yellow-400',
                                         )}
                                     >
                                         <div className="flex flex-col gap-4">
@@ -243,7 +243,7 @@ export default function Billing({ subscription, paid, customer }: Props) {
                                                     <span
                                                         className={cn(
                                                             'size-2 rounded-full',
-                                                            plan.id === 'free' ? 'bg-neutral-400' : 'bg-sky-500',
+                                                            plan.id === 'free' ? 'bg-neutral-400' : 'bg-yellow-400',
                                                         )}
                                                         aria-hidden="true"
                                                     />
@@ -255,7 +255,7 @@ export default function Billing({ subscription, paid, customer }: Props) {
                                                     )}
                                                 </h3>
                                                 {isCurrent && (
-                                                    <span className="rounded-full bg-sky-500 px-2 py-0.5 text-[11px] font-medium text-white">
+                                                    <span className="rounded-full bg-yellow-400 px-2 py-0.5 text-[11px] font-medium text-yellow-950">
                                                         {b.currentPlan}
                                                     </span>
                                                 )}
@@ -269,7 +269,7 @@ export default function Billing({ subscription, paid, customer }: Props) {
                                             <ul className="flex flex-col gap-2.5">
                                                 {plan.rows.map((row) => (
                                                     <li key={row} className="flex items-start gap-2 text-[13px]">
-                                                        <CheckIcon className="mt-0.5 size-3.5 shrink-0 text-sky-600" />
+                                                        <CheckIcon className="mt-0.5 size-3.5 shrink-0 text-yellow-600 dark:text-yellow-400" />
                                                         {row}
                                                     </li>
                                                 ))}

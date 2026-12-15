@@ -146,7 +146,7 @@ export const LessonText = memo(function LessonText({
                                                         (phrase.status === 'known'
                                                             ? 'decoration-emerald-500/50'
                                                             : 'decoration-amber-500/70'),
-                                                selected && 'bg-primary text-primary-foreground hover:bg-primary',
+                                                selected && 'bg-foreground text-background hover:bg-foreground',
                                             )}
                                         >
                                             {token.text}
