@@ -3,7 +3,7 @@
 [![Discord](https://img.shields.io/discord/1582105755967037635?label=Discord&logo=discord&logoColor=white&color=5865F2&style=for-the-badge)](https://discord.gg/G7SZgjTDQr)
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-blue?style=for-the-badge)](LICENSE)
 
-An open source alternative to LingQ.
+An open source alternative to LingQ. Try it at [openlingq.richelieu.cloud](https://openlingq.richelieu.cloud).
 
 Read and listen to things you like in the language you're learning. Click the words you don't know. The app remembers them, and brings them back in reviews until they stick.
 
