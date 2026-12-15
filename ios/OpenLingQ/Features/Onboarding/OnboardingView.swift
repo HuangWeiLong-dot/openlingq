@@ -83,6 +83,7 @@ struct OnboardingView: View {
     private func check() {
         guard let url = ServerAddress.normalize(address) else {
             error = String(localized: "That doesn't look like a web address.")
+            focused = false
             return
         }
         checking = true

@@ -51,6 +51,7 @@ private struct ReaderScreen: View {
                     .presentationBackgroundInteraction(.enabled(upThrough: .fraction(0.5)))
                     .presentationContentInteraction(.scrolls)
                     .presentationDragIndicator(.visible)
+                    .presentationBackground(Color(.systemBackground))
             }
             .confirmationDialog("Delete this lesson? Your words are kept.", isPresented: $confirmingDelete, titleVisibility: .visible) {
                 Button("Delete lesson", role: .destructive, action: delete)

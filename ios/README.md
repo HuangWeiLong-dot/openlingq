@@ -67,6 +67,22 @@ TEST_RUNNER_OLQ_E2E_EMAIL=… TEST_RUNNER_OLQ_E2E_PASSWORD=… \
 xcodebuild test … -only-testing:OpenLingQUITests
 ```
 
+### Screenshots
+
+`OpenLingQUITests/ScreenshotTests.swift` walks through every screen and saves
+the PNGs in `docs/screenshots/ios/`. It needs a server with the seeded account,
+the book and lessons those screens open, and some words due for review:
+
+```sh
+xcrun simctl status_bar booted override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+TEST_RUNNER_OLQ_SCREENSHOTS_DIR=/tmp/olq-shots TEST_RUNNER_OLQ_E2E_SERVER=localhost:8000 \
+TEST_RUNNER_OLQ_E2E_EMAIL=… TEST_RUNNER_OLQ_E2E_PASSWORD=… \
+xcodebuild test … -only-testing:OpenLingQUITests/ScreenshotTests
+pngquant --quality=70-90 --force --ext .png /tmp/olq-shots/*.png
+```
+
+The offline screenshot is taken by hand: sign in through a proxy, then stop it.
+
 ### Debug launch arguments
 
 Debug builds accept launch arguments (Xcode: Product › Scheme › Edit Scheme ›

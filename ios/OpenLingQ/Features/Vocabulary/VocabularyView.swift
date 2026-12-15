@@ -71,7 +71,7 @@ struct VocabularyView: View {
                 }
             }
             .navigationTitle("Vocabulary")
-            .searchable(text: $search, prompt: Text("Search words or meanings"))
+            .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Search words or meanings"))
             .safeAreaInset(edge: .bottom) { OfflineBanner().padding(.bottom, 8) }
             .refreshable { await reload() }
             .task(id: query) {
