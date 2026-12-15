@@ -100,15 +100,15 @@ func Issue(ctx context.Context, user *models.User, name string) (string, error) 
 // Revoke deletes the token a request was made with, which is how the apps
 // sign out.
 func Revoke(r *web.Request) error {
-	_, err := model.Query[models.APIToken]().WhereEq("token_hash", hash(r.BearerToken())).Delete(r)
+	_, err := model.Query[models.APIToken]().WhereEq("token_hash", hash(presented(r))).Delete(r)
 
 	return err
 }
 
 // User is the request guard for API routes: it finds the user whose token is
-// in the Authorization: Bearer header.
+// in the Authorization header.
 func User(r *web.Request) (*models.User, error) {
-	plain := r.BearerToken()
+	plain := presented(r)
 	if !strings.HasPrefix(plain, prefix) {
 		return nil, nil
 	}
@@ -134,6 +134,20 @@ func User(r *web.Request) (*models.User, error) {
 	}
 
 	return auth.Found(&user, err)
+}
+
+// presented reads the token as Bearer, or as LingQ clients send it:
+// Authorization: Token olq_...
+func presented(r *web.Request) string {
+	if plain := r.BearerToken(); plain != "" {
+		return plain
+	}
+	scheme, token, _ := strings.Cut(r.Header.Get("Authorization"), " ")
+	if !strings.EqualFold(scheme, "Token") {
+		return ""
+	}
+
+	return strings.TrimSpace(token)
 }
 
 func hash(plain string) string {

@@ -194,3 +194,25 @@ func TestMergeCuesJoinsJapaneseWithoutSpaces(t *testing.T) {
 		t.Errorf("got %+v", got)
 	}
 }
+
+func TestParseTTMLReadsClockAndTickTimes(t *testing.T) {
+	cues, err := reading.ParseTTML([]byte(`<?xml version="1.0" encoding="utf-8"?>
+<tt xmlns="http://www.w3.org/ns/ttml" xmlns:ttp="http://www.w3.org/ns/ttml#parameter" ttp:tickRate="10000000">
+  <body><div>
+    <p begin="00:00:01.500" end="00:00:03.000">Hola, <span>¿qué</span> tal?</p>
+    <p begin="30000000t" dur="15000000t">Muy bien,<br/>gracias.</p>
+    <p begin="5s" end="6s">[Música]</p>
+  </div></body>
+</tt>`))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	want := []reading.Cue{
+		{StartMs: 1500, EndMs: 3000, Text: "Hola, ¿qué tal?"},
+		{StartMs: 3000, EndMs: 4500, Text: "Muy bien, gracias."},
+	}
+	if !slices.Equal(cues, want) {
+		t.Errorf("cues = %+v", cues)
+	}
+}

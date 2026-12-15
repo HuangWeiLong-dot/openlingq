@@ -1,0 +1,60 @@
+---
+title: Scripts de LingQ
+description: Usa con tu servidor OpenLingQ los scripts escritos para la API de LingQ, como los importadores de vídeos de YouTube por lotes.
+---
+
+OpenLingQ responde a la API de importación de lecciones de LingQ. Un script que importa lecciones en LingQ, como [lingq-youtube-batch](https://github.com/HipolitoB/lingq-youtube-batch), funciona con OpenLingQ cambiando dos cosas: la dirección a la que envía y el token que envía.
+
+## Configurar un script
+
+<Steps>
+
+<Step>
+
+### Crea un token
+
+Ve a [/settings/tokens](/settings/tokens) y crea un token con el nombre del script. Empieza por `olq_`. Úsalo donde el script pida tu clave de la API de LingQ. Los scripts lo envían como `Authorization: Token olq_…`, como espera LingQ, y `Bearer` también funciona.
+
+</Step>
+
+<Step>
+
+### Cambia la dirección
+
+Sustituye `https://www.lingq.com` por la dirección de tu servidor y conserva el resto de la ruta. Por ejemplo, `https://www.lingq.com/api/v3/es/lessons/import/` pasa a ser `https://openlingq.example.com/api/v3/es/lessons/import/`.
+
+</Step>
+
+</Steps>
+
+## Qué se admite
+
+| Petición | Qué hace |
+| --- | --- |
+| `POST /api/v3/{language}/lessons/import/` | Añade una lección a partir de un archivo de subtítulos, un archivo de texto, un texto o un enlace de YouTube |
+| `POST /api/v3/{language}/lessons/` y `/api/v2/{language}/lessons/` | Igual que la anterior, normalmente para texto |
+| `GET /api/v3/{language}/collections/my/` | Lista tus cursos en ese idioma |
+| `POST /api/v3/{language}/collections/` | Crea un curso a partir de un `title` |
+
+`{language}` es un código como `es` o `ja` (consulta [Idiomas](/docs/reading/languages)). Las peticiones pueden ser multipart, un formulario o JSON.
+
+### Campos de una lección
+
+| Campo | Significado |
+| --- | --- |
+| `title` | El título de la lección. Para un archivo, se usa su nombre si no hay título. |
+| `file` | Un archivo de subtítulos (`.vtt`, `.srt`, `.ttml`, `.dfxp`) o de texto (`.txt`). Hasta 5 MB, en UTF-8. |
+| `text` | El texto de la lección. Los párrafos pueden separarse con líneas en blanco o ir entre `<p>`. |
+| `url` u `original_url` | De dónde viene la lección. Con un enlace de YouTube, el vídeo se muestra encima del texto. |
+| `collection` | El id de uno de tus cursos al que añadir la lección. |
+| `collection_title` | El nombre de un curso en lugar de su id. El curso se crea si no tienes ninguno con ese nombre. |
+
+Enviada con subtítulos y un enlace de YouTube, la lección está lista al momento y cada frase conserva su lugar en el vídeo. Con solo un enlace de YouTube, el servidor descarga los subtítulos él mismo, como en [Vídeos de YouTube](/docs/importing/youtube). Los campos de LingQ que no se aplican aquí, como `status`, `level`, `tags`, `save` o `external_image`, se ignoran.
+
+La respuesta incluye el `id` de la lección y su dirección en `url` y `lessonURL`. Una petición que no puede convertirse en lección, como un archivo de subtítulos vacío, recibe un `400` con el motivo en `detail`.
+
+<Callout title="No admitido">
+
+Solo se admite la importación. Los demás endpoints de LingQ, como completar una lección o listar las palabras conocidas, devuelven `404`.
+
+</Callout>

@@ -40,10 +40,32 @@ func FillLesson(ctx context.Context, lesson *models.Lesson, title string, paragr
 // FillTimedLesson gives a lesson the sentences of its audio or video, with
 // their timings.
 func FillTimedLesson(ctx context.Context, lesson *models.Lesson, title string, cues []reading.Cue) error {
+	return db.Transaction(ctx, func(ctx context.Context) error {
+		if err := replaceSentences(ctx, lesson, timedSentences(lesson.ID, cues)); err != nil {
+			return err
+		}
+
+		return ready(ctx, lesson, title)
+	})
+}
+
+// CreateTimedLesson saves a lesson whose subtitles came with it, such as a
+// video imported with its caption file.
+func CreateTimedLesson(ctx context.Context, lesson *models.Lesson, cues []reading.Cue) error {
+	return db.Transaction(ctx, func(ctx context.Context) error {
+		if err := model.Create(ctx, lesson); err != nil {
+			return err
+		}
+
+		return insertSentences(ctx, timedSentences(lesson.ID, cues))
+	})
+}
+
+func timedSentences(lessonID int64, cues []reading.Cue) []models.Sentence {
 	sentences := make([]models.Sentence, len(cues))
 	for i, cue := range cues {
 		sentences[i] = models.Sentence{
-			LessonID: lesson.ID,
+			LessonID: lessonID,
 			Position: int64(i),
 			Text:     cue.Text,
 			StartMs:  &cue.StartMs,
@@ -51,13 +73,7 @@ func FillTimedLesson(ctx context.Context, lesson *models.Lesson, title string, c
 		}
 	}
 
-	return db.Transaction(ctx, func(ctx context.Context) error {
-		if err := replaceSentences(ctx, lesson, sentences); err != nil {
-			return err
-		}
-
-		return ready(ctx, lesson, title)
-	})
+	return sentences
 }
 
 // FailLesson marks a lesson failed with the reason. An import that timed out

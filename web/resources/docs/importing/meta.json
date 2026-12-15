@@ -6,6 +6,7 @@
         "web-articles",
         "youtube",
         "audio",
-        "books"
+        "books",
+        "lingq-scripts"
     ]
 }

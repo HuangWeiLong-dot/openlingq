@@ -1,0 +1,60 @@
+---
+title: LingQ scripts
+description: Point scripts written for LingQ's API, such as batch YouTube importers, at your OpenLingQ server.
+---
+
+OpenLingQ answers LingQ's lesson import API. A script that imports lessons into LingQ, such as [lingq-youtube-batch](https://github.com/HipolitoB/lingq-youtube-batch), works with OpenLingQ once you change two things: the address it sends to, and the token it sends.
+
+## Set up a script
+
+<Steps>
+
+<Step>
+
+### Create a token
+
+Go to [/settings/tokens](/settings/tokens) and create a token named after the script. It starts with `olq_`. Use it where the script asks for your LingQ API key. Scripts send it as `Authorization: Token olq_…`, as LingQ expects, and `Bearer` works too.
+
+</Step>
+
+<Step>
+
+### Change the address
+
+Replace `https://www.lingq.com` with your server's address, keeping the rest of the path. For example, `https://www.lingq.com/api/v3/es/lessons/import/` becomes `https://openlingq.example.com/api/v3/es/lessons/import/`.
+
+</Step>
+
+</Steps>
+
+## What is supported
+
+| Request | What it does |
+| --- | --- |
+| `POST /api/v3/{language}/lessons/import/` | Adds a lesson from a subtitle file, a text file, text, or a YouTube link |
+| `POST /api/v3/{language}/lessons/` and `/api/v2/{language}/lessons/` | Same as above, usually used for text |
+| `GET /api/v3/{language}/collections/my/` | Lists your courses in that language |
+| `POST /api/v3/{language}/collections/` | Creates a course from a `title` |
+
+`{language}` is a code such as `es` or `ja` (see [Languages](/docs/reading/languages)). Requests may be multipart, a form, or JSON.
+
+### Lesson fields
+
+| Field | Meaning |
+| --- | --- |
+| `title` | The lesson's title. For a file, the file's name is used when there is no title. |
+| `file` | A subtitle file (`.vtt`, `.srt`, `.ttml`, `.dfxp`) or a text file (`.txt`). Up to 5 MB, in UTF-8. |
+| `text` | The lesson's text. Paragraphs may be separated by blank lines or wrapped in `<p>`. |
+| `url` or `original_url` | Where the lesson comes from. A YouTube link makes the video play above the text. |
+| `collection` | The id of one of your courses to add the lesson to. |
+| `collection_title` | A course name instead of an id. The course is created if you don't have one by that name. |
+
+Sent with subtitles and a YouTube link, the lesson is ready at once, and each sentence keeps its place in the video. Sent with only a YouTube link, the server fetches the subtitles itself, as in [YouTube videos](/docs/importing/youtube). LingQ fields that don't apply here, such as `status`, `level`, `tags`, `save` or `external_image`, are ignored.
+
+The reply has the lesson's `id`, and its address in `url` and `lessonURL`. A request that can't become a lesson, such as a subtitle file with no subtitles, gets a `400` with the reason in `detail`.
+
+<Callout title="Not supported">
+
+Only importing is supported. LingQ's other endpoints, such as completing a lesson or listing known words, return `404`.
+
+</Callout>

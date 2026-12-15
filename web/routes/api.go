@@ -24,6 +24,8 @@ import (
 	"app/handlers/lessonaudio"
 	"app/handlers/lessoncompletions"
 	"app/handlers/lessons"
+	"app/handlers/lingqcollections"
+	"app/handlers/lingqimports"
 	"app/handlers/lookups"
 	"app/handlers/mcp"
 	"app/handlers/minedsentences"
@@ -78,6 +80,17 @@ func API(route *routing.Router, cfg *config.Config) {
 			route.Post("/sentences", minedsentences.Store)
 			route.Delete("/sentences/{sentence}", minedsentences.Destroy)
 		})
+	})
+
+	// LingQ's own lesson import API, for scripts written for LingQ. They send
+	// Authorization: Token with an OpenLingQ API token.
+	route.Middleware(auth.Via(apitokens.User), auth.Authenticate{}).Group(func(route *routing.Router) {
+		for _, version := range []string{"/v2", "/v3"} {
+			route.Post(version+"/{language}/lessons", lingqimports.Store)
+			route.Post(version+"/{language}/lessons/import", lingqimports.Store)
+		}
+		route.Get("/v3/{language}/collections/my", lingqcollections.Index)
+		route.Post("/v3/{language}/collections", lingqcollections.Store)
 	})
 }
 
