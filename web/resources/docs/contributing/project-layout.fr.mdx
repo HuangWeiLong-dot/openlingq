@@ -3,13 +3,14 @@ title: Organisation du projet et conventions
 description: Où se trouve le code, comment il est écrit, comment fonctionnent les traductions et comment cette documentation est construite.
 ---
 
-Le dépôt contient trois applications :
+Le dépôt contient trois applications et le bot de la communauté :
 
 | Dossier | Contenu |
 | --- | --- |
 | `web/` | Le serveur et l’application web, décrits sur cette page. Lancez ses commandes depuis `web/`. |
 | `ios/` | L’application iPhone et iPad, en SwiftUI. Son `README.md` explique comment la compiler. |
 | `android/` | L’application Android, en Kotlin et Jetpack Compose. Son `README.md` explique comment la compiler. |
+| `discord/` | Capitaine Haddock, le bot Discord de la communauté, en Go. Son `README.md` explique comment le lancer. |
 
 Les applications parlent au serveur par l’API JSON de `/api/v1`, décrite dans `web/api/openapi.yaml`. Une modification de l’API s’accompagne de celle des handlers du serveur et des deux applications.
 
@@ -55,7 +56,7 @@ Les règles complètes sont dans [AGENTS.md](https://github.com/alexisbcz/openli
 - Écrivez du Go direct et idiomatique, avec des noms métier clairs et des fonctions courtes. Pas de repositories ni de wrappers spéculatifs. Ne commentez que le pourquoi quand il n’est pas évident.
 - Testez le comportement de l’application avec des tests fonctionnels HTTP (`client.Get`, `client.Post`…) et des fakes de sous-systèmes. Testez directement les jobs, les listeners et le code planifié. Ne testez pas le framework.
 
-Le dépôt contient aussi des skills pour les agents de code dans `web/.agents/skills/`, une par domaine (base de données et modèles, validation, authentification, files d’attente, tests, frontend Inertia, mises à jour).
+Le dépôt contient aussi des skills pour les agents de code dans `web/.agents/skills/`, une par domaine (base de données et modèles, validation, authentification, files d’attente, tests, frontend Inertia, illustrations à l’aquarelle, mises à jour).
 
 ## Traductions
 
@@ -95,6 +96,10 @@ Lancez `npm run types:check` et `go test ./i18n`.
 </Step>
 
 </Steps>
+
+## Illustrations
+
+Les aquarelles du site (page d’accueil, connexion, prise en main, tableau de bord et pages vides) sont peintes, pas dessinées. Chacune est un court programme dans `resources/illustrations/<nom>.wc` pour le moteur d’aquarelle de [xikronz/halo](https://github.com/xikronz/halo/tree/ft-inkling-watercolor/competition/watercolor). `resources/illustrations/paint.py` les peint dans `public/illustrations/`, et le composant `Illustration` en affiche une par son nom. Le README de ce dossier explique comment en repeindre une, et la skill `watercolor-illustrations` donne les conseils de peinture.
 
 ## Comment fonctionne cette documentation
 

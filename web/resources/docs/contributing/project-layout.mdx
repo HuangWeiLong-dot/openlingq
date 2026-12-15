@@ -3,13 +3,14 @@ title: Project layout and conventions
 description: Where the code lives, how it is written, how translations work and how these docs are built.
 ---
 
-The repository holds three apps:
+The repository holds three apps and the community bot:
 
 | Folder | What it is |
 | --- | --- |
 | `web/` | The server and the web app, described on this page. Run its commands from `web/`. |
 | `ios/` | The iPhone and iPad app, in SwiftUI. Its `README.md` explains how to build it. |
 | `android/` | The Android app, in Kotlin and Jetpack Compose. Its `README.md` explains how to build it. |
+| `discord/` | Captain Haddock, the community Discord bot, in Go. Its `README.md` explains how to run it. |
 
 The apps talk to the server through the JSON API at `/api/v1`, described in `web/api/openapi.yaml`. A change to the API goes with the server handlers and both apps.
 
@@ -55,7 +56,7 @@ The full rules are in [AGENTS.md](https://github.com/alexisbcz/openlingq/blob/ma
 - Write direct, idiomatic Go with clear domain names and short functions. No speculative repositories or wrappers. Comment only a non-obvious why.
 - Test app behavior with HTTP feature tests (`client.Get`, `client.Post`…) and subsystem fakes. Test jobs, listeners and scheduled code directly. Don't test the framework.
 
-The repository also has skills for coding agents in `web/.agents/skills/`, one per area (database and models, validation, auth, queues, testing, the Inertia frontend, upgrading).
+The repository also has skills for coding agents in `web/.agents/skills/`, one per area (database and models, validation, auth, queues, testing, the Inertia frontend, watercolor illustrations, upgrading).
 
 ## Translations
 
@@ -95,6 +96,10 @@ Run `npm run types:check` and `go test ./i18n`.
 </Step>
 
 </Steps>
+
+## Illustrations
+
+The watercolors on the site (the landing page, sign-in, onboarding, the dashboard and empty pages) are painted, not drawn. Each one is a short program in `resources/illustrations/<name>.wc` for the watercolor renderer of [xikronz/halo](https://github.com/xikronz/halo/tree/ft-inkling-watercolor/competition/watercolor). `resources/illustrations/paint.py` paints them into `public/illustrations/`, and the `Illustration` component shows one by name. The README in that folder explains how to repaint one, and the `watercolor-illustrations` skill has the craft notes.
 
 ## How these docs work
 

@@ -46,6 +46,11 @@ Almost everything on the roadmap below works today: you can self-host it now wit
 - [`web/`](web): the server and the web app. [Laravel for Go](https://go.laravel.com), PostgreSQL, [Inertia](https://inertiajs.com) + React + TypeScript, Tailwind CSS, Vite+. It also serves the JSON API the apps use ([`web/api/openapi.yaml`](web/api/openapi.yaml)).
 - [`ios/`](ios): the iPhone and iPad app. SwiftUI.
 - [`android/`](android): the Android app. Kotlin and Jetpack Compose.
+- [`discord/`](discord): Captain Haddock, the community Discord bot. Go.
+
+## Contributing
+
+Code, design, translations and bug reports are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), and say hi on [Discord](https://discord.gg/G7SZgjTDQr) before anything big.
 
 ## License
 

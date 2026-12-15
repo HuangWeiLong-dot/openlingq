@@ -3,13 +3,14 @@ title: Estructura del proyecto y convenciones
 description: Dónde está el código, cómo se escribe, cómo funcionan las traducciones y cómo se construye esta documentación.
 ---
 
-El repositorio contiene tres aplicaciones:
+El repositorio contiene tres aplicaciones y el bot de la comunidad:
 
 | Carpeta | Contenido |
 | --- | --- |
 | `web/` | El servidor y la aplicación web, descritos en esta página. Ejecuta sus comandos desde `web/`. |
 | `ios/` | La aplicación para iPhone y iPad, en SwiftUI. Su `README.md` explica cómo compilarla. |
 | `android/` | La aplicación Android, en Kotlin y Jetpack Compose. Su `README.md` explica cómo compilarla. |
+| `discord/` | Capitán Haddock, el bot de Discord de la comunidad, en Go. Su `README.md` explica cómo ejecutarlo. |
 
 Las aplicaciones hablan con el servidor mediante la API JSON de `/api/v1`, descrita en `web/api/openapi.yaml`. Un cambio en la API va junto con los handlers del servidor y las dos aplicaciones.
 
@@ -55,7 +56,7 @@ Las reglas completas están en [AGENTS.md](https://github.com/alexisbcz/openling
 - Escribe Go directo e idiomático, con nombres de dominio claros y funciones cortas. Nada de repositorios especulativos ni envoltorios. Comenta solo un porqué que no sea evidente.
 - Prueba el comportamiento de la aplicación con tests HTTP de funcionalidad (`client.Get`, `client.Post`…) y fakes de los subsistemas. Prueba los jobs, los listeners y el código programado directamente. No pruebes el framework.
 
-El repositorio también incluye skills para agentes de programación en `web/.agents/skills/`, una por área (base de datos y modelos, validación, autenticación, colas, tests, el frontend Inertia, actualizaciones).
+El repositorio también incluye skills para agentes de programación en `web/.agents/skills/`, una por área (base de datos y modelos, validación, autenticación, colas, tests, el frontend Inertia, ilustraciones en acuarela, actualizaciones).
 
 ## Traducciones
 
@@ -95,6 +96,10 @@ Ejecuta `npm run types:check` y `go test ./i18n`.
 </Step>
 
 </Steps>
+
+## Ilustraciones
+
+Las acuarelas del sitio (la página de inicio, el inicio de sesión, la puesta en marcha, el panel y las páginas vacías) están pintadas, no dibujadas. Cada una es un programa corto en `resources/illustrations/<nombre>.wc` para el motor de acuarela de [xikronz/halo](https://github.com/xikronz/halo/tree/ft-inkling-watercolor/competition/watercolor). `resources/illustrations/paint.py` las pinta en `public/illustrations/`, y el componente `Illustration` muestra una por su nombre. El README de esa carpeta explica cómo repintar una, y la skill `watercolor-illustrations` tiene los consejos de pintura.
 
 ## Cómo funciona esta documentación
 
