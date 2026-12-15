@@ -220,7 +220,8 @@ export function AppSidebar() {
                                     size="sm"
                                     render={<a href={GITHUB_URL} target="_blank" rel="noreferrer" />}
                                 >
-                                    <GithubLogo />
+                                    {/* Pad the full-bleed mark to the ~20/24 optical size of the Hugeicons beside it. */}
+                                    <GithubLogo viewBox="-10 -10 118 116" />
                                     <span>{t.app.nav.source}</span>
                                 </SidebarMenuButton>
                             </SidebarMenuItem>
