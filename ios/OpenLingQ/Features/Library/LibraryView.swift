@@ -70,6 +70,7 @@ struct LibraryView: View {
                     library?.lessons.insert(lesson, at: 0)
                     if lesson.status == .ready { path.append(LessonRoute(id: lesson.id)) }
                 }
+                .tint(.primary)
             }
             .confirmationDialog(
                 "Delete this book and all its chapters? Your words are kept.",
@@ -101,7 +102,7 @@ struct LibraryView: View {
                     Text("Paste a text, or import an article or a YouTube video.")
                 } actions: {
                     Button("Import") { importing = true }
-                        .buttonStyle(.borderedProminent)
+                        .brandProminent()
                 }
             }
         } else if let error {
@@ -161,9 +162,9 @@ private struct CourseRow: View {
         HStack(spacing: 12) {
             Image(systemName: "book.closed.fill")
                 .font(.title3)
-                .foregroundStyle(.tint)
+                .foregroundStyle(.primary)
                 .frame(width: 40, height: 40)
-                .background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
             VStack(alignment: .leading, spacing: 3) {
                 Text(course.title).lineLimit(2)
                 HStack(spacing: 4) {

@@ -81,15 +81,14 @@ private struct WordPanel: View {
 
     private var statusButtons: some View {
         HStack(spacing: 8) {
-            StatusButton(label: "New", symbol: "sparkle", selected: status == .new, tint: .newSwatch) {
+            StatusButton(label: "New", symbol: "sparkle", selected: status == .new) {
                 Task { await model.forget(key) }
             }
             ForEach(TermStatus.allCases, id: \.self) { option in
                 StatusButton(
                     label: option == .ignored ? "Ignore" : option.label,
                     symbol: option.symbol,
-                    selected: status == .saved(option),
-                    tint: option.tint
+                    selected: status == .saved(option)
                 ) {
                     editingMeaning = false
                     Task { await model.save(key, status: option, meaning: changedMeaning, context: context) }
@@ -153,7 +152,7 @@ private struct WordPanel: View {
                             }
                             Spacer(minLength: 0)
                             Image(systemName: "plus.circle")
-                                .foregroundStyle(.tint)
+                                .foregroundStyle(.secondary)
                                 .accessibilityLabel(Text("Use as meaning"))
                         }
                         .contentShape(Rectangle())
@@ -177,6 +176,7 @@ private struct WordPanel: View {
                     }
                     .buttonStyle(.bordered)
                     .buttonBorderShape(.capsule)
+                    .tint(.primary)
                 }
             }
         }
@@ -213,7 +213,6 @@ private struct StatusButton: View {
     let label: LocalizedStringKey
     let symbol: String
     let selected: Bool
-    let tint: Color
     let action: () -> Void
 
     var body: some View {
@@ -229,9 +228,9 @@ private struct StatusButton: View {
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 10)
-            .foregroundStyle(selected ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
+            .foregroundStyle(selected ? AnyShapeStyle(Color.onBrand) : AnyShapeStyle(.primary))
             .background(
-                selected ? AnyShapeStyle(tint) : AnyShapeStyle(Color(.tertiarySystemFill)),
+                selected ? AnyShapeStyle(Color.brand) : AnyShapeStyle(Color(.tertiarySystemFill)),
                 in: RoundedRectangle(cornerRadius: 12, style: .continuous)
             )
         }

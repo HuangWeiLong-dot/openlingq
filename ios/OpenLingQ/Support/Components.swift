@@ -6,7 +6,9 @@ struct SafariView: UIViewControllerRepresentable {
     let url: URL
 
     func makeUIViewController(context: Context) -> SFSafariViewController {
-        SFSafariViewController(url: url)
+        let controller = SFSafariViewController(url: url)
+        controller.preferredControlTintColor = .label
+        return controller
     }
 
     func updateUIViewController(_ controller: SFSafariViewController, context: Context) {}

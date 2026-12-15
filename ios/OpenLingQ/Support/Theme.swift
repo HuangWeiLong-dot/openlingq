@@ -16,6 +16,10 @@ extension Color {
         light: UIColor(red: 0.984, green: 0.749, blue: 0.141, alpha: 0.35),
         dark: UIColor(red: 0.988, green: 0.827, blue: 0.302, alpha: 0.25)
     )
+    /// The web's primary colour, Tailwind yellow-400, with yellow-950 for text on it.
+    static let brand = Color(red: 0.980, green: 0.800, blue: 0.082)
+    static let onBrand = Color(red: 0.259, green: 0.125, blue: 0.024)
+
     static let newSwatch = Color(red: 0.055, green: 0.647, blue: 0.914)
     static let learningSwatch = Color(red: 0.984, green: 0.749, blue: 0.141)
     static let knownSwatch = Color(red: 0.063, green: 0.725, blue: 0.506)
@@ -73,6 +77,15 @@ extension LessonKind {
         case .youtube: "YouTube video"
         case .audio: "Recording"
         }
+    }
+}
+
+extension View {
+    /// The main action of a screen, like the web's primary buttons: yellow with yellow-950 text.
+    func brandProminent() -> some View {
+        buttonStyle(.borderedProminent)
+            .tint(Color.brand)
+            .foregroundStyle(Color.onBrand)
     }
 }
 

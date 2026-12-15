@@ -52,6 +52,7 @@ private struct ReaderScreen: View {
                     .presentationContentInteraction(.scrolls)
                     .presentationDragIndicator(.visible)
                     .presentationBackground(Color(.systemBackground))
+                    .tint(.primary)
             }
             .confirmationDialog("Delete this lesson? Your words are kept.", isPresented: $confirmingDelete, titleVisibility: .visible) {
                 Button("Delete lesson", role: .destructive, action: delete)
@@ -264,7 +265,7 @@ private struct FinishCard: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 4)
             }
-            .buttonStyle(.borderedProminent)
+            .brandProminent()
             .accessibilityIdentifier("finish-lesson")
 
             if model.reader?.previous != nil || model.reader?.next != nil {
@@ -307,8 +308,8 @@ private struct AudioBar: View {
                 Image(systemName: audio.isPlaying ? "pause.fill" : "play.fill")
                     .font(.title2)
                     .frame(width: 48, height: 48)
-                    .background(Color.accentColor, in: Circle())
-                    .foregroundStyle(.white)
+                    .background(Color.brand, in: Circle())
+                    .foregroundStyle(Color.onBrand)
                     .contentTransition(.symbolEffect(.replace))
             }
             .accessibilityLabel(audio.isPlaying ? Text("Pause") : Text("Play"))

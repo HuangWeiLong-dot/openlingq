@@ -7,6 +7,10 @@ import XCTest
 final class ScreenshotTests: XCTestCase {
     private var directory: URL!
     private var account: [String] = []
+    /// The shared test account changes as people read: point these at a lesson
+    /// that still has new words, and at a word in lesson 10 that is still new.
+    private var finishLesson = "12"
+    private var newWord = "tren"
 
     override func setUp() async throws {
         continueAfterFailure = true
@@ -15,6 +19,8 @@ final class ScreenshotTests: XCTestCase {
               let email = env["OLQ_E2E_EMAIL"], let password = env["OLQ_E2E_PASSWORD"]
         else { throw XCTSkip("No screenshot folder or test server configured") }
         directory = URL(fileURLWithPath: dir)
+        finishLesson = env["OLQ_FINISH_LESSON"] ?? finishLesson
+        newWord = env["OLQ_NEW_WORD"] ?? newWord
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         account = ["-OLQServer", server, "-OLQEmail", email, "-OLQPassword", password]
         XCUIDevice.shared.appearance = .light
@@ -116,11 +122,11 @@ final class ScreenshotTests: XCTestCase {
     private func readerScreens() {
         // The book's first chapter: a mix of new, learning and known words.
         var app = launch(["-OLQTab", "library", "-OLQLesson", "10"])
-        wait(for: app.links["tren"])
+        wait(for: app.links[newWord])
         settle()
         shot("14-reader")
 
-        app.links["tren"].firstMatch.tap()
+        app.links[newWord].firstMatch.tap()
         wait(for: app.staticTexts["word-title"])
         settle(2)
         shot("15-reader-word-new")
@@ -144,7 +150,7 @@ final class ScreenshotTests: XCTestCase {
 
     /// Finishes the book's last chapter, so its new words must still be new for the banner to count them.
     private func finishedScreen() {
-        let app = launch(["-OLQTab", "library", "-OLQLesson", "12"])
+        let app = launch(["-OLQTab", "library", "-OLQLesson", finishLesson])
         let finish = app.buttons["finish-lesson"]
         wait(for: finish)
         finish.tap()
@@ -230,7 +236,7 @@ final class ScreenshotTests: XCTestCase {
         settle()
         shot("35-library-dark")
         app = launch(["-OLQTab", "library", "-OLQLesson", "10"])
-        wait(for: app.links["tren"])
+        wait(for: app.links[newWord])
         settle()
         shot("36-reader-dark")
         app = launch(["-OLQTab", "library", "-OLQLesson", "10", "-OLQWord", "naranjo"])

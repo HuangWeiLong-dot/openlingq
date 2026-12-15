@@ -86,6 +86,7 @@ struct VocabularyView: View {
                 TermEditor(term: term) { saved in
                     if let index = terms.firstIndex(where: { $0.id == saved.id }) { terms[index] = saved }
                 }
+                .tint(.primary)
             }
             .errorAlert($error)
         }

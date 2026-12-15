@@ -11,7 +11,6 @@ private struct WordHighlight: TextAttribute {
 
 /// Draws the reader's word highlights as rounded pills behind the text, like the web.
 private struct HighlightRenderer: TextRenderer {
-    let selectedColor: Color
     /// Words written without spaces between them get a hairline gap instead, so each one stands out.
     let spaceless: Bool
 
@@ -22,15 +21,27 @@ private struct HighlightRenderer: TextRenderer {
                 let rect = run.typographicBounds.rect.insetBy(dx: spaceless ? 1 : -2, dy: -1)
                 let pill = RoundedRectangle(cornerRadius: 5, style: .continuous).path(in: rect)
                 if highlight.selected {
-                    context.fill(pill, with: .color(selectedColor.opacity(0.28)))
-                    context.stroke(pill, with: .color(selectedColor), lineWidth: 1.5)
+                    // Inverted, like the web: a pill in the text colour.
+                    context.fill(pill, with: .color(.primary))
                 } else if let color = highlight.color {
                     context.fill(pill, with: .color(color))
                 }
             }
         }
         for line in layout {
-            context.draw(line)
+            for run in line {
+                if run[WordHighlight.self]?.selected == true {
+                    // The selected word's letters take the background colour.
+                    let bounds = run.typographicBounds.rect.insetBy(dx: -4, dy: -4)
+                    context.drawLayer { layer in
+                        layer.draw(run)
+                        layer.blendMode = .sourceAtop
+                        layer.fill(Path(bounds), with: .color(Color(.systemBackground)))
+                    }
+                } else {
+                    context.draw(run)
+                }
+            }
         }
     }
 }
@@ -78,7 +89,7 @@ struct LessonTextView: View {
                 } label: {
                     Image(systemName: active ? "speaker.wave.2.fill" : "play.circle")
                         .font(.body)
-                        .foregroundStyle(active ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
+                        .foregroundStyle(active ? AnyShapeStyle(.primary) : AnyShapeStyle(.tertiary))
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text("Play sentence"))
@@ -90,8 +101,8 @@ struct LessonTextView: View {
         .padding(.vertical, 6)
         .background {
             RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .fill(active ? Color.accentColor.opacity(0.08) : .clear)
-                .stroke(active ? Color.accentColor.opacity(0.25) : .clear, lineWidth: 1)
+                .fill(active ? Color.primary.opacity(0.05) : .clear)
+                .stroke(active ? Color.primary.opacity(0.15) : .clear, lineWidth: 1)
         }
         .padding(.horizontal, -8)
         .id(sentence.index)
@@ -101,7 +112,7 @@ struct LessonTextView: View {
     private func styled(_ text: Text) -> some View {
         text
             .lineSpacing(lineSpacing)
-            .textRenderer(HighlightRenderer(selectedColor: .accentColor, spaceless: model.language?.spaceless == true))
+            .textRenderer(HighlightRenderer(spaceless: model.language?.spaceless == true))
             .tint(.primary)
             .fixedSize(horizontal: false, vertical: true)
             .environment(\.openURL, OpenURLAction { url in

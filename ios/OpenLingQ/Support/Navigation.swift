@@ -24,12 +24,12 @@ struct LessonRow: View {
         HStack(spacing: 12) {
             ZStack {
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(Color.accentColor.opacity(0.12))
+                    .fill(Color(.tertiarySystemFill))
                 if lesson.status == .processing {
                     ProgressView()
                 } else {
                     Image(systemName: lesson.status == .failed ? "exclamationmark.triangle" : lesson.kind.symbol)
-                        .foregroundStyle(lesson.status == .failed ? AnyShapeStyle(.red) : AnyShapeStyle(.tint))
+                        .foregroundStyle(lesson.status == .failed ? AnyShapeStyle(.red) : AnyShapeStyle(.primary))
                 }
             }
             .frame(width: 40, height: 40)

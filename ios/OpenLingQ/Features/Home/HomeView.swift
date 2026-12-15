@@ -31,7 +31,7 @@ struct HomeView: View {
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 6)
                             }
-                            .buttonStyle(.borderedProminent)
+                            .brandProminent()
                             .listRowInsets(EdgeInsets())
                             .listRowBackground(Color.clear)
                         } footer: {
@@ -136,7 +136,7 @@ private struct StatsGrid: View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
             Tile(title: "Known words", value: stats.known, symbol: "checkmark.seal.fill", tint: .knownSwatch)
             Tile(title: "Learning", value: stats.learning, symbol: "graduationcap.fill", tint: .learningSwatch)
-            Tile(title: "Due for review", value: stats.due, symbol: "rectangle.stack.fill", tint: .newSwatch)
+            Tile(title: "Due for review", value: stats.due, symbol: "rectangle.stack.fill", tint: .primary)
             Tile(title: "Reviewed today", value: stats.reviewedToday, symbol: "flame.fill", tint: .orange)
         }
     }
@@ -179,11 +179,11 @@ private struct HistoryChart: View {
             AreaMark(x: .value("Day", point.date, unit: .day), y: .value("Known words", point.total))
                 .interpolationMethod(.monotone)
                 .foregroundStyle(
-                    LinearGradient(colors: [Color.accentColor.opacity(0.35), Color.accentColor.opacity(0.02)], startPoint: .top, endPoint: .bottom)
+                    LinearGradient(colors: [Color.primary.opacity(0.18), Color.primary.opacity(0.01)], startPoint: .top, endPoint: .bottom)
                 )
             LineMark(x: .value("Day", point.date, unit: .day), y: .value("Known words", point.total))
                 .interpolationMethod(.monotone)
-                .foregroundStyle(Color.accentColor)
+                .foregroundStyle(Color.primary)
                 .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round))
         }
         .chartXAxis {

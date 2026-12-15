@@ -57,12 +57,15 @@ struct OnboardingView: View {
 
                 Section {
                     Button(action: check) {
-                        HStack {
-                            Spacer()
-                            if checking { ProgressView() } else { Text("Continue").bold() }
-                            Spacer()
+                        Group {
+                            if checking { ProgressView().tint(Color.onBrand) } else { Text("Continue").fontWeight(.semibold) }
                         }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
                     }
+                    .brandProminent()
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
                     .disabled(address.trimmingCharacters(in: .whitespaces).isEmpty || checking)
                     .accessibilityIdentifier("server-continue")
                 }
@@ -149,12 +152,15 @@ struct SignInView: View {
 
             Section {
                 Button(action: signIn) {
-                    HStack {
-                        Spacer()
-                        if signingIn { ProgressView() } else { Text("Sign in").bold() }
-                        Spacer()
+                    Group {
+                        if signingIn { ProgressView().tint(Color.onBrand) } else { Text("Sign in").fontWeight(.semibold) }
                     }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
                 }
+                .brandProminent()
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
                 .disabled(email.isEmpty || password.isEmpty || signingIn)
                 .accessibilityIdentifier("sign-in")
             }

@@ -14,14 +14,6 @@ struct ReviewView: View {
             }
         }
 
-        var tint: Color {
-            switch self {
-            case .again: .red
-            case .hard: .orange
-            case .good: .knownSwatch
-            case .easy: .newSwatch
-            }
-        }
     }
 
     @Environment(Session.self) private var session
@@ -75,7 +67,7 @@ struct ReviewView: View {
                         .font(.caption.weight(.semibold))
                         .padding(.horizontal, 8)
                         .padding(.vertical, 3)
-                        .background(Color.newWord, in: Capsule())
+                        .background(Color(.tertiarySystemFill), in: Capsule())
                 }
             }
 
@@ -101,8 +93,7 @@ struct ReviewView: View {
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 10)
                             }
-                            .buttonStyle(.borderedProminent)
-                            .tint(rating.tint)
+                            .ratingStyle(rating)
                             .accessibilityIdentifier("rating-\(rating.rawValue)")
                         }
                     }
@@ -117,7 +108,7 @@ struct ReviewView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 8)
                 }
-                .buttonStyle(.borderedProminent)
+                .brandProminent()
                 .accessibilityIdentifier("reveal")
             }
         }
@@ -142,7 +133,7 @@ struct ReviewView: View {
             }
         } actions: {
             Button("Keep reading") { session.selectedTab = .library }
-                .buttonStyle(.borderedProminent)
+                .brandProminent()
         }
     }
 
@@ -230,5 +221,16 @@ private struct CardView: View {
             text[range].foregroundColor = .primary
         }
         return Text(text)
+    }
+}
+
+private extension View {
+    /// Like the web: Again is destructive, Good is the primary action, Hard and Easy are outlined.
+    @ViewBuilder func ratingStyle(_ rating: ReviewView.Rating) -> some View {
+        switch rating {
+        case .again: buttonStyle(.borderedProminent).tint(.red)
+        case .good: brandProminent()
+        case .hard, .easy: buttonStyle(.bordered).tint(.primary)
+        }
     }
 }
