@@ -6,9 +6,11 @@ import (
 	"go.laravel.com/config"
 	"go.laravel.com/db"
 	"go.laravel.com/db/postgres"
+	"go.laravel.com/head"
 	"go.laravel.com/inertia"
 	"go.laravel.com/web"
 
+	"app/actions"
 	"app/commands"
 	"app/database/migrations"
 	"app/database/schema"
@@ -20,6 +22,7 @@ import (
 	"app/resources"
 	"app/routes"
 	"app/services"
+	"app/support/languages"
 )
 
 func Options() laravel.Options {
@@ -28,6 +31,7 @@ func Options() laravel.Options {
 			Web:      routes.Web,
 			API:      routes.API,
 			Channels: routes.Channels,
+			Bare:     routes.MCP,
 			Health:   "/up",
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
@@ -39,8 +43,24 @@ func Options() laravel.Options {
 				EncryptHistory: true,
 			})
 			m.Web.Append(i18n.Middleware{})
+			m.Web.Append(socialVideo(cfg.App.URL))
 		},
 		Views: resources.Views,
+
+		Head: head.Config{
+			Defaults: head.Head{
+				Description: "The open source alternative to LingQ.",
+				Type:        "website",
+				SiteName:    "OpenLingQ",
+				TwitterCard: "summary_large_image",
+				Images: []head.Image{{
+					URL:    "/og.png",
+					Alt:    "OpenLingQ: read what you love, learn every word.",
+					Width:  1200,
+					Height: 630,
+				}},
+			},
+		},
 
 		Drivers:    []db.Driver{postgres.Driver},
 		Migrations: migrations.All,
@@ -59,12 +79,37 @@ func Options() laravel.Options {
 func share(r *web.Request) (inertia.Props, error) {
 	cfg := config.From(r)
 
+	due := 0
+	if user := models.CurrentUser(r); user != nil && user.Language() != "" {
+		var err error
+		if due, err = actions.DueCount(r, user, user.Language()); err != nil {
+			return nil, err
+		}
+	}
+
 	return inertia.Props{
-		"name":      cfg.App.Name,
-		"locale":    i18n.FromRequest(r),
-		"status":    r.Session().Get("status"),
-		"auth.user": models.CurrentUser(r),
+		"languages":   languages.All,
+		"reviews.due": due,
+		"name":        cfg.App.Name,
+		"locale":      i18n.FromRequest(r),
+		"status":      r.Session().Get("status"),
+		"auth.user":   models.CurrentUser(r),
 		// Which social logins are configured, so pages only offer those.
 		"auth.providers.google": cfg.Social.Google != nil && cfg.Social.Google.ClientID != "",
 	}, nil
+}
+
+// socialVideo adds the og:video tags for public/og.mp4 (rendered by `npm run og`).
+// Unlike images, head does not expand Meta values, so the URL is built here.
+func socialVideo(appURL string) web.MiddlewareFunc {
+	return func(r *web.Request, next web.Next) *web.Response {
+		head.Merge(r, head.Head{Meta: map[string]string{
+			"og:video":        appURL + "/og.mp4",
+			"og:video:type":   "video/mp4",
+			"og:video:width":  "1200",
+			"og:video:height": "630",
+		}})
+
+		return next(r)
+	}
 }

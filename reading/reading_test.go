@@ -1,0 +1,120 @@
+package reading_test
+
+import (
+	"slices"
+	"strings"
+	"testing"
+
+	"app/reading"
+)
+
+func TestSentencesSplitsAfterPunctuation(t *testing.T) {
+	cases := map[string][]string{
+		"Hola. ¿Qué tal? Muy bien!":  {"Hola.", "¿Qué tal?", "Muy bien!"},
+		`He said "stop." Then left.`: {`He said "stop."`, "Then left."},
+		"It costs 3.5 euros. Cheap.": {"It costs 3.5 euros.", "Cheap."},
+		"今日は晴れです。明日は雨です。":            {"今日は晴れです。", "明日は雨です。"},
+		"Wait... what?! No way":      {"Wait...", "what?!", "No way"},
+		"「行こう！」と彼は言った。":              {"「行こう！」", "と彼は言った。"},
+		"no punctuation at all":      {"no punctuation at all"},
+	}
+
+	for text, want := range cases {
+		if got := reading.Sentences(text); !slices.Equal(got, want) {
+			t.Errorf("Sentences(%q) = %q, want %q", text, got, want)
+		}
+	}
+}
+
+func TestParagraphsDropsBlankLines(t *testing.T) {
+	got := reading.Paragraphs("First  line.\r\n\r\n   \nSecond line.")
+	if want := []string{"First line.", "Second line."}; !slices.Equal(got, want) {
+		t.Errorf("got %q, want %q", got, want)
+	}
+}
+
+func TestNormalizeLowercasesAndTrimsPunctuation(t *testing.T) {
+	cases := map[string]string{
+		"¡Hola!":          "hola",
+		"  Buenos   días": "buenos días",
+		"«Straße»":        "straße",
+		"l'homme":         "l'homme",
+		"東京。":             "東京",
+	}
+
+	for in, want := range cases {
+		if got := reading.Normalize(in); got != want {
+			t.Errorf("Normalize(%q) = %q, want %q", in, got, want)
+		}
+	}
+}
+
+func TestParseHTMLKeepsBlocksAndSkipsChrome(t *testing.T) {
+	doc, err := reading.ParseHTML(strings.NewReader(`<html><head><title>Page</title><style>p{}</style></head>
+		<body><nav>Menu</nav><h1>El título</h1><p>Primer <b>párrafo</b>.</p>
+		<div>Segundo<br>tercero</div><p><ruby>漢<rt>かん</rt></ruby>字</p><script>x()</script></body></html>`))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if doc.Title != "El título" {
+		t.Errorf("title = %q", doc.Title)
+	}
+	want := []string{"El título", "Primer párrafo.", "Segundo", "tercero", "漢字"}
+	if !slices.Equal(doc.Paragraphs, want) {
+		t.Errorf("paragraphs = %q, want %q", doc.Paragraphs, want)
+	}
+}
+
+func TestParseJSON3(t *testing.T) {
+	cues, err := reading.ParseJSON3([]byte(`{"events":[
+		{"tStartMs":0,"dDurationMs":1500,"segs":[{"utf8":"Hola "},{"utf8":"mundo."}]},
+		{"tStartMs":1500,"dDurationMs":10,"aAppend":1,"segs":[{"utf8":"\n"}]},
+		{"tStartMs":2000,"dDurationMs":1000}
+	]}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if len(cues) != 1 || cues[0] != (reading.Cue{StartMs: 0, EndMs: 1500, Text: "Hola mundo."}) {
+		t.Errorf("cues = %+v", cues)
+	}
+}
+
+func TestParseVTTStripsTagsAndRollingDuplicates(t *testing.T) {
+	cues := reading.ParseVTT(`WEBVTT
+
+00:00:01.000 --> 00:00:02.500
+<c>hello</c> there
+
+00:00:02.500 --> 00:01:04.000 align:start
+hello there
+general Kenobi`)
+
+	want := []reading.Cue{
+		{StartMs: 1000, EndMs: 2500, Text: "hello there"},
+		{StartMs: 2500, EndMs: 64000, Text: "general Kenobi"},
+	}
+	if !slices.Equal(cues, want) {
+		t.Errorf("cues = %+v", cues)
+	}
+}
+
+func TestMergeCuesJoinsPunctuatedSentences(t *testing.T) {
+	cues := []reading.Cue{
+		{0, 1000, "Esto es"},
+		{1000, 2000, "una frase."},
+		{2000, 3000, "Otra."},
+	}
+
+	got := reading.MergeCues(cues, 20000)
+	want := []reading.Cue{{0, 2000, "Esto es una frase."}, {2000, 3000, "Otra."}}
+	if !slices.Equal(got, want) {
+		t.Errorf("got %+v", got)
+	}
+
+	unpunctuated := []reading.Cue{{0, 1000, "so anyway"}, {1000, 2000, "we went home"}}
+	if got := reading.MergeCues(unpunctuated, 20000); !slices.Equal(got, unpunctuated) {
+		t.Errorf("unpunctuated cues changed: %+v", got)
+	}
+}

@@ -1,5 +1,6 @@
 import { Form, Link, usePage } from '@inertiajs/react';
-import { CircleAlertIcon } from 'lucide-react';
+import { AlertCircleIcon } from '@hugeicons/core-free-icons';
+import { HugeiconsIcon } from '@hugeicons/react';
 
 import { SocialButtons } from '@/components/auth/social-buttons';
 import { SubmitButton } from '@/components/auth/submit-button';
@@ -29,7 +30,7 @@ export default function Login() {
         >
             {typeof notice === 'string' && notice !== '' && (
                 <Alert variant="destructive">
-                    <CircleAlertIcon />
+                    <HugeiconsIcon icon={AlertCircleIcon} />
                     <AlertDescription>{notice}</AlertDescription>
                 </Alert>
             )}

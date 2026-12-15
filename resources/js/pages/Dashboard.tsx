@@ -1,12 +1,12 @@
-import { Head, usePage } from '@inertiajs/react';
-import { LanguagesIcon } from 'lucide-react';
+import { Head, Link, usePage } from '@inertiajs/react';
 
+import { AppLogo } from '@/components/app-logo';
 import { UserMenu } from '@/components/user-menu';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useI18n } from '@/lib/i18n';
 
 export default function Dashboard() {
-    const { name, auth } = usePage().props;
+    const { auth } = usePage().props;
     const { t, format } = useI18n();
     const user = auth.user;
 
@@ -20,12 +20,9 @@ export default function Dashboard() {
 
             <div className="min-h-svh bg-muted/40">
                 <header className="flex items-center justify-between border-b bg-background px-6 py-2">
-                    <div className="flex items-center gap-2 font-medium">
-                        <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                            <LanguagesIcon className="size-4" />
-                        </span>
-                        {name}
-                    </div>
+                    <Link href="/">
+                        <AppLogo />
+                    </Link>
 
                     <UserMenu user={user} />
                 </header>

@@ -1,5 +1,6 @@
 import { router } from '@inertiajs/react';
-import { ChevronUpIcon, LanguagesIcon } from 'lucide-react';
+import { ArrowUp01Icon, TranslateIcon } from '@hugeicons/core-free-icons';
+import { HugeiconsIcon } from '@hugeicons/react';
 import { useState } from 'react';
 
 import {
@@ -70,9 +71,18 @@ export function LanguageSwitcher() {
                 aria-label={format(t.language.current, { name: LOCALE_INFO[shown].name })}
                 className="-mx-1.5 inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-1.5 text-xs text-muted-foreground transition-colors outline-none hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 data-popup-open:text-foreground"
             >
-                {pending ? <Spinner className="size-3.5" /> : <LanguagesIcon className="size-3.5" aria-hidden="true" />}
+                {pending ? (
+                    <Spinner className="size-3.5" />
+                ) : (
+                    <HugeiconsIcon icon={TranslateIcon} className="size-3.5" aria-hidden="true" />
+                )}
                 {LOCALE_INFO[shown].name}
-                <ChevronUpIcon className="size-3 opacity-60" strokeWidth={2.5} aria-hidden="true" />
+                <HugeiconsIcon
+                    icon={ArrowUp01Icon}
+                    className="size-3 opacity-60"
+                    strokeWidth={2.5}
+                    aria-hidden="true"
+                />
             </DropdownMenuTrigger>
             <DropdownMenuContent side="top" align="start" sideOffset={6} className="w-48">
                 <DropdownMenuGroup>
@@ -92,7 +102,7 @@ export function LanguageSubmenu() {
     return (
         <DropdownMenuSub>
             <DropdownMenuSubTrigger className="cursor-pointer">
-                {pending ? <Spinner /> : <LanguagesIcon aria-hidden="true" />}
+                {pending ? <Spinner /> : <HugeiconsIcon icon={TranslateIcon} aria-hidden="true" />}
                 {t.userMenu.language}
                 <span className="ms-auto text-xs text-muted-foreground">{LOCALE_INFO[shown].name}</span>
             </DropdownMenuSubTrigger>

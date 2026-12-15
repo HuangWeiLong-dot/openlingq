@@ -7,6 +7,7 @@ import (
 
 	"go.laravel.com/auth"
 	"go.laravel.com/auth/social"
+	"go.laravel.com/model"
 )
 
 type User struct {
@@ -18,6 +19,7 @@ type User struct {
 	RememberToken   *string          `json:"-"`
 	Provider        *social.Provider `json:"provider"`
 	ProviderID      *string          `json:"-"`
+	StudyLanguage   *string          `json:"study_language"`
 	CreatedAt       time.Time        `json:"created_at"`
 	UpdatedAt       time.Time        `json:"updated_at"`
 }
@@ -46,4 +48,22 @@ func (u User) AuthRememberToken() string {
 
 func CurrentUser(ctx context.Context) *User {
 	return auth.User[User](ctx)
+}
+
+// Language is the code of the language the user is studying, or "" before
+// they have chosen one.
+func (u User) Language() string {
+	if u.StudyLanguage == nil {
+		return ""
+	}
+
+	return *u.StudyLanguage
+}
+
+// OwnedBy scopes a query to a user's own rows. Looking a record up through it
+// answers 404 for other people's records, so they can't be discovered.
+func OwnedBy[T any](user *User) func(*model.Builder[T]) *model.Builder[T] {
+	return func(q *model.Builder[T]) *model.Builder[T] {
+		return q.WhereEq("user_id", user.ID)
+	}
 }

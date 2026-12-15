@@ -5,7 +5,15 @@ import { Toast as ToastPrimitive } from '@base-ui/react/toast';
 import { cn } from 'cn';
 
 import { Button } from '@/components/ui/button';
-import { XIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from 'lucide-react';
+import {
+    Alert02Icon,
+    Cancel01Icon,
+    CancelCircleIcon,
+    CheckmarkCircle02Icon,
+    InformationCircleIcon,
+    Loading03Icon,
+} from '@hugeicons/core-free-icons';
+import { HugeiconsIcon } from '@hugeicons/react';
 
 const toast = ToastPrimitive.createToastManager();
 
@@ -116,7 +124,7 @@ function ToastClose({
             )}
             {...props}
         >
-            {children ?? <XIcon aria-hidden="true" />}
+            {children ?? <HugeiconsIcon icon={Cancel01Icon} aria-hidden="true" />}
         </ToastPrimitive.Close>
     );
 }
@@ -125,23 +133,23 @@ function ToastIcon({ type }: { type: string | undefined }) {
     let icon: React.ReactNode = null;
 
     if (type === 'success') {
-        icon = <CircleCheckIcon aria-hidden="true" />;
+        icon = <HugeiconsIcon icon={CheckmarkCircle02Icon} aria-hidden="true" />;
     }
 
     if (type === 'info') {
-        icon = <InfoIcon aria-hidden="true" />;
+        icon = <HugeiconsIcon icon={InformationCircleIcon} aria-hidden="true" />;
     }
 
     if (type === 'warning') {
-        icon = <TriangleAlertIcon aria-hidden="true" />;
+        icon = <HugeiconsIcon icon={Alert02Icon} aria-hidden="true" />;
     }
 
     if (type === 'error') {
-        icon = <OctagonXIcon className="text-destructive" aria-hidden="true" />;
+        icon = <HugeiconsIcon icon={CancelCircleIcon} className="text-destructive" aria-hidden="true" />;
     }
 
     if (type === 'loading') {
-        icon = <Loader2Icon className="animate-spin" aria-hidden="true" />;
+        icon = <HugeiconsIcon icon={Loading03Icon} className="animate-spin" aria-hidden="true" />;
     }
 
     if (!icon) {

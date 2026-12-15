@@ -14,6 +14,11 @@ export default defineConfig({
                 files: ['resources/js/components/ui/**'],
                 rules: { 'typescript/restrict-template-expressions': 'off' },
             },
+            {
+                // Installed from the Aceternity and AffectUI registries; kept close to upstream.
+                files: ['resources/js/components/aceternity/**', 'resources/js/components/affect/**'],
+                rules: { 'no-unused-vars': 'off' },
+            },
         ],
     },
     fmt: {

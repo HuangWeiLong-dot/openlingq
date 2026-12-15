@@ -3,7 +3,8 @@
 import * as React from 'react';
 import { Select as SelectPrimitive } from '@base-ui/react/select';
 import { cn } from 'cn';
-import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from 'lucide-react';
+import { ArrowDown01Icon, ArrowUp01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
+import { HugeiconsIcon } from '@hugeicons/react';
 
 const Select = SelectPrimitive.Root;
 
@@ -37,7 +38,12 @@ function SelectTrigger({
         >
             {children}
             <SelectPrimitive.Icon
-                render={<ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground" />}
+                render={
+                    <HugeiconsIcon
+                        icon={ArrowDown01Icon}
+                        className="pointer-events-none size-4 text-muted-foreground"
+                    />
+                }
             />
         </SelectPrimitive.Trigger>
     );
@@ -110,7 +116,7 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
                     <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center" />
                 }
             >
-                <CheckIcon className="pointer-events-none" />
+                <HugeiconsIcon icon={Tick02Icon} className="pointer-events-none" />
             </SelectPrimitive.ItemIndicator>
         </SelectPrimitive.Item>
     );
@@ -136,7 +142,7 @@ function SelectScrollUpButton({ className, ...props }: React.ComponentProps<type
             )}
             {...props}
         >
-            <ChevronUpIcon />
+            <HugeiconsIcon icon={ArrowUp01Icon} />
         </SelectPrimitive.ScrollUpArrow>
     );
 }
@@ -151,7 +157,7 @@ function SelectScrollDownButton({ className, ...props }: React.ComponentProps<ty
             )}
             {...props}
         >
-            <ChevronDownIcon />
+            <HugeiconsIcon icon={ArrowDown01Icon} />
         </SelectPrimitive.ScrollDownArrow>
     );
 }

@@ -7,4 +7,11 @@ var All = []db.Migration{
 	{Name: "0001_01_01_000001_create_cache_table", Run: createCacheTable},
 	{Name: "0001_01_01_000002_create_jobs_table", Run: createJobsTable},
 	{Name: "2026_12_15_000000_add_social_login_to_users_table", Run: addSocialLoginToUsersTable},
+	{Name: "2026_12_15_100000_add_study_language_to_users_table", Run: addStudyLanguageToUsersTable},
+	{Name: "2026_12_15_100001_create_courses_table", Run: createCoursesTable},
+	{Name: "2026_12_15_100002_create_lessons_table", Run: createLessonsTable},
+	{Name: "2026_12_15_100003_create_sentences_table", Run: createSentencesTable},
+	{Name: "2026_12_15_100004_create_terms_table", Run: createTermsTable},
+	{Name: "2026_12_15_100005_create_reviews_table", Run: createReviewsTable},
+	{Name: "2026_12_15_100006_create_api_tokens_table", Run: createAPITokensTable},
 }

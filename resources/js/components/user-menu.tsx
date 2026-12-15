@@ -1,9 +1,10 @@
 import { router } from '@inertiajs/react';
-import { ChevronDownIcon, LogOutIcon } from 'lucide-react';
+import { ArrowDown01Icon, Logout01Icon } from '@hugeicons/core-free-icons';
+import { HugeiconsIcon } from '@hugeicons/react';
 
+import { FaceAvatar } from '@/components/face-avatar';
 import { LanguageSubmenu } from '@/components/language-switcher';
 import { ThemeSwitcher } from '@/components/theme-switcher';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -16,15 +17,6 @@ import {
 import { useI18n } from '@/lib/i18n';
 import type { User } from '@/types/inertia';
 
-function initials(name: string) {
-    return name
-        .split(/\s+/)
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((part) => part[0]?.toUpperCase())
-        .join('');
-}
-
 /** The signed-in user's button in the header: theme, language and sign out. */
 export function UserMenu({ user }: { user: User }) {
     const { t } = useI18n();
@@ -36,10 +28,13 @@ export function UserMenu({ user }: { user: User }) {
                 className="flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-full py-1 ps-3 pe-1.5 text-sm font-medium transition-colors outline-none hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-ring/50 data-popup-open:bg-foreground/5"
             >
                 <span className="hidden max-w-48 truncate sm:inline">{user.name}</span>
-                <Avatar className="size-7">
-                    <AvatarFallback className="text-xs">{initials(user.name)}</AvatarFallback>
-                </Avatar>
-                <ChevronDownIcon className="size-3 opacity-60" strokeWidth={2.5} aria-hidden="true" />
+                <FaceAvatar name={user.name} size={28} />
+                <HugeiconsIcon
+                    icon={ArrowDown01Icon}
+                    className="size-3 opacity-60"
+                    strokeWidth={2.5}
+                    aria-hidden="true"
+                />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" sideOffset={6} className="w-60">
                 <DropdownMenuGroup>
@@ -58,7 +53,7 @@ export function UserMenu({ user }: { user: User }) {
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem className="cursor-pointer" onClick={() => router.post('/logout')}>
-                    <LogOutIcon aria-hidden="true" />
+                    <HugeiconsIcon icon={Logout01Icon} aria-hidden="true" />
                     {t.userMenu.signOut}
                 </DropdownMenuItem>
             </DropdownMenuContent>

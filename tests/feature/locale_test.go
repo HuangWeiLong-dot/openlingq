@@ -39,7 +39,7 @@ func TestServerMessagesAreInTheVisitorsLanguage(t *testing.T) {
 	client.WithCookie("locale", "fr").
 		Post("/register", url.Values{"email": {"pas-un-email"}, "password": {"court"}}).
 		AssertInvalidMessage("name", "Veuillez saisir votre nom.").
-		AssertInvalidMessage("email", "Veuillez saisir une adresse e-mail valide.").
+		AssertInvalidMessage("email", "Veuillez saisir une adresse électronique valide.").
 		AssertInvalidMessage("password", "au moins 8 caractères")
 
 	client.WithCookie("locale", "es").

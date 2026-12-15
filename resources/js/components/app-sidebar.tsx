@@ -1,0 +1,253 @@
+import { Link, router, usePage } from '@inertiajs/react';
+import {
+    BookOpenTextIcon,
+    BotIcon,
+    ChevronsUpDownIcon,
+    CheckIcon,
+    DownloadIcon,
+    HouseIcon,
+    LibraryIcon,
+    LogOutIcon,
+    PlusIcon,
+    RepeatIcon,
+} from 'lucide-react';
+
+import { AppLogo } from '@/components/app-logo';
+import { GithubLogo } from '@/components/github-logo';
+import { LanguageSubmenu } from '@/components/language-switcher';
+import { ThemeSwitcher } from '@/components/theme-switcher';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuGroup,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+    Sidebar,
+    SidebarContent,
+    SidebarFooter,
+    SidebarGroup,
+    SidebarGroupContent,
+    SidebarGroupLabel,
+    SidebarHeader,
+    SidebarMenu,
+    SidebarMenuBadge,
+    SidebarMenuButton,
+    SidebarMenuItem,
+    useSidebar,
+} from '@/components/ui/sidebar';
+import { useI18n } from '@/lib/i18n';
+import { GITHUB_URL } from '@/lib/links';
+import type { User } from '@/types/inertia';
+
+function useIsActive() {
+    const { url } = usePage();
+
+    return (href: string) => url === href || url.startsWith(href + '/') || url.startsWith(href + '?');
+}
+
+export function AppSidebar() {
+    const { auth, reviews } = usePage().props;
+    const { t } = useI18n();
+    const isActive = useIsActive();
+    const user = auth.user;
+
+    const learn = [
+        { title: t.app.nav.dashboard, href: '/dashboard', icon: HouseIcon },
+        { title: t.app.nav.library, href: '/lessons', icon: LibraryIcon },
+        { title: t.app.nav.import, href: '/lessons/create', icon: PlusIcon },
+        { title: t.app.nav.vocabulary, href: '/vocabulary', icon: BookOpenTextIcon },
+        { title: t.app.nav.review, href: '/review', icon: RepeatIcon, badge: reviews.due },
+    ];
+    const settings = [
+        { title: t.app.nav.export, href: '/settings/export', icon: DownloadIcon },
+        { title: t.app.nav.assistants, href: '/settings/tokens', icon: BotIcon },
+    ];
+
+    return (
+        <Sidebar variant="inset">
+            <SidebarHeader>
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton size="lg" render={<Link href="/dashboard" />}>
+                            <AppLogo className="px-1 text-base" />
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                        <StudyLanguageSwitcher />
+                    </SidebarMenuItem>
+                </SidebarMenu>
+            </SidebarHeader>
+
+            <SidebarContent>
+                <SidebarGroup>
+                    <SidebarGroupLabel>{t.app.nav.learn}</SidebarGroupLabel>
+                    <SidebarMenu>
+                        {learn.map((item) => (
+                            <SidebarMenuItem key={item.href}>
+                                <SidebarMenuButton
+                                    isActive={
+                                        item.href === '/lessons'
+                                            ? isActive('/lessons') && !isActive('/lessons/create')
+                                            : isActive(item.href)
+                                    }
+                                    tooltip={item.title}
+                                    render={<Link href={item.href} />}
+                                >
+                                    <item.icon />
+                                    <span>{item.title}</span>
+                                </SidebarMenuButton>
+                                {!!item.badge && <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>}
+                            </SidebarMenuItem>
+                        ))}
+                    </SidebarMenu>
+                </SidebarGroup>
+
+                <SidebarGroup className="mt-auto">
+                    <SidebarGroupContent>
+                        <SidebarMenu>
+                            {settings.map((item) => (
+                                <SidebarMenuItem key={item.href}>
+                                    <SidebarMenuButton
+                                        size="sm"
+                                        isActive={isActive(item.href)}
+                                        render={<Link href={item.href} />}
+                                    >
+                                        <item.icon />
+                                        <span>{item.title}</span>
+                                    </SidebarMenuButton>
+                                </SidebarMenuItem>
+                            ))}
+                            <SidebarMenuItem>
+                                <SidebarMenuButton
+                                    size="sm"
+                                    render={<a href={GITHUB_URL} target="_blank" rel="noreferrer" />}
+                                >
+                                    <GithubLogo />
+                                    <span>{t.app.nav.source}</span>
+                                </SidebarMenuButton>
+                            </SidebarMenuItem>
+                        </SidebarMenu>
+                    </SidebarGroupContent>
+                </SidebarGroup>
+            </SidebarContent>
+
+            {user && (
+                <SidebarFooter>
+                    <NavUser user={user} />
+                </SidebarFooter>
+            )}
+        </Sidebar>
+    );
+}
+
+/** Picks the language being studied; every page shows that language's content. */
+function StudyLanguageSwitcher() {
+    const { auth, languages } = usePage().props;
+    const { t } = useI18n();
+    const { isMobile } = useSidebar();
+    const current = languages.find((l) => l.code === auth.user?.study_language);
+
+    return (
+        <DropdownMenu>
+            <DropdownMenuTrigger
+                render={
+                    <SidebarMenuButton className="border bg-background shadow-xs data-popup-open:bg-sidebar-accent" />
+                }
+            >
+                <span className="flex size-5 items-center justify-center rounded bg-sidebar-primary text-[10px] font-semibold text-sidebar-primary-foreground uppercase">
+                    {current?.code ?? '?'}
+                </span>
+                <span className="truncate">{current?.name ?? t.app.chooseLanguage}</span>
+                <ChevronsUpDownIcon className="ml-auto" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+                className="max-h-96 min-w-56"
+                side={isMobile ? 'bottom' : 'right'}
+                align="start"
+                sideOffset={4}
+            >
+                <DropdownMenuGroup>
+                    <DropdownMenuLabel>{t.app.studying}</DropdownMenuLabel>
+                    {languages.map((language) => (
+                        <DropdownMenuItem
+                            key={language.code}
+                            onClick={() =>
+                                router.put('/study-language', { language: language.code }, { preserveScroll: true })
+                            }
+                        >
+                            <span className="w-6 text-xs text-muted-foreground uppercase">{language.code}</span>
+                            {language.name}
+                            {language.code === current?.code && <CheckIcon className="ml-auto" />}
+                        </DropdownMenuItem>
+                    ))}
+                </DropdownMenuGroup>
+            </DropdownMenuContent>
+        </DropdownMenu>
+    );
+}
+
+function initials(name: string) {
+    return name
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0]?.toUpperCase())
+        .join('');
+}
+
+function NavUser({ user }: { user: User }) {
+    const { t } = useI18n();
+    const { isMobile } = useSidebar();
+
+    return (
+        <SidebarMenu>
+            <SidebarMenuItem>
+                <DropdownMenu>
+                    <DropdownMenuTrigger
+                        render={<SidebarMenuButton size="lg" className="data-popup-open:bg-sidebar-accent" />}
+                    >
+                        <Avatar className="size-8 rounded-lg">
+                            <AvatarFallback className="rounded-lg text-xs">{initials(user.name)}</AvatarFallback>
+                        </Avatar>
+                        <div className="grid flex-1 text-left text-sm leading-tight">
+                            <span className="truncate font-medium">{user.name}</span>
+                            <span className="truncate text-xs text-muted-foreground">{user.email}</span>
+                        </div>
+                        <ChevronsUpDownIcon className="ml-auto size-4" />
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent
+                        className="min-w-56"
+                        side={isMobile ? 'bottom' : 'right'}
+                        align="end"
+                        sideOffset={4}
+                    >
+                        <DropdownMenuGroup>
+                            <DropdownMenuLabel className="flex flex-col gap-0.5">
+                                <span className="truncate text-sm font-medium text-foreground">{user.name}</span>
+                                <span className="truncate text-xs font-normal">{user.email}</span>
+                            </DropdownMenuLabel>
+                        </DropdownMenuGroup>
+                        <DropdownMenuSeparator />
+                        <div className="flex items-center justify-between gap-2 py-1 ps-1.5 pe-0.5">
+                            <span className="text-sm">{t.userMenu.theme}</span>
+                            <ThemeSwitcher />
+                        </div>
+                        <DropdownMenuGroup>
+                            <LanguageSubmenu />
+                        </DropdownMenuGroup>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem className="cursor-pointer" onClick={() => router.post('/logout')}>
+                            <LogOutIcon />
+                            {t.userMenu.signOut}
+                        </DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            </SidebarMenuItem>
+        </SidebarMenu>
+    );
+}

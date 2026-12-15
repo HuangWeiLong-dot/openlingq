@@ -72,7 +72,9 @@
     --destructive: oklch(0.577 0.245 27.325);
     --border: oklch(0.922 0 0);
     --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
+    --ring: oklch(0.795 0.184 86.047);
+    /* AffectUI components draw their focus outlines with this. */
+    --aui-focus: var(--ring);
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
@@ -86,7 +88,7 @@
     --sidebar-accent: oklch(0.97 0 0);
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --sidebar-ring: oklch(0.795 0.184 86.047);
 }
 
 .dark {
@@ -107,7 +109,7 @@
     --destructive: oklch(0.704 0.191 22.216);
     --border: oklch(1 0 0 / 10%);
     --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
+    --ring: oklch(0.852 0.199 91.936);
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
@@ -120,7 +122,7 @@
     --sidebar-accent: oklch(0.269 0 0);
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --sidebar-ring: oklch(0.852 0.199 91.936);
 }
 
 @layer base {
@@ -201,4 +203,22 @@
     box-shadow:
         0 0 0 1px var(--switch-border),
         0 1px 2px #0000000f;
+}
+
+/* Inline links: yellow, dark enough to read on white. */
+@utility text-link {
+    color: var(--color-yellow-700);
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklab, var(--color-yellow-700) 35%, transparent);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 150ms;
+
+    &:hover {
+        text-decoration-color: currentColor;
+    }
+
+    .dark & {
+        color: var(--color-yellow-400);
+        text-decoration-color: color-mix(in oklab, var(--color-yellow-400) 35%, transparent);
+    }
 }

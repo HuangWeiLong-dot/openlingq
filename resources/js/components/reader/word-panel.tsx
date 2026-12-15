@@ -1,0 +1,251 @@
+import { ExternalLinkIcon, PlusIcon, Volume2Icon } from 'lucide-react';
+import { useEffect, useState } from 'react';
+
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
+import { InsetCard } from '@/components/ui/inset-card';
+import { Input } from '@/components/ui/input';
+import { Kbd } from '@/components/ui/kbd';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Textarea } from '@/components/ui/textarea';
+import { getJSON } from '@/lib/api';
+import { useI18n } from '@/lib/i18n';
+import { cn } from '@/lib/utils';
+import type { TermStatus } from '@/types/inertia';
+
+import type { TermView, WordStatus } from './types';
+
+interface Entry {
+    definitions: { part_of_speech: string; text: string }[];
+    lemma: string;
+}
+
+export interface WordChange {
+    status: TermStatus;
+    meaning: string | null;
+    lemma: string | null;
+}
+
+interface WordPanelProps {
+    text: string;
+    language: string;
+    context: string;
+    term: TermView | undefined;
+    status: WordStatus;
+    onChange: (change: WordChange) => void;
+    onForget: () => void;
+    onExtend?: () => void;
+}
+
+const statuses: { status: WordStatus; key: string }[] = [
+    { status: 'new', key: '0' },
+    { status: 'learning', key: '1' },
+    { status: 'known', key: '2' },
+    { status: 'ignored', key: 'x' },
+];
+
+function dictionaries(language: string, text: string) {
+    const q = encodeURIComponent(text);
+    const links = [
+        { name: 'Wiktionary', href: `https://en.wiktionary.org/wiki/${q}` },
+        { name: 'Google Translate', href: `https://translate.google.com/?sl=${language}&tl=en&text=${q}` },
+        { name: 'DeepL', href: `https://www.deepl.com/translator#${language}/en/${q}` },
+    ];
+    if (language === 'ja') {
+        links.unshift({ name: 'Jisho', href: `https://jisho.org/search/${q}` });
+    }
+    if (language === 'zh') {
+        links.unshift({ name: 'MDBG', href: `https://www.mdbg.net/chinese/dictionary?wdqb=${q}` });
+    }
+
+    return links;
+}
+
+/** Everything about the selected word: its status, meaning, root form and definitions. */
+export function WordPanel({ text, language, context, term, status, onChange, onForget, onExtend }: WordPanelProps) {
+    const { t } = useI18n();
+    const [meaning, setMeaning] = useState(term?.meaning ?? '');
+    const [lemma, setLemma] = useState(term?.lemma ?? '');
+    const [entry, setEntry] = useState<Entry | null>(null);
+
+    useEffect(() => {
+        setMeaning(term?.meaning ?? '');
+        setLemma(term?.lemma ?? '');
+    }, [text, term?.meaning, term?.lemma]);
+
+    useEffect(() => {
+        let cancelled = false;
+        setEntry(null);
+        getJSON<Entry>(`/lookup?language=${language}&word=${encodeURIComponent(text)}`)
+            .then((found) => !cancelled && setEntry(found))
+            .catch(() => !cancelled && setEntry({ definitions: [], lemma: '' }));
+
+        return () => {
+            cancelled = true;
+        };
+    }, [language, text]);
+
+    const current = { meaning: meaning.trim() || null, lemma: lemma.trim() || null };
+    const choose = (next: WordStatus) => {
+        if (next === 'new') {
+            onForget();
+        } else {
+            onChange({ status: next, ...current });
+        }
+    };
+    const saveText = () => {
+        if (current.meaning === (term?.meaning ?? null) && current.lemma === (term?.lemma ?? null)) {
+            return;
+        }
+        onChange({ status: status === 'new' ? 'learning' : status, ...current });
+    };
+    const speak = () => {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = language;
+        speechSynthesis.speak(utterance);
+    };
+
+    return (
+        <InsetCard
+            title={
+                <span lang={language} className="flex items-center gap-2 text-xl">
+                    {text}
+                    {'speechSynthesis' in window && (
+                        <Button variant="ghost" size="icon-xs" onClick={speak} aria-label={t.app.reader.listen}>
+                            <Volume2Icon />
+                        </Button>
+                    )}
+                </span>
+            }
+            description={term?.lemma ? `${t.app.reader.formOf} ${term.lemma}` : undefined}
+            action={<Badge variant="outline">{t.app.status[status]}</Badge>}
+            footer={
+                <>
+                    <span className="flex flex-wrap gap-x-3 gap-y-1">
+                        {dictionaries(language, text).map((d) => (
+                            <a
+                                key={d.name}
+                                href={d.href}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1 hover:text-foreground"
+                            >
+                                {d.name}
+                                <ExternalLinkIcon className="size-3" />
+                            </a>
+                        ))}
+                    </span>
+                </>
+            }
+        >
+            <div className="grid grid-cols-4 gap-1.5">
+                {statuses.map(({ status: s, key }) => (
+                    <Button
+                        key={s}
+                        size="sm"
+                        variant={status === s ? 'default' : 'outline'}
+                        onClick={() => choose(s)}
+                        className="justify-between"
+                    >
+                        {t.app.status[s]}
+                        <Kbd className={cn('hidden md:inline-flex', status === s && 'bg-primary-foreground/20 text-primary-foreground')}>
+                            {key}
+                        </Kbd>
+                    </Button>
+                ))}
+            </div>
+
+            <Field>
+                <FieldLabel htmlFor="meaning">{t.app.reader.meaning}</FieldLabel>
+                <Textarea
+                    id="meaning"
+                    rows={2}
+                    value={meaning}
+                    placeholder={t.app.reader.meaningPlaceholder}
+                    onChange={(e) => setMeaning(e.target.value)}
+                    onBlur={saveText}
+                    onKeyDown={(e) => {
+                        e.stopPropagation();
+                        if (e.key === 'Enter' && !e.shiftKey) {
+                            e.preventDefault();
+                            saveText();
+                        }
+                    }}
+                />
+            </Field>
+
+            <Field>
+                <FieldLabel htmlFor="lemma">{t.app.reader.rootForm}</FieldLabel>
+                <Input
+                    id="lemma"
+                    lang={language}
+                    value={lemma}
+                    placeholder={entry?.lemma || t.app.reader.rootFormPlaceholder}
+                    onChange={(e) => setLemma(e.target.value)}
+                    onBlur={saveText}
+                    onKeyDown={(e) => {
+                        e.stopPropagation();
+                        if (e.key === 'Enter') {
+                            saveText();
+                        }
+                    }}
+                />
+                {entry?.lemma && entry.lemma !== lemma && (
+                    <FieldDescription>
+                        <button
+                            type="button"
+                            className="underline underline-offset-2 hover:text-foreground"
+                            onClick={() => {
+                                setLemma(entry.lemma);
+                                onChange({ status: status === 'new' ? 'learning' : status, meaning: current.meaning, lemma: entry.lemma });
+                            }}
+                        >
+                            {t.app.reader.useLemma.replace('{lemma}', entry.lemma)}
+                        </button>
+                    </FieldDescription>
+                )}
+            </Field>
+
+            <div className="flex flex-col gap-2">
+                <span className="text-xs font-medium text-muted-foreground">{t.app.reader.dictionary}</span>
+                {entry === null ? (
+                    <div className="flex flex-col gap-1.5">
+                        <Skeleton className="h-4 w-4/5" />
+                        <Skeleton className="h-4 w-3/5" />
+                    </div>
+                ) : entry.definitions.length === 0 ? (
+                    <p className="text-muted-foreground">{t.app.reader.noDefinitions}</p>
+                ) : (
+                    <ol className="flex max-h-48 list-decimal flex-col gap-1 overflow-y-auto ps-5">
+                        {entry.definitions.slice(0, 8).map((d, i) => (
+                            <li key={i}>
+                                <span className="text-xs text-muted-foreground italic">{d.part_of_speech}</span>{' '}
+                                <button
+                                    type="button"
+                                    className="text-left hover:underline"
+                                    onClick={() => setMeaning((m) => (m ? m : d.text))}
+                                >
+                                    {d.text}
+                                </button>
+                            </li>
+                        ))}
+                    </ol>
+                )}
+            </div>
+
+            {context && (
+                <blockquote lang={language} className="border-l-2 ps-3 text-muted-foreground">
+                    {context}
+                </blockquote>
+            )}
+
+            {onExtend && (
+                <Button variant="ghost" size="sm" className="self-start" onClick={onExtend}>
+                    <PlusIcon />
+                    {t.app.reader.extend}
+                </Button>
+            )}
+        </InsetCard>
+    );
+}

@@ -8,7 +8,8 @@ import {
 import { cn } from 'cn';
 
 import { Button } from '@/components/ui/button';
-import { ArrowDownIcon } from 'lucide-react';
+import { ArrowDown02Icon } from '@hugeicons/core-free-icons';
+import { HugeiconsIcon } from '@hugeicons/react';
 
 function MessageScrollerProvider(props: React.ComponentProps<typeof MessageScrollerPrimitive.Provider>) {
     return <MessageScrollerPrimitive.Provider {...props} />;
@@ -94,7 +95,7 @@ function MessageScrollerButton({
         >
             {children ?? (
                 <>
-                    <ArrowDownIcon />
+                    <HugeiconsIcon icon={ArrowDown02Icon} />
                     <span className="sr-only">{direction === 'end' ? 'Scroll to end' : 'Scroll to start'}</span>
                 </>
             )}

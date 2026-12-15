@@ -1,0 +1,212 @@
+import { ArrowRight01Icon, Cancel01Icon, Menu01Icon } from '@hugeicons/core-free-icons';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { Head, Link, usePage } from '@inertiajs/react';
+import { useState, type ReactNode } from 'react';
+
+import { AppLogo } from '@/components/app-logo';
+import { DiscordLogo } from '@/components/discord-logo';
+import { GithubLogo } from '@/components/github-logo';
+import { LanguageSwitcher } from '@/components/language-switcher';
+import { ThemeSwitcher } from '@/components/theme-switcher';
+import { useI18n } from '@/lib/i18n';
+import { DISCORD_URL, GITHUB_URL } from '@/lib/links';
+import { cn } from '@/lib/utils';
+
+interface MarketingLayoutProps {
+    title: string;
+    description: string;
+    children: ReactNode;
+}
+
+const smallCta =
+    'inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[linear-gradient(#fde047,#facc15)] px-3.5 text-sm font-semibold text-yellow-950 shadow-[0_0_0_1px_#ca8a04,inset_0_1px_0_rgb(255_255_255/0.45)] transition-[filter] hover:brightness-[1.04]';
+
+/** Public pages: a sticky header, the page, and a site footer. */
+export default function MarketingLayout({ title, description, children }: MarketingLayoutProps) {
+    return (
+        <>
+            <Head title={title}>
+                <meta name="description" content={description} />
+            </Head>
+
+            <div className="flex min-h-svh flex-col overflow-x-clip selection:bg-yellow-300/50 dark:selection:bg-yellow-400/30">
+                <SiteHeader />
+                <main className="flex flex-1 flex-col">{children}</main>
+                <SiteFooter />
+            </div>
+        </>
+    );
+}
+
+function SiteHeader() {
+    const { auth } = usePage().props;
+    const { t } = useI18n();
+    const [open, setOpen] = useState(false);
+    const path = typeof window === 'undefined' ? '' : window.location.pathname;
+
+    const links = [
+        { label: t.nav.features, href: '/#features' },
+        { label: t.nav.roadmap, href: '/#roadmap' },
+        { label: t.nav.pricing, href: '/pricing' },
+        { label: t.nav.github, href: GITHUB_URL },
+    ];
+
+    const actions = auth.user ? (
+        <Link href="/dashboard" className={smallCta}>
+            {t.nav.dashboard}
+            <HugeiconsIcon icon={ArrowRight01Icon} className="size-3.5" />
+        </Link>
+    ) : (
+        <>
+            <Link href="/login" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-muted">
+                {t.nav.signIn}
+            </Link>
+            <Link href="/register" className={smallCta}>
+                {t.nav.getStarted}
+            </Link>
+        </>
+    );
+
+    return (
+        <header className="sticky top-0 z-50 border-b border-foreground/[0.06] bg-background/80 backdrop-blur-lg">
+            <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-6 sm:px-10">
+                <Link href="/">
+                    <AppLogo />
+                </Link>
+
+                <nav aria-label={t.nav.label} className="hidden items-center gap-1 md:flex">
+                    {links.map((link) => (
+                        <a
+                            key={link.href}
+                            href={link.href}
+                            aria-current={link.href === path ? 'page' : undefined}
+                            className="rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
+                        >
+                            {link.label}
+                        </a>
+                    ))}
+                </nav>
+
+                <div className="ml-auto hidden items-center gap-2 md:flex">
+                    <ThemeSwitcher />
+                    {actions}
+                </div>
+
+                <button
+                    type="button"
+                    className="ml-auto rounded-md p-1.5 hover:bg-muted md:hidden"
+                    aria-expanded={open}
+                    aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+                    onClick={() => setOpen(!open)}
+                >
+                    <HugeiconsIcon icon={open ? Cancel01Icon : Menu01Icon} className="size-5" />
+                </button>
+            </div>
+
+            <div className={cn('border-t border-foreground/[0.06] px-6 py-4 md:hidden', !open && 'hidden')}>
+                <nav aria-label={t.nav.label} className="flex flex-col gap-1">
+                    {links.map((link) => (
+                        <a
+                            key={link.href}
+                            href={link.href}
+                            onClick={() => setOpen(false)}
+                            className="rounded-lg px-2 py-2 text-sm hover:bg-muted"
+                        >
+                            {link.label}
+                        </a>
+                    ))}
+                </nav>
+                <div className="mt-3 flex items-center justify-between gap-2 border-t border-foreground/[0.06] pt-3">
+                    <ThemeSwitcher />
+                    <div className="flex items-center gap-2">{actions}</div>
+                </div>
+            </div>
+        </header>
+    );
+}
+
+function SiteFooter() {
+    const { t } = useI18n();
+
+    const columns: { title: string; links: { label: string; href: string; icon?: ReactNode }[] }[] = [
+        {
+            title: t.footer.product,
+            links: [
+                { label: t.nav.features, href: '/#features' },
+                { label: t.nav.roadmap, href: '/#roadmap' },
+                { label: t.nav.pricing, href: '/pricing' },
+            ],
+        },
+        {
+            title: t.footer.community,
+            links: [
+                {
+                    label: t.footer.discord,
+                    href: DISCORD_URL,
+                    icon: <DiscordLogo className="size-4 text-[#5865F2]" />,
+                },
+                { label: t.footer.github, href: GITHUB_URL, icon: <GithubLogo className="size-4" /> },
+            ],
+        },
+    ];
+
+    return (
+        <footer className="border-t border-foreground/[0.06]">
+            <div className="mx-auto grid max-w-6xl gap-10 border-x border-foreground/[0.06] px-6 py-12 sm:px-10 md:grid-cols-[1fr_auto_auto] md:gap-20">
+                <div className="flex flex-col gap-3">
+                    <Link href="/" className="w-fit">
+                        <AppLogo />
+                    </Link>
+                    <p className="max-w-xs text-sm text-muted-foreground">{t.footer.tagline}</p>
+                    <div className="mt-1 flex items-center gap-2">
+                        <a
+                            href={GITHUB_URL}
+                            aria-label={t.footer.github}
+                            className="grid size-8 place-items-center rounded-lg text-muted-foreground ring-1 ring-foreground/[0.08] transition-colors hover:text-foreground"
+                        >
+                            <GithubLogo className="size-4" />
+                        </a>
+                        <a
+                            href={DISCORD_URL}
+                            aria-label={t.footer.discord}
+                            className="grid size-8 place-items-center rounded-lg text-muted-foreground ring-1 ring-foreground/[0.08] transition-colors hover:text-[#5865F2]"
+                        >
+                            <DiscordLogo className="size-4" />
+                        </a>
+                    </div>
+                </div>
+
+                {columns.map((column) => (
+                    <div key={column.title} className="flex flex-col gap-3 text-sm">
+                        <h2 className="font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase">
+                            {column.title}
+                        </h2>
+                        <ul className="flex flex-col gap-2">
+                            {column.links.map((link) => (
+                                <li key={link.href}>
+                                    <a
+                                        href={link.href}
+                                        className="inline-flex items-center gap-2 text-foreground/80 hover:text-foreground"
+                                    >
+                                        {link.icon}
+                                        {link.label}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </div>
+
+            <div className="border-t border-foreground/[0.06]">
+                <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-x border-foreground/[0.06] px-6 py-5 text-[13px] text-muted-foreground sm:px-10">
+                    <p>{t.footer.license}</p>
+                    <div className="flex items-center gap-3">
+                        <LanguageSwitcher />
+                        <ThemeSwitcher />
+                    </div>
+                </div>
+            </div>
+        </footer>
+    );
+}
