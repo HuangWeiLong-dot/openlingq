@@ -8,6 +8,7 @@ import { DiscordLogo } from '@/components/discord-logo';
 import { GithubLogo } from '@/components/github-logo';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { ThemeSwitcher } from '@/components/theme-switcher';
+import { Button } from '@/components/ui/button';
 import { useI18n } from '@/lib/i18n';
 import { DISCORD_URL, GITHUB_URL } from '@/lib/links';
 import { cn } from '@/lib/utils';
@@ -52,10 +53,10 @@ function SiteHeader() {
     ];
 
     const actions = auth.user ? (
-        <Link href="/dashboard" className={smallCta}>
+        <Button variant="ghost" render={<Link href="/dashboard" />} nativeButton={false}>
             {t.nav.dashboard}
-            <HugeiconsIcon icon={ArrowRight01Icon} className="size-3.5" />
-        </Link>
+            <HugeiconsIcon icon={ArrowRight01Icon} data-icon="inline-end" />
+        </Button>
     ) : (
         <>
             <Link href="/login" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-muted">

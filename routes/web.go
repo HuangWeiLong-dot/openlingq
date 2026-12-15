@@ -11,7 +11,9 @@ import (
 	"app/handlers/apitokens"
 	"app/handlers/articleimports"
 	"app/handlers/audioimports"
+	"app/handlers/billingportal"
 	"app/handlers/bookimports"
+	"app/handlers/checkouts"
 	"app/handlers/courses"
 	"app/handlers/dashboard"
 	"app/handlers/exports"
@@ -26,6 +28,7 @@ import (
 	"app/handlers/sessions"
 	"app/handlers/sociallogin"
 	"app/handlers/studylanguages"
+	"app/handlers/subscriptions"
 	"app/handlers/terms"
 	"app/handlers/videoimports"
 	"app/handlers/welcome"
@@ -91,6 +94,11 @@ func Web(route *routing.Router, cfg *config.Config) {
 		route.Get("/settings/tokens", apitokens.Index).Name("tokens.index")
 		route.Post("/settings/tokens", apitokens.Store).Name("tokens.store")
 		route.Delete("/settings/tokens/{token}", apitokens.Destroy).Name("tokens.destroy")
+
+		route.Get("/settings/billing", subscriptions.Show).Name("subscription.show")
+		route.Post("/billing/checkout", checkouts.Store).Name("checkout.store")
+		route.Get("/billing/checkout", checkouts.Show).Name("checkout.show")
+		route.Post("/billing/portal", billingportal.Store).Name("billingportal.store")
 	})
 
 	route.Fallback(func(*web.Request) *web.Response {

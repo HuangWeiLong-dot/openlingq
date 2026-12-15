@@ -9,12 +9,13 @@ import {
     PackageIcon,
 } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
-import { usePage } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 
 import { SegmentedControl } from '@/components/affect/segmented-control';
 import { DiscordLogo } from '@/components/discord-logo';
 import { Faq } from '@/components/faq';
+import { Spinner } from '@/components/ui/spinner';
 import MarketingLayout from '@/layouts/marketing-layout';
 import { useI18n, type I18n } from '@/lib/i18n';
 import { DISCORD_URL, GITHUB_URL } from '@/lib/links';
@@ -62,7 +63,8 @@ const ctaPrimary =
     'bg-neutral-950 text-white hover:brightness-125 dark:bg-neutral-50 dark:text-neutral-950 dark:hover:brightness-95';
 
 export default function Pricing() {
-    const { name } = usePage().props;
+    const { name, billing: plan } = usePage().props;
+    const billingEnabled = plan.enabled;
     const { t, format } = useI18n();
     const p = t.pricing;
     const prices = useCloudPrices();
@@ -102,11 +104,20 @@ export default function Pricing() {
                                     {p.plans.selfHosted.cta}
                                 </a>
                             </PlanCard>
-                            <PlanCard id="cloud" plan={cloud} icons={ICONS.cloud} badge={p.popular}>
-                                <a href={DISCORD_URL} className={cn(ctaBase, ctaPrimary)}>
-                                    <DiscordLogo className="size-4" />
-                                    {p.plans.cloud.cta}
-                                </a>
+                            <PlanCard
+                                id="cloud"
+                                plan={cloud}
+                                icons={ICONS.cloud}
+                                badge={billingEnabled ? undefined : p.popular}
+                            >
+                                {billingEnabled ? (
+                                    <CloudCheckout interval={billing} />
+                                ) : (
+                                    <a href={DISCORD_URL} className={cn(ctaBase, ctaPrimary)}>
+                                        <DiscordLogo className="size-4" />
+                                        {p.plans.cloud.cta}
+                                    </a>
+                                )}
                             </PlanCard>
                         </div>
                     </div>
@@ -132,6 +143,46 @@ export default function Pricing() {
                 </div>
             </div>
         </MarketingLayout>
+    );
+}
+
+/**
+ * Cloud's button when this server sells it: signed-in readers go straight to
+ * Stripe Checkout, others create an account first.
+ */
+function CloudCheckout({ interval }: { interval: Billing }) {
+    const { auth, billing } = usePage().props;
+    const { t } = useI18n();
+    const [pending, setPending] = useState(false);
+
+    if (!auth.user) {
+        return (
+            <Link href="/register" className={cn(ctaBase, ctaPrimary)}>
+                {t.pricing.subscribe}
+            </Link>
+        );
+    }
+    if (billing.paid) {
+        return (
+            <Link href="/settings/billing" className={cn(ctaBase, ctaSecondary)}>
+                {t.app.billing.manage}
+            </Link>
+        );
+    }
+
+    return (
+        <button
+            type="button"
+            disabled={pending}
+            className={cn(ctaBase, ctaPrimary, 'disabled:opacity-70')}
+            onClick={() => {
+                setPending(true);
+                router.post('/billing/checkout', { interval }, { onFinish: () => setPending(false) });
+            }}
+        >
+            {pending && <Spinner />}
+            {t.pricing.subscribe}
+        </button>
     );
 }
 

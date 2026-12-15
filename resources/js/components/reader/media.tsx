@@ -1,4 +1,4 @@
-import { PauseIcon, PlayIcon, Repeat1Icon, RotateCcwIcon, SkipBackIcon, SkipForwardIcon } from 'lucide-react';
+import { PauseIcon, PlayIcon, Repeat1Icon, RotateCcwIcon, SkipBackIcon, SkipForwardIcon } from '@/components/icons';
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -144,7 +144,9 @@ export function useSentenceSync(player: Player | null, sentences: Sentence[]) {
                 }
             }
 
-            const index = sentences.findIndex((s) => s.start_ms != null && s.end_ms != null && now >= s.start_ms && now < s.end_ms);
+            const index = sentences.findIndex(
+                (s) => s.start_ms != null && s.end_ms != null && now >= s.start_ms && now < s.end_ms,
+            );
             if (index >= 0 && index !== current) {
                 setActive(index);
             }
@@ -185,7 +187,11 @@ export function MediaControls({ player, sync, count }: MediaControlsProps) {
 
     return (
         <div className="sticky bottom-3 z-10 mx-auto flex w-fit items-center gap-1 rounded-full border bg-background/95 p-1 shadow-lg backdrop-blur">
-            <Control label={t.app.reader.previous} onClick={() => sync.playSentence(Math.max(0, current - 1))} disabled={!player}>
+            <Control
+                label={t.app.reader.previous}
+                onClick={() => sync.playSentence(Math.max(0, current - 1))}
+                disabled={!player}
+            >
                 <SkipBackIcon />
             </Control>
             <Control label={t.app.reader.replay} onClick={() => sync.playSentence(current)} disabled={!player}>
@@ -196,11 +202,17 @@ export function MediaControls({ player, sync, count }: MediaControlsProps) {
                 className="rounded-full"
                 disabled={!player}
                 aria-label={sync.playing ? t.app.reader.pause : t.app.reader.play}
-                onClick={() => (sync.playing ? player?.pause() : sync.active === null ? sync.playSentence(0) : player?.play())}
+                onClick={() =>
+                    sync.playing ? player?.pause() : sync.active === null ? sync.playSentence(0) : player?.play()
+                }
             >
                 {sync.playing ? <PauseIcon /> : <PlayIcon />}
             </Button>
-            <Control label={t.app.reader.next} onClick={() => sync.playSentence(Math.min(count - 1, current + 1))} disabled={!player}>
+            <Control
+                label={t.app.reader.next}
+                onClick={() => sync.playSentence(Math.min(count - 1, current + 1))}
+                disabled={!player}
+            >
                 <SkipForwardIcon />
             </Control>
             <Tooltip>
@@ -236,11 +248,30 @@ export function MediaControls({ player, sync, count }: MediaControlsProps) {
     );
 }
 
-function Control({ label, onClick, disabled, children }: { label: string; onClick: () => void; disabled: boolean; children: React.ReactNode }) {
+function Control({
+    label,
+    onClick,
+    disabled,
+    children,
+}: {
+    label: string;
+    onClick: () => void;
+    disabled: boolean;
+    children: React.ReactNode;
+}) {
     return (
         <Tooltip>
             <TooltipTrigger
-                render={<Button variant="ghost" size="icon" className="rounded-full" onClick={onClick} disabled={disabled} aria-label={label} />}
+                render={
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        className="rounded-full"
+                        onClick={onClick}
+                        disabled={disabled}
+                        aria-label={label}
+                    />
+                }
             >
                 {children}
             </TooltipTrigger>

@@ -14,6 +14,19 @@ router.on('success', (event) => {
     }
 });
 
+// Offline reading (public/sw.js). Only in production builds, so the dev
+// server's hot reload is never served from a cache.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+    window.addEventListener('load', () => void navigator.serviceWorker.register('/sw.js'));
+}
+
+// Signing out drops the pages kept for offline reading.
+router.on('before', (event) => {
+    if (event.detail.visit.url.pathname === '/logout') {
+        navigator.serviceWorker?.controller?.postMessage('sign-out');
+    }
+});
+
 void createInertiaApp({
     serverHead: true,
     progress: {

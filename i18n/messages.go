@@ -19,18 +19,19 @@ type Messages struct {
 	TooManyAttempts    string
 	SocialEmailMissing string
 
-	TitleRequired     string
-	TitleTooLong      string
-	TextRequired      string
-	TextTooLong       string
-	LanguageRequired  string
-	URLInvalid        string
-	YouTubeInvalid    string
-	BookRequired      string
-	BookInvalid       string
-	AudioRequired     string
-	AudioInvalid      string
-	TokenNameRequired string
+	TitleRequired      string
+	TitleTooLong       string
+	TextRequired       string
+	TextTooLong        string
+	LanguageRequired   string
+	URLInvalid         string
+	YouTubeInvalid     string
+	BookRequired       string
+	BookInvalid        string
+	AudioRequired      string
+	AudioInvalid       string
+	TokenNameRequired  string
+	BillingUnavailable string
 }
 
 var en = Messages{
@@ -48,18 +49,19 @@ var en = Messages{
 	TooManyAttempts:    "Too many sign-in attempts. Please try again in a minute.",
 	SocialEmailMissing: "We couldn't confirm your email address with that account.",
 
-	TitleRequired:     "Please give the lesson a title.",
-	TitleTooLong:      "The title must be at most 255 characters.",
-	TextRequired:      "Please paste the text you'd like to read.",
-	TextTooLong:       "This text is too long for one lesson. Split it into a few.",
-	LanguageRequired:  "Please choose a language.",
-	URLInvalid:        "Please enter a web address starting with http:// or https://.",
-	YouTubeInvalid:    "Please enter a YouTube video link.",
-	BookRequired:      "Please choose an EPUB file.",
-	BookInvalid:       "This file isn't an EPUB book.",
-	AudioRequired:     "Please choose an audio file.",
-	AudioInvalid:      "This file must be an audio recording of at most 100 MB.",
-	TokenNameRequired: "Please name the token, so you know where it's used.",
+	TitleRequired:      "Please give the lesson a title.",
+	TitleTooLong:       "The title must be at most 255 characters.",
+	TextRequired:       "Please paste the text you'd like to read.",
+	TextTooLong:        "This text is too long for one lesson. Split it into a few.",
+	LanguageRequired:   "Please choose a language.",
+	URLInvalid:         "Please enter a web address starting with http:// or https://.",
+	YouTubeInvalid:     "Please enter a YouTube video link.",
+	BookRequired:       "Please choose an EPUB file.",
+	BookInvalid:        "This file isn't an EPUB book.",
+	AudioRequired:      "Please choose an audio file.",
+	AudioInvalid:       "This file must be an audio recording of at most 100 MB.",
+	TokenNameRequired:  "Please name the token, so you know where it's used.",
+	BillingUnavailable: "We couldn't reach Stripe. Please try again in a moment.",
 }
 
 var fr = Messages{
@@ -77,18 +79,19 @@ var fr = Messages{
 	TooManyAttempts:    "Trop de tentatives de connexion. Réessayez dans une minute.",
 	SocialEmailMissing: "Nous n’avons pas pu confirmer votre adresse électronique avec ce compte.",
 
-	TitleRequired:     "Veuillez donner un titre à la leçon.",
-	TitleTooLong:      "Le titre doit comporter au plus 255 caractères.",
-	TextRequired:      "Veuillez coller le texte que vous voulez lire.",
-	TextTooLong:       "Ce texte est trop long pour une seule leçon. Découpez-le en plusieurs.",
-	LanguageRequired:  "Veuillez choisir une langue.",
-	URLInvalid:        "Veuillez saisir une adresse web commençant par http:// ou https://.",
-	YouTubeInvalid:    "Veuillez saisir le lien d’une vidéo YouTube.",
-	BookRequired:      "Veuillez choisir un fichier EPUB.",
-	BookInvalid:       "Ce fichier n’est pas un livre EPUB.",
-	AudioRequired:     "Veuillez choisir un fichier audio.",
-	AudioInvalid:      "Ce fichier doit être un enregistrement audio de 100 Mo au plus.",
-	TokenNameRequired: "Veuillez nommer le jeton, pour savoir où il sert.",
+	TitleRequired:      "Veuillez donner un titre à la leçon.",
+	TitleTooLong:       "Le titre doit comporter au plus 255 caractères.",
+	TextRequired:       "Veuillez coller le texte que vous voulez lire.",
+	TextTooLong:        "Ce texte est trop long pour une seule leçon. Découpez-le en plusieurs.",
+	LanguageRequired:   "Veuillez choisir une langue.",
+	URLInvalid:         "Veuillez saisir une adresse web commençant par http:// ou https://.",
+	YouTubeInvalid:     "Veuillez saisir le lien d’une vidéo YouTube.",
+	BookRequired:       "Veuillez choisir un fichier EPUB.",
+	BookInvalid:        "Ce fichier n’est pas un livre EPUB.",
+	AudioRequired:      "Veuillez choisir un fichier audio.",
+	AudioInvalid:       "Ce fichier doit être un enregistrement audio de 100 Mo au plus.",
+	TokenNameRequired:  "Veuillez nommer le jeton, pour savoir où il sert.",
+	BillingUnavailable: "Impossible de joindre Stripe. Réessayez dans un instant.",
 }
 
 var es = Messages{
@@ -106,16 +109,17 @@ var es = Messages{
 	TooManyAttempts:    "Demasiados intentos de inicio de sesión. Vuelve a intentarlo en un minuto.",
 	SocialEmailMissing: "No hemos podido confirmar tu correo electrónico con esa cuenta.",
 
-	TitleRequired:     "Ponle un título a la lección.",
-	TitleTooLong:      "El título debe tener como máximo 255 caracteres.",
-	TextRequired:      "Pega el texto que quieres leer.",
-	TextTooLong:       "Este texto es demasiado largo para una lección. Divídelo en varias.",
-	LanguageRequired:  "Elige un idioma.",
-	URLInvalid:        "Introduce una dirección web que empiece por http:// o https://.",
-	YouTubeInvalid:    "Introduce el enlace de un vídeo de YouTube.",
-	BookRequired:      "Elige un archivo EPUB.",
-	BookInvalid:       "Este archivo no es un libro EPUB.",
-	AudioRequired:     "Elige un archivo de audio.",
-	AudioInvalid:      "Este archivo debe ser una grabación de audio de 100 MB como máximo.",
-	TokenNameRequired: "Ponle un nombre al token, para saber dónde se usa.",
+	TitleRequired:      "Ponle un título a la lección.",
+	TitleTooLong:       "El título debe tener como máximo 255 caracteres.",
+	TextRequired:       "Pega el texto que quieres leer.",
+	TextTooLong:        "Este texto es demasiado largo para una lección. Divídelo en varias.",
+	LanguageRequired:   "Elige un idioma.",
+	URLInvalid:         "Introduce una dirección web que empiece por http:// o https://.",
+	YouTubeInvalid:     "Introduce el enlace de un vídeo de YouTube.",
+	BookRequired:       "Elige un archivo EPUB.",
+	BookInvalid:        "Este archivo no es un libro EPUB.",
+	AudioRequired:      "Elige un archivo de audio.",
+	AudioInvalid:       "Este archivo debe ser una grabación de audio de 100 MB como máximo.",
+	TokenNameRequired:  "Ponle un nombre al token, para saber dónde se usa.",
+	BillingUnavailable: "No hemos podido contactar con Stripe. Inténtalo de nuevo en un momento.",
 }

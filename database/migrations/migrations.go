@@ -14,4 +14,6 @@ var All = []db.Migration{
 	{Name: "2026_12_15_100004_create_terms_table", Run: createTermsTable},
 	{Name: "2026_12_15_100005_create_reviews_table", Run: createReviewsTable},
 	{Name: "2026_12_15_100006_create_api_tokens_table", Run: createAPITokensTable},
+	{Name: "2026_12_15_120000_add_stripe_customer_id_to_users_table", Run: addStripeCustomerIDToUsersTable},
+	{Name: "2026_12_15_120001_create_subscriptions_table", Run: createSubscriptionsTable},
 }

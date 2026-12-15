@@ -1,4 +1,4 @@
-import { PlayIcon } from 'lucide-react';
+import { PlayIcon } from '@/components/icons';
 import { memo, useMemo } from 'react';
 
 import { cn } from '@/lib/utils';
@@ -151,7 +151,8 @@ export const LessonText = memo(function LessonText({
                                             {token.text}
                                         </span>
                                     );
-                                })}{!timed && joiner}
+                                })}
+                                {!timed && joiner}
                             </span>
                         );
                     })}

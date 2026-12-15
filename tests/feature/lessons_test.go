@@ -154,3 +154,51 @@ func TestFinishingALessonMarksItsNewWordsKnown(t *testing.T) {
 		t.Error("the lesson should be completed")
 	}
 }
+
+func TestTheDashboardAsksNewUsersWhichLanguageTheyreLearning(t *testing.T) {
+	client := tests.New(t)
+	user := client.Create(factories.User)
+
+	client.ActingAs(&user).Get("/dashboard").AssertInertia("Dashboard").AssertProp("stats", nil)
+	client.ActingAs(&user).Get("/lessons").AssertRedirect("/dashboard")
+}
+
+func TestTheDashboardShowsProgressAndRecentLessons(t *testing.T) {
+	client := tests.New(t)
+	user := client.Create(factories.User.State(factories.StudyingSpanish))
+	lesson := client.Create(factories.Lesson.For("user", user), func(l *models.Lesson) { l.OpenedAt = new(client.Now()) })
+	client.Create(factories.Term.State(factories.Owner(user), factories.Text("casa"), factories.Status(models.Known)))
+	client.Create(factories.Term.State(factories.Owner(user), factories.Text("perro")))
+
+	client.ActingAs(&user).Get("/dashboard").
+		AssertProp("stats.known", 1).
+		AssertProp("stats.learning", 1).
+		AssertProp("stats.due", 1).
+		AssertProp("recent.0.id", lesson.ID).
+		AssertProp("reviews.due", 1)
+}
+
+func TestBooksListTheirChaptersInOrderAndDeleteTogether(t *testing.T) {
+	client := tests.New(t)
+	user := client.Create(factories.User.State(factories.StudyingSpanish))
+	course := client.Create(factories.Course.For("user", user))
+	for i, title := range []string{"Dos", "Uno"} {
+		client.Create(factories.Lesson.For("user", user), func(l *models.Lesson) {
+			l.CourseID = &course.ID
+			l.Position = int64(1 - i)
+			l.Title = title
+		})
+	}
+
+	client.ActingAs(&user).Get(fmt.Sprintf("/courses/%d", course.ID)).
+		AssertInertia("Courses/Show").
+		AssertProp("lessons.0.title", "Uno").
+		AssertProp("lessons.1.title", "Dos")
+	client.ActingAs(&user).Get("/lessons").AssertProp("courses.0.lessons_count", 2).AssertProp("lessons", []any{})
+
+	stranger := client.Create(factories.User.State(factories.StudyingSpanish))
+	client.ActingAs(&stranger).Get(fmt.Sprintf("/courses/%d", course.ID)).AssertNotFound()
+
+	client.ActingAs(&user).Delete(fmt.Sprintf("/courses/%d", course.ID)).AssertRedirect("/lessons")
+	client.AssertDatabaseCount("lessons", 0)
+}

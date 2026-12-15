@@ -1,50 +1,190 @@
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
+import { ArrowRightIcon, PlusIcon, RepeatIcon } from '@/components/icons';
+import { useState } from 'react';
+import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 
-import { AppLogo } from '@/components/app-logo';
-import { UserMenu } from '@/components/user-menu';
-import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { useI18n } from '@/lib/i18n';
+import { LessonList } from '@/components/lesson-list';
+import { Button } from '@/components/ui/button';
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
+import { InsetCard } from '@/components/ui/inset-card';
+import { Spinner } from '@/components/ui/spinner';
+import AppLayout from '@/layouts/app-layout';
+import { useI18n, useLanguageName } from '@/lib/i18n';
+import { cn } from '@/lib/utils';
+import type { LessonSummary } from '@/types/lessons';
 
-export default function Dashboard() {
-    const { auth } = usePage().props;
-    const { t, format } = useI18n();
-    const user = auth.user;
+interface Stats {
+    known: number;
+    learning: number;
+    due: number;
+    lessons: number;
+    completed: number;
+    reviewed_today: number;
+    history: { day: string; total: number }[];
+}
 
-    if (!user) {
-        return null;
-    }
+export default function Dashboard({ stats, recent }: { stats: Stats | null; recent: LessonSummary[] }) {
+    const { t } = useI18n();
 
     return (
-        <>
-            <Head title={t.dashboard.title} />
+        <AppLayout title={t.dashboard.title}>
+            {stats ? <Progress stats={stats} recent={recent} /> : <ChooseLanguage />}
+        </AppLayout>
+    );
+}
 
-            <div className="min-h-svh bg-muted/40">
-                <header className="flex items-center justify-between border-b bg-background px-6 py-2">
-                    <Link href="/">
-                        <AppLogo />
-                    </Link>
+function ChooseLanguage() {
+    const { languages, auth } = usePage().props;
+    const languageName = useLanguageName();
+    const { t, format } = useI18n();
+    const [pending, setPending] = useState<string | null>(null);
 
-                    <UserMenu user={user} />
-                </header>
+    return (
+        <div className="mx-auto w-full max-w-3xl">
+            <InsetCard
+                title={format(t.dashboard.welcome, { name: auth.user?.name ?? '' })}
+                description={t.app.onboarding.hint}
+            >
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    {languages.map((language) => (
+                        <button
+                            key={language.code}
+                            type="button"
+                            disabled={pending !== null}
+                            onClick={() => {
+                                setPending(language.code);
+                                router.put(
+                                    '/study-language',
+                                    { language: language.code },
+                                    { onFinish: () => setPending(null) },
+                                );
+                            }}
+                            className={cn(
+                                'flex items-center gap-3 rounded-lg border bg-background px-3 py-2.5 text-left text-sm transition-colors hover:border-foreground/30 hover:bg-muted/50 disabled:opacity-60',
+                            )}
+                        >
+                            <span className="flex size-7 items-center justify-center rounded-md bg-muted text-[11px] font-semibold uppercase">
+                                {language.code}
+                            </span>
+                            <span className="flex-1 font-medium">{languageName(language.code, language.name)}</span>
+                            {pending === language.code && <Spinner />}
+                        </button>
+                    ))}
+                </div>
+            </InsetCard>
+        </div>
+    );
+}
 
-                <main className="mx-auto max-w-3xl p-6">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>{format(t.dashboard.welcome, { name: user.name })}</CardTitle>
-                            <CardDescription>
-                                {format(
-                                    user.provider === 'google'
-                                        ? t.dashboard.signedInWithGoogle
-                                        : t.dashboard.signedInAs,
-                                    {
-                                        email: user.email,
-                                    },
-                                )}
-                            </CardDescription>
-                        </CardHeader>
-                    </Card>
-                </main>
+const chartConfig = { total: { label: 'Known words', color: 'var(--chart-2)' } } satisfies ChartConfig;
+
+function Progress({ stats, recent }: { stats: Stats; recent: LessonSummary[] }) {
+    const { t, number, date } = useI18n();
+    const tiles = [
+        { label: t.app.stats.known, value: stats.known },
+        { label: t.app.stats.learning, value: stats.learning },
+        { label: t.app.stats.lessons, value: stats.completed, of: stats.lessons },
+        { label: t.app.stats.reviewedToday, value: stats.reviewed_today },
+    ];
+
+    return (
+        <div className="mx-auto grid w-full max-w-6xl gap-4">
+            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                {tiles.map((tile) => (
+                    <div key={tile.label} className="flex flex-col gap-1 rounded-xl border bg-card p-4 shadow-xs">
+                        <span className="text-sm text-muted-foreground">{tile.label}</span>
+                        <span className="text-2xl font-semibold tracking-tight tabular-nums">
+                            {number(tile.value)}
+                            {tile.of !== undefined && (
+                                <span className="text-base font-normal text-muted-foreground">
+                                    {' '}
+                                    / {number(tile.of)}
+                                </span>
+                            )}
+                        </span>
+                    </div>
+                ))}
             </div>
-        </>
+
+            <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
+                <InsetCard title={t.app.stats.historyTitle} description={t.app.stats.historyHint}>
+                    <ChartContainer config={chartConfig} className="aspect-auto h-56 w-full">
+                        <AreaChart data={stats.history} margin={{ left: 0, right: 8, top: 8 }}>
+                            <CartesianGrid vertical={false} />
+                            <XAxis
+                                dataKey="day"
+                                tickLine={false}
+                                axisLine={false}
+                                minTickGap={32}
+                                tickFormatter={(day: string) =>
+                                    date(day + 'T00:00:00', { month: 'short', day: 'numeric' })
+                                }
+                            />
+                            <YAxis width={40} tickLine={false} axisLine={false} allowDecimals={false} />
+                            <ChartTooltip
+                                content={
+                                    <ChartTooltipContent
+                                        labelFormatter={(_, payload) => {
+                                            const day = payload?.[0]?.payload?.day as string | undefined;
+
+                                            return day ? date(day + 'T00:00:00', { dateStyle: 'medium' }) : '';
+                                        }}
+                                    />
+                                }
+                            />
+                            <Area
+                                dataKey="total"
+                                name={t.app.stats.known}
+                                type="monotone"
+                                fill="var(--color-total)"
+                                fillOpacity={0.15}
+                                stroke="var(--color-total)"
+                                strokeWidth={2}
+                            />
+                        </AreaChart>
+                    </ChartContainer>
+                </InsetCard>
+
+                <InsetCard
+                    title={t.app.nav.review}
+                    description={stats.due > 0 ? t.app.review.dueHint : t.app.review.nothingDueHint}
+                    footer={<span>{t.app.review.srsHint}</span>}
+                >
+                    <span className="text-4xl font-semibold tracking-tight tabular-nums">{number(stats.due)}</span>
+                    <Button
+                        className="self-start"
+                        variant={stats.due > 0 ? 'default' : 'outline'}
+                        disabled={stats.due === 0}
+                        nativeButton={stats.due === 0}
+                        render={stats.due > 0 ? <Link href="/review" /> : undefined}
+                    >
+                        <RepeatIcon />
+                        {t.app.review.start}
+                    </Button>
+                </InsetCard>
+            </div>
+
+            <InsetCard
+                title={t.app.dashboard.continue}
+                action={
+                    <Button variant="ghost" size="sm" nativeButton={false} render={<Link href="/lessons" />}>
+                        {t.app.nav.library}
+                        <ArrowRightIcon />
+                    </Button>
+                }
+            >
+                {recent.length > 0 ? (
+                    <LessonList lessons={recent} />
+                ) : (
+                    <div className="flex flex-col items-start gap-3">
+                        <p className="text-muted-foreground">{t.app.library.emptyHint}</p>
+                        <Button size="sm" nativeButton={false} render={<Link href="/lessons/create" />}>
+                            <PlusIcon />
+                            {t.app.library.add}
+                        </Button>
+                    </div>
+                )}
+            </InsetCard>
+        </div>
     );
 }

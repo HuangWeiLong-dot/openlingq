@@ -1,4 +1,4 @@
-import { ExternalLinkIcon, PlusIcon, Volume2Icon } from 'lucide-react';
+import { ExternalLinkIcon, PlusIcon, Volume2Icon } from '@/components/icons';
 import { useEffect, useState } from 'react';
 
 import { Badge } from '@/components/ui/badge';
@@ -139,7 +139,7 @@ export function WordPanel({ text, language, context, term, status, onChange, onF
                 </>
             }
         >
-            <div className="grid grid-cols-4 gap-1.5">
+            <div className="grid grid-cols-2 gap-1.5">
                 {statuses.map(({ status: s, key }) => (
                     <Button
                         key={s}
@@ -149,7 +149,12 @@ export function WordPanel({ text, language, context, term, status, onChange, onF
                         className="justify-between"
                     >
                         {t.app.status[s]}
-                        <Kbd className={cn('hidden md:inline-flex', status === s && 'bg-primary-foreground/20 text-primary-foreground')}>
+                        <Kbd
+                            className={cn(
+                                'hidden md:inline-flex',
+                                status === s && 'bg-primary-foreground/20 text-primary-foreground',
+                            )}
+                        >
                             {key}
                         </Kbd>
                     </Button>
@@ -198,7 +203,11 @@ export function WordPanel({ text, language, context, term, status, onChange, onF
                             className="underline underline-offset-2 hover:text-foreground"
                             onClick={() => {
                                 setLemma(entry.lemma);
-                                onChange({ status: status === 'new' ? 'learning' : status, meaning: current.meaning, lemma: entry.lemma });
+                                onChange({
+                                    status: status === 'new' ? 'learning' : status,
+                                    meaning: current.meaning,
+                                    lemma: entry.lemma,
+                                });
                             }}
                         >
                             {t.app.reader.useLemma.replace('{lemma}', entry.lemma)}

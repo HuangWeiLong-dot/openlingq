@@ -72,7 +72,7 @@ export function LanguageSwitcher() {
                 className="-mx-1.5 inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-1.5 text-xs text-muted-foreground transition-colors outline-none hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 data-popup-open:text-foreground"
             >
                 {pending ? (
-                    <Spinner className="size-3.5" />
+                    <Spinner size={14} />
                 ) : (
                     <HugeiconsIcon icon={TranslateIcon} className="size-3.5" aria-hidden="true" />
                 )}

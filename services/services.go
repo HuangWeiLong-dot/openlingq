@@ -5,6 +5,7 @@ import (
 
 	laravel "go.laravel.com"
 	"go.laravel.com/config"
+	"go.laravel.com/httpclient"
 )
 
 type Services struct {
@@ -13,7 +14,27 @@ type Services struct {
 	YTDLP string
 	// DictionaryURL is the Wiktionary REST API that word lookups use.
 	DictionaryURL string
+	Stripe        Stripe
 }
+
+// Stripe sells the hosted version. Self-hosted installs leave it unset, and
+// billing stays out of sight.
+type Stripe struct {
+	API           *httpclient.Client
+	SecretKey     string
+	WebhookSecret string
+	// Prices are the Cloud plan's Stripe price IDs, by billing interval.
+	Prices map[string]string
+}
+
+// Enabled reports whether checkout can run: a key and both prices are set.
+func (s Stripe) Enabled() bool {
+	return s.SecretKey != "" && s.Prices["monthly"] != "" && s.Prices["annually"] != ""
+}
+
+// stripeVersion pins the API version, so a change of the account's default in
+// Stripe's dashboard can't change the responses billing.Sync reads.
+const stripeVersion = "2025-03-31.basil"
 
 // Transcription is an OpenAI-compatible speech-to-text API, such as OpenAI,
 // Groq, or a self-hosted faster-whisper server.
@@ -32,6 +53,19 @@ func New(env *config.Env, app *laravel.App) Services {
 		},
 		YTDLP:         env.String("YTDLP_PATH", "yt-dlp"),
 		DictionaryURL: env.String("DICTIONARY_URL", "https://en.wiktionary.org/api/rest_v1"),
+		Stripe: Stripe{
+			API: httpclient.BaseURL("https://api.stripe.com/v1").
+				Token(env.String("STRIPE_SECRET_KEY", "")).
+				Header("Stripe-Version", stripeVersion).
+				AcceptJSON().
+				EnsureSuccessful(),
+			SecretKey:     env.String("STRIPE_SECRET_KEY", ""),
+			WebhookSecret: env.String("STRIPE_WEBHOOK_SECRET", ""),
+			Prices: map[string]string{
+				"monthly":  env.String("STRIPE_PRICE_MONTHLY", ""),
+				"annually": env.String("STRIPE_PRICE_ANNUALLY", ""),
+			},
+		},
 	}
 }
 

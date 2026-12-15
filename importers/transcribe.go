@@ -34,7 +34,7 @@ func Transcribe(ctx context.Context, audioPath, language string) ([]reading.Cue,
 
 	res, err := httpclient.EnsureSuccessful().
 		Token(api.Key).
-		Timeout(10 * time.Minute).
+		Timeout(10*time.Minute).
 		Attach("file", httpclient.AttachData(audio, path.Base(audioPath))).
 		Form(url.Values{
 			"model":                     {api.Model},

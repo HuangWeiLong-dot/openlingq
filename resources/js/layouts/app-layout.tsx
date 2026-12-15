@@ -1,6 +1,6 @@
 import { Head, usePage } from '@inertiajs/react';
 import { useEffect, useState, type ReactNode } from 'react';
-import { CloudOffIcon } from 'lucide-react';
+import { CloudOffIcon } from '@/components/icons';
 
 import { AppSidebar } from '@/components/app-sidebar';
 import { Separator } from '@/components/ui/separator';

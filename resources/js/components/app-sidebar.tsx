@@ -10,7 +10,8 @@ import {
     LogOutIcon,
     PlusIcon,
     RepeatIcon,
-} from 'lucide-react';
+    WalletIcon,
+} from '@/components/icons';
 
 import { AppLogo } from '@/components/app-logo';
 import { GithubLogo } from '@/components/github-logo';
@@ -40,7 +41,7 @@ import {
     SidebarMenuItem,
     useSidebar,
 } from '@/components/ui/sidebar';
-import { useI18n } from '@/lib/i18n';
+import { useI18n, useLanguageName } from '@/lib/i18n';
 import { GITHUB_URL } from '@/lib/links';
 import type { User } from '@/types/inertia';
 
@@ -51,7 +52,7 @@ function useIsActive() {
 }
 
 export function AppSidebar() {
-    const { auth, reviews } = usePage().props;
+    const { auth, reviews, billing } = usePage().props;
     const { t } = useI18n();
     const isActive = useIsActive();
     const user = auth.user;
@@ -66,6 +67,7 @@ export function AppSidebar() {
     const settings = [
         { title: t.app.nav.export, href: '/settings/export', icon: DownloadIcon },
         { title: t.app.nav.assistants, href: '/settings/tokens', icon: BotIcon },
+        ...(billing.enabled ? [{ title: t.app.nav.billing, href: '/settings/billing', icon: WalletIcon }] : []),
     ];
 
     return (
@@ -148,6 +150,7 @@ export function AppSidebar() {
 /** Picks the language being studied; every page shows that language's content. */
 function StudyLanguageSwitcher() {
     const { auth, languages } = usePage().props;
+    const languageName = useLanguageName();
     const { t } = useI18n();
     const { isMobile } = useSidebar();
     const current = languages.find((l) => l.code === auth.user?.study_language);
@@ -162,7 +165,9 @@ function StudyLanguageSwitcher() {
                 <span className="flex size-5 items-center justify-center rounded bg-sidebar-primary text-[10px] font-semibold text-sidebar-primary-foreground uppercase">
                     {current?.code ?? '?'}
                 </span>
-                <span className="truncate">{current?.name ?? t.app.chooseLanguage}</span>
+                <span className="truncate">
+                    {current ? languageName(current.code, current.name) : t.app.chooseLanguage}
+                </span>
                 <ChevronsUpDownIcon className="ml-auto" />
             </DropdownMenuTrigger>
             <DropdownMenuContent
@@ -181,7 +186,7 @@ function StudyLanguageSwitcher() {
                             }
                         >
                             <span className="w-6 text-xs text-muted-foreground uppercase">{language.code}</span>
-                            {language.name}
+                            {languageName(language.code, language.name)}
                             {language.code === current?.code && <CheckIcon className="ml-auto" />}
                         </DropdownMenuItem>
                     ))}

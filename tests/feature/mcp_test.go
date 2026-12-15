@@ -18,9 +18,10 @@ func TestUsersCreateAnAPITokenThatIsShownOnce(t *testing.T) {
 	client := tests.New(t)
 	user := client.Create(factories.User.State(factories.StudyingSpanish))
 
-	client.ActingAs(&user).Post("/settings/tokens", url.Values{"name": {"Claude Desktop"}}).AssertRedirect("/settings/tokens")
-
-	token := client.ActingAs(&user).Get("/settings/tokens").AssertOK().Flash[string]("token")
+	token := client.ActingAs(&user).Post("/settings/tokens", url.Values{"name": {"Claude Desktop"}}).
+		AssertOK().
+		AssertInertia("Settings/Tokens").
+		Flash[string]("token")
 	if !strings.HasPrefix(token, "olq_") {
 		t.Fatalf("token = %q", token)
 	}
@@ -29,7 +30,10 @@ func TestUsersCreateAnAPITokenThatIsShownOnce(t *testing.T) {
 		t.Errorf("stored = %+v", stored)
 	}
 
-	client.ActingAs(&user).Get("/settings/tokens").AssertProp("tokens.0.name", "Claude Desktop").AssertPropMissing("tokens.0.token_hash")
+	client.ActingAs(&user).Get("/settings/tokens").
+		AssertProp("tokens.0.name", "Claude Desktop").
+		AssertPropMissing("tokens.0.token_hash").
+		AssertPropMissing("flash.token")
 }
 
 func TestUsersRevokeTheirTokens(t *testing.T) {
@@ -96,7 +100,7 @@ func TestAssistantsReadTheUsersWordsAndProgress(t *testing.T) {
 }
 
 func TestAssistantsCreateLessonsAndMarkWords(t *testing.T) {
-	client := tests.New(t, laraveltest.Env(map[string]string{"APP_URL": "https://openlingq.test"}))
+	client := tests.New(t)
 	user := client.Create(factories.User.State(factories.StudyingSpanish))
 	mcp := client.WithToken(mcpToken(t, client, user))
 
@@ -109,7 +113,7 @@ func TestAssistantsCreateLessonsAndMarkWords(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	res.AssertJSONPath("result.structuredContent.url", "https://openlingq.test/lessons/"+itoa(lesson.ID))
+	res.AssertJSONPath("result.structuredContent.url", "http://example.com/lessons/"+itoa(lesson.ID))
 	client.AssertDatabaseCount("sentences", 3)
 
 	mcp.PostJSON("/mcp", rpc(2, "tools/call", map[string]any{"name": "get_lesson", "arguments": map[string]any{"id": lesson.ID}})).
@@ -137,9 +141,7 @@ func TestAssistantsCannotReadOtherPeoplesLessons(t *testing.T) {
 func mcpToken(t *testing.T, client *laraveltest.Client, user models.User) string {
 	t.Helper()
 
-	client.ActingAs(&user).Post("/settings/tokens", url.Values{"name": {"test"}})
-
-	return client.ActingAs(&user).Get("/settings/tokens").Flash[string]("token")
+	return client.ActingAs(&user).Post("/settings/tokens", url.Values{"name": {"test"}}).Flash[string]("token")
 }
 
 func rpc(id int, method string, params map[string]any) map[string]any {

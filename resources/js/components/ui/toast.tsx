@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { Toast as ToastPrimitive } from '@base-ui/react/toast';
 import { cn } from 'cn';
+import { Classic } from 'loading-dev';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -11,7 +12,6 @@ import {
     CancelCircleIcon,
     CheckmarkCircle02Icon,
     InformationCircleIcon,
-    Loading03Icon,
 } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 
@@ -149,7 +149,7 @@ function ToastIcon({ type }: { type: string | undefined }) {
     }
 
     if (type === 'loading') {
-        icon = <HugeiconsIcon icon={Loading03Icon} className="animate-spin" aria-hidden="true" />;
+        icon = <Classic size={16} />;
     }
 
     if (!icon) {

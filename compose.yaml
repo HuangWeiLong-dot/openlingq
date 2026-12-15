@@ -1,0 +1,44 @@
+# Self-host OpenLingQ: `docker compose up -d`, then open http://localhost:8000.
+# Set APP_KEY first: `docker compose run --rm app ./openlingq key:generate --show`.
+
+x-app: &app
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+        DATABASE_URL: postgres://openlingq:openlingq@db/openlingq?sslmode=disable
+        APP_URL: ${APP_URL:-http://localhost:8000}
+    volumes:
+        - storage:/app/storage
+    depends_on:
+        db:
+            condition: service_healthy
+
+services:
+    app:
+        <<: *app
+        ports:
+            - '8000:8000'
+
+    # Imports (articles, videos, books, transcription) run in the background.
+    worker:
+        <<: *app
+        command: ['./openlingq', 'queue:work']
+
+    db:
+        image: postgres:18-alpine
+        restart: unless-stopped
+        environment:
+            POSTGRES_USER: openlingq
+            POSTGRES_PASSWORD: openlingq
+            POSTGRES_DB: openlingq
+        volumes:
+            - db:/var/lib/postgresql
+        healthcheck:
+            test: ['CMD-SHELL', 'pg_isready -U openlingq']
+            interval: 5s
+            retries: 10
+
+volumes:
+    storage:
+    db:

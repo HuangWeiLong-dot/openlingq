@@ -27,6 +27,8 @@ import { cn } from '@/lib/utils';
 
 import { DitherGradient } from './dither-gradient';
 import styles from './landing.module.css';
+import { useCodeTokens } from '@/components/code-block';
+
 import { CountUp, GlowCard, Reveal, ScrollTilt } from './motion';
 import { ReaderWindow } from './reader-window';
 import { Heading, Section, primaryCta, secondaryCta } from './section';
@@ -541,6 +543,7 @@ export function YourData() {
     const { t } = useI18n();
     const d = t.home.data;
     const icons = [ServerStack01Icon, Download04Icon, AiChat02Icon];
+    const sampleTokens = useCodeTokens(EXPORT_SAMPLE, 'json', 'pierre-dark');
 
     return (
         <Section id="data">
@@ -591,22 +594,13 @@ export function YourData() {
                                         <span className="mr-5 inline-block w-5 text-right text-neutral-600 select-none">
                                             {index + 1}
                                         </span>
-                                        {line.split(/("[^"]*")/).map((part, position) =>
-                                            part.startsWith('"') ? (
-                                                <span
-                                                    key={position}
-                                                    className={
-                                                        line.trimStart().startsWith(part)
-                                                            ? 'text-sky-300'
-                                                            : 'text-yellow-300'
-                                                    }
-                                                >
-                                                    {part}
-                                                </span>
-                                            ) : (
-                                                <span key={position}>{part}</span>
-                                            ),
-                                        )}
+                                        {sampleTokens?.[index]
+                                            ? sampleTokens[index].map((token, position) => (
+                                                  <span key={position} style={{ color: token.color }}>
+                                                      {token.content}
+                                                  </span>
+                                              ))
+                                            : line}
                                     </span>
                                 ))}
                             </code>

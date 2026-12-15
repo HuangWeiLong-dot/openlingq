@@ -26,8 +26,10 @@ export function makeI18n(locale: Locale) {
         format,
         plural: (forms: Plural, count: number, values?: Record<string, string | number>) =>
             plural(locale, forms, count, values),
-        date: (value: Date | string, style: 'medium' | 'long' = 'medium') =>
-            new Intl.DateTimeFormat(tag, { dateStyle: style }).format(new Date(value)),
+        date: (value: Date | string, style: 'medium' | 'long' | Intl.DateTimeFormatOptions = 'medium') =>
+            new Intl.DateTimeFormat(tag, typeof style === 'string' ? { dateStyle: style } : style).format(
+                new Date(value),
+            ),
         number: (value: number) => new Intl.NumberFormat(tag).format(value),
         list: (items: string[]) => new Intl.ListFormat(tag, { style: 'long', type: 'conjunction' }).format(items),
     };
@@ -41,4 +43,19 @@ export function useI18n(): I18n {
     const current = isLocale(locale) ? locale : DEFAULT_LOCALE;
 
     return useMemo(() => makeI18n(current), [current]);
+}
+
+/** A language's name in the interface language: "Espagnol" in French. */
+export function useLanguageName() {
+    const { tag } = useI18n();
+
+    return (code: string, fallback: string) => {
+        try {
+            const name = new Intl.DisplayNames([tag], { type: 'language' }).of(code) ?? fallback;
+
+            return name.charAt(0).toLocaleUpperCase(tag) + name.slice(1);
+        } catch {
+            return fallback;
+        }
+    };
 }

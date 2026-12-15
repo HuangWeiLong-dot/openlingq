@@ -27,12 +27,14 @@ declare module '@inertiajs/core' {
         flashDataType: {
             error?: string;
             token?: string;
+            subscribed?: boolean;
         };
         sharedPageProps: {
             name: string;
             locale: Locale;
             languages: Language[];
             reviews: { due: number };
+            billing: { enabled: boolean; paid: boolean };
             status?: string | null;
             auth: {
                 user: User | null;

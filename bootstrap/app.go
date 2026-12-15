@@ -11,6 +11,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/actions"
+	"app/billing"
 	"app/commands"
 	"app/database/migrations"
 	"app/database/schema"
@@ -31,7 +32,7 @@ func Options() laravel.Options {
 			Web:      routes.Web,
 			API:      routes.API,
 			Channels: routes.Channels,
-			Bare:     routes.MCP,
+			Bare:     routes.Bare,
 			Health:   "/up",
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
@@ -87,7 +88,18 @@ func share(r *web.Request) (inertia.Props, error) {
 		}
 	}
 
+	stripe := services.From(r).Stripe
+	plan := map[string]any{"enabled": stripe.Enabled(), "paid": false}
+	if user := models.CurrentUser(r); user != nil && stripe.Enabled() {
+		sub, err := billing.For(r, user)
+		if err != nil {
+			return nil, err
+		}
+		plan["paid"] = sub.Paid()
+	}
+
 	return inertia.Props{
+		"billing":     plan,
 		"languages":   languages.All,
 		"reviews.due": due,
 		"name":        cfg.App.Name,
