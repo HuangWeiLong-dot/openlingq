@@ -7,6 +7,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"net/http"
 	"net/url"
 
 	"go.laravel.com/auth"
@@ -25,6 +26,10 @@ import (
 // Redirect sends the user to the provider. Google always shows its account
 // chooser, so people with several accounts pick the right one.
 func Redirect(r *web.Request) *web.Response {
+	if !signsIn(r) {
+		return web.Abort(http.StatusNotFound)
+	}
+
 	return social.RedirectWith(r, social.Provider(r.PathValue("provider")), social.Options{
 		Params: url.Values{"prompt": {"select_account"}},
 	})
@@ -33,6 +38,9 @@ func Redirect(r *web.Request) *web.Response {
 // Callback receives the user back from the provider, finds or creates their
 // account, and signs them in.
 func Callback(r *web.Request) *web.Response {
+	if !signsIn(r) {
+		return web.Abort(http.StatusNotFound)
+	}
 	profile, err := social.User(r, social.Provider(r.PathValue("provider")))
 	if errors.Is(err, social.ErrDenied) {
 		return web.RedirectRoute("login")
@@ -61,6 +69,17 @@ func Callback(r *web.Request) *web.Response {
 	}
 
 	return auth.RedirectIntendedRoute("dashboard")
+}
+
+// signsIn reports whether the request's provider is one people sign in with.
+// Discord is only linked to an account from Settings (discordaccounts).
+func signsIn(r *web.Request) bool {
+	switch social.Provider(r.PathValue("provider")) {
+	case social.Google, social.GitHub, social.Microsoft:
+		return true
+	}
+
+	return false
 }
 
 // errRegistrationClosed means the profile matches no account, and the

@@ -22,8 +22,11 @@ type User struct {
 	StudyLanguage         *string          `json:"study_language"`
 	StripeCustomerID      *string          `json:"-"`
 	OnboardingDismissedAt *time.Time       `json:"-"`
-	CreatedAt             time.Time        `json:"created_at"`
-	UpdatedAt             time.Time        `json:"updated_at"`
+	// The Discord account linked in Settings, for the community bot.
+	DiscordID       *string   `json:"-"`
+	DiscordUsername *string   `json:"discord_username"`
+	CreatedAt       time.Time `json:"created_at"`
+	UpdatedAt       time.Time `json:"updated_at"`
 }
 
 func (u User) AuthIdentifier() string {

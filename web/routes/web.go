@@ -16,6 +16,7 @@ import (
 	"app/handlers/checkouts"
 	"app/handlers/courses"
 	"app/handlers/dashboard"
+	"app/handlers/discordaccounts"
 	"app/handlers/docsearch"
 	"app/handlers/docspages"
 	"app/handlers/exports"
@@ -118,6 +119,11 @@ func Web(route *routing.Router, cfg *config.Config) {
 		route.Get("/settings/tokens", apitokens.Index).Name("tokens.index")
 		route.Post("/settings/tokens", apitokens.Store).Name("tokens.store")
 		route.Delete("/settings/tokens/{token}", apitokens.Destroy).Name("tokens.destroy")
+
+		route.Get("/settings/discord", discordaccounts.Show).Name("discord.show")
+		route.Get("/settings/discord/connect", discordaccounts.Create).Name("discord.create")
+		route.Get(discordaccounts.Callback, discordaccounts.Store).Name("discord.store")
+		route.Delete("/settings/discord", discordaccounts.Destroy).Name("discord.destroy")
 
 		route.Get("/settings/billing", subscriptions.Show).Name("subscription.show")
 		route.Post("/billing/checkout", checkouts.Store).Name("checkout.store")

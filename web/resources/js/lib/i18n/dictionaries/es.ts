@@ -75,6 +75,7 @@ const es: Dictionary = {
             export: 'Exportar',
             billing: 'Suscripción',
             assistants: 'Asistentes de IA',
+            discord: 'Discord',
             source: 'Código fuente',
         },
         chooseLanguage: 'Elige un idioma',
@@ -247,6 +248,16 @@ const es: Dictionary = {
             dueHint: 'Palabras que repasar hoy.',
             srsHint: 'Repetición espaciada: cada palabra vuelve justo antes de que la olvides.',
             start: 'Empezar el repaso',
+        },
+        discord: {
+            title: 'Cuenta de Discord',
+            description:
+                'Conecta tu cuenta de Discord para que el bot del servidor de OpenLingQ sepa quién eres. {name} solo ve tu nombre de usuario de Discord.',
+            connectedAs: 'Conectado como {username}',
+            notConnected: 'No conectado',
+            connect: 'Conectar Discord',
+            disconnect: 'Desconectar',
+            join: 'Unirse al Discord de OpenLingQ',
         },
         export: {
             download: 'Descargar',

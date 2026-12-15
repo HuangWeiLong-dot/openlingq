@@ -16,6 +16,7 @@ import {
 } from '@/components/icons';
 
 import { AppLogo } from '@/components/app-logo';
+import { DiscordLogo as DiscordIcon } from '@/components/discord-logo';
 import { useDocsStrings } from '@/components/docs/strings';
 import { FaceAvatar } from '@/components/face-avatar';
 import { GithubLogo } from '@/components/github-logo';
@@ -55,7 +56,7 @@ function useIsActive() {
 }
 
 export function AppSidebar() {
-    const { auth, reviews, billing } = usePage().props;
+    const { auth, reviews, billing, discord } = usePage().props;
     const { t } = useI18n();
     const { docs } = useDocsStrings();
     const isActive = useIsActive();
@@ -72,6 +73,7 @@ export function AppSidebar() {
         { title: t.app.nav.export, href: '/settings/export', icon: DownloadIcon },
         { title: t.app.nav.assistants, href: '/settings/tokens', icon: BotIcon },
         ...(billing.enabled ? [{ title: t.app.nav.billing, href: '/settings/billing', icon: WalletIcon }] : []),
+        ...(discord.enabled ? [{ title: t.app.nav.discord, href: '/settings/discord', icon: DiscordIcon }] : []),
     ];
 
     return (

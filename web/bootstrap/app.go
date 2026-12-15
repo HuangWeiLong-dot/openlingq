@@ -6,6 +6,7 @@ import (
 
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
+	"go.laravel.com/auth/social"
 	"go.laravel.com/config"
 	"go.laravel.com/db"
 	"go.laravel.com/db/postgres"
@@ -19,6 +20,7 @@ import (
 	"app/database/migrations"
 	"app/database/schema"
 	"app/database/seeders"
+	"app/handlers/discordaccounts"
 	"app/i18n"
 	"app/jobs"
 	"app/listeners"
@@ -43,6 +45,19 @@ func Options() laravel.Options {
 	return laravel.Options{
 		Configure: func(cfg *config.Config, env *config.Env) {
 			proxies = trustedProxies(cfg, env)
+		},
+		Register: func(app *laravel.Registrar) error {
+			app.SocialProvider(discordaccounts.Provider, social.OAuth2{
+				AuthorizeURL: "https://discord.com/oauth2/authorize",
+				TokenURL:     "https://discord.com/api/oauth2/token",
+				Scopes:       []string{"identify"},
+				ClientID:     app.Env().String("DISCORD_CLIENT_ID", ""),
+				ClientSecret: app.Env().String("DISCORD_CLIENT_SECRET", ""),
+				RedirectURI:  discordaccounts.Callback,
+				User:         discordaccounts.User,
+			})
+
+			return nil
 		},
 		Routes: laravel.Routes{
 			Web:      routes.Web,
@@ -152,6 +167,8 @@ func share(r *web.Request) (inertia.Props, error) {
 		"auth.user":   models.CurrentUser(r),
 		// Which social logins are configured, so pages only offer those.
 		"auth.providers.google": cfg.Social.Google != nil && cfg.Social.Google.ClientID != "",
+		// Whether people can link a Discord account in Settings.
+		"discord.enabled": services.From(r).DiscordEnabled,
 		// Whether to offer sign-up links at all.
 		"auth.registration": services.From(r).Registration,
 	}

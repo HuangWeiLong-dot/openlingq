@@ -23,6 +23,8 @@ export interface User {
     email: string;
     email_verified_at: string | null;
     provider: 'google' | null;
+    /** The Discord account linked in Settings. */
+    discord_username: string | null;
     study_language: string | null;
     created_at: string;
     updated_at: string;
@@ -59,6 +61,8 @@ declare module '@inertiajs/core' {
             locale: Locale;
             languages: Language[];
             reviews: { due: number };
+            /** Whether people can link a Discord account in Settings. */
+            discord: { enabled: boolean };
             billing: {
                 enabled: boolean;
                 paid: boolean;

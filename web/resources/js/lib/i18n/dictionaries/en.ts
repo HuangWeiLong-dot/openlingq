@@ -75,6 +75,7 @@ const en = {
             export: 'Export',
             billing: 'Billing',
             assistants: 'AI assistants',
+            discord: 'Discord',
             source: 'Source code',
         },
         chooseLanguage: 'Choose a language',
@@ -246,6 +247,16 @@ const en = {
             dueHint: 'Words waiting for review today.',
             srsHint: "Spaced repetition: each word returns just before you'd forget it.",
             start: 'Start reviewing',
+        },
+        discord: {
+            title: 'Discord account',
+            description:
+                'Connect your Discord account so the bot on the OpenLingQ server knows who you are. {name} only sees your Discord username.',
+            connectedAs: 'Connected as {username}',
+            notConnected: 'Not connected',
+            connect: 'Connect Discord',
+            disconnect: 'Disconnect',
+            join: 'Join the OpenLingQ Discord',
         },
         export: {
             download: 'Download',

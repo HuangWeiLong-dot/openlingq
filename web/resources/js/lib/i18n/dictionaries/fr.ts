@@ -75,6 +75,7 @@ const fr: Dictionary = {
             export: 'Exporter',
             billing: 'Abonnement',
             assistants: 'Assistants IA',
+            discord: 'Discord',
             source: 'Code source',
         },
         chooseLanguage: 'Choisir une langue',
@@ -246,6 +247,16 @@ const fr: Dictionary = {
             dueHint: "Mots à réviser aujourd'hui.",
             srsHint: "Répétition espacée : chaque mot revient juste avant que vous ne l'oubliiez.",
             start: 'Commencer',
+        },
+        discord: {
+            title: 'Compte Discord',
+            description:
+                'Reliez votre compte Discord pour que le bot du serveur OpenLingQ sache qui vous êtes. {name} ne voit que votre nom d’utilisateur Discord.',
+            connectedAs: 'Connecté en tant que {username}',
+            notConnected: 'Non connecté',
+            connect: 'Connecter Discord',
+            disconnect: 'Déconnecter',
+            join: 'Rejoindre le Discord d’OpenLingQ',
         },
         export: {
             download: 'Télécharger',
