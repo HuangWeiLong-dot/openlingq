@@ -12,33 +12,33 @@ Early days. Nothing works yet. Come say hi on [Discord](https://discord.gg/G7SZg
 ## Roadmap
 
 ### Reading
-- [ ] Import text, EPUB (whole books), and web articles
-- [ ] Click a word to look it up, mark it as known, learning, or ignored
-- [ ] Track words by lemma, so *went* counts as *go*
-- [ ] Phrases and multi-word expressions
-- [ ] Proper word splitting for Japanese, Chinese, Korean, Thai
+- [x] Import text, EPUB (whole books), and web articles
+- [x] Click a word to look it up, mark it as known, learning, or ignored
+- [x] Track words by lemma, so *went* counts as *go*
+- [x] Phrases and multi-word expressions
+- [x] Proper word splitting for Japanese, Chinese, Korean, Thai
 
 ### Listening
-- [ ] Import YouTube videos with subtitles
-- [ ] Import audio and podcasts, transcribe them
-- [ ] Audio synced sentence by sentence, with loop and replay
+- [x] Import YouTube videos with subtitles
+- [x] Import audio and podcasts, transcribe them
+- [x] Audio synced sentence by sentence, with loop and replay
 
 ### Review
-- [ ] Built-in spaced repetition
-- [ ] Anki export
+- [x] Built-in spaced repetition
+- [x] Anki export
 
 ### Your data
-- [ ] Export everything (words, lessons, progress) as CSV or JSON
-- [ ] Self-host with a single binary or Docker image
+- [x] Export everything (words, lessons, progress) as CSV or JSON
+- [x] Self-host with a single binary or Docker image
 - [ ] Hosted version for people who don't want to self-host
 
 ### Integrations
-- [ ] MCP server, so Claude and other AI assistants can read your known words and turn any text into a lesson at your level
+- [x] MCP server, so Claude and other AI assistants can read your known words and turn any text into a lesson at your level
 
 ### Everywhere
-- [ ] Works well on phones and tablets
-- [ ] Sync across devices
-- [ ] Offline reading
+- [x] Works well on phones and tablets
+- [x] Sync across devices
+- [x] Offline reading
 
 ## Tech stack
 

@@ -3,6 +3,7 @@ import {
     ArrowRight01Icon,
     Book02Icon,
     Cursor01Icon,
+    CheckmarkCircle02Icon,
     DashedLineCircleIcon,
     Database01Icon,
     Download04Icon,
@@ -566,8 +567,8 @@ export function YourData() {
                                 <div>
                                     <p className="flex items-center gap-2 font-semibold tracking-[-0.01em]">
                                         {step.title}
-                                        <span className="rounded-full bg-muted px-1.5 py-px text-[10.5px] font-medium text-muted-foreground">
-                                            {d.planned}
+                                        <span className="rounded-full bg-emerald-500/10 px-1.5 py-px text-[10.5px] font-medium text-emerald-700 dark:text-emerald-300">
+                                            {d.available}
                                         </span>
                                     </p>
                                     <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
@@ -629,29 +630,49 @@ export function Roadmap() {
                 description={roadmap.description}
             />
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {roadmap.sections.map((section, index) => (
-                    <Reveal key={section.title} delay={(index % 3) * 80} className="h-full">
-                        <div className="flex h-full flex-col gap-4 rounded-2xl border border-foreground/[0.08] bg-card p-6 shadow-[0_1px_2px_rgb(0_0_0/0.04)]">
-                            <div className="flex items-center justify-between">
-                                <h3 className="font-semibold tracking-[-0.01em]">{section.title}</h3>
-                                <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
-                                    {roadmap.planned}
-                                </span>
+                {roadmap.sections.map((section, index) => {
+                    const next = ('next' in section ? section.next : undefined) ?? [];
+
+                    return (
+                        <Reveal key={section.title} delay={(index % 3) * 80} className="h-full">
+                            <div className="flex h-full flex-col gap-4 rounded-2xl border border-foreground/[0.08] bg-card p-6 shadow-[0_1px_2px_rgb(0_0_0/0.04)]">
+                                <div className="flex items-center justify-between">
+                                    <h3 className="font-semibold tracking-[-0.01em]">{section.title}</h3>
+                                    <span
+                                        className={cn(
+                                            'rounded-full px-2 py-0.5 text-[11px] font-medium',
+                                            next.length > 0
+                                                ? 'bg-muted text-muted-foreground'
+                                                : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+                                        )}
+                                    >
+                                        {next.length > 0 ? roadmap.inProgress : roadmap.available}
+                                    </span>
+                                </div>
+                                <ul className="flex flex-col gap-2.5 text-sm">
+                                    {section.items.map((item) => (
+                                        <li key={item} className="flex items-start gap-2.5">
+                                            <HugeiconsIcon
+                                                icon={CheckmarkCircle02Icon}
+                                                className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400"
+                                            />
+                                            {item}
+                                        </li>
+                                    ))}
+                                    {next.map((item) => (
+                                        <li key={item} className="flex items-start gap-2.5 text-muted-foreground">
+                                            <HugeiconsIcon
+                                                icon={DashedLineCircleIcon}
+                                                className="mt-0.5 size-4 shrink-0 text-foreground/30"
+                                            />
+                                            {item}
+                                        </li>
+                                    ))}
+                                </ul>
                             </div>
-                            <ul className="flex flex-col gap-2.5 text-sm text-muted-foreground">
-                                {section.items.map((item) => (
-                                    <li key={item} className="flex items-start gap-2.5">
-                                        <HugeiconsIcon
-                                            icon={DashedLineCircleIcon}
-                                            className="mt-0.5 size-4 shrink-0 text-foreground/30"
-                                        />
-                                        {item}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </Reveal>
-                ))}
+                        </Reveal>
+                    );
+                })}
             </div>
         </Section>
     );

@@ -426,7 +426,7 @@ const en = {
             titleAccent: 'Take them anywhere.',
             description:
                 'No lock-in. Run it on your own machine, export everything, and let your AI assistant read your vocabulary.',
-            planned: 'Planned',
+            available: 'Available',
             steps: [
                 { title: 'Self-host', body: 'One binary or a Docker image, on your laptop or your server.' },
                 { title: 'Export', body: 'Every word, lesson and review as CSV or JSON, whenever you want.' },
@@ -438,10 +438,11 @@ const en = {
         },
         roadmap: {
             eyebrow: 'Roadmap',
-            title: "Where we're headed.",
-            titleAccent: 'Nothing here is done yet.',
-            description: 'This is the plan, in the open. Every item is up for discussion on Discord and GitHub.',
-            planned: 'Planned',
+            title: 'Where we are.',
+            titleAccent: 'Most of it already works.',
+            description: "Built in the open. What's next is up for discussion on Discord and GitHub.",
+            available: 'Available',
+            inProgress: 'In progress',
             sections: [
                 {
                     title: 'Reading',
@@ -464,11 +465,8 @@ const en = {
                 { title: 'Review', items: ['Built-in spaced repetition', 'Anki export'] },
                 {
                     title: 'Your data',
-                    items: [
-                        'Export everything as CSV or JSON',
-                        'Self-host with a single binary or Docker image',
-                        "A hosted version for people who don't want to self-host",
-                    ],
+                    items: ['Export everything as CSV or JSON', 'Self-host with a single binary or Docker image'],
+                    next: ["A hosted version for people who don't want to self-host"],
                 },
                 {
                     title: 'Integrations',

@@ -426,7 +426,7 @@ const fr: Dictionary = {
             titleAccent: 'Emportez-les partout.',
             description:
                 'Aucun enfermement. Faites-le tourner chez vous, exportez tout, et laissez votre assistant IA lire votre vocabulaire.',
-            planned: 'Prévu',
+            available: 'Disponible',
             steps: [
                 {
                     title: 'Hébergez-le',
@@ -441,10 +441,11 @@ const fr: Dictionary = {
         },
         roadmap: {
             eyebrow: 'Feuille de route',
-            title: 'Où nous allons.',
-            titleAccent: 'Rien de tout cela n’est encore fait.',
-            description: 'Voici le plan, en toute transparence. Chaque point se discute sur Discord et GitHub.',
-            planned: 'Prévu',
+            title: 'Où nous en sommes.',
+            titleAccent: 'L’essentiel fonctionne déjà.',
+            description: 'Construit en toute transparence. La suite se discute sur Discord et GitHub.',
+            available: 'Disponible',
+            inProgress: 'En cours',
             sections: [
                 {
                     title: 'Lecture',
@@ -470,8 +471,8 @@ const fr: Dictionary = {
                     items: [
                         'Tout exporter en CSV ou JSON',
                         'Hébergement chez soi avec un seul exécutable ou une image Docker',
-                        'Une version hébergée pour qui ne veut pas s’en occuper',
                     ],
+                    next: ['Une version hébergée pour qui ne veut pas s’en occuper'],
                 },
                 {
                     title: 'Intégrations',

@@ -428,7 +428,7 @@ const es: Dictionary = {
             titleAccent: 'Llévatelas a donde quieras.',
             description:
                 'Sin ataduras. Úsalo en tu propio equipo, exporta todo y deja que tu asistente de IA lea tu vocabulario.',
-            planned: 'Previsto',
+            available: 'Disponible',
             steps: [
                 { title: 'Alójalo tú', body: 'Un solo binario o una imagen Docker, en tu portátil o en tu servidor.' },
                 { title: 'Exporta', body: 'Cada palabra, lección y repaso en CSV o JSON, cuando quieras.' },
@@ -440,10 +440,11 @@ const es: Dictionary = {
         },
         roadmap: {
             eyebrow: 'Hoja de ruta',
-            title: 'Hacia dónde vamos.',
-            titleAccent: 'Nada de esto está hecho todavía.',
-            description: 'Este es el plan, a la vista de todos. Cada punto se puede discutir en Discord y GitHub.',
-            planned: 'Previsto',
+            title: 'Dónde estamos.',
+            titleAccent: 'Casi todo ya funciona.',
+            description: 'Hecho a la vista de todos. Lo siguiente se puede discutir en Discord y GitHub.',
+            available: 'Disponible',
+            inProgress: 'En curso',
             sections: [
                 {
                     title: 'Lectura',
@@ -466,11 +467,8 @@ const es: Dictionary = {
                 { title: 'Repaso', items: ['Repetición espaciada integrada', 'Exportación a Anki'] },
                 {
                     title: 'Tus datos',
-                    items: [
-                        'Exportar todo en CSV o JSON',
-                        'Alojarlo tú mismo con un solo binario o una imagen Docker',
-                        'Una versión alojada para quien no quiera ocuparse de ello',
-                    ],
+                    items: ['Exportar todo en CSV o JSON', 'Alojarlo tú mismo con un solo binario o una imagen Docker'],
+                    next: ['Una versión alojada para quien no quiera ocuparse de ello'],
                 },
                 {
                     title: 'Integraciones',
