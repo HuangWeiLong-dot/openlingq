@@ -17,10 +17,10 @@ import {
 
 import { AppLogo } from '@/components/app-logo';
 import { useDocsStrings } from '@/components/docs/strings';
+import { FaceAvatar } from '@/components/face-avatar';
 import { GithubLogo } from '@/components/github-logo';
 import { LanguageSubmenu } from '@/components/language-switcher';
 import { ThemeSwitcher } from '@/components/theme-switcher';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -206,15 +206,6 @@ function StudyLanguageSwitcher() {
     );
 }
 
-function initials(name: string) {
-    return name
-        .split(/\s+/)
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((part) => part[0]?.toUpperCase())
-        .join('');
-}
-
 function NavUser({ user }: { user: User }) {
     const { t } = useI18n();
     const { isMobile } = useSidebar();
@@ -226,9 +217,7 @@ function NavUser({ user }: { user: User }) {
                     <DropdownMenuTrigger
                         render={<SidebarMenuButton size="lg" className="data-popup-open:bg-sidebar-accent" />}
                     >
-                        <Avatar className="size-8 rounded-lg">
-                            <AvatarFallback className="rounded-lg text-xs">{initials(user.name)}</AvatarFallback>
-                        </Avatar>
+                        <FaceAvatar name={user.name} size={32} />
                         <div className="grid flex-1 text-left text-sm leading-tight">
                             <span className="truncate font-medium">{user.name}</span>
                             <span className="truncate text-xs text-muted-foreground">{user.email}</span>
@@ -242,9 +231,12 @@ function NavUser({ user }: { user: User }) {
                         sideOffset={4}
                     >
                         <DropdownMenuGroup>
-                            <DropdownMenuLabel className="flex flex-col gap-0.5">
-                                <span className="truncate text-sm font-medium text-foreground">{user.name}</span>
-                                <span className="truncate text-xs font-normal">{user.email}</span>
+                            <DropdownMenuLabel className="flex items-center gap-2.5">
+                                <FaceAvatar name={user.name} size={32} />
+                                <span className="grid min-w-0 gap-0.5">
+                                    <span className="truncate text-sm font-medium text-foreground">{user.name}</span>
+                                    <span className="truncate text-xs font-normal">{user.email}</span>
+                                </span>
                             </DropdownMenuLabel>
                         </DropdownMenuGroup>
                         <DropdownMenuSeparator />
