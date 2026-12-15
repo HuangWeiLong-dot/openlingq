@@ -1,0 +1,140 @@
+package com.openlingq.app.ui.settings
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Logout
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.Dns
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.Translate
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.openlingq.app.BuildConfig
+import com.openlingq.app.R
+import com.openlingq.app.data.SessionState
+import com.openlingq.app.ui.components.Readable
+import com.openlingq.app.ui.components.appContainer
+import com.openlingq.app.ui.components.openInBrowser
+import android.os.Build
+import kotlinx.coroutines.launch
+
+private const val SOURCE_CODE = "https://github.com/alexisbcz/openlingq"
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SettingsScreen(onChangeLanguage: () -> Unit) {
+    val container = appContainer()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val state by container.session.state.collectAsStateWithLifecycle()
+    val dynamicColor by container.session.dynamicColor.collectAsStateWithLifecycle()
+    val session = (state as? SessionState.SignedIn)?.session ?: return
+    val language = session.instance?.languages?.firstOrNull { it.code == session.user.studyLanguage }?.name
+        ?: session.user.studyLanguage.orEmpty()
+    var confirmSignOut by remember { mutableStateOf(false) }
+
+    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.nav_settings)) }) }) { padding ->
+        Readable(Modifier.padding(padding).fillMaxSize()) {
+            Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
+                Header(stringResource(R.string.settings_account))
+                Row(Icons.Outlined.Person, session.user.name, session.user.email)
+                Row(Icons.Outlined.Translate, stringResource(R.string.settings_study_language), language, onClick = onChangeLanguage)
+                Row(Icons.Outlined.Dns, stringResource(R.string.settings_server), session.server.substringAfter("://"))
+                Row(
+                    Icons.AutoMirrored.Outlined.Logout,
+                    stringResource(R.string.sign_out),
+                    null,
+                    onClick = { confirmSignOut = true },
+                )
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    HorizontalDivider(Modifier.padding(vertical = 8.dp))
+                    Header(stringResource(R.string.settings_appearance))
+                    ListItem(
+                        modifier = Modifier.clickable { scope.launch { container.session.setDynamicColor(!dynamicColor) } },
+                        leadingContent = { Icon(Icons.Outlined.Palette, null) },
+                        headlineContent = { Text(stringResource(R.string.settings_dynamic_color)) },
+                        supportingContent = { Text(stringResource(R.string.settings_dynamic_color_hint)) },
+                        trailingContent = {
+                            Switch(checked = dynamicColor, onCheckedChange = { scope.launch { container.session.setDynamicColor(it) } })
+                        },
+                    )
+                }
+
+                HorizontalDivider(Modifier.padding(vertical = 8.dp))
+                Header(stringResource(R.string.settings_about))
+                Row(Icons.AutoMirrored.Outlined.MenuBook, stringResource(R.string.settings_docs), null) {
+                    openInBrowser(context, "${session.server}/docs")
+                }
+                Row(Icons.Outlined.Code, stringResource(R.string.settings_source), SOURCE_CODE.substringAfter("://")) {
+                    openInBrowser(context, SOURCE_CODE)
+                }
+                Row(Icons.Outlined.Info, stringResource(R.string.settings_version), BuildConfig.VERSION_NAME)
+            }
+        }
+    }
+
+    if (confirmSignOut) {
+        AlertDialog(
+            onDismissRequest = { confirmSignOut = false },
+            title = { Text(stringResource(R.string.sign_out)) },
+            text = { Text(stringResource(R.string.sign_out_confirm)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmSignOut = false
+                    container.scope.launch { container.account.signOut() }
+                }) { Text(stringResource(R.string.sign_out), color = MaterialTheme.colorScheme.error) }
+            },
+            dismissButton = { TextButton(onClick = { confirmSignOut = false }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
+}
+
+@Composable
+private fun Header(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp),
+    )
+}
+
+@Composable
+private fun Row(icon: ImageVector, title: String, value: String?, onClick: (() -> Unit)? = null) {
+    ListItem(
+        modifier = if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier,
+        leadingContent = { Icon(icon, null) },
+        headlineContent = { Text(title) },
+        supportingContent = value?.let { { Text(it) } },
+    )
+}

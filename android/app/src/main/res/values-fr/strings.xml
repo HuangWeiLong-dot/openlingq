@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="server_title">Connectez-vous à votre serveur</string>
+    <string name="server_hint">OpenLingQ tourne sur votre propre serveur ou dans le cloud. Saisissez son adresse pour commencer à lire.</string>
+    <string name="server_label">Adresse du serveur</string>
+    <string name="server_continue">Continuer</string>
+    <string name="server_invalid">Saisissez une adresse comme openlingq.example.com.</string>
+    <string name="server_not_found">Cette adresse ne répond pas comme un serveur OpenLingQ.</string>
+    <string name="server_unreachable">Impossible de joindre ce serveur. Vérifiez l\'adresse et votre connexion.</string>
+    <string name="sign_in_title">Bon retour parmi nous</string>
+    <string name="sign_in_on">Sur %1$s</string>
+    <string name="change_server">Changer de serveur</string>
+    <string name="email">Adresse électronique</string>
+    <string name="email_placeholder">vous@exemple.com</string>
+    <string name="password">Mot de passe</string>
+    <string name="show_password">Afficher le mot de passe</string>
+    <string name="hide_password">Masquer le mot de passe</string>
+    <string name="sign_in">Se connecter</string>
+    <string name="new_here">Nouveau ici ?</string>
+    <string name="create_account">Créer un compte</string>
+
+    <string name="error_unreachable">Impossible de joindre le serveur. Vérifiez votre connexion.</string>
+    <string name="error_generic">Une erreur est survenue. Veuillez réessayer.</string>
+    <string name="retry">Réessayer</string>
+    <string name="cancel">Annuler</string>
+    <string name="save">Enregistrer</string>
+    <string name="delete">Supprimer</string>
+    <string name="rename">Renommer</string>
+    <string name="back">Retour</string>
+    <string name="close">Fermer</string>
+    <string name="offline_banner">Hors ligne : vos changements seront synchronisés</string>
+    <plurals name="pending_changes">
+        <item quantity="one">%d changement en attente de synchronisation</item>
+        <item quantity="many">%d changements en attente de synchronisation</item>
+        <item quantity="other">%d changements en attente de synchronisation</item>
+    </plurals>
+
+    <string name="choose_language">Choisir une langue</string>
+    <string name="choose_language_hint">Quelle langue apprenez-vous ? Vous pouvez en changer à tout moment dans les réglages.</string>
+    <string name="search_languages">Chercher une langue</string>
+
+    <string name="nav_home">Accueil</string>
+    <string name="nav_library">Bibliothèque</string>
+    <string name="nav_vocabulary">Vocabulaire</string>
+    <string name="nav_review">Révisions</string>
+    <string name="nav_settings">Réglages</string>
+
+    <string name="greeting">Bonjour %1$s</string>
+    <string name="studying">J\'apprends : %1$s</string>
+    <string name="stats_known">Mots connus</string>
+    <string name="stats_learning">En cours</string>
+    <string name="stats_due">À réviser aujourd\'hui</string>
+    <string name="stats_lessons">Leçons terminées</string>
+    <string name="stats_reviewed_today">Révisés aujourd\'hui</string>
+    <string name="history_title">Mots connus</string>
+    <string name="history_hint">Votre vocabulaire sur les 30 derniers jours.</string>
+    <string name="continue_reading">Reprendre la lecture</string>
+    <plurals name="review_words">
+        <item quantity="one">Réviser %d mot</item>
+        <item quantity="many">Réviser %d mots</item>
+        <item quantity="other">Réviser %d mots</item>
+    </plurals>
+    <string name="nothing_due">Rien à réviser</string>
+    <string name="nothing_due_hint">Les mots en cours reviennent ici au bon moment.</string>
+    <string name="home_empty_title">Rien à lire pour l\'instant</string>
+    <string name="home_empty_hint">Collez un texte, ou importez un article ou une vidéo YouTube.</string>
+
+    <string name="library_lessons">Leçons</string>
+    <string name="library_books">Livres</string>
+    <plurals name="chapter_count">
+        <item quantity="one">%d chapitre</item>
+        <item quantity="many">%d chapitres</item>
+        <item quantity="other">%d chapitres</item>
+    </plurals>
+    <string name="library_empty_title">Rien à lire pour l\'instant</string>
+    <string name="library_empty_hint">Collez un texte, ou importez un article ou une vidéo YouTube.</string>
+    <string name="import_lesson">Importer</string>
+    <string name="delete_lesson">Supprimer la leçon</string>
+    <string name="delete_lesson_confirm">Supprimer cette leçon ? Vos mots sont conservés.</string>
+    <string name="delete_book">Supprimer le livre</string>
+    <string name="delete_book_confirm">Supprimer ce livre et tous ses chapitres ? Vos mots sont conservés.</string>
+    <string name="rename_lesson">Renommer la leçon</string>
+    <string name="lesson_processing">Préparation…</string>
+    <string name="lesson_failed">L\'import a échoué</string>
+    <string name="lesson_finished">Terminée</string>
+    <string name="chapters_read">%1$d sur %2$d lus</string>
+    <string name="kind_text">Texte</string>
+    <string name="kind_article">Article</string>
+    <string name="kind_book">Chapitre</string>
+    <string name="kind_youtube">Vidéo YouTube</string>
+    <string name="kind_audio">Enregistrement</string>
+
+    <string name="import_title">Importer</string>
+    <string name="import_tab_text">Texte</string>
+    <string name="import_tab_article">Article</string>
+    <string name="import_tab_youtube">YouTube</string>
+    <string name="import_text_description">Tout ce que vous voulez lire : une chanson, une histoire, un e-mail.</string>
+    <string name="import_article_description">On garde l\'article, sans menus, publicités ni commentaires.</string>
+    <string name="import_youtube_description">Les sous-titres deviennent la leçon, synchronisés avec la vidéo phrase par phrase.</string>
+    <string name="import_title_label">Titre</string>
+    <string name="import_text_label">Texte</string>
+    <string name="import_text_hint">Chaque retour à la ligne commence un nouveau paragraphe.</string>
+    <string name="import_url_label">Adresse de l\'article</string>
+    <string name="import_video_label">Lien YouTube</string>
+    <string name="import_language_label">Langue</string>
+    <string name="import_submit_text">Créer la leçon</string>
+    <string name="import_submit_article">Importer l\'article</string>
+    <string name="import_submit_video">Importer la vidéo</string>
+    <string name="import_youtube_footer">Il faut des sous-titres dans cette langue.</string>
+
+    <string name="reader_unique_words">%1$s mots différents</string>
+    <string name="reader_new_words">%1$s nouveaux</string>
+    <string name="reader_known_share">%1$d %% connus</string>
+    <string name="reader_processing">Préparation de la leçon…</string>
+    <string name="reader_processing_hint">Téléchargement et découpage en phrases. La page se met à jour toute seule.</string>
+    <string name="reader_failed">L\'import a échoué</string>
+    <string name="reader_finish_title">Lecture terminée ?</string>
+    <string name="reader_finish_hint">Les %1$s mots sur lesquels vous n\'avez pas tapé seront marqués comme connus.</string>
+    <string name="reader_finish_no_new">Plus aucun mot nouveau sur cette page.</string>
+    <string name="reader_finish">Terminer la leçon</string>
+    <string name="reader_finish_and_next">Terminer et passer à la suite</string>
+    <string name="reader_completed">Leçon terminée</string>
+    <plurals name="reader_known_added">
+        <item quantity="one">+%d mot connu</item>
+        <item quantity="many">+%d mots connus</item>
+        <item quantity="other">+%d mots connus</item>
+    </plurals>
+    <string name="reader_finish_queued">Leçon terminée. Elle sera synchronisée au retour de la connexion.</string>
+    <string name="reader_previous">Chapitre précédent</string>
+    <string name="reader_next">Chapitre suivant</string>
+    <string name="reader_open_original">Ouvrir l\'original</string>
+    <string name="reader_watch_youtube">Regarder sur YouTube</string>
+    <string name="reader_play_sentence">Écouter la phrase</string>
+    <string name="reader_how_hint">Touchez un mot pour le chercher. Appuyez longuement sur un mot qui suit pour garder une expression.</string>
+
+    <string name="status_new">Nouveau</string>
+    <string name="status_learning">En cours</string>
+    <string name="status_known">Connu</string>
+    <string name="status_ignored">Ignoré</string>
+    <string name="listen">Écouter</string>
+    <string name="form_of">Une forme de %1$s</string>
+    <string name="meaning">Sens</string>
+    <string name="meaning_placeholder">Votre traduction ou une note</string>
+    <string name="root_form">Forme de base</string>
+    <string name="root_form_placeholder">p. ex. l\'infinitif</string>
+    <string name="use_lemma">Relier à %1$s</string>
+    <string name="dictionary">Dictionnaire</string>
+    <string name="no_definitions">Aucune définition trouvée. Essayez les liens ci-dessous.</string>
+    <string name="extend_phrase">Ajouter le mot suivant (expression)</string>
+
+    <string name="audio_play">Lecture</string>
+    <string name="audio_pause">Pause</string>
+    <string name="audio_back">Reculer de 5 secondes</string>
+    <string name="audio_forward">Avancer de 5 secondes</string>
+    <string name="audio_speed">Vitesse de lecture</string>
+
+    <string name="vocabulary_all">Tous</string>
+    <string name="vocabulary_search">Chercher un mot ou un sens</string>
+    <plurals name="vocabulary_count">
+        <item quantity="one">%d mot</item>
+        <item quantity="many">%d mots</item>
+        <item quantity="other">%d mots</item>
+    </plurals>
+    <string name="vocabulary_empty_title">Aucun mot ici</string>
+    <string name="vocabulary_empty_hint">Les mots que vous touchez en lisant apparaissent ici.</string>
+    <string name="vocabulary_due">Prochaine révision le %1$s</string>
+    <string name="vocabulary_forget">Oublier le mot</string>
+    <string name="vocabulary_forget_confirm">Oublier ce mot ? Il redevient nouveau dans vos leçons.</string>
+
+    <string name="review_title">Révisions</string>
+    <string name="review_finished">Session terminée</string>
+    <plurals name="review_finished_hint">
+        <item quantity="one">Vous avez révisé %d mot. À demain.</item>
+        <item quantity="many">Vous avez révisé %d mots. À demain.</item>
+        <item quantity="other">Vous avez révisé %d mots. À demain.</item>
+    </plurals>
+    <string name="review_keep_reading">Continuer à lire</string>
+    <string name="review_new_card">Première révision</string>
+    <string name="review_rate_hint">Vous en souveniez-vous ?</string>
+    <string name="review_reveal">Voir le sens</string>
+    <string name="review_tap_hint">Touchez la carte pour voir le sens</string>
+    <string name="review_no_meaning">Aucun sens enregistré.</string>
+    <string name="review_again">À revoir</string>
+    <string name="review_hard">Difficile</string>
+    <string name="review_good">Bien</string>
+    <string name="review_easy">Facile</string>
+    <string name="review_progress">%1$d sur %2$d</string>
+    <string name="review_srs_hint">Répétition espacée : chaque mot revient juste avant que vous ne l\'oubliiez.</string>
+
+    <string name="settings_account">Compte</string>
+    <string name="settings_study_language">J\'apprends</string>
+    <string name="settings_server">Serveur</string>
+    <string name="settings_appearance">Apparence</string>
+    <string name="settings_dynamic_color">Couleurs du fond d\'écran</string>
+    <string name="settings_dynamic_color_hint">Teinter l\'app avec les couleurs de votre fond d\'écran.</string>
+    <string name="settings_about">À propos</string>
+    <string name="settings_docs">Documentation</string>
+    <string name="settings_source">Code source</string>
+    <string name="settings_version">Version</string>
+    <string name="sign_out">Se déconnecter</string>
+    <string name="sign_out_confirm">Se déconnecter de cet appareil ? Les changements pas encore synchronisés seront perdus.</string>
+</resources>
