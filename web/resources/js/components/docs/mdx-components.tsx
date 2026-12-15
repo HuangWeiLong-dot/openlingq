@@ -64,8 +64,7 @@ function Heading({ as: Tag, className, children, id, ...props }: ComponentProps<
 
 function Anchor({ href = '', children, ...props }: ComponentProps<'a'>) {
     const lp = useLocalePath();
-    const className =
-        'font-medium text-foreground underline decoration-yellow-500/60 decoration-[1.5px] underline-offset-[3px] transition-colors hover:decoration-yellow-500';
+    const className = 'font-medium text-link';
     if (href.startsWith('/') && !href.startsWith('//')) {
         return (
             <Link href={lp(href)} className={className}>

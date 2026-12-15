@@ -66,8 +66,12 @@ function SiteHeader() {
                 {t.nav.signIn}
             </Link>
             {auth.registration && (
-                <Link href="/register" className={smallCta}>
+                <Link href="/register" className={cn(smallCta, 'group')}>
                     {t.nav.getStarted}
+                    <HugeiconsIcon
+                        icon={ArrowRight01Icon}
+                        className="size-4 transition-transform group-hover:translate-x-0.5"
+                    />
                 </Link>
             )}
         </>

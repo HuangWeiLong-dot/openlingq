@@ -16,7 +16,7 @@ export default function Register() {
             description={
                 <>
                     {t.register.haveAccount}{' '}
-                    <Link href="/login" className="font-medium text-foreground underline-offset-4 hover:underline">
+                    <Link href="/login" className="font-medium text-link">
                         {t.register.signIn}
                     </Link>
                 </>

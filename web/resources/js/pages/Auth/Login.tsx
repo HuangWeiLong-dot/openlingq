@@ -23,10 +23,7 @@ export default function Login() {
                 props.auth.registration && (
                     <>
                         {t.login.newHere}{' '}
-                        <Link
-                            href="/register"
-                            className="font-medium text-foreground underline-offset-4 hover:underline"
-                        >
+                        <Link href="/register" className="font-medium text-link">
                             {t.login.createAccount}
                         </Link>
                     </>

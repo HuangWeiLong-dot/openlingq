@@ -231,7 +231,7 @@ export function WordPanel({
                     <FieldDescription>
                         <button
                             type="button"
-                            className="underline underline-offset-2 hover:text-foreground"
+                            className="text-link"
                             onClick={() => saveText({ ...draft, lemma: entry.lemma })}
                         >
                             {t.app.reader.useLemma.replace('{lemma}', entry.lemma)}
