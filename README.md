@@ -24,7 +24,6 @@ The same docs are built into the app, at `/docs` on any OpenLingQ server, in Eng
 ## Roadmap
 
 - [ ] Native iOS and Android apps on the stores (they work today from source, in [`ios/`](ios) and [`android/`](android))
-- [ ] Sentence mining in the native apps
 - [ ] Hosted version for people who don't want to self-host
 
 Ideas and requests are welcome on [Discord](https://discord.gg/G7SZgjTDQr) or in the [issues](https://github.com/alexisbcz/openlingq/issues).

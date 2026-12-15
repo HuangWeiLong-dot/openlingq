@@ -142,6 +142,10 @@ Every screen of OpenLingQ on the web, iOS and Android, captured on the project's
 |---|
 | <img src="ios/42-ipad-reader.png" alt="iPad: reader with the word sheet"> |
 
+| Word sheet, mining a sentence | Word sheet, sentence saved for review | Review, fill the gap | Review, fill the gap checked |
+|---|---|---|---|
+| <img src="ios/43-reader-mine-sentence.png" alt="Word sheet, mining a sentence"> | <img src="ios/44-reader-mined.png" alt="Word sheet, sentence saved for review"> | <img src="ios/45-review-cloze.png" alt="Review, fill the gap"> | <img src="ios/46-review-cloze-checked.png" alt="Review, fill the gap checked"> |
+
 ## Android
 
 | Server address | Server address with an invalid address | Sign in | Choose the language you're learning |
@@ -191,3 +195,7 @@ Every screen of OpenLingQ on the web, iOS and Android, captured on the project's
 | Home in French | Tablet: home with the navigation rail | Tablet: reader |
 |---|---|---|
 | <img src="android/45-home-fr.png" alt="Home in French"> | <img src="android/46-tablet-home.png" alt="Tablet: home with the navigation rail"> | <img src="android/47-tablet-reader.png" alt="Tablet: reader"> |
+
+| Word sheet, mining a sentence | Word sheet, sentence saved for review | Review, fill the gap | Review, fill the gap checked |
+|---|---|---|---|
+| <img src="android/48-mine-sentence.png" alt="Word sheet, mining a sentence"> | <img src="android/49-mine-saved.png" alt="Word sheet, sentence saved for review"> | <img src="android/50-review-cloze.png" alt="Review, fill the gap"> | <img src="android/51-review-cloze-checked.png" alt="Review, fill the gap checked"> |
