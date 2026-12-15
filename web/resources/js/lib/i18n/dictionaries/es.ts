@@ -403,6 +403,7 @@ const es: Dictionary = {
     },
     nav: {
         label: 'Principal',
+        languages: 'Idiomas',
         features: 'Funciones',
         roadmap: 'Hoja de ruta',
         pricing: 'Precios',
@@ -636,10 +637,65 @@ const es: Dictionary = {
         discord: 'Únete al Discord',
         github: 'Ver el código',
     },
+    faq: {
+        eyebrow: 'Preguntas',
+        title: 'Preguntas frecuentes',
+    },
+    learnPages: {
+        index: {
+            eyebrow: 'Idiomas',
+            title: 'Aprende un idioma leyendo',
+            description:
+                'Elige el idioma que quieres aprender. {name} funciona igual con todos: lee lo que te guste, toca las palabras que no conoces y repásalas.',
+            spaceless: 'Sin espacios',
+            rtl: 'De derecha a izquierda',
+        },
+        show: {
+            title: 'Aprende {language} leyendo lo que te gusta',
+            description:
+                'Importa artículos, vídeos de YouTube, libros y grabaciones. Toca las palabras que no conoces, guárdalas y mira cómo crece el número de palabras que conoces.',
+            start: 'Empezar',
+            howItWorks: 'Cómo funciona',
+            sampleLabel: 'Toca las palabras que no conoces',
+            legend: { new: 'Nueva', learning: 'Aprendiendo', known: 'Conocida' },
+            stepsEyebrow: 'El método',
+            stepsTitle: 'Cómo aprender {language} con {name}',
+            steps: [
+                {
+                    title: 'Importa lo que te guste',
+                    text: 'Pega un texto, o la dirección de un artículo o de un vídeo de YouTube con subtítulos. Los libros EPUB se dividen en capítulos y las grabaciones se transcriben.',
+                },
+                {
+                    title: 'Lee y toca',
+                    text: 'Las palabras nuevas están en azul. Toca una para ver su definición, escribir tu propio significado y guardarla.',
+                },
+                {
+                    title: 'Repasa en el momento justo',
+                    text: 'Las palabras guardadas vuelven como tarjetas con repetición espaciada, justo antes de que las olvides.',
+                },
+                {
+                    title: 'Cuenta lo que sabes',
+                    text: 'Termina una lección y las palabras que no buscaste pasan a conocidas. El panel muestra cómo crece el total cada día.',
+                },
+            ],
+            spaceless: {
+                title: 'Palabras sin espacios',
+                text: 'El {language} no separa las palabras con espacios. {name} divide cada frase en palabras con un segmentador basado en diccionario, para que toques palabras como en cualquier otro idioma.',
+            },
+            rtl: {
+                title: 'De derecha a izquierda',
+                text: 'El {language} se escribe de derecha a izquierda, y el lector lo muestra así, con las mismas herramientas para cada palabra.',
+            },
+            faqTitle: 'Preguntas sobre aprender {language}',
+            others: 'Otros idiomas',
+        },
+    },
     footer: {
         tagline: 'Una alternativa de código abierto a LingQ.',
         product: 'Producto',
         community: 'Comunidad',
+        learn: 'Aprender',
+        allLanguages: 'Todos los idiomas',
         discord: 'Discord',
         github: 'GitHub',
         license: 'Publicado bajo la licencia AGPL-3.0.',

@@ -77,6 +77,18 @@ Mettez `false` pour fermer les inscriptions sur une instance privée. `/register
 
 </Field>
 
+<Field name="INERTIA_SSR" type="boolean" default="false">
+
+Affiche chaque page sur le serveur avant de l’envoyer, pour que les moteurs de recherche et les aperçus de liens reçoivent la page entière plutôt qu’une coquille vide. Il faut le serveur de rendu à côté de l’application : `npm run build:ssr` le construit et `node bootstrap/ssr/app.js` le lance. L’image Docker fait les deux et active ce réglage. Si le serveur de rendu s’arrête, les pages marchent toujours, dessinées dans le navigateur.
+
+</Field>
+
+<Field name="SEARCH_INDEXING" type="boolean" default="false">
+
+Mettez `true` pour laisser les moteurs de recherche indexer les pages publiques : l’accueil, les tarifs, les pages sur chaque langue et cette documentation. L’application sert alors un `robots.txt` qui les autorise et un `sitemap.xml` avec chaque page publique en anglais, en français et en espagnol. Laissé à `false`, `robots.txt` demande aux moteurs de recherche de ne pas passer et chaque page porte `noindex`, pour qu’un serveur privé n’apparaisse pas dans les résultats de recherche.
+
+</Field>
+
 <Field name="BCRYPT_ROUNDS" type="number" default="12">
 
 Le coût du hachage des mots de passe.
@@ -345,4 +357,4 @@ Les en-têtes envoyés avec les traces, sous forme de paires `key=value` sépar�
 
 ## Autres variables de .env.example
 
-`.env.example` liste aussi des réglages du modèle de départ du framework qu’OpenLingQ n’utilise pas aujourd’hui : Redis, la diffusion Reverb, l’e-mail (OpenLingQ n’envoie aucun e-mail), les SMS, Slack, SQS et `INERTIA_SSR`. Vous pouvez les laisser tels quels.
+`.env.example` liste aussi des réglages du modèle de départ du framework qu’OpenLingQ n’utilise pas aujourd’hui : Redis, la diffusion Reverb, l’e-mail (OpenLingQ n’envoie aucun e-mail), les SMS, Slack et SQS. Vous pouvez les laisser tels quels.

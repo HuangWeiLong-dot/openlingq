@@ -1,6 +1,6 @@
 import { File01Icon, Search01Icon, TextAlignLeftIcon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { router } from '@inertiajs/react';
+import { router, usePage } from '@inertiajs/react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import { useDocsStrings } from '@/components/docs/strings';
@@ -9,6 +9,7 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Kbd } from '@/components/ui/kbd';
 import { useI18n } from '@/lib/i18n';
+import { localize } from '@/lib/seo';
 import { cn } from '@/lib/utils';
 
 /** Lowercase, without accents, so "reseña" matches "resena". */
@@ -23,9 +24,9 @@ interface Indexed extends SearchEntry {
 let cached: { locale: string; entries: Promise<Indexed[]> } | null = null;
 
 /** The index (handlers/docsearch), fetched once per language. */
-function loadIndex(locale: string) {
+function loadIndex(locale: string, prefix: string) {
     if (cached?.locale !== locale) {
-        const entries = fetch('/docs/search.json', { headers: { Accept: 'application/json' } })
+        const entries = fetch(localize(prefix, '/docs/search.json'), { headers: { Accept: 'application/json' } })
             .then((response) => response.json() as Promise<SearchEntry[]>)
             .then((list) =>
                 list.map((entry) => ({
@@ -137,6 +138,7 @@ export function SearchTrigger({ onClick, className }: { onClick: () => void; cla
 export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
     const s = useDocsStrings();
     const { locale } = useI18n();
+    const prefix = usePage().props.seo?.prefix ?? '';
     const [query, setQuery] = useState('');
     const [entries, setEntries] = useState<Indexed[] | null>(null);
 
@@ -145,21 +147,21 @@ export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChan
             return;
         }
         let cancelled = false;
-        loadIndex(locale)
+        loadIndex(locale, prefix)
             .then((list) => !cancelled && setEntries(list))
             .catch(() => !cancelled && setEntries([]));
 
         return () => {
             cancelled = true;
         };
-    }, [open, locale]);
+    }, [open, locale, prefix]);
 
     const results = useMemo(() => (entries ? search(entries, query) : []), [entries, query]);
 
     function go(url: string) {
         onOpenChange(false);
         setQuery('');
-        router.visit(url);
+        router.visit(localize(prefix, url));
     }
 
     return (

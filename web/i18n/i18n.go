@@ -1,9 +1,11 @@
 // Package i18n picks the interface language for each request and holds the
 // messages the server writes itself, such as validation errors.
 //
-// The language is a cookie (Cookie), set by the language switcher; a first
-// visit gets the browser's Accept-Language, else English. URLs don't change
-// with the language. The frontend's own messages live in
+// Public pages (the landing page, pricing, the docs) have an address per
+// language, /fr/pricing for French, so search engines index every language;
+// Prefixed serves those. Elsewhere the language is a cookie (Cookie), set by
+// the language switcher; a first visit gets the browser's Accept-Language,
+// else English. The frontend's own messages live in
 // resources/js/lib/i18n/dictionaries.
 //
 // To add a language: add it to Locales and dictionaries here, add
@@ -12,6 +14,7 @@
 package i18n
 
 import (
+	"context"
 	"slices"
 	"strconv"
 	"strings"
@@ -69,9 +72,12 @@ func Negotiate(header string) Locale {
 	return best
 }
 
-// FromRequest returns the visitor's language: their choice, else their
-// browser's.
+// FromRequest returns the language of the page's address for public pages
+// under /fr or /es, else the visitor's choice, else their browser's.
 func FromRequest(r *web.Request) Locale {
+	if locale, ok := r.Value(prefixedKey{}).(Locale); ok {
+		return locale
+	}
 	if c, err := r.Cookie(Cookie); err == nil {
 		if locale, ok := Parse(c.Value); ok {
 			return locale
@@ -84,6 +90,39 @@ func FromRequest(r *web.Request) Locale {
 // T returns the server's messages in the visitor's language.
 func T(r *web.Request) *Messages {
 	return dictionaries[FromRequest(r)]
+}
+
+// Prefix is the start of the public pages' addresses in a language: "" for
+// English, "/fr" for French.
+func Prefix(locale Locale) string {
+	if locale == Default {
+		return ""
+	}
+
+	return "/" + string(locale)
+}
+
+// PathPrefix is the language prefix of the current public page's address,
+// or "" when it has none.
+func PathPrefix(ctx context.Context) string {
+	if locale, ok := ctx.Value(prefixedKey{}).(Locale); ok {
+		return Prefix(locale)
+	}
+
+	return ""
+}
+
+type prefixedKey struct{}
+
+// Prefixed serves a group of public pages in one language, whatever the
+// cookie says. English pages have no prefix and follow the visitor.
+type Prefixed struct{ Locale Locale }
+
+func (p Prefixed) Handle(r *web.Request, next web.Next) *web.Response {
+	r = r.WithContext(context.WithValue(r, prefixedKey{}, p.Locale))
+	inertia.ViewData(r, "locale", string(p.Locale))
+
+	return next(r)
 }
 
 // Middleware gives the root view the visitor's language, for <html lang>.

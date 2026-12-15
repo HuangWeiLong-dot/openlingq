@@ -25,6 +25,7 @@ import { useDocsStrings } from '@/components/docs/strings';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Kbd as UiKbd } from '@/components/ui/kbd';
 import { Tabs as UiTabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useLocalePath } from '@/lib/seo';
 import { cn } from '@/lib/utils';
 
 /** Pages write this address (docs/markdown.go); readers see their server's. */
@@ -62,11 +63,12 @@ function Heading({ as: Tag, className, children, id, ...props }: ComponentProps<
 }
 
 function Anchor({ href = '', children, ...props }: ComponentProps<'a'>) {
+    const lp = useLocalePath();
     const className =
         'font-medium text-foreground underline decoration-yellow-500/60 decoration-[1.5px] underline-offset-[3px] transition-colors hover:decoration-yellow-500';
     if (href.startsWith('/') && !href.startsWith('//')) {
         return (
-            <Link href={href} className={className}>
+            <Link href={lp(href)} className={className}>
                 {children}
             </Link>
         );
@@ -219,11 +221,12 @@ export function Card({
             <span className="text-sm text-muted-foreground [&_p]:m-0">{children}</span>
         </>
     );
+    const lp = useLocalePath();
     const className =
         'group/card flex flex-col gap-2 rounded-xl border bg-card p-4 no-underline transition-colors hover:border-foreground/20 hover:bg-muted/40';
 
     return href.startsWith('/') ? (
-        <Link href={href} className={className}>
+        <Link href={lp(href)} className={className}>
             {content}
         </Link>
     ) : (

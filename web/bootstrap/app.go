@@ -26,6 +26,7 @@ import (
 	"app/onboarding"
 	"app/resources"
 	"app/routes"
+	"app/seo"
 	"app/services"
 	"app/support/languages"
 )
@@ -61,7 +62,7 @@ func Options() laravel.Options {
 				ErrorPage:      "Error",
 				EncryptHistory: true,
 			})
-			m.Web.Append(i18n.Middleware{})
+			m.Web.Append(i18n.Middleware{}, seo.Indexing{})
 			m.Web.Append(socialVideo(cfg.App.URL))
 		},
 		Views: resources.Views,
@@ -79,6 +80,7 @@ func Options() laravel.Options {
 					Height: 630,
 				}},
 			},
+			Errors: func(int) head.Head { return seo.Private },
 		},
 
 		Drivers:    []db.Driver{postgres.Driver},

@@ -9,15 +9,17 @@ import (
 
 	"go.laravel.com/config"
 	"go.laravel.com/head"
+	"go.laravel.com/head/jsonld"
 	"go.laravel.com/inertia"
 	"go.laravel.com/web"
 
 	"app/docs"
 	"app/i18n"
+	"app/seo"
 	"app/services"
 )
 
-const editURL = "https://github.com/alexisbcz/openlingq/edit/main/resources/docs/"
+const editURL = "https://github.com/alexisbcz/openlingq/edit/main/web/resources/docs/"
 
 type link struct {
 	Title string `json:"title"`
@@ -53,13 +55,23 @@ func Show(r *web.Request) *web.Response {
 	if page.Slug != "" {
 		title = page.Title + " · " + title
 	}
+	crumbs := [][2]string{{site.Title(locale), "/docs"}}
+	if page.Slug != "" {
+		crumbs = append(crumbs, [2]string{page.Title, page.URL()})
+	}
 	head.Merge(r, head.Head{
 		Title:       title,
 		Description: page.Description,
+		Type:        "article",
 		Links:       []head.Link{{Rel: "alternate", Type: "text/markdown", Href: page.MarkdownURL()}},
+		Schemas: []head.Schema{
+			seo.Breadcrumbs(r, crumbs...),
+			jsonld.Thing{"@type": "TechArticle", "headline": page.Title, "description": page.Description, "inLanguage": string(page.Locale)},
+		},
 	})
 
 	prev, next := site.Neighbours(page.Slug, locale)
+	prefix := i18n.PathPrefix(r)
 
 	return inertia.Render("Docs/Show", inertia.Props{
 		"slug": page.Slug,
@@ -68,24 +80,42 @@ func Show(r *web.Request) *web.Response {
 			"locale":      page.Locale,
 			"title":       page.Title,
 			"description": page.Description,
-			"url":         page.URL(),
+			"url":         prefix + page.URL(),
 			"markdownUrl": page.MarkdownURL(),
 			"editUrl":     editURL + page.File,
 			"toc":         page.TOC,
 		},
 		"docs": map[string]any{
 			"title":  site.Title(locale),
-			"tree":   site.Tree(locale),
+			"tree":   prefixed(site.Tree(locale), prefix),
 			"origin": origin,
 		},
-		"neighbours": map[string]*link{"prev": linkTo(prev), "next": linkTo(next)},
+		"neighbours": map[string]*link{"prev": linkTo(prev, prefix), "next": linkTo(next, prefix)},
 	})
 }
 
-func linkTo(page *docs.Page) *link {
+func linkTo(page *docs.Page, prefix string) *link {
 	if page == nil {
 		return nil
 	}
 
-	return &link{Title: page.Title, URL: page.URL()}
+	return &link{Title: page.Title, URL: prefix + page.URL()}
+}
+
+// prefixed returns the sidebar with its links in the page's language.
+func prefixed(nodes []docs.Node, prefix string) []docs.Node {
+	if prefix == "" {
+		return nodes
+	}
+
+	out := make([]docs.Node, len(nodes))
+	for i, node := range nodes {
+		if node.URL != "" {
+			node.URL = prefix + node.URL
+		}
+		node.Children = prefixed(node.Children, prefix)
+		out[i] = node
+	}
+
+	return out
 }

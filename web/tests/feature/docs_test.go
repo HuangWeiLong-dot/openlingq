@@ -31,7 +31,7 @@ func TestADocsPageRendersWithItsNeighbours(t *testing.T) {
 		AssertInertia("Docs/Show").
 		AssertProp("slug", "mcp/tools").
 		AssertProp("page.file", "mcp/tools.mdx").
-		AssertProp("page.editUrl", "https://github.com/alexisbcz/openlingq/edit/main/resources/docs/mcp/tools.mdx").
+		AssertProp("page.editUrl", "https://github.com/alexisbcz/openlingq/edit/main/web/resources/docs/mcp/tools.mdx").
 		AssertProp("neighbours.prev.url", "/docs/mcp/clients").
 		AssertProp("neighbours.next.url", "/docs/mcp/prompts").
 		AssertTitle("Tools reference · Documentation · OpenLingQ")

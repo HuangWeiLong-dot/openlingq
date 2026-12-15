@@ -77,6 +77,18 @@ Fíjala en `false` para cerrar el registro en una instancia privada. `/register`
 
 </Field>
 
+<Field name="INERTIA_SSR" type="boolean" default="false">
+
+Genera cada página en el servidor antes de enviarla, para que los buscadores y las vistas previas de enlaces reciban la página entera en lugar de un armazón vacío. Necesita el servidor de renderizado junto a la aplicación: `npm run build:ssr` lo construye y `node bootstrap/ssr/app.js` lo arranca. La imagen de Docker hace ambas cosas y activa este ajuste. Si el servidor de renderizado se detiene, las páginas siguen funcionando, dibujadas en el navegador.
+
+</Field>
+
+<Field name="SEARCH_INDEXING" type="boolean" default="false">
+
+Fíjala en `true` para que los buscadores indexen las páginas públicas: el inicio, los precios, las páginas sobre cada idioma y esta documentación. La aplicación sirve entonces un `robots.txt` que lo permite y un `sitemap.xml` con cada página pública en inglés, francés y español. Con `false`, `robots.txt` pide a los buscadores que no entren y cada página lleva `noindex`, para que un servidor privado no aparezca en los resultados de búsqueda.
+
+</Field>
+
 <Field name="BCRYPT_ROUNDS" type="number" default="12">
 
 El coste del hash de las contraseñas.
@@ -345,4 +357,4 @@ Cabeceras que se envían con las trazas, como pares `key=value` separados por co
 
 ## Otras variables de .env.example
 
-`.env.example` también incluye ajustes de la plantilla inicial del framework que OpenLingQ no usa hoy: Redis, broadcasting con Reverb, correo (OpenLingQ no envía correos), SMS, Slack, SQS e `INERTIA_SSR`. Puedes dejarlos como están.
+`.env.example` también incluye ajustes de la plantilla inicial del framework que OpenLingQ no usa hoy: Redis, broadcasting con Reverb, correo (OpenLingQ no envía correos), SMS, Slack y SQS. Puedes dejarlos como están.

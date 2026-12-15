@@ -24,6 +24,8 @@ import { GithubLogo } from '@/components/github-logo';
 import { useI18n } from '@/lib/i18n';
 import { DISCORD_URL, GITHUB_URL } from '@/lib/links';
 import { useCloudPrices } from '@/lib/pricing';
+import { LANDING_LANGUAGES, SAMPLE_SENTENCES } from '@/lib/sample-sentences';
+import { useLocalePath } from '@/lib/seo';
 import { cn } from '@/lib/utils';
 
 import { DitherGradient } from './dither-gradient';
@@ -128,21 +130,7 @@ export function Hero() {
 /* ------------------------------------------------------------------ */
 
 /** "I read a little every day, and every day I understand a little more." */
-const SENTENCES: [string, string][] = [
-    ['es', 'Leo un poco cada día, y cada día entiendo un poco más.'],
-    ['ja', '毎日少しずつ読んで、毎日少しずつ分かるようになる。'],
-    ['de', 'Ich lese jeden Tag ein bisschen, und jeden Tag verstehe ich ein bisschen mehr.'],
-    ['ko', '매일 조금씩 읽고, 매일 조금씩 더 이해해요.'],
-    ['fr', 'Je lis un peu chaque jour, et chaque jour je comprends un peu plus.'],
-    ['zh', '我每天读一点，每天都多懂一点。'],
-    ['it', "Leggo un po' ogni giorno, e ogni giorno capisco un po' di più."],
-    ['ru', 'Я читаю понемногу каждый день, и каждый день понимаю чуть больше.'],
-    ['pt', 'Leio um pouco todos os dias, e todos os dias entendo um pouco mais.'],
-    ['sv', 'Jag läser lite varje dag, och varje dag förstår jag lite mer.'],
-    ['tr', 'Her gün biraz okuyorum ve her gün biraz daha fazla anlıyorum.'],
-    ['nl', 'Ik lees elke dag een beetje, en elke dag begrijp ik een beetje meer.'],
-    ['pl', 'Czytam trochę każdego dnia i każdego dnia rozumiem trochę więcej.'],
-];
+const SENTENCES = LANDING_LANGUAGES.map((code) => [code, SAMPLE_SENTENCES[code]] as const);
 
 function nativeName(code: string) {
     const name = new Intl.DisplayNames([code], { type: 'language' }).of(code) ?? code;
@@ -152,6 +140,7 @@ function nativeName(code: string) {
 export function Sentences() {
     const { name } = usePage().props;
     const { t, format, tag } = useI18n();
+    const lp = useLocalePath();
     const rows = [SENTENCES.slice(0, 7), SENTENCES.slice(7)];
     const local = new Intl.DisplayNames([tag], { type: 'language' });
 
@@ -190,6 +179,11 @@ export function Sentences() {
                     </div>
                 ))}
             </div>
+            <p className="mt-8 text-center text-sm">
+                <Link href={lp('/learn')} className="text-link">
+                    {t.footer.allLanguages} →
+                </Link>
+            </p>
         </section>
     );
 }
@@ -689,6 +683,7 @@ export function PricingTeaser() {
     const { name } = usePage().props;
     const { t, format } = useI18n();
     const { plans } = t.pricing;
+    const lp = useLocalePath();
     const prices = useCloudPrices();
     const cards = [
         { plan: { ...plans.selfHosted, note: '' }, href: GITHUB_URL, featured: false },
@@ -763,7 +758,7 @@ export function PricingTeaser() {
                 ))}
             </div>
             <p className="mt-8 text-center text-sm">
-                <Link href="/pricing" className="text-link">
+                <Link href={lp('/pricing')} className="text-link">
                     {t.home.pricing.compare}
                 </Link>
             </p>

@@ -19,6 +19,7 @@ import (
 	"app/handlers/docsearch"
 	"app/handlers/docspages"
 	"app/handlers/exports"
+	"app/handlers/learnpages"
 	"app/handlers/lessonaudio"
 	"app/handlers/lessoncompletions"
 	"app/handlers/lessons"
@@ -30,27 +31,38 @@ import (
 	"app/handlers/pricing"
 	"app/handlers/registrations"
 	"app/handlers/reviews"
+	"app/handlers/robotstxt"
 	"app/handlers/sessions"
+	"app/handlers/sitemaps"
 	"app/handlers/sociallogin"
 	"app/handlers/studylanguages"
 	"app/handlers/subscriptions"
 	"app/handlers/terms"
 	"app/handlers/videoimports"
 	"app/handlers/welcome"
+	"app/i18n"
+	"app/seo"
 )
 
 func Web(route *routing.Router, cfg *config.Config) {
-	route.Get("/", welcome.Show).Name("home")
-	route.Get("/pricing", pricing.Show).Name("pricing")
-	route.Post("/locale", locale.Update).Name("locale")
+	// The public pages, in English here and in French and Spanish under /fr
+	// and /es, so search engines index every language.
+	route.Middleware(seo.Public{}).Group(func(route *routing.Router) {
+		public(route, true)
+	})
+	for _, l := range i18n.Locales[1:] {
+		route.Prefix(i18n.Prefix(l)).Middleware(i18n.Prefixed{Locale: l}, seo.Public{}).Group(func(route *routing.Router) {
+			public(route, false)
+		})
+	}
 
-	route.Get("/docs", docspages.Show).Name("docs")
-	route.Get("/docs/search.json", docsearch.Show).Name("docs.search")
-	route.Get("/docs/{slug...}", docspages.Show).Name("docs.show")
+	route.Post("/locale", locale.Update).Name("locale")
+	route.Get("/robots.txt", robotstxt.Show)
+	route.Get("/sitemap.xml", sitemaps.Show)
 	route.Get("/llms.txt", llmstxt.Show).Name("llms")
 	route.Get("/llms-full.txt", llmsfull.Show).Name("llms.full")
 
-	route.Middleware(auth.RedirectIfAuthenticated{}).Group(func(route *routing.Router) {
+	route.Middleware(auth.RedirectIfAuthenticated{}).WithHead(seo.Private).Group(func(route *routing.Router) {
 		route.Get("/login", sessions.Create).Name("login")
 		route.Post("/login", sessions.Store)
 
@@ -61,7 +73,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 		route.Get("/auth/{provider}/callback", sociallogin.Callback)
 	})
 
-	route.Middleware(auth.Authenticate{}).Group(func(route *routing.Router) {
+	route.Middleware(auth.Authenticate{}).WithHead(seo.Private).Group(func(route *routing.Router) {
 		route.Get("/dashboard", dashboard.Show).Name("dashboard")
 		route.Put("/study-language", studylanguages.Update).Name("study-language.update")
 		route.Post("/logout", sessions.Destroy).Name("logout")
@@ -116,4 +128,22 @@ func Web(route *routing.Router, cfg *config.Config) {
 	route.Fallback(func(*web.Request) *web.Response {
 		return web.Abort(http.StatusNotFound)
 	})
+}
+
+// public registers the public pages. Only the English ones are named, since
+// a route name stands for one address.
+func public(route *routing.Router, named bool) {
+	name := func(r *routing.Route, n string) {
+		if named {
+			r.Name(n)
+		}
+	}
+
+	name(route.Get("/", welcome.Show), "home")
+	name(route.Get("/pricing", pricing.Show), "pricing")
+	name(route.Get("/learn", learnpages.Index), "learn")
+	name(route.Get("/learn/{language}", learnpages.Show), "learn.show")
+	name(route.Get("/docs", docspages.Show), "docs")
+	name(route.Get("/docs/search.json", docsearch.Show), "docs.search")
+	name(route.Get("/docs/{slug...}", docspages.Show), "docs.show")
 }

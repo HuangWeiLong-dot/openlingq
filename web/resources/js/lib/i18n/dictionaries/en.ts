@@ -403,6 +403,7 @@ const en = {
     },
     nav: {
         label: 'Main',
+        languages: 'Languages',
         features: 'Features',
         roadmap: 'Roadmap',
         pricing: 'Pricing',
@@ -624,10 +625,65 @@ const en = {
         discord: 'Join the Discord',
         github: 'View the code',
     },
+    faq: {
+        eyebrow: 'FAQ',
+        title: 'Questions, answered',
+    },
+    learnPages: {
+        index: {
+            eyebrow: 'Languages',
+            title: 'Learn a language by reading',
+            description:
+                "Pick the language you want to learn. {name} works the same way for every one of them: read what you enjoy, tap the words you don't know, and review them.",
+            spaceless: 'No spaces',
+            rtl: 'Right to left',
+        },
+        show: {
+            title: 'Learn {language} by reading what you love',
+            description:
+                "Import articles, YouTube videos, books and recordings. Tap the words you don't know, save them, and watch the number of words you know grow.",
+            start: 'Start learning',
+            howItWorks: 'How it works',
+            sampleLabel: 'Tap the words you don’t know',
+            legend: { new: 'New', learning: 'Learning', known: 'Known' },
+            stepsEyebrow: 'The method',
+            stepsTitle: 'How you learn {language} with {name}',
+            steps: [
+                {
+                    title: 'Import what you enjoy',
+                    text: 'Paste a text, or the address of an article or of a YouTube video with subtitles. EPUB books split into chapters, and recordings are transcribed.',
+                },
+                {
+                    title: 'Read and tap',
+                    text: 'New words are blue. Tap one to see its dictionary definition, write your own meaning, and save it.',
+                },
+                {
+                    title: 'Review at the right time',
+                    text: 'Saved words come back as flashcards on a spaced repetition schedule, just before you would forget them.',
+                },
+                {
+                    title: 'Count what you know',
+                    text: 'Finish a lesson and the words you didn’t look up become known. Your dashboard shows the total grow every day.',
+                },
+            ],
+            spaceless: {
+                title: 'Words without spaces',
+                text: '{Language} doesn’t put spaces between words. {name} splits each sentence into words with a dictionary-based segmenter, so you tap words as in any other language.',
+            },
+            rtl: {
+                title: 'Right to left',
+                text: '{Language} is written right to left, and the reader shows it that way, with the same tools for every word.',
+            },
+            faqTitle: 'Questions about learning {language}',
+            others: 'Other languages',
+        },
+    },
     footer: {
         tagline: 'An open source alternative to LingQ.',
         product: 'Product',
         community: 'Community',
+        learn: 'Learn',
+        allLanguages: 'All languages',
         discord: 'Discord',
         github: 'GitHub',
         license: 'Released under the AGPL-3.0 license.',

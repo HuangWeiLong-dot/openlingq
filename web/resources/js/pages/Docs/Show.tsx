@@ -146,10 +146,9 @@ export default function DocsShow({ page, docs, neighbours }: DocsShowProps) {
     useSearchHotkey(openSearch);
 
     const crumb = section(docs.tree, page.url);
-    const title = page.url === '/docs' ? docs.title : `${page.title} · ${docs.title}`;
 
     return (
-        <MarketingLayout title={title} description={page.description}>
+        <MarketingLayout>
             <OriginContext value={docs.origin}>
                 <MobileBar page={page} docs={docs} onSearch={openSearch} />
                 <SearchDialog open={searching} onOpenChange={setSearching} />

@@ -72,7 +72,7 @@ export default function Pricing() {
     const cloud = { ...p.plans.cloud, price: prices[billing], period: p.plans.cloud[billing] };
 
     return (
-        <MarketingLayout title={p.title} description={format(p.description, { name })}>
+        <MarketingLayout>
             <div className="mx-auto w-full max-w-4xl px-6 pt-10 pb-20 sm:px-8 sm:pt-16">
                 <div className="flex w-full flex-col gap-8">
                     <div className="flex flex-wrap items-end justify-between gap-4">

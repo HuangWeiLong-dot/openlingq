@@ -51,6 +51,9 @@ export default defineConfig({
         react(),
         tailwindcss(),
     ]),
+    // The SSR bundle carries its dependencies, so the Docker image runs it
+    // with Node alone, without node_modules.
+    ssr: { noExternal: true },
     server: {
         host: 'localhost',
         watch: { ignored: ['**/storage/**'] },

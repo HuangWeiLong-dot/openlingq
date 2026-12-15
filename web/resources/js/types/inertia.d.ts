@@ -65,6 +65,8 @@ declare module '@inertiajs/core' {
                 /** From Stripe; missing without billing or when Stripe can't be reached. */
                 prices?: Record<'monthly' | 'annually', Price>;
             };
+            /** On public pages: their language prefix ("" or "/fr") and their address in each language. */
+            seo?: { prefix: string; alternates: Record<Locale, string> };
             /** Missing for guests and once the reader has put the guide away. */
             onboarding?: Onboarding;
             status?: string | null;

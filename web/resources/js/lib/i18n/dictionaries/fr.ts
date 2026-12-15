@@ -402,6 +402,7 @@ const fr: Dictionary = {
     },
     nav: {
         label: 'Principale',
+        languages: 'Langues',
         features: 'Fonctionnalités',
         roadmap: 'Feuille de route',
         pricing: 'Tarifs',
@@ -636,10 +637,65 @@ const fr: Dictionary = {
         discord: 'Rejoindre le Discord',
         github: 'Voir le code',
     },
+    faq: {
+        eyebrow: 'FAQ',
+        title: 'Vos questions, nos réponses',
+    },
+    learnPages: {
+        index: {
+            eyebrow: 'Langues',
+            title: 'Apprendre une langue en lisant',
+            description:
+                'Choisissez la langue que vous voulez apprendre. {name} marche de la même façon pour toutes : lisez ce qui vous plaît, touchez les mots inconnus et révisez-les.',
+            spaceless: 'Sans espaces',
+            rtl: 'De droite à gauche',
+        },
+        show: {
+            title: 'Apprenez {language} en lisant ce que vous aimez',
+            description:
+                'Importez des articles, des vidéos YouTube, des livres et des enregistrements. Touchez les mots inconnus, gardez-les et regardez grandir le nombre de mots que vous connaissez.',
+            start: 'Commencer',
+            howItWorks: 'Comment ça marche',
+            sampleLabel: 'Touchez les mots que vous ne connaissez pas',
+            legend: { new: 'Nouveau', learning: 'En cours', known: 'Connu' },
+            stepsEyebrow: 'La méthode',
+            stepsTitle: 'Comment apprendre {language} avec {name}',
+            steps: [
+                {
+                    title: 'Importez ce qui vous plaît',
+                    text: 'Collez un texte, ou l’adresse d’un article ou d’une vidéo YouTube sous-titrée. Les livres EPUB sont découpés en chapitres et les enregistrements transcrits.',
+                },
+                {
+                    title: 'Lisez et touchez',
+                    text: 'Les nouveaux mots sont en bleu. Touchez-en un pour voir sa définition, écrire votre propre sens et le garder.',
+                },
+                {
+                    title: 'Révisez au bon moment',
+                    text: 'Les mots gardés reviennent en cartes de révision, en répétition espacée, juste avant que vous ne les oubliiez.',
+                },
+                {
+                    title: 'Comptez ce que vous savez',
+                    text: 'Terminez une leçon et les mots que vous n’avez pas cherchés deviennent connus. Le tableau de bord montre le total grandir chaque jour.',
+                },
+            ],
+            spaceless: {
+                title: 'Des mots sans espaces',
+                text: '{Language} ne sépare pas les mots par des espaces. {name} découpe chaque phrase en mots avec un segmenteur à dictionnaire, pour que vous touchiez les mots comme dans n’importe quelle autre langue.',
+            },
+            rtl: {
+                title: 'De droite à gauche',
+                text: '{Language} s’écrit de droite à gauche, et le lecteur l’affiche ainsi, avec les mêmes outils pour chaque mot.',
+            },
+            faqTitle: 'Vos questions pour apprendre {language}',
+            others: 'Autres langues',
+        },
+    },
     footer: {
         tagline: 'Une alternative libre à LingQ.',
         product: 'Produit',
         community: 'Communauté',
+        learn: 'Apprendre',
+        allLanguages: 'Toutes les langues',
         discord: 'Discord',
         github: 'GitHub',
         license: 'Publié sous licence AGPL-3.0.',

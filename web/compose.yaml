@@ -15,6 +15,7 @@ x-app: &app
         APP_URL: ${APP_URL:-http://localhost:8000}
         APP_ENV: production
         APP_DEBUG: 'false'
+        INERTIA_SSR: 'true'
     volumes:
         - storage:/app/storage
 
@@ -38,7 +39,9 @@ services:
 
     app:
         <<: [*app, *after-migrate]
-        command: ['./openlingq']
+        # The server-side rendering server runs beside the app, so search
+        # engines and link previews get whole pages.
+        command: ['sh', '-c', 'node bootstrap/ssr/app.js & exec ./openlingq']
         # Only this machine can reach it: put a reverse proxy (Caddy, nginx) in
         # front for HTTPS, or change it to '8000:8000' to open it to the network.
         ports:

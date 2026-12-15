@@ -23,6 +23,10 @@ type Services struct {
 	// Registration is whether new people may sign up, with a password or
 	// Google. A private install turns it off.
 	Registration bool
+	// SearchIndexing lets search engines index the public pages. Off by
+	// default, so self-hosted servers stay out of search results and don't
+	// compete with each other's copies of the same pages.
+	SearchIndexing bool
 }
 
 // Stripe sells the hosted version. Self-hosted installs leave it unset, and
@@ -59,10 +63,11 @@ func New(env *config.Env, app *laravel.App) Services {
 			Key:   env.String("TRANSCRIPTION_API_KEY", ""),
 			Model: env.String("TRANSCRIPTION_MODEL", "whisper-1"),
 		},
-		YTDLP:         env.String("YTDLP_PATH", "yt-dlp"),
-		Docs:          docsLibrary(env),
-		DictionaryURL: env.String("DICTIONARY_URL", "https://en.wiktionary.org/api/rest_v1"),
-		Registration:  env.Bool("REGISTRATION_ENABLED", true),
+		YTDLP:          env.String("YTDLP_PATH", "yt-dlp"),
+		Docs:           docsLibrary(env),
+		DictionaryURL:  env.String("DICTIONARY_URL", "https://en.wiktionary.org/api/rest_v1"),
+		Registration:   env.Bool("REGISTRATION_ENABLED", true),
+		SearchIndexing: env.Bool("SEARCH_INDEXING", false),
 		Stripe: Stripe{
 			API: httpclient.BaseURL("https://api.stripe.com/v1").
 				Token(env.String("STRIPE_SECRET_KEY", "")).

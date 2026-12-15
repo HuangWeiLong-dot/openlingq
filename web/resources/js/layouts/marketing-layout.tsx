@@ -1,6 +1,6 @@
 import { ArrowRight01Icon, Cancel01Icon, Menu01Icon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { useState, type ReactNode } from 'react';
 
 import { AppLogo } from '@/components/app-logo';
@@ -12,25 +12,23 @@ import { ThemeSwitcher } from '@/components/theme-switcher';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/lib/i18n';
 import { DISCORD_URL, GITHUB_URL } from '@/lib/links';
+import { capitalize, useLocalePath } from '@/lib/seo';
 import { cn } from '@/lib/utils';
 
 interface MarketingLayoutProps {
-    title: string;
-    description: string;
     children: ReactNode;
 }
 
 const smallCta =
     'inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[linear-gradient(#fde047,#facc15)] px-3.5 text-sm font-semibold text-yellow-950 shadow-[0_0_0_1px_#ca8a04,inset_0_1px_0_rgb(255_255_255/0.45)] transition-[filter] hover:brightness-[1.04]';
 
-/** Public pages: a sticky header, the page, and a site footer. */
-export default function MarketingLayout({ title, description, children }: MarketingLayoutProps) {
+/**
+ * Public pages: a sticky header, the page, and a site footer. Their titles and
+ * descriptions come from the server (head.Merge), so search engines read them.
+ */
+export default function MarketingLayout({ children }: MarketingLayoutProps) {
     return (
         <>
-            <Head title={title}>
-                <meta name="description" content={description} />
-            </Head>
-
             <div className="flex min-h-svh flex-col overflow-x-clip selection:bg-yellow-300/50 dark:selection:bg-yellow-400/30">
                 <SiteHeader />
                 <main className="flex flex-1 flex-col">{children}</main>
@@ -42,16 +40,18 @@ export default function MarketingLayout({ title, description, children }: Market
 
 function SiteHeader() {
     const { auth } = usePage().props;
+    const path = usePage().url.split(/[?#]/)[0];
     const { t } = useI18n();
     const { docs } = useDocsStrings();
+    const lp = useLocalePath();
     const [open, setOpen] = useState(false);
-    const path = typeof window === 'undefined' ? '' : window.location.pathname;
 
     const links = [
-        { label: t.nav.features, href: '/#features' },
-        { label: t.nav.roadmap, href: '/#roadmap' },
-        { label: t.nav.pricing, href: '/pricing' },
-        { label: docs, href: '/docs' },
+        { label: t.nav.features, href: lp('/#features') },
+        { label: t.nav.roadmap, href: lp('/#roadmap') },
+        { label: t.nav.pricing, href: lp('/pricing') },
+        { label: t.nav.languages, href: lp('/learn') },
+        { label: docs, href: lp('/docs') },
         { label: t.nav.github, href: GITHUB_URL },
     ];
 
@@ -76,7 +76,7 @@ function SiteHeader() {
     return (
         <header className="sticky top-0 z-50 border-b border-foreground/[0.06] bg-background/80 backdrop-blur-lg">
             <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-6 sm:px-10">
-                <Link href="/">
+                <Link href={lp('/')}>
                     <AppLogo />
                 </Link>
 
@@ -86,7 +86,7 @@ function SiteHeader() {
                             key={link.href}
                             href={link.href}
                             aria-current={
-                                link.href === path || (link.href === '/docs' && path.startsWith('/docs/'))
+                                link.href === path || (link.href.startsWith('/') && path.startsWith(link.href + '/'))
                                     ? 'page'
                                     : undefined
                             }
@@ -136,18 +136,35 @@ function SiteHeader() {
 }
 
 function SiteFooter() {
-    const { t } = useI18n();
+    const { t, tag } = useI18n();
     const { docs } = useDocsStrings();
+    const { languages } = usePage().props;
+    const lp = useLocalePath();
+    const popular = ['es', 'fr', 'de', 'it', 'pt', 'ja', 'zh', 'ko', 'ru', 'ar'];
+    const names = new Intl.DisplayNames([tag], { type: 'language' });
 
     const columns: { title: string; links: { label: string; href: string; icon?: ReactNode }[] }[] = [
         {
             title: t.footer.product,
             links: [
-                { label: t.nav.features, href: '/#features' },
-                { label: t.nav.roadmap, href: '/#roadmap' },
-                { label: t.nav.pricing, href: '/pricing' },
-                { label: docs, href: '/docs' },
+                { label: t.nav.features, href: lp('/#features') },
+                { label: t.nav.roadmap, href: lp('/#roadmap') },
+                { label: t.nav.pricing, href: lp('/pricing') },
+                { label: docs, href: lp('/docs') },
                 { label: 'llms.txt', href: '/llms.txt' },
+            ],
+        },
+        {
+            title: t.footer.learn,
+            links: [
+                ...languages
+                    .filter((language) => popular.includes(language.code))
+                    .sort((a, b) => popular.indexOf(a.code) - popular.indexOf(b.code))
+                    .map((language) => ({
+                        label: capitalize(names.of(language.code) ?? language.name, tag),
+                        href: lp(`/learn/${language.name.toLowerCase()}`),
+                    })),
+                { label: t.footer.allLanguages, href: lp('/learn') },
             ],
         },
         {
@@ -165,9 +182,9 @@ function SiteFooter() {
 
     return (
         <footer className="border-t border-foreground/[0.06]">
-            <div className="mx-auto grid max-w-6xl gap-10 border-x border-foreground/[0.06] px-6 py-12 sm:px-10 md:grid-cols-[1fr_auto_auto] md:gap-20">
+            <div className="mx-auto grid max-w-6xl gap-10 border-x border-foreground/[0.06] px-6 py-12 sm:px-10 md:grid-cols-[1fr_auto_auto_auto] md:gap-20">
                 <div className="flex flex-col gap-3">
-                    <Link href="/" className="w-fit">
+                    <Link href={lp('/')} className="w-fit">
                         <AppLogo />
                     </Link>
                     <p className="max-w-xs text-sm text-muted-foreground">{t.footer.tagline}</p>

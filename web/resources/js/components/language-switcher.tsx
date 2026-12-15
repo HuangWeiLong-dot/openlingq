@@ -1,4 +1,4 @@
-import { router } from '@inertiajs/react';
+import { router, usePage } from '@inertiajs/react';
 import { ArrowUp01Icon, TranslateIcon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { useState } from 'react';
@@ -22,9 +22,12 @@ import { LOCALES, LOCALE_INFO, isLocale, type Locale } from '@/lib/i18n/config';
 /**
  * Save the choice (a cookie, set by POST /locale), then reload the page's
  * props in that language. The new language shows at once while it saves.
+ * Public pages have an address per language (/fr/pricing), so there the
+ * switcher then goes to the page's address in the new language.
  */
 function useSwitchLocale() {
     const { locale } = useI18n();
+    const alternates = usePage().props.seo?.alternates;
     const [pending, setPending] = useState<Locale | null>(null);
 
     function choose(next: unknown) {
@@ -32,10 +35,20 @@ function useSwitchLocale() {
             return;
         }
         setPending(next);
+        const target = alternates?.[next];
         router.post(
             '/locale',
             { locale: next },
-            { preserveScroll: true, preserveState: true, onFinish: () => setPending(null) },
+            {
+                preserveScroll: true,
+                preserveState: true,
+                onSuccess: () => {
+                    if (target) {
+                        router.visit(target + window.location.hash, { preserveScroll: true });
+                    }
+                },
+                onFinish: () => setPending(null),
+            },
         );
     }
 

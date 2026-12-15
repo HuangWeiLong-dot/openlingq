@@ -77,6 +77,18 @@ Set `false` to close sign-ups on a private instance. `/register` then redirects 
 
 </Field>
 
+<Field name="INERTIA_SSR" type="boolean" default="false">
+
+Renders each page on the server before sending it, so search engines and link previews get the whole page rather than an empty shell. It needs the server-side rendering server running beside the app: `npm run build:ssr` builds it, and `node bootstrap/ssr/app.js` runs it. The Docker image does both and turns this on. If the rendering server is down, pages still work, drawn in the browser.
+
+</Field>
+
+<Field name="SEARCH_INDEXING" type="boolean" default="false">
+
+Set `true` to let search engines index the public pages: the home page, pricing, the pages about each language and these docs. The app then serves a `robots.txt` that allows them and a `sitemap.xml` with every public page in English, French and Spanish. Left `false`, `robots.txt` asks search engines to stay away and every page carries `noindex`, so a private server doesn't show up in search results.
+
+</Field>
+
 <Field name="BCRYPT_ROUNDS" type="number" default="12">
 
 The cost of password hashing.
@@ -345,4 +357,4 @@ Headers sent with the traces, as `key=value` pairs separated by commas, such as 
 
 ## Other variables in .env.example
 
-`.env.example` also lists settings from the framework's starter template that OpenLingQ doesn't use today: Redis, Reverb broadcasting, mail (OpenLingQ sends no email), SMS, Slack, SQS and `INERTIA_SSR`. You can leave them as they are.
+`.env.example` also lists settings from the framework's starter template that OpenLingQ doesn't use today: Redis, Reverb broadcasting, mail (OpenLingQ sends no email), SMS, Slack and SQS. You can leave them as they are.

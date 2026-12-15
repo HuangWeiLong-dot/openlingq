@@ -33,6 +33,20 @@ type Messages struct {
 	AudioInvalid       string
 	TokenNameRequired  string
 	BillingUnavailable string
+
+	// The titles and descriptions search engines and link previews show.
+	// SEOLearnTitle and SEOLearnDescription use :language.
+	SEOHome               string
+	SEOHomeTitle          string
+	SEOHomeDescription    string
+	SEOPricingTitle       string
+	SEOPricingDescription string
+	SEOLearnTitle         string
+	SEOLearnDescription   string
+	// SEOLanguages stands for :language in SEOLearnTitle on the page listing
+	// every language.
+	SEOLanguages            string
+	SEOLanguagesDescription string
 }
 
 var en = Messages{
@@ -64,6 +78,16 @@ var en = Messages{
 	AudioInvalid:       "This file must be an audio recording of at most 100 MB.",
 	TokenNameRequired:  "Please name the token, so you know where it's used.",
 	BillingUnavailable: "We couldn't reach Stripe. Please try again in a moment.",
+
+	SEOHome:                 "Home",
+	SEOHomeTitle:            "OpenLingQ: the free, open source LingQ alternative",
+	SEOHomeDescription:      "Learn languages by reading and listening to what you love. Import articles, YouTube videos and books, tap the words you don't know, and review them. Free and open source.",
+	SEOPricingTitle:         "Pricing: free to self-host",
+	SEOPricingDescription:   "OpenLingQ is free to self-host, forever, with every feature. A hosted version is on the way for people who would rather not run a server.",
+	SEOLearnTitle:           "Learn :language by reading",
+	SEOLearnDescription:     "Learn :language with texts, articles, YouTube videos and books you choose. Tap a word for its meaning, save it, and review it with spaced repetition. Free and open source.",
+	SEOLanguages:            "languages",
+	SEOLanguagesDescription: "Learn any of 27 languages, from Spanish and French to Japanese, Arabic and Thai, by reading and listening to real content. Free and open source.",
 }
 
 var fr = Messages{
@@ -95,6 +119,16 @@ var fr = Messages{
 	AudioInvalid:       "Ce fichier doit être un enregistrement audio de 100 Mo au plus.",
 	TokenNameRequired:  "Veuillez nommer le jeton, pour savoir où il sert.",
 	BillingUnavailable: "Impossible de joindre Stripe. Réessayez dans un instant.",
+
+	SEOHome:                 "Accueil",
+	SEOHomeTitle:            "OpenLingQ : l’alternative libre et gratuite à LingQ",
+	SEOHomeDescription:      "Apprenez une langue en lisant et en écoutant ce que vous aimez. Importez des articles, des vidéos YouTube et des livres, touchez les mots inconnus et révisez-les. Libre et gratuit.",
+	SEOPricingTitle:         "Tarifs : gratuit en auto-hébergement",
+	SEOPricingDescription:   "OpenLingQ est gratuit à auto-héberger, pour toujours, avec toutes ses fonctionnalités. Une version hébergée arrive pour ceux qui préfèrent ne pas gérer de serveur.",
+	SEOLearnTitle:           "Apprendre :language en lisant",
+	SEOLearnDescription:     "Apprenez :language avec les textes, articles, vidéos YouTube et livres de votre choix. Touchez un mot pour son sens, gardez-le et révisez-le en répétition espacée. Libre et gratuit.",
+	SEOLanguages:            "les langues",
+	SEOLanguagesDescription: "Apprenez l’une des 27 langues, de l’espagnol et de l’anglais au japonais, à l’arabe et au thaï, en lisant et en écoutant de vrais contenus. Libre et gratuit.",
 }
 
 var es = Messages{
@@ -126,4 +160,14 @@ var es = Messages{
 	AudioInvalid:       "Este archivo debe ser una grabación de audio de 100 MB como máximo.",
 	TokenNameRequired:  "Ponle un nombre al token, para saber dónde se usa.",
 	BillingUnavailable: "No hemos podido contactar con Stripe. Inténtalo de nuevo en un momento.",
+
+	SEOHome:                 "Inicio",
+	SEOHomeTitle:            "OpenLingQ: la alternativa gratuita y libre a LingQ",
+	SEOHomeDescription:      "Aprende idiomas leyendo y escuchando lo que te gusta. Importa artículos, vídeos de YouTube y libros, toca las palabras que no conoces y repásalas. Gratis y de código abierto.",
+	SEOPricingTitle:         "Precios: gratis si lo alojas tú",
+	SEOPricingDescription:   "OpenLingQ es gratis si lo alojas tú, para siempre, con todas sus funciones. Una versión alojada está en camino para quien prefiera no mantener un servidor.",
+	SEOLearnTitle:           "Aprender :language leyendo",
+	SEOLearnDescription:     "Aprende :language con los textos, artículos, vídeos de YouTube y libros que elijas. Toca una palabra para ver su significado, guárdala y repásala con repetición espaciada. Gratis y de código abierto.",
+	SEOLanguages:            "idiomas",
+	SEOLanguagesDescription: "Aprende cualquiera de los 27 idiomas, del inglés y el francés al japonés, el árabe y el tailandés, leyendo y escuchando contenido real. Gratis y de código abierto.",
 }
