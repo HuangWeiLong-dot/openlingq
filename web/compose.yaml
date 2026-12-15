@@ -1,6 +1,9 @@
 # Self-host OpenLingQ: `docker compose up -d`, then open http://localhost:8000.
 # Set APP_KEY first: `docker compose run --rm --no-deps app ./openlingq key:generate --show`.
 
+# The project keeps its name, and so its volumes, whatever folder it runs from.
+name: openlingq
+
 x-app: &app
     image: openlingq:local
     restart: unless-stopped
