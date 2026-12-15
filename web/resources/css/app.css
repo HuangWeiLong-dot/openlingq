@@ -169,7 +169,7 @@
     --switch-border: #262628;
 }
 
-[data-slot='toggle-group-item'].theme-switcher-option {
+.theme-switcher .theme-switcher-option {
     display: inline-grid;
     place-items: center;
     width: 24px;
@@ -199,7 +199,7 @@
     transform: scale(0.94);
 }
 
-[data-slot='toggle-group-item'].theme-switcher-option[aria-pressed='true'] {
+.theme-switcher .theme-switcher-option[aria-pressed='true'] {
     background: var(--switch-card);
     color: var(--switch-text);
     box-shadow:
