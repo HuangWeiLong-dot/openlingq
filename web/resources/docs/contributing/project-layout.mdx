@@ -3,15 +3,26 @@ title: Project layout and conventions
 description: Where the code lives, how it is written, how translations work and how these docs are built.
 ---
 
-OpenLingQ follows the standard Laravel for Go application layout, plus a few packages of its own for reading and learning.
+The repository holds three apps:
+
+| Folder | What it is |
+| --- | --- |
+| `web/` | The server and the web app, described on this page. Run its commands from `web/`. |
+| `ios/` | The iPhone and iPad app, in SwiftUI. Its `README.md` explains how to build it. |
+| `android/` | The Android app, in Kotlin and Jetpack Compose. Its `README.md` explains how to build it. |
+
+The apps talk to the server through the JSON API at `/api/v1`, described in `web/api/openapi.yaml`. A change to the API goes with the server handlers and both apps.
+
+The server follows the standard Laravel for Go application layout, plus a few packages of its own for reading and learning. Paths below are inside `web/`.
 
 ## Directory layout
 
 | Path | Purpose |
 | --- | --- |
 | `bootstrap/app.go` | Application options: routes, middleware, database driver, migrations, seeders, commands, schedule, listeners, jobs and services. |
-| `routes/` | Route definitions. `web.go` has the pages, `api.go` the `/api` routes, and its `Bare` function the routes without session or CSRF check: `/mcp` and `/stripe/webhook`. |
+| `routes/` | Route definitions. `web.go` has the pages, `api.go` the `/api` routes (including `/api/v1` for the apps), and its `Bare` function the routes without session or CSRF check: `/mcp` and `/stripe/webhook`. |
 | `handlers/` | Request handlers, one package per resource (`lessons`, `terms`, `articleimports`, `apitokens`, `mcp`…). |
+| `api/openapi.yaml` | The contract of the JSON API the apps use. |
 | `models/` | Database models, and `CurrentUser`. |
 | `actions/` | Shared domain operations: creating lessons and splitting them into sentences, saving words, finishing lessons, reviews and progress stats. |
 | `reading/` | Turns raw text, HTML and subtitles into the paragraphs and sentences a lesson is made of. |
@@ -36,7 +47,7 @@ OpenLingQ follows the standard Laravel for Go application layout, plus a few pac
 
 ## Conventions
 
-The full rules are in [AGENTS.md](https://github.com/alexisbcz/openlingq/blob/main/AGENTS.md). In short:
+The full rules are in [AGENTS.md](https://github.com/alexisbcz/openlingq/blob/main/web/AGENTS.md). In short:
 
 - Check the installed Laravel for Go docs before using a framework API. Don't guess from Laravel PHP or other Go frameworks.
 - Look at sibling files first and match their patterns. Keep a model's authorization policy next to the model, and group small sets of events or listeners together.
@@ -44,7 +55,7 @@ The full rules are in [AGENTS.md](https://github.com/alexisbcz/openlingq/blob/ma
 - Write direct, idiomatic Go with clear domain names and short functions. No speculative repositories or wrappers. Comment only a non-obvious why.
 - Test app behavior with HTTP feature tests (`client.Get`, `client.Post`…) and subsystem fakes. Test jobs, listeners and scheduled code directly. Don't test the framework.
 
-The repository also has skills for coding agents in `.agents/skills/`, one per area (database and models, validation, auth, queues, testing, the Inertia frontend, upgrading).
+The repository also has skills for coding agents in `web/.agents/skills/`, one per area (database and models, validation, auth, queues, testing, the Inertia frontend, upgrading).
 
 ## Translations
 

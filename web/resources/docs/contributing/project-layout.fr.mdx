@@ -3,15 +3,26 @@ title: Organisation du projet et conventions
 description: Où se trouve le code, comment il est écrit, comment fonctionnent les traductions et comment cette documentation est construite.
 ---
 
-OpenLingQ suit l’organisation standard d’une application Laravel for Go, avec quelques paquets à lui pour la lecture et l’apprentissage.
+Le dépôt contient trois applications :
+
+| Dossier | Contenu |
+| --- | --- |
+| `web/` | Le serveur et l’application web, décrits sur cette page. Lancez ses commandes depuis `web/`. |
+| `ios/` | L’application iPhone et iPad, en SwiftUI. Son `README.md` explique comment la compiler. |
+| `android/` | L’application Android, en Kotlin et Jetpack Compose. Son `README.md` explique comment la compiler. |
+
+Les applications parlent au serveur par l’API JSON de `/api/v1`, décrite dans `web/api/openapi.yaml`. Une modification de l’API s’accompagne de celle des handlers du serveur et des deux applications.
+
+Le serveur suit l’organisation standard d’une application Laravel for Go, avec quelques paquets à lui pour la lecture et l’apprentissage. Les chemins ci-dessous sont dans `web/`.
 
 ## Arborescence
 
 | Chemin | Rôle |
 | --- | --- |
 | `bootstrap/app.go` | Options de l’application : routes, middlewares, pilote de base de données, migrations, seeders, commandes, planification, listeners, jobs et services. |
-| `routes/` | Définition des routes. `web.go` contient les pages, `api.go` les routes `/api`, et sa fonction `Bare` les routes sans session ni vérification CSRF : `/mcp` et `/stripe/webhook`. |
+| `routes/` | Définition des routes. `web.go` contient les pages, `api.go` les routes `/api` (dont `/api/v1` pour les applications), et sa fonction `Bare` les routes sans session ni vérification CSRF : `/mcp` et `/stripe/webhook`. |
 | `handlers/` | Les handlers de requêtes, un paquet par ressource (`lessons`, `terms`, `articleimports`, `apitokens`, `mcp`…). |
+| `api/openapi.yaml` | Le contrat de l’API JSON qu’utilisent les applications. |
 | `models/` | Les modèles de base de données, et `CurrentUser`. |
 | `actions/` | Les opérations métier partagées : créer des leçons et les découper en phrases, enregistrer des mots, terminer des leçons, les révisions et les statistiques de progression. |
 | `reading/` | Transforme le texte brut, le HTML et les sous-titres en paragraphes et en phrases qui composent une leçon. |
@@ -36,7 +47,7 @@ OpenLingQ suit l’organisation standard d’une application Laravel for Go, ave
 
 ## Conventions
 
-Les règles complètes sont dans [AGENTS.md](https://github.com/alexisbcz/openlingq/blob/main/AGENTS.md). En bref :
+Les règles complètes sont dans [AGENTS.md](https://github.com/alexisbcz/openlingq/blob/main/web/AGENTS.md). En bref :
 
 - Consultez la documentation de Laravel for Go installée avant d’utiliser une API du framework. Ne devinez pas à partir de Laravel PHP ou d’autres frameworks Go.
 - Regardez d’abord les fichiers voisins et suivez leurs conventions. Gardez la policy d’autorisation d’un modèle à côté du modèle, et regroupez les petits ensembles d’événements ou de listeners.
@@ -44,7 +55,7 @@ Les règles complètes sont dans [AGENTS.md](https://github.com/alexisbcz/openli
 - Écrivez du Go direct et idiomatique, avec des noms métier clairs et des fonctions courtes. Pas de repositories ni de wrappers spéculatifs. Ne commentez que le pourquoi quand il n’est pas évident.
 - Testez le comportement de l’application avec des tests fonctionnels HTTP (`client.Get`, `client.Post`…) et des fakes de sous-systèmes. Testez directement les jobs, les listeners et le code planifié. Ne testez pas le framework.
 
-Le dépôt contient aussi des skills pour les agents de code dans `.agents/skills/`, une par domaine (base de données et modèles, validation, authentification, files d’attente, tests, frontend Inertia, mises à jour).
+Le dépôt contient aussi des skills pour les agents de code dans `web/.agents/skills/`, une par domaine (base de données et modèles, validation, authentification, files d’attente, tests, frontend Inertia, mises à jour).
 
 ## Traductions
 

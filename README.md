@@ -7,7 +7,7 @@ An open source alternative to LingQ.
 
 Read and listen to things you like in the language you're learning. Click the words you don't know. The app remembers them.
 
-Almost everything on the roadmap below works today: you can self-host it now with a single binary or a Docker image. Only the hosted version is still on the way. The [docs](resources/docs/index.mdx) cover getting started and self-hosting. Come say hi on [Discord](https://discord.gg/G7SZgjTDQr).
+Almost everything on the roadmap below works today: you can self-host it now with a single binary or a Docker image. Only the hosted version is still on the way. The [docs](web/resources/docs/index.mdx) cover getting started and self-hosting. Come say hi on [Discord](https://discord.gg/G7SZgjTDQr).
 
 ## Roadmap
 
@@ -39,14 +39,13 @@ Almost everything on the roadmap below works today: you can self-host it now wit
 - [x] Works well on phones and tablets
 - [x] Sync across devices
 - [x] Offline reading
+- [ ] Native iOS and Android apps (in progress, in [`ios/`](ios) and [`android/`](android))
 
-## Tech stack
+## Repository
 
-- [Laravel for Go](https://go.laravel.com) (Go)
-- PostgreSQL
-- [Inertia](https://inertiajs.com) + React + TypeScript
-- Tailwind CSS
-- Vite+
+- [`web/`](web): the server and the web app. [Laravel for Go](https://go.laravel.com), PostgreSQL, [Inertia](https://inertiajs.com) + React + TypeScript, Tailwind CSS, Vite+. It also serves the JSON API the apps use ([`web/api/openapi.yaml`](web/api/openapi.yaml)).
+- [`ios/`](ios): the iPhone and iPad app. SwiftUI.
+- [`android/`](android): the Android app. Kotlin and Jetpack Compose.
 
 ## License
 

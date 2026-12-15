@@ -3,15 +3,26 @@ title: Estructura del proyecto y convenciones
 description: Dónde está el código, cómo se escribe, cómo funcionan las traducciones y cómo se construye esta documentación.
 ---
 
-OpenLingQ sigue la estructura estándar de una aplicación Laravel for Go, más algunos paquetes propios para la lectura y el aprendizaje.
+El repositorio contiene tres aplicaciones:
+
+| Carpeta | Contenido |
+| --- | --- |
+| `web/` | El servidor y la aplicación web, descritos en esta página. Ejecuta sus comandos desde `web/`. |
+| `ios/` | La aplicación para iPhone y iPad, en SwiftUI. Su `README.md` explica cómo compilarla. |
+| `android/` | La aplicación Android, en Kotlin y Jetpack Compose. Su `README.md` explica cómo compilarla. |
+
+Las aplicaciones hablan con el servidor mediante la API JSON de `/api/v1`, descrita en `web/api/openapi.yaml`. Un cambio en la API va junto con los handlers del servidor y las dos aplicaciones.
+
+El servidor sigue la estructura estándar de una aplicación Laravel for Go, más algunos paquetes propios para la lectura y el aprendizaje. Las rutas de abajo están dentro de `web/`.
 
 ## Estructura de carpetas
 
 | Ruta | Función |
 | --- | --- |
 | `bootstrap/app.go` | Opciones de la aplicación: rutas, middleware, driver de base de datos, migraciones, seeders, comandos, tareas programadas, listeners, jobs y servicios. |
-| `routes/` | Definición de las rutas. `web.go` tiene las páginas, `api.go` las rutas `/api`, y su función `Bare` las rutas sin sesión ni comprobación CSRF: `/mcp` y `/stripe/webhook`. |
+| `routes/` | Definición de las rutas. `web.go` tiene las páginas, `api.go` las rutas `/api` (incluida `/api/v1` para las aplicaciones), y su función `Bare` las rutas sin sesión ni comprobación CSRF: `/mcp` y `/stripe/webhook`. |
 | `handlers/` | Handlers de las peticiones, un paquete por recurso (`lessons`, `terms`, `articleimports`, `apitokens`, `mcp`…). |
+| `api/openapi.yaml` | El contrato de la API JSON que usan las aplicaciones. |
 | `models/` | Modelos de la base de datos, y `CurrentUser`. |
 | `actions/` | Operaciones de dominio compartidas: crear lecciones y dividirlas en frases, guardar palabras, terminar lecciones, repasos y estadísticas de progreso. |
 | `reading/` | Convierte texto, HTML y subtítulos en los párrafos y frases que forman una lección. |
@@ -36,7 +47,7 @@ OpenLingQ sigue la estructura estándar de una aplicación Laravel for Go, más 
 
 ## Convenciones
 
-Las reglas completas están en [AGENTS.md](https://github.com/alexisbcz/openlingq/blob/main/AGENTS.md). En resumen:
+Las reglas completas están en [AGENTS.md](https://github.com/alexisbcz/openlingq/blob/main/web/AGENTS.md). En resumen:
 
 - Consulta la documentación instalada de Laravel for Go antes de usar una API del framework. No la deduzcas de Laravel PHP ni de otros frameworks de Go.
 - Mira primero los archivos vecinos y sigue sus patrones. Deja la política de autorización de un modelo junto al modelo, y agrupa los conjuntos pequeños de eventos o listeners.
@@ -44,7 +55,7 @@ Las reglas completas están en [AGENTS.md](https://github.com/alexisbcz/openling
 - Escribe Go directo e idiomático, con nombres de dominio claros y funciones cortas. Nada de repositorios especulativos ni envoltorios. Comenta solo un porqué que no sea evidente.
 - Prueba el comportamiento de la aplicación con tests HTTP de funcionalidad (`client.Get`, `client.Post`…) y fakes de los subsistemas. Prueba los jobs, los listeners y el código programado directamente. No pruebes el framework.
 
-El repositorio también incluye skills para agentes de programación en `.agents/skills/`, una por área (base de datos y modelos, validación, autenticación, colas, tests, el frontend Inertia, actualizaciones).
+El repositorio también incluye skills para agentes de programación en `web/.agents/skills/`, una por área (base de datos y modelos, validación, autenticación, colas, tests, el frontend Inertia, actualizaciones).
 
 ## Traducciones
 
