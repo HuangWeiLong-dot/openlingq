@@ -10,6 +10,7 @@ import {
     DashboardSquareIcon,
     DownloadIcon,
     HouseIcon,
+    LockIcon,
     LibraryIcon,
     LogOutIcon,
     PlusIcon,
@@ -125,6 +126,7 @@ export function AppSidebar() {
     const settings = [
         { title: t.app.nav.export, href: '/settings/export', icon: DownloadIcon },
         { title: t.app.nav.assistants, href: '/settings/tokens', icon: BotIcon },
+        { title: t.app.nav.password, href: '/settings/password', icon: LockIcon },
         ...(billing.enabled ? [{ title: t.app.nav.billing, href: '/settings/billing', icon: WalletIcon }] : []),
         ...(discord.enabled ? [{ title: t.app.nav.discord, href: '/settings/discord', icon: DiscordIcon }] : []),
     ];

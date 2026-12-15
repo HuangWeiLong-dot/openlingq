@@ -34,6 +34,7 @@ import (
 	"app/handlers/lookups"
 	"app/handlers/minedsentences"
 	"app/handlers/onboardingdismissals"
+	"app/handlers/passwords"
 	"app/handlers/pricing"
 	"app/handlers/registrations"
 	"app/handlers/reviews"
@@ -121,6 +122,8 @@ func Web(route *routing.Router, cfg *config.Config) {
 		route.Post("/sentences", minedsentences.Store).Name("sentences.store")
 		route.Delete("/sentences/{sentence}", minedsentences.Destroy).Name("sentences.destroy")
 
+		route.Get("/settings/password", passwords.Show).Name("password.show")
+		route.Put("/settings/password", passwords.Update).Name("password.update")
 		route.Get("/settings/export", exports.Index).Name("exports.index")
 		route.Get("/exports/{format}", exports.Show).Name("exports.show")
 

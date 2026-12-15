@@ -21,6 +21,8 @@ type Messages struct {
 	DiscordConnected      string
 	DiscordDisconnected   string
 	DiscordTaken          string
+	PasswordIncorrect     string
+	PasswordSaved         string
 	AccountSuspended      string
 	SentenceRequired      string
 	SentenceMissingPhrase string
@@ -79,6 +81,8 @@ var en = Messages{
 	DiscordConnected:      "Your Discord account is connected.",
 	DiscordDisconnected:   "Your Discord account is disconnected.",
 	DiscordTaken:          "That Discord account is already connected to another OpenLingQ account.",
+	PasswordIncorrect:     "That password is not right.",
+	PasswordSaved:         "Password saved.",
 	AccountSuspended:      "This account is suspended. Contact the server's administrator.",
 	SentenceRequired:      "Write a sentence.",
 	SentenceMissingPhrase: "Use “{phrase}” in the sentence.",
@@ -133,6 +137,8 @@ var fr = Messages{
 	DiscordConnected:      "Votre compte Discord est connecté.",
 	DiscordDisconnected:   "Votre compte Discord est déconnecté.",
 	DiscordTaken:          "Ce compte Discord est déjà relié à un autre compte OpenLingQ.",
+	PasswordIncorrect:     "Ce mot de passe n’est pas le bon.",
+	PasswordSaved:         "Mot de passe enregistré.",
 	AccountSuspended:      "Ce compte est suspendu. Contactez l’administrateur du serveur.",
 	SentenceRequired:      "Écrivez une phrase.",
 	SentenceMissingPhrase: "Utilisez « {phrase} » dans la phrase.",
@@ -187,6 +193,8 @@ var es = Messages{
 	DiscordConnected:      "Tu cuenta de Discord está conectada.",
 	DiscordDisconnected:   "Tu cuenta de Discord está desconectada.",
 	DiscordTaken:          "Esa cuenta de Discord ya está conectada a otra cuenta de OpenLingQ.",
+	PasswordIncorrect:     "Esa contraseña no es correcta.",
+	PasswordSaved:         "Contraseña guardada.",
 	AccountSuspended:      "Esta cuenta está suspendida. Contacta con el administrador del servidor.",
 	SentenceRequired:      "Escribe una frase.",
 	SentenceMissingPhrase: "Usa «{phrase}» en la frase.",

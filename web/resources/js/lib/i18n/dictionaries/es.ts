@@ -76,6 +76,7 @@ const es: Dictionary = {
             billing: 'Suscripción',
             assistants: 'Asistentes de IA',
             discord: 'Discord',
+            password: 'Contraseña',
             admin: 'Administración',
             overview: 'Resumen',
             users: 'Usuarios',
@@ -362,6 +363,17 @@ const es: Dictionary = {
             },
             self: 'Es tu cuenta. Otro administrador tiene que cambiarla, para que un servidor nunca pierda a su último administrador.',
             history: 'Historial',
+        },
+        password: {
+            title: 'Contraseña',
+            set: 'Elige una contraseña',
+            change: 'Cambia tu contraseña',
+            setDescription:
+                'Te registraste con Google. Añade una contraseña para entrar en las apps móviles con tu correo.',
+            changeDescription: 'Entras en la web y en las apps móviles con tu correo y esta contraseña.',
+            current: 'Contraseña actual',
+            new: 'Nueva contraseña',
+            save: 'Guardar contraseña',
         },
         discord: {
             title: 'Cuenta de Discord',

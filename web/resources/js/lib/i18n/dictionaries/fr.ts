@@ -76,6 +76,7 @@ const fr: Dictionary = {
             billing: 'Abonnement',
             assistants: 'Assistants IA',
             discord: 'Discord',
+            password: 'Mot de passe',
             admin: 'Administration',
             overview: 'Vue d’ensemble',
             users: 'Utilisateurs',
@@ -363,6 +364,18 @@ const fr: Dictionary = {
             },
             self: 'C’est votre compte. Un autre administrateur doit le modifier, pour qu’un serveur ne perde jamais son dernier administrateur.',
             history: 'Historique',
+        },
+        password: {
+            title: 'Mot de passe',
+            set: 'Choisir un mot de passe',
+            change: 'Changer de mot de passe',
+            setDescription:
+                'Vous vous êtes inscrit avec Google. Ajoutez un mot de passe pour vous connecter aux applis mobiles avec votre e-mail.',
+            changeDescription:
+                'Vous vous connectez au site et aux applis mobiles avec votre e-mail et ce mot de passe.',
+            current: 'Mot de passe actuel',
+            new: 'Nouveau mot de passe',
+            save: 'Enregistrer',
         },
         discord: {
             title: 'Compte Discord',

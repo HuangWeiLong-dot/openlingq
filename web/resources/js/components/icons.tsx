@@ -47,6 +47,7 @@ import {
     ShieldUserIcon as ShieldUserGlyph,
     PickaxeIcon as PickaxeGlyph,
     UserGroupIcon as UserGroupGlyph,
+    LockPasswordIcon as LockPasswordGlyph,
 } from '@hugeicons/core-free-icons';
 
 type IconProps = Omit<HugeiconsProps, 'icon'>;
@@ -106,3 +107,4 @@ export const DashboardSquareIcon = make(DashboardSquare01Glyph);
 export const ShieldUserIcon = make(ShieldUserGlyph);
 export const UsersIcon = make(UserGroupGlyph);
 export const PickaxeIcon = make(PickaxeGlyph);
+export const LockIcon = make(LockPasswordGlyph);
