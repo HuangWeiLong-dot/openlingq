@@ -137,13 +137,13 @@ private fun MainNavigation() {
         val selected = isSelected(tab)
         val icon = if (selected) tab.selectedIcon else tab.icon
         if (tab.type == ReviewRoute::class && due > 0) {
-            // Yellow like the web, inverted on the selected tab so it stands out from the yellow indicator.
+            // Sky like the web's primary; it stands out from the paler sky indicator of the selected tab.
             val colors = MaterialTheme.colorScheme
             BadgedBox(
                 badge = {
                     Badge(
-                        containerColor = if (selected) colors.onPrimary else colors.primary,
-                        contentColor = if (selected) colors.primary else colors.onPrimary,
+                        containerColor = colors.primary,
+                        contentColor = colors.onPrimary,
                     ) { Text(if (due > 99) "99+" else "$due") }
                 },
             ) { Icon(icon, null) }

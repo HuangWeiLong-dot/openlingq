@@ -7,6 +7,6 @@
     android:viewportHeight="512">
     <path android:fillColor="#0A0A0A" android:pathData="M112,0h288a112,112 0,0 1,112 112v288a112,112 0,0 1,-112 112h-288a112,112 0,0 1,-112 -112v-288a112,112 0,0 1,112 -112z" />
     <path android:strokeColor="#FAFAFA" android:strokeWidth="28" android:strokeLineCap="round" android:pathData="M112,176h120M112,240h176M112,304h96" />
-    <path android:fillColor="#FACC15" android:pathData="M264,276h122a14,14 0,0 1,14 14v28a14,14 0,0 1,-14 14h-122a14,14 0,0 1,-14 -14v-28a14,14 0,0 1,14 -14z" />
+    <path android:fillColor="#38BDF8" android:pathData="M264,276h122a14,14 0,0 1,14 14v28a14,14 0,0 1,-14 14h-122a14,14 0,0 1,-14 -14v-28a14,14 0,0 1,14 -14z" />
     <path android:strokeColor="#FAFAFA" android:strokeAlpha="0.35" android:strokeWidth="28" android:strokeLineCap="round" android:pathData="M112,368h288" />
 </vector>

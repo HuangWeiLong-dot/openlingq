@@ -9,9 +9,9 @@ import androidx.compose.material3.SliderDefaults
 import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 
-// Material colours these components with primary. The primary is a light yellow, which works as a
-// fill but not as text or thin lines on white, so they stay neutral like the web's links and
-// outline buttons, and focused fields use the ring colour.
+// Material colours these components with primary. The web keeps its links and outline buttons
+// neutral and only fills primary actions with sky, so these stay neutral too, and focused fields
+// use the ring colour.
 
 @Composable
 fun neutralTextButtonColors() = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface)
@@ -41,7 +41,7 @@ fun fieldColors() = LocalRingColor.current.let { ring ->
     )
 }
 
-/** Material draws progress and slider tracks in secondaryContainer, which is yellow here like the indicator. */
+/** Material draws progress and slider tracks in secondaryContainer, a pale sky here like the indicator; keep them grey. */
 @Composable
 fun trackColor(): Color = MaterialTheme.colorScheme.surfaceContainerHighest
 

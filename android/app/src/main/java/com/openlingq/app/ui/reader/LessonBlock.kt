@@ -97,7 +97,7 @@ fun LessonBlock(
 ) {
     val layout = remember(block, lesson.timed) { layoutOf(block, lesson.joiner, lesson.timed) }
     val colors = LocalWordColors.current
-    // Like the web, the selected word is inverted rather than yellow, so it stands apart from the status colours.
+    // Like the web, the selected word is inverted rather than tinted, so it stands apart from the status colours.
     val selectedBackground = MaterialTheme.colorScheme.onSurface
     val selectedText = MaterialTheme.colorScheme.surface
     val style = readerTextStyle(MaterialTheme.typography.bodyLarge, language, rtl)

@@ -7,7 +7,7 @@
     android:viewportHeight="512">
     <group android:pivotX="256" android:pivotY="256" android:scaleX="0.62" android:scaleY="0.62" android:translateY="-16">
         <path android:strokeColor="#FAFAFA" android:strokeWidth="28" android:strokeLineCap="round" android:pathData="M112,176h120M112,240h176M112,304h96" />
-        <path android:fillColor="#FACC15" android:pathData="M264,276h122a14,14 0,0 1,14 14v28a14,14 0,0 1,-14 14h-122a14,14 0,0 1,-14 -14v-28a14,14 0,0 1,14 -14z" />
+        <path android:fillColor="#38BDF8" android:pathData="M264,276h122a14,14 0,0 1,14 14v28a14,14 0,0 1,-14 14h-122a14,14 0,0 1,-14 -14v-28a14,14 0,0 1,14 -14z" />
         <path android:strokeColor="#FAFAFA" android:strokeAlpha="0.35" android:strokeWidth="28" android:strokeLineCap="round" android:pathData="M112,368h288" />
     </group>
 </vector>
