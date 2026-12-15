@@ -146,6 +146,10 @@ Every screen of OpenLingQ on the web, iOS and Android, captured on the project's
 |---|---|---|---|
 | <img src="ios/43-reader-mine-sentence.png" alt="Word sheet, mining a sentence"> | <img src="ios/44-reader-mined.png" alt="Word sheet, sentence saved for review"> | <img src="ios/45-review-cloze.png" alt="Review, fill the gap"> | <img src="ios/46-review-cloze-checked.png" alt="Review, fill the gap checked"> |
 
+| Sign in, with Google | Sign in, with Google, dark |
+|---|---|
+| <img src="ios/47-sign-in-google.png" alt="Sign in, with Google"> | <img src="ios/48-sign-in-google-dark.png" alt="Sign in, with Google, dark"> |
+
 ## Android
 
 | Server address | Server address with an invalid address | Sign in | Choose the language you're learning |
@@ -199,3 +203,7 @@ Every screen of OpenLingQ on the web, iOS and Android, captured on the project's
 | Word sheet, mining a sentence | Word sheet, sentence saved for review | Review, fill the gap | Review, fill the gap checked |
 |---|---|---|---|
 | <img src="android/48-mine-sentence.png" alt="Word sheet, mining a sentence"> | <img src="android/49-mine-saved.png" alt="Word sheet, sentence saved for review"> | <img src="android/50-review-cloze.png" alt="Review, fill the gap"> | <img src="android/51-review-cloze-checked.png" alt="Review, fill the gap checked"> |
+
+| Sign in, with Continue with Google | Sign in with Google, dark |
+|---|---|
+| <img src="android/52-sign-in-google.png" alt="Sign in, with Continue with Google"> | <img src="android/53-sign-in-google-dark.png" alt="Sign in with Google, dark"> |
