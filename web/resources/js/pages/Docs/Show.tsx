@@ -143,8 +143,10 @@ function DocsNav({ docs, page, onSearch }: { docs: DocsSite; page: DocsPage; onS
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" render={<Link href={lp('/')} />}>
-                            <AppLogo className="px-1 text-base" />
-                            <span className="text-muted-foreground">{s.docs}</span>
+                            <div className="flex flex-col gap-0.5 px-1 leading-none">
+                                <AppLogo className="text-base" />
+                                <span className="text-xs text-muted-foreground">{s.docs}</span>
+                            </div>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
                 </SidebarMenu>
