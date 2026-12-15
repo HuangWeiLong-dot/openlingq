@@ -30,6 +30,9 @@ type Services struct {
 	// DiscordEnabled is whether people can link their Discord account in
 	// Settings: the Discord application's client ID and secret are set.
 	DiscordEnabled bool
+	// GoogleEnabled is whether people can sign in with Google, which the apps
+	// read from /api/v1/instance.
+	GoogleEnabled bool
 }
 
 // Stripe sells the hosted version. Self-hosted installs leave it unset, and
@@ -72,6 +75,7 @@ func New(env *config.Env, app *laravel.App) Services {
 		Registration:   env.Bool("REGISTRATION_ENABLED", true),
 		SearchIndexing: env.Bool("SEARCH_INDEXING", false),
 		DiscordEnabled: env.String("DISCORD_CLIENT_ID", "") != "" && env.String("DISCORD_CLIENT_SECRET", "") != "",
+		GoogleEnabled:  env.String("GOOGLE_CLIENT_ID", "") != "" && env.String("GOOGLE_CLIENT_SECRET", "") != "",
 		Stripe: Stripe{
 			API: httpclient.BaseURL("https://api.stripe.com/v1").
 				Token(env.String("STRIPE_SECRET_KEY", "")).

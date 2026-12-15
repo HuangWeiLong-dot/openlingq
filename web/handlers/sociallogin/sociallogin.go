@@ -18,6 +18,7 @@ import (
 	"go.laravel.com/model"
 	"go.laravel.com/web"
 
+	"app/handlers/api/socialsessions"
 	"app/i18n"
 	"app/models"
 	"app/services"
@@ -29,6 +30,7 @@ func Redirect(r *web.Request) *web.Response {
 	if !signsIn(r) {
 		return web.Abort(http.StatusNotFound)
 	}
+	socialsessions.Begin(r)
 
 	return social.RedirectWith(r, social.Provider(r.PathValue("provider")), social.Options{
 		Params: url.Values{"prompt": {"select_account"}},
@@ -41,8 +43,22 @@ func Callback(r *web.Request) *web.Response {
 	if !signsIn(r) {
 		return web.Abort(http.StatusNotFound)
 	}
+	app, fromApp := socialsessions.Pending(r)
+	fail := func(message string) *web.Response {
+		if fromApp {
+			return socialsessions.Fail(message)
+		}
+		inertia.Flash(r, "error", message)
+
+		return web.RedirectRoute("login")
+	}
+
 	profile, err := social.User(r, social.Provider(r.PathValue("provider")))
 	if errors.Is(err, social.ErrDenied) {
+		if fromApp {
+			return socialsessions.Fail("")
+		}
+
 		return web.RedirectRoute("login")
 	}
 	if err != nil {
@@ -51,17 +67,20 @@ func Callback(r *web.Request) *web.Response {
 
 	user, err := findOrCreateUser(r, profile)
 	if errors.Is(err, errRegistrationClosed) {
-		inertia.Flash(r, "error", i18n.T(r).RegistrationClosed)
-
-		return web.RedirectRoute("login")
+		return fail(i18n.T(r).RegistrationClosed)
 	}
 	if err != nil {
 		return web.Fail(err)
 	}
 	if user == nil {
-		inertia.Flash(r, "error", i18n.T(r).SocialEmailMissing)
+		return fail(i18n.T(r).SocialEmailMissing)
+	}
+	if fromApp {
+		if user.SuspendedAt != nil {
+			return fail(i18n.T(r).AccountSuspended)
+		}
 
-		return web.RedirectRoute("login")
+		return socialsessions.Finish(r, app, user)
 	}
 
 	if err := auth.Login(r, user, true); err != nil {

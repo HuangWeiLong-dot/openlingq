@@ -64,6 +64,40 @@ paths:
                                     user: { $ref: '#/components/schemas/User' }
                 '422': { $ref: '#/components/responses/Invalid' }
 
+    /sessions/social:
+        post:
+            summary: Sign in with Google
+            description: |
+                For servers whose instance has `providers.google`. The app:
+
+                1. Makes a random `verifier` (43 to 128 characters) and its `challenge`, the unpadded base64url SHA-256 of the verifier (PKCE S256).
+                2. Opens `{server}/auth/google/redirect?app=1&challenge={challenge}&device_name={name}` in a browser session (ASWebAuthenticationSession, Custom Tabs).
+                3. Waits for the browser to open `openlingq://auth`. It carries either `code`, or `error`: a message to show, empty when the person cancelled on Google.
+                4. Posts the code and the verifier here within five minutes. A code works once.
+            security: []
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required: [code, verifier]
+                            properties:
+                                code: { type: string }
+                                verifier: { type: string }
+            responses:
+                '201':
+                    description: Signed in
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required: [token, user]
+                                properties:
+                                    token: { type: string, example: olq_1f2e… }
+                                    user: { $ref: '#/components/schemas/User' }
+                '422': { $ref: '#/components/responses/Invalid' }
+
     /sessions/current:
         delete:
             summary: Sign out, revoking the token
@@ -521,10 +555,15 @@ components:
 
         Instance:
             type: object
-            required: [name, registration, languages]
+            required: [name, registration, providers, languages]
             properties:
                 name: { type: string, const: OpenLingQ }
                 registration: { type: boolean, description: 'Whether new accounts can sign up (on the web).' }
+                providers:
+                    type: object
+                    required: [google]
+                    properties:
+                        google: { type: boolean, description: 'Whether the apps can offer Sign in with Google (POST /sessions/social).' }
                 languages: { type: array, items: { $ref: '#/components/schemas/Language' } }
 
         Language:

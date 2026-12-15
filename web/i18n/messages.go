@@ -23,6 +23,7 @@ type Messages struct {
 	DiscordTaken          string
 	PasswordIncorrect     string
 	PasswordSaved         string
+	AppSignInFailed       string
 	AccountSuspended      string
 	SentenceRequired      string
 	SentenceMissingPhrase string
@@ -83,6 +84,7 @@ var en = Messages{
 	DiscordTaken:          "That Discord account is already connected to another OpenLingQ account.",
 	PasswordIncorrect:     "That password is not right.",
 	PasswordSaved:         "Password saved.",
+	AppSignInFailed:       "That sign-in didn't work. Try again from the app.",
 	AccountSuspended:      "This account is suspended. Contact the server's administrator.",
 	SentenceRequired:      "Write a sentence.",
 	SentenceMissingPhrase: "Use “{phrase}” in the sentence.",
@@ -139,6 +141,7 @@ var fr = Messages{
 	DiscordTaken:          "Ce compte Discord est déjà relié à un autre compte OpenLingQ.",
 	PasswordIncorrect:     "Ce mot de passe n’est pas le bon.",
 	PasswordSaved:         "Mot de passe enregistré.",
+	AppSignInFailed:       "La connexion n’a pas abouti. Réessayez depuis l’appli.",
 	AccountSuspended:      "Ce compte est suspendu. Contactez l’administrateur du serveur.",
 	SentenceRequired:      "Écrivez une phrase.",
 	SentenceMissingPhrase: "Utilisez « {phrase} » dans la phrase.",
@@ -195,6 +198,7 @@ var es = Messages{
 	DiscordTaken:          "Esa cuenta de Discord ya está conectada a otra cuenta de OpenLingQ.",
 	PasswordIncorrect:     "Esa contraseña no es correcta.",
 	PasswordSaved:         "Contraseña guardada.",
+	AppSignInFailed:       "No se pudo iniciar sesión. Vuelve a intentarlo desde la app.",
 	AccountSuspended:      "Esta cuenta está suspendida. Contacta con el administrador del servidor.",
 	SentenceRequired:      "Escribe una frase.",
 	SentenceMissingPhrase: "Usa «{phrase}» en la frase.",

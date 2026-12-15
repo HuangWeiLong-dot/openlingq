@@ -14,6 +14,7 @@ import (
 	"app/handlers/api/profile"
 	apireviews "app/handlers/api/reviews"
 	apisessions "app/handlers/api/sessions"
+	"app/handlers/api/socialsessions"
 	apiterms "app/handlers/api/terms"
 	"app/handlers/apitokens"
 	"app/handlers/articleimports"
@@ -41,6 +42,7 @@ func API(route *routing.Router, cfg *config.Config) {
 	route.Prefix("/v1").Group(func(route *routing.Router) {
 		route.Get("/instance", instance.Show)
 		route.Post("/sessions", apisessions.Store)
+		route.Post("/sessions/social", socialsessions.Store)
 
 		route.Middleware(auth.Via(apitokens.User), auth.Authenticate{}).Group(func(route *routing.Router) {
 			route.Delete("/sessions/current", apisessions.Destroy)
