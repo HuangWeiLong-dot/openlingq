@@ -467,6 +467,13 @@ components:
                                 additionalProperties: { type: array, items: { type: string } }
 
     schemas:
+        LinkImport:
+            type: object
+            required: [url, language]
+            properties:
+                url: { type: string, maxLength: 2000, description: 'An article address, or a YouTube video link.' }
+                language: { type: string, example: es }
+
         Instance:
             type: object
             required: [name, registration, languages]

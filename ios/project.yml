@@ -1,0 +1,74 @@
+name: OpenLingQ
+options:
+  bundleIdPrefix: com.openlingq
+  deploymentTarget:
+    iOS: "18.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Set your Apple team ID here (or in Xcode's Signing & Capabilities tab) to run on a device.
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+targets:
+  OpenLingQ:
+    type: application
+    platform: iOS
+    sources:
+      - path: OpenLingQ
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.openlingq.app
+        PRODUCT_NAME: OpenLingQ
+        INFOPLIST_FILE: OpenLingQ/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+  OpenLingQTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: OpenLingQTests
+    dependencies:
+      - target: OpenLingQ
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.openlingq.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/OpenLingQ.app/OpenLingQ
+        BUNDLE_LOADER: $(TEST_HOST)
+  OpenLingQUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: OpenLingQUITests
+    dependencies:
+      - target: OpenLingQ
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.openlingq.app.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: OpenLingQ
+schemes:
+  OpenLingQ:
+    build:
+      targets:
+        OpenLingQ: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - OpenLingQTests
+        - OpenLingQUITests
+    archive:
+      config: Release

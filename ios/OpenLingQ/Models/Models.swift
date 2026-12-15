@@ -1,0 +1,222 @@
+import Foundation
+
+struct Language: Codable, Hashable, Identifiable, Sendable {
+    let code: String
+    let name: String
+    let spaceless: Bool
+    let rtl: Bool
+
+    var id: String { code }
+
+    /// The language's name in the user's own language, falling back to the server's English name.
+    var localizedName: String {
+        Locale.current.localizedString(forLanguageCode: code)?.localizedCapitalized ?? name
+    }
+}
+
+struct Instance: Codable, Sendable {
+    let name: String
+    let registration: Bool
+    let languages: [Language]
+
+    func language(_ code: String?) -> Language? {
+        languages.first { $0.code == code }
+    }
+}
+
+struct User: Codable, Equatable, Sendable {
+    let id: Int
+    let name: String
+    let email: String
+    let studyLanguage: String?
+}
+
+struct Profile: Codable, Sendable {
+    let user: User
+    let due: Int
+}
+
+struct SignedIn: Decodable, Sendable {
+    let token: String
+    let user: User
+}
+
+struct Stats: Codable, Sendable {
+    struct Day: Codable, Hashable, Sendable {
+        let day: String
+        let total: Int
+
+        var date: Date? {
+            try? Date.ISO8601FormatStyle().year().month().day().parse(day)
+        }
+    }
+
+    var known: Int
+    var learning: Int
+    var due: Int
+    var lessons: Int
+    var completed: Int
+    var reviewedToday: Int
+    var history: [Day]
+}
+
+struct Dashboard: Codable, Sendable {
+    var stats: Stats?
+    var recent: [Lesson]
+}
+
+enum LessonKind: String, Codable, Sendable {
+    case text, article, book, youtube, audio
+
+    init(from decoder: Decoder) throws {
+        self = LessonKind(rawValue: try decoder.singleValueContainer().decode(String.self)) ?? .text
+    }
+
+    var symbol: String {
+        switch self {
+        case .text: "doc.plaintext"
+        case .article: "newspaper"
+        case .book: "book.closed"
+        case .youtube: "play.rectangle"
+        case .audio: "waveform"
+        }
+    }
+}
+
+enum LessonStatus: String, Codable, Sendable {
+    case ready, processing, failed
+
+    init(from decoder: Decoder) throws {
+        self = LessonStatus(rawValue: try decoder.singleValueContainer().decode(String.self)) ?? .ready
+    }
+}
+
+struct Course: Codable, Hashable, Identifiable, Sendable {
+    let id: Int
+    let language: String
+    var title: String
+    var author: String?
+    var lessonsCount: Int?
+    var updatedAt: Date?
+}
+
+struct Lesson: Codable, Hashable, Identifiable, Sendable {
+    let id: Int
+    var courseId: Int?
+    var position: Int?
+    let language: String
+    var title: String
+    var kind: LessonKind
+    var status: LessonStatus
+    var error: String?
+    var sourceUrl: String?
+    var youtubeId: String?
+    var openedAt: Date?
+    var completedAt: Date?
+    var createdAt: Date?
+    var sentencesCount: Int?
+    var course: Course?
+}
+
+struct Library: Codable, Sendable {
+    var lessons: [Lesson]
+    var courses: [Course]
+}
+
+struct CourseDetail: Codable, Sendable {
+    var course: Course
+    var lessons: [Lesson]
+}
+
+struct Sentence: Codable, Hashable, Identifiable, Sendable {
+    let id: Int
+    let position: Int
+    let paragraph: Int
+    let text: String
+    let startMs: Int?
+    let endMs: Int?
+}
+
+enum TermStatus: String, Codable, CaseIterable, Sendable {
+    case learning, known, ignored
+}
+
+/// A word's status in the reader: new means the user hasn't marked it yet.
+enum WordStatus: Hashable, Sendable {
+    case new
+    case saved(TermStatus)
+
+    static let learning = WordStatus.saved(.learning)
+    static let known = WordStatus.saved(.known)
+    static let ignored = WordStatus.saved(.ignored)
+}
+
+/// A word as the reader shows it: its text is lowercased, without surrounding punctuation.
+struct TermView: Codable, Hashable, Sendable {
+    var id: Int
+    var text: String
+    var status: TermStatus
+    var meaning: String?
+    var lemma: String?
+}
+
+struct Neighbour: Codable, Hashable, Sendable {
+    let id: Int
+    let title: String
+}
+
+struct Reader: Codable, Sendable {
+    var lesson: Lesson
+    var sentences: [Sentence]
+    var terms: [TermView]
+    var language: Language
+    var hasAudio: Bool
+    var previous: Neighbour?
+    var next: Neighbour?
+}
+
+struct Term: Codable, Hashable, Identifiable, Sendable {
+    /// The root form a term links to; only the fields the app shows.
+    struct Lemma: Codable, Hashable, Sendable {
+        let id: Int
+        let text: String
+        var meaning: String?
+    }
+
+    let id: Int
+    var lemmaId: Int?
+    let language: String
+    let text: String
+    var status: TermStatus
+    var meaning: String?
+    var context: String?
+    var srsInterval: Int?
+    var srsReps: Int?
+    var dueAt: Date?
+    var lemma: Lemma?
+}
+
+struct TermsPage: Codable, Sendable {
+    var data: [Term]
+    let currentPage: Int
+    let lastPage: Int
+    let total: Int
+}
+
+struct LookupEntry: Codable, Sendable {
+    struct Definition: Codable, Hashable, Sendable {
+        let partOfSpeech: String?
+        let text: String?
+    }
+
+    let lemma: String?
+    let definitions: [Definition]
+}
+
+struct ReviewSession: Codable, Sendable {
+    var cards: [Term]
+}
+
+struct Completion: Codable, Sendable {
+    let known: Int
+}
