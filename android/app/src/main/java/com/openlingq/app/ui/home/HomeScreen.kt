@@ -38,6 +38,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.openlingq.app.R
 import com.openlingq.app.data.Stats
 import com.openlingq.app.ui.components.EmptyState
+import com.openlingq.app.ui.settings.languageName
 import com.openlingq.app.ui.components.ErrorState
 import com.openlingq.app.ui.components.LessonRow
 import com.openlingq.app.ui.components.Loading
@@ -57,8 +58,9 @@ fun HomeScreen(
     val state by model.state.collectAsStateWithLifecycle()
     val session by appContainer().session.state.collectAsStateWithLifecycle()
     val user = (session as? com.openlingq.app.data.SessionState.SignedIn)?.session
-    val languageName = user?.instance?.languages?.firstOrNull { it.code == user.user.studyLanguage }?.name
-        ?: user?.user?.studyLanguage.orEmpty()
+    val studyLanguageName = user?.user?.studyLanguage.orEmpty().let { code ->
+        languageName(code, user?.instance?.languages?.firstOrNull { it.code == code }?.name ?: code)
+    }
     LifecycleResumeEffect(Unit) {
         if (state.dashboard != null) model.refresh()
         onPauseOrDispose { }
@@ -71,7 +73,7 @@ fun HomeScreen(
                     Column {
                         Text(stringResource(R.string.greeting, user?.user?.name?.substringBefore(' ').orEmpty()))
                         Text(
-                            stringResource(R.string.studying, languageName),
+                            stringResource(R.string.studying, studyLanguageName),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

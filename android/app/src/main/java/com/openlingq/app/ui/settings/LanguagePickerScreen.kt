@@ -61,13 +61,8 @@ fun LanguagePickerScreen(onChosen: () -> Unit, onBack: (() -> Unit)?) {
 
     LaunchedEffect(languages.isEmpty()) { if (languages.isEmpty()) container.account.refresh() }
 
-    // Names in the reader's own language read better than the server's English names.
-    fun nameOf(code: String, fallback: String) =
-        Locale.forLanguageTag(code).getDisplayLanguage(Locale.getDefault()).replaceFirstChar { it.titlecase() }
-            .ifBlank { fallback }
-
     val shown = languages
-        .map { it to nameOf(it.code, it.name) }
+        .map { it to languageName(it.code, it.name) }
         .filter { (language, name) -> query.isBlank() || name.contains(query, true) || language.name.contains(query, true) }
         .sortedBy { it.second }
 
@@ -135,3 +130,8 @@ fun LanguagePickerScreen(onChosen: () -> Unit, onBack: (() -> Unit)?) {
         }
     }
 }
+
+/** Names in the reader's own language read better than the server's English names. */
+fun languageName(code: String, fallback: String): String =
+    Locale.forLanguageTag(code).getDisplayLanguage(Locale.getDefault()).replaceFirstChar { it.titlecase() }
+        .ifBlank { fallback }

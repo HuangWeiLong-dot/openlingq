@@ -83,6 +83,7 @@
     <string name="lesson_processing">Preparando…</string>
     <string name="lesson_failed">La importación ha fallado</string>
     <string name="lesson_finished">Terminada</string>
+    <string name="chapter_number">Capítulo %1$d</string>
     <string name="chapters_read">%1$d de %2$d leídos</string>
     <string name="kind_text">Texto</string>
     <string name="kind_article">Artículo</string>

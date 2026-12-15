@@ -46,7 +46,15 @@ class ReviewViewModel(application: Application) : AndroidViewModel(application) 
     /** Reloads when a finished or empty session might have new cards due. */
     fun refreshIfIdle() {
         val current = _state.value
-        if (!current.loading && current.card == null) load()
+        when {
+            current.loading -> Unit
+            current.card == null -> load()
+            // Words may have changed elsewhere since; only swap the queue before the session starts.
+            current.done == 0 && !current.revealed -> viewModelScope.launch {
+                val cards = runCatching { learning.reviews().value.cards }.getOrNull() ?: return@launch
+                _state.update { if (it.done == 0 && !it.revealed) ReviewState(queue = cards, total = cards.size, loading = false) else it }
+            }
+        }
     }
 
     fun reveal() = _state.update { it.copy(revealed = true) }

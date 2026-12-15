@@ -50,6 +50,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.openlingq.app.R
@@ -81,6 +82,10 @@ fun LibraryScreen(
     val snackbar = remember { SnackbarHostState() }
     var pending by remember { mutableStateOf<Pending?>(null) }
     LaunchedEffect(Unit) { model.messages.collect { snackbar.showSnackbar(it) } }
+    LifecycleResumeEffect(Unit) {
+        if (state.library != null) model.refresh(quietly = true)
+        onPauseOrDispose { }
+    }
 
     Scaffold(
         topBar = { TopAppBar(title = { Text(stringResource(R.string.nav_library)) }) },

@@ -143,7 +143,7 @@ fun VocabularyScreen(model: VocabularyViewModel = viewModel()) {
                             }
                             items(state.terms, key = { it.id }) { term ->
                                 TermRow(term, Modifier.clickable { editing = term })
-                                HorizontalDivider(Modifier.padding(start = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
+                                HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
                             }
                             if (state.loadingMore) {
                                 item {

@@ -89,6 +89,7 @@
     <string name="lesson_processing">Preparing…</string>
     <string name="lesson_failed">Import failed</string>
     <string name="lesson_finished">Finished</string>
+    <string name="chapter_number">Chapter %1$d</string>
     <string name="chapters_read" tools:ignore="PluralsCandidate">%1$d of %2$d read</string>
     <string name="kind_text">Text</string>
     <string name="kind_article">Article</string>

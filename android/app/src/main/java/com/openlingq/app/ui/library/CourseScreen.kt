@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -103,11 +103,11 @@ fun CourseScreen(id: Long, title: String, onBack: () -> Unit, onOpenLesson: (Lon
                                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                             )
                         }
-                        items(detail.lessons, key = { it.id }) { lesson ->
+                        itemsIndexed(detail.lessons, key = { _, lesson -> lesson.id }) { index, lesson ->
                             LessonRow(
                                 lesson,
                                 Modifier.clickable { onOpenLesson(lesson.id) },
-                                overline = "${lesson.position + 1}",
+                                overline = stringResource(R.string.chapter_number, index + 1),
                             )
                         }
                     }

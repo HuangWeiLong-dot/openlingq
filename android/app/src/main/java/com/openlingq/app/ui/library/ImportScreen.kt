@@ -72,7 +72,9 @@ fun ImportScreen(onBack: () -> Unit, onCreated: (lessonId: Long, ready: Boolean)
     var language by rememberSaveable { mutableStateOf(signedIn?.user?.studyLanguage.orEmpty()) }
     var title by rememberSaveable { mutableStateOf("") }
     var text by rememberSaveable { mutableStateOf("") }
-    var url by rememberSaveable { mutableStateOf("") }
+    var articleUrl by rememberSaveable { mutableStateOf("") }
+    var videoUrl by rememberSaveable { mutableStateOf("") }
+    val url = if (source == Source.YouTube) videoUrl else articleUrl
     var busy by rememberSaveable { mutableStateOf(false) }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
 
@@ -160,7 +162,7 @@ fun ImportScreen(onBack: () -> Unit, onCreated: (lessonId: Long, ready: Boolean)
                     }
                     Source.Article, Source.YouTube -> OutlinedTextField(
                         value = url,
-                        onValueChange = { url = it },
+                        onValueChange = { if (source == Source.YouTube) videoUrl = it else articleUrl = it },
                         label = {
                             Text(stringResource(if (source == Source.Article) R.string.import_url_label else R.string.import_video_label))
                         },

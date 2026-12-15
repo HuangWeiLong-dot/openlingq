@@ -58,8 +58,9 @@ fun SettingsScreen(onChangeLanguage: () -> Unit) {
     val state by container.session.state.collectAsStateWithLifecycle()
     val dynamicColor by container.session.dynamicColor.collectAsStateWithLifecycle()
     val session = (state as? SessionState.SignedIn)?.session ?: return
-    val language = session.instance?.languages?.firstOrNull { it.code == session.user.studyLanguage }?.name
-        ?: session.user.studyLanguage.orEmpty()
+    val language = session.user.studyLanguage.orEmpty().let { code ->
+        languageName(code, session.instance?.languages?.firstOrNull { it.code == code }?.name ?: code)
+    }
     var confirmSignOut by remember { mutableStateOf(false) }
 
     Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.nav_settings)) }) }) { padding ->
