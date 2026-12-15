@@ -5,41 +5,29 @@
 
 An open source alternative to LingQ.
 
-Read and listen to things you like in the language you're learning. Click the words you don't know. The app remembers them.
+Read and listen to things you like in the language you're learning. Click the words you don't know. The app remembers them, and brings them back in reviews until they stick.
 
-Almost everything on the roadmap below works today: you can self-host it now with a single binary or a Docker image. Only the hosted version is still on the way. The [docs](web/resources/docs/index.mdx) cover getting started and self-hosting. Come say hi on [Discord](https://discord.gg/G7SZgjTDQr).
+Import books, articles, YouTube videos and podcasts. Mine the sentences you want to remember. Review with spaced repetition, export to Anki, and take all your data with you. Run it yourself with a single binary or a Docker image. See every screen in [`docs/screenshots`](docs/screenshots/README.md).
+
+## Documentation
+
+| | |
+| --- | --- |
+| **Get started** | [Quickstart](web/resources/docs/quickstart.mdx) · [Reading](web/resources/docs/reading/index.mdx) · [Importing](web/resources/docs/importing/index.mdx) · [Listening](web/resources/docs/listening.mdx) · [Review and sentence mining](web/resources/docs/review.mdx) · [Your data](web/resources/docs/your-data/export.mdx) |
+| **Self-host** | [Overview](web/resources/docs/self-hosting/index.mdx) · [Docker Compose](web/resources/docs/self-hosting/docker.mdx) · [Single binary](web/resources/docs/self-hosting/binary.mdx) · [Configuration](web/resources/docs/self-hosting/configuration.mdx) · [Backups](web/resources/docs/self-hosting/backups.mdx) · [Upgrading](web/resources/docs/self-hosting/upgrading.mdx) |
+| **AI assistants** | [Connect Claude or another MCP client](web/resources/docs/mcp/index.mdx) to your vocabulary |
+| **Contribute** | [CONTRIBUTING.md](CONTRIBUTING.md) · [Set up the web app](web/resources/docs/contributing/index.mdx) · [Project layout](web/resources/docs/contributing/project-layout.mdx) · [API](web/api/openapi.yaml) |
+| **Help** | [FAQ](web/resources/docs/faq.mdx) · [Discord](https://discord.gg/G7SZgjTDQr) · [Issues](https://github.com/alexisbcz/openlingq/issues) |
+
+The same docs are built into the app, at `/docs` on any OpenLingQ server, in English, French and Spanish.
 
 ## Roadmap
 
-### Reading
-- [x] Import text, EPUB (whole books), and web articles
-- [x] Click a word to look it up, mark it as known, learning, or ignored
-- [x] Track words by lemma, so *went* counts as *go*
-- [x] Phrases and multi-word expressions
-- [x] Proper word splitting for Japanese, Chinese, Korean, Thai
-
-### Listening
-- [x] Import YouTube videos with subtitles
-- [x] Import audio and podcasts, transcribe them
-- [x] Audio synced sentence by sentence, with loop and replay
-
-### Review
-- [x] Built-in spaced repetition
-- [x] Anki export
-
-### Your data
-- [x] Export everything (words, lessons, progress) as CSV or JSON
-- [x] Self-host with a single binary or Docker image
+- [ ] Native iOS and Android apps on the stores (they work today from source, in [`ios/`](ios) and [`android/`](android))
+- [ ] Sentence mining in the native apps
 - [ ] Hosted version for people who don't want to self-host
 
-### Integrations
-- [x] MCP server, so Claude and other AI assistants can read your known words and turn any text into a lesson at your level
-
-### Everywhere
-- [x] Works well on phones and tablets
-- [x] Sync across devices
-- [x] Offline reading
-- [ ] Native iOS and Android apps (in progress, in [`ios/`](ios) and [`android/`](android))
+Ideas and requests are welcome on [Discord](https://discord.gg/G7SZgjTDQr) or in the [issues](https://github.com/alexisbcz/openlingq/issues).
 
 ## Repository
 
