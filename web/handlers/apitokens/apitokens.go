@@ -19,6 +19,7 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/accounts"
 	"app/i18n"
 	"app/models"
 )
@@ -125,6 +126,12 @@ func User(r *web.Request) (*models.User, error) {
 	}
 
 	user, err := model.Find[models.User](r, token.UserID)
+	if err == nil && user.SuspendedAt != nil {
+		return nil, nil
+	}
+	if err == nil {
+		err = accounts.Seen(r, &user)
+	}
 
 	return auth.Found(&user, err)
 }

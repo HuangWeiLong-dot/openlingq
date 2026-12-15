@@ -179,6 +179,16 @@ Si el proxy no tiene una dirección privada, indica sus direcciones o redes en `
 
 Para acceder a la aplicación desde tu red sin proxy (por ejemplo, en un servidor doméstico), cambia el mapeo de puertos en `compose.yaml` a `'8000:8000'` y vuelve a ejecutar `docker compose up -d`. Fija también `TRUSTED_PROXIES=none`, para que nadie en tu red pueda hacerse pasar por otra dirección con cabeceras `X-Forwarded-*`. El tráfico deja de ir cifrado, y la lectura sin conexión no funcionará desde otros dispositivos, ya que los navegadores solo la permiten por HTTPS.
 
+## Administradores
+
+Los administradores tienen una sección Administración en la barra lateral. Muestra los registros y la actividad, lista todas las cuentas y permite suspenderlas, eliminarlas o hacerlas administradoras, con un registro de quién hizo qué. Crea el primero desde la línea de comandos, cuando su cuenta ya exista:
+
+```bash
+docker compose exec app ./openlingq admin:grant tu@example.com
+```
+
+Después, los administradores pueden nombrar a otros desde la aplicación. `admin:grant --revoke` quita el rol.
+
 ## Comandos habituales
 
 | Tarea | Comando |

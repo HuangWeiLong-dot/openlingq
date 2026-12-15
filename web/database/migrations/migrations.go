@@ -19,4 +19,6 @@ var All = []db.Migration{
 	{Name: "2026_12_15_130000_add_onboarding_dismissed_at_to_users_table", Run: addOnboardingDismissedAtToUsersTable},
 	{Name: "2026_12_15_140000_dismiss_finished_onboarding", Run: dismissFinishedOnboarding},
 	{Name: "2026_12_15_150000_add_discord_to_users_table", Run: addDiscordToUsersTable},
+	{Name: "2026_12_15_160000_add_administration_to_users_table", Run: addAdministrationToUsersTable},
+	{Name: "2026_12_15_160001_create_admin_events_table", Run: createAdminEventsTable},
 }

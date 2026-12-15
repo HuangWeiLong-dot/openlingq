@@ -25,6 +25,7 @@ export interface User {
     provider: 'google' | null;
     /** The Discord account linked in Settings. */
     discord_username: string | null;
+    is_admin: boolean;
     study_language: string | null;
     created_at: string;
     updated_at: string;

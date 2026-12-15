@@ -14,6 +14,7 @@ import (
 	"go.laravel.com/inertia"
 	"go.laravel.com/web"
 
+	"app/accounts"
 	"app/actions"
 	"app/billing"
 	"app/commands"
@@ -71,6 +72,7 @@ func Options() laravel.Options {
 				m.Proxies = proxies
 			}
 			m.Web.Append(auth.Session[models.User]{})
+			m.Web.Append(accounts.Active{})
 
 			m.Web.Append(inertia.Middleware{
 				Share:          share,

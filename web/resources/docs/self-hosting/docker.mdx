@@ -179,6 +179,16 @@ If the proxy isn't on a private address, list its addresses or networks in `TRUS
 
 To reach the app from your network without a proxy (for example on a home server), change the port mapping in `compose.yaml` to `'8000:8000'` and run `docker compose up -d` again. Set `TRUSTED_PROXIES=none` too, so that nobody on your network can fake their address with `X-Forwarded-*` headers. Traffic is then unencrypted, and offline reading won't work from other devices, since browsers only allow it over HTTPS.
 
+## Administrators
+
+Administrators get an Administration section in the sidebar. It shows sign-ups and activity, lists every account, and lets them suspend, delete or promote accounts, with a log of who did what. Make the first one from the command line, once that account exists:
+
+```bash
+docker compose exec app ./openlingq admin:grant you@example.com
+```
+
+From then on, administrators can promote others from the app. `admin:grant --revoke` takes the role away.
+
 ## Everyday commands
 
 | Task | Command |

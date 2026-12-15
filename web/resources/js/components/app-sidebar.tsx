@@ -6,12 +6,14 @@ import {
     BotIcon,
     ChevronsUpDownIcon,
     CheckIcon,
+    DashboardSquareIcon,
     DownloadIcon,
     HouseIcon,
     LibraryIcon,
     LogOutIcon,
     PlusIcon,
     RepeatIcon,
+    UsersIcon,
     WalletIcon,
 } from '@/components/icons';
 
@@ -69,6 +71,10 @@ export function AppSidebar() {
         { title: t.app.nav.vocabulary, href: '/vocabulary', icon: BookOpenTextIcon },
         { title: t.app.nav.review, href: '/review', icon: RepeatIcon, badge: reviews.due },
     ];
+    const admin = [
+        { title: t.app.nav.overview, href: '/admin', icon: DashboardSquareIcon },
+        { title: t.app.nav.users, href: '/admin/users', icon: UsersIcon },
+    ];
     const settings = [
         { title: t.app.nav.export, href: '/settings/export', icon: DownloadIcon },
         { title: t.app.nav.assistants, href: '/settings/tokens', icon: BotIcon },
@@ -114,6 +120,30 @@ export function AppSidebar() {
                         ))}
                     </SidebarMenu>
                 </SidebarGroup>
+
+                {user?.is_admin && (
+                    <SidebarGroup>
+                        <SidebarGroupLabel>{t.app.nav.admin}</SidebarGroupLabel>
+                        <SidebarMenu>
+                            {admin.map((item) => (
+                                <SidebarMenuItem key={item.href}>
+                                    <SidebarMenuButton
+                                        isActive={
+                                            item.href === '/admin'
+                                                ? isActive('/admin') && !isActive('/admin/users')
+                                                : isActive(item.href)
+                                        }
+                                        tooltip={item.title}
+                                        render={<Link href={item.href} />}
+                                    >
+                                        <item.icon />
+                                        <span>{item.title}</span>
+                                    </SidebarMenuButton>
+                                </SidebarMenuItem>
+                            ))}
+                        </SidebarMenu>
+                    </SidebarGroup>
+                )}
 
                 <SidebarGroup className="mt-auto">
                     <SidebarGroupContent>

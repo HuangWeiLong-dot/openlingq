@@ -66,6 +66,9 @@ func Store(r *web.Request) *web.Response {
 
 		return web.Invalid("email", i18n.T(r).Credentials)
 	}
+	if user.SuspendedAt != nil {
+		return web.Invalid("email", i18n.T(r).AccountSuspended)
+	}
 
 	_ = rate.Clear(r, key)
 

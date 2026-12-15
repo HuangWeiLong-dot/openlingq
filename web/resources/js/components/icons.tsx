@@ -43,6 +43,9 @@ import {
     Wallet01Icon as Wallet01Glyph,
     SparklesIcon as SparklesGlyph,
     CreditCardIcon as CreditCardGlyph,
+    DashboardSquare01Icon as DashboardSquare01Glyph,
+    ShieldUserIcon as ShieldUserGlyph,
+    UserGroupIcon as UserGroupGlyph,
 } from '@hugeicons/core-free-icons';
 
 type IconProps = Omit<HugeiconsProps, 'icon'>;
@@ -97,3 +100,7 @@ export const KeyIcon = make(Key01Glyph);
 export const WalletIcon = make(Wallet01Glyph);
 export const SparklesIcon = make(SparklesGlyph);
 export const CreditCardIcon = make(CreditCardGlyph);
+
+export const DashboardSquareIcon = make(DashboardSquare01Glyph);
+export const ShieldUserIcon = make(ShieldUserGlyph);
+export const UsersIcon = make(UserGroupGlyph);

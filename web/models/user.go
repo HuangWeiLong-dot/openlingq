@@ -23,10 +23,13 @@ type User struct {
 	StripeCustomerID      *string          `json:"-"`
 	OnboardingDismissedAt *time.Time       `json:"-"`
 	// The Discord account linked in Settings, for the community bot.
-	DiscordID       *string   `json:"-"`
-	DiscordUsername *string   `json:"discord_username"`
-	CreatedAt       time.Time `json:"created_at"`
-	UpdatedAt       time.Time `json:"updated_at"`
+	DiscordID       *string    `json:"-"`
+	DiscordUsername *string    `json:"discord_username"`
+	IsAdmin         bool       `json:"is_admin"`
+	SuspendedAt     *time.Time `json:"-"`
+	LastSeenAt      *time.Time `json:"-"`
+	CreatedAt       time.Time  `json:"created_at"`
+	UpdatedAt       time.Time  `json:"updated_at"`
 }
 
 func (u User) AuthIdentifier() string {
@@ -70,5 +73,12 @@ func (u User) Language() string {
 func OwnedBy[T any](user *User) func(*model.Builder[T]) *model.Builder[T] {
 	return func(q *model.Builder[T]) *model.Builder[T] {
 		return q.WhereEq("user_id", user.ID)
+	}
+}
+
+// Administer lets administrators manage the server's accounts.
+func Administer() auth.Ability[User] {
+	return func(_ context.Context, user *User) error {
+		return auth.Allow(user.IsAdmin)
 	}
 }

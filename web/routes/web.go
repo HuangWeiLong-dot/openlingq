@@ -8,6 +8,10 @@ import (
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
+	"app/accounts"
+	"app/handlers/adminoverview"
+	"app/handlers/adminroles"
+	"app/handlers/adminusers"
 	"app/handlers/apitokens"
 	"app/handlers/articleimports"
 	"app/handlers/audioimports"
@@ -38,6 +42,7 @@ import (
 	"app/handlers/sociallogin"
 	"app/handlers/studylanguages"
 	"app/handlers/subscriptions"
+	"app/handlers/suspensions"
 	"app/handlers/terms"
 	"app/handlers/videoimports"
 	"app/handlers/welcome"
@@ -124,6 +129,17 @@ func Web(route *routing.Router, cfg *config.Config) {
 		route.Get("/settings/discord/connect", discordaccounts.Create).Name("discord.create")
 		route.Get(discordaccounts.Callback, discordaccounts.Store).Name("discord.store")
 		route.Delete("/settings/discord", discordaccounts.Destroy).Name("discord.destroy")
+
+		route.Prefix("/admin").Middleware(accounts.Admins{}).Group(func(route *routing.Router) {
+			route.Get("", adminoverview.Show).Name("admin.overview")
+			route.Get("/users", adminusers.Index).Name("admin.users.index")
+			route.Get("/users/{user}", adminusers.Show).Name("admin.users.show")
+			route.Delete("/users/{user}", adminusers.Destroy).Name("admin.users.destroy")
+			route.Post("/users/{user}/admin", adminroles.Store).Name("admin.roles.store")
+			route.Delete("/users/{user}/admin", adminroles.Destroy).Name("admin.roles.destroy")
+			route.Post("/users/{user}/suspension", suspensions.Store).Name("admin.suspensions.store")
+			route.Delete("/users/{user}/suspension", suspensions.Destroy).Name("admin.suspensions.destroy")
+		})
 
 		route.Get("/settings/billing", subscriptions.Show).Name("subscription.show")
 		route.Post("/billing/checkout", checkouts.Store).Name("checkout.store")
