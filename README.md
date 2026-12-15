@@ -40,6 +40,14 @@ Early days. Nothing works yet. Come say hi on [Discord](https://discord.gg/G7SZg
 - [ ] Sync across devices
 - [ ] Offline reading
 
+## Tech stack
+
+- [Laravel for Go](https://go.laravel.com) (Go)
+- PostgreSQL
+- [Inertia](https://inertiajs.com) + React + TypeScript
+- Tailwind CSS
+- Vite+
+
 ## License
 
 [AGPL-3.0](LICENSE)
