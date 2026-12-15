@@ -81,7 +81,7 @@ var en = Messages{
 
 	SEOHome:                 "Home",
 	SEOHomeTitle:            "OpenLingQ: the free, open source LingQ alternative",
-	SEOHomeDescription:      "Learn languages by reading and listening to what you love. Import articles, YouTube videos and books, tap the words you don't know, and review them. Free and open source.",
+	SEOHomeDescription:      "Learn languages through comprehensible input: read and listen to what you love. Import articles, YouTube videos and books, tap the words you don't know, and review them. Free and open source.",
 	SEOPricingTitle:         "Pricing: free to self-host",
 	SEOPricingDescription:   "OpenLingQ is free to self-host, forever, with every feature. A hosted version is on the way for people who would rather not run a server.",
 	SEOLearnTitle:           "Learn :language by reading",
@@ -121,14 +121,14 @@ var fr = Messages{
 	BillingUnavailable: "Impossible de joindre Stripe. Réessayez dans un instant.",
 
 	SEOHome:                 "Accueil",
-	SEOHomeTitle:            "OpenLingQ : l’alternative libre et gratuite à LingQ",
-	SEOHomeDescription:      "Apprenez une langue en lisant et en écoutant ce que vous aimez. Importez des articles, des vidéos YouTube et des livres, touchez les mots inconnus et révisez-les. Libre et gratuit.",
+	SEOHomeTitle:            "OpenLingQ : l’alternative gratuite et open source à LingQ",
+	SEOHomeDescription:      "Apprenez une langue par l’input compréhensible : lisez et écoutez ce que vous aimez. Importez des articles, des vidéos YouTube et des livres, touchez les mots inconnus et révisez-les. Gratuit et open source.",
 	SEOPricingTitle:         "Tarifs : gratuit en auto-hébergement",
 	SEOPricingDescription:   "OpenLingQ est gratuit à auto-héberger, pour toujours, avec toutes ses fonctionnalités. Une version hébergée arrive pour ceux qui préfèrent ne pas gérer de serveur.",
 	SEOLearnTitle:           "Apprendre :language en lisant",
-	SEOLearnDescription:     "Apprenez :language avec les textes, articles, vidéos YouTube et livres de votre choix. Touchez un mot pour son sens, gardez-le et révisez-le en répétition espacée. Libre et gratuit.",
+	SEOLearnDescription:     "Apprenez :language avec les textes, articles, vidéos YouTube et livres de votre choix. Touchez un mot pour son sens, gardez-le et révisez-le en répétition espacée. Gratuit et open source.",
 	SEOLanguages:            "les langues",
-	SEOLanguagesDescription: "Apprenez l’une des 27 langues, de l’espagnol et de l’anglais au japonais, à l’arabe et au thaï, en lisant et en écoutant de vrais contenus. Libre et gratuit.",
+	SEOLanguagesDescription: "Apprenez l’une des 27 langues, de l’espagnol et de l’anglais au japonais, à l’arabe et au thaï, en lisant et en écoutant de vrais contenus. Gratuit et open source.",
 }
 
 var es = Messages{
@@ -162,8 +162,8 @@ var es = Messages{
 	BillingUnavailable: "No hemos podido contactar con Stripe. Inténtalo de nuevo en un momento.",
 
 	SEOHome:                 "Inicio",
-	SEOHomeTitle:            "OpenLingQ: la alternativa gratuita y libre a LingQ",
-	SEOHomeDescription:      "Aprende idiomas leyendo y escuchando lo que te gusta. Importa artículos, vídeos de YouTube y libros, toca las palabras que no conoces y repásalas. Gratis y de código abierto.",
+	SEOHomeTitle:            "OpenLingQ: la alternativa gratuita y de código abierto a LingQ",
+	SEOHomeDescription:      "Aprende idiomas con input comprensible: lee y escucha lo que te gusta. Importa artículos, vídeos de YouTube y libros, toca las palabras que no conoces y repásalas. Gratis y de código abierto.",
 	SEOPricingTitle:         "Precios: gratis si lo alojas tú",
 	SEOPricingDescription:   "OpenLingQ es gratis si lo alojas tú, para siempre, con todas sus funciones. Una versión alojada está en camino para quien prefiera no mantener un servidor.",
 	SEOLearnTitle:           "Aprender :language leyendo",

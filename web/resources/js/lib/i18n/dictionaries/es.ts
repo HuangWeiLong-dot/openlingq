@@ -420,10 +420,10 @@ const es: Dictionary = {
         hero: {
             badge: 'Código abierto',
             news: 'Listo para alojarlo tú: únete en Discord',
-            title: 'Lee lo que te gusta.',
-            titleAccent: 'Aprende el idioma.',
+            title: 'Lee lo que entiendes.',
+            titleAccent: 'La fluidez llega sola.',
             description:
-                'Importa libros, artículos y vídeos en el idioma que estás aprendiendo. Haz clic en las palabras que no conoces: {name} las recuerda todas, y cada página es más fácil que la anterior.',
+                'Se llama input comprensible: un idioma se aprende entendiéndolo. Importa libros, artículos y vídeos en el idioma que estás aprendiendo, haz clic en las palabras que no conoces: {name} las recuerda todas, y cada página es más fácil que la anterior.',
             primary: 'Empezar',
             secondary: 'Estrella en GitHub',
             free: 'Gratis y de código abierto',

@@ -420,10 +420,10 @@ const en = {
         hero: {
             badge: 'Open source',
             news: 'Ready to self-host: join us on Discord',
-            title: 'Read what you love.',
-            titleAccent: 'Learn the language.',
+            title: 'Read what you understand.',
+            titleAccent: 'Fluency follows.',
             description:
-                "Import books, articles and videos in the language you're learning. Click the words you don't know, and {name} keeps track of every one, so each page gets easier than the last.",
+                "It's called comprehensible input: you learn a language by understanding it. Import books, articles and videos in the language you're learning, click the words you don't know, and {name} keeps track of every one, so each page gets easier than the last.",
             primary: 'Get started',
             secondary: 'Star on GitHub',
             free: 'Free and open source',

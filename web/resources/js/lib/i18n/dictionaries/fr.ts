@@ -3,7 +3,7 @@ import type { Dictionary } from './en';
 const fr: Dictionary = {
     meta: {
         tagline: 'Lisez ce que vous aimez, et apprenez la langue en chemin.',
-        description: '{name} est un logiciel libre pour apprendre les langues avec de vrais contenus.',
+        description: '{name} est un logiciel open source pour apprendre les langues avec de vrais contenus.',
     },
     preview: {
         title: 'Votre prochaine leçon',
@@ -417,15 +417,15 @@ const fr: Dictionary = {
     home: {
         title: 'Apprenez les langues avec ce que vous aimez',
         hero: {
-            badge: 'Logiciel libre',
+            badge: 'Open source',
             news: 'Prêt à héberger chez vous : rejoignez-nous sur Discord',
-            title: 'Lisez ce que vous aimez.',
-            titleAccent: 'Apprenez la langue.',
+            title: 'Lisez ce que vous comprenez.',
+            titleAccent: 'La langue suivra.',
             description:
-                'Importez des livres, des articles et des vidéos dans la langue que vous apprenez. Cliquez sur les mots que vous ne connaissez pas : {name} les retient tous, et chaque page devient plus facile que la précédente.',
+                'C’est l’input compréhensible : on apprend une langue en la comprenant. Importez des livres, des articles et des vidéos dans la langue que vous apprenez, cliquez sur les mots que vous ne connaissez pas : {name} les retient tous, et chaque page devient plus facile que la précédente.',
             primary: 'Commencer',
             secondary: 'Ajouter une étoile sur GitHub',
-            free: 'Gratuit et libre',
+            free: 'Gratuit et open source',
             export: 'Vos données, toujours exportables',
         },
         reader: {
@@ -453,7 +453,7 @@ const fr: Dictionary = {
             'La même phrase en treize langues. {name} est pensé pour celle que vous apprenez, y compris les langues sans espaces.',
         stats: {
             selfHost: 'pour l’héberger vous-même, pour toujours',
-            openSource: 'du code est libre',
+            openSource: 'du code est open source',
             interface: 'langues d’interface, et d’autres bienvenues',
         },
         features: {
@@ -552,7 +552,7 @@ const fr: Dictionary = {
         pricing: {
             title: 'Gratuit chez vous.',
             titleAccent: 'Pour toujours.',
-            description: '{name} est un logiciel libre sous licence AGPL. Une version hébergée arrive.',
+            description: '{name} est un logiciel open source sous licence AGPL. Une version hébergée arrive.',
             compare: 'Comparer les formules',
         },
     },
@@ -598,7 +598,7 @@ const fr: Dictionary = {
                 cta: 'Rejoindre la liste d’attente sur Discord',
             },
         },
-        included: 'Chaque formule fait tourner le même code libre, et vous laisse emporter toutes vos données.',
+        included: 'Chaque formule fait tourner le même code open source, et vous laisse emporter toutes vos données.',
         question: 'Autre chose en tête ?',
         askOnDiscord: 'Posez la question sur Discord',
         faqTitle: 'Questions',
@@ -617,7 +617,7 @@ const fr: Dictionary = {
             },
             {
                 question: 'En quoi est-ce différent de LingQ ?',
-                answer: 'Même idée : apprendre avec de vrais contenus et suivre les mots que vous connaissez. Mais {name} est un logiciel libre, vous pouvez l’héberger vous-même, et emporter toutes vos données.',
+                answer: 'Même idée : apprendre avec de vrais contenus et suivre les mots que vous connaissez. Mais {name} est open source, vous pouvez l’héberger vous-même, et emporter toutes vos données.',
             },
             {
                 question: 'Quelles langues sont prises en charge ?',
@@ -691,7 +691,7 @@ const fr: Dictionary = {
         },
     },
     footer: {
-        tagline: 'Une alternative libre à LingQ.',
+        tagline: 'Une alternative open source à LingQ.',
         product: 'Produit',
         community: 'Communauté',
         learn: 'Apprendre',

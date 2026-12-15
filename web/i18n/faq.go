@@ -38,8 +38,8 @@ var homeFAQ = map[Locale][]Question{
 		{"Can AI assistants use it?", "Yes. Its MCP server lets Claude and other assistants read your known words and turn any text into a lesson at your level."},
 	},
 	French: {
-		{"OpenLingQ est-il gratuit ?", "Oui. OpenLingQ est libre, sous licence AGPL-3.0, et gratuit à auto-héberger avec toutes ses fonctionnalités. Une version hébergée arrive pour ceux qui préfèrent ne pas gérer de serveur."},
-		{"Qu’est-ce qui le distingue de LingQ ?", "Il suit la même méthode : lire et écouter de vrais contenus, chercher les mots que vous ne connaissez pas et voir grandir votre nombre de mots connus. OpenLingQ est libre, tourne sur votre propre serveur si vous le voulez, et exporte vos mots en CSV, en JSON ou en paquet Anki."},
+		{"OpenLingQ est-il gratuit ?", "Oui. OpenLingQ est open source, sous licence AGPL-3.0, et gratuit à auto-héberger avec toutes ses fonctionnalités. Une version hébergée arrive pour ceux qui préfèrent ne pas gérer de serveur."},
+		{"Qu’est-ce qui le distingue de LingQ ?", "Il suit la même méthode : lire et écouter de vrais contenus, chercher les mots que vous ne connaissez pas et voir grandir votre nombre de mots connus. OpenLingQ est open source, tourne sur votre propre serveur si vous le voulez, et exporte vos mots en CSV, en JSON ou en paquet Anki."},
 		{"Quelles langues puis-je apprendre ?", "27, de l’espagnol, de l’anglais et de l’allemand au japonais, au chinois et au thaï, découpés en mots même sans espaces, en passant par l’arabe et l’hébreu, qui se lisent de droite à gauche."},
 		{"Que puis-je lire ?", "Tout : un texte que vous collez, des articles du web, des vidéos YouTube avec leurs sous-titres, des livres EPUB découpés en chapitres et vos propres enregistrements, transcrits en leçon."},
 		{"Est-ce que ça marche sur mon téléphone et hors ligne ?", "Oui. Il marche dans le navigateur de votre téléphone et s’installe comme une application. Les leçons déjà ouvertes restent lisibles hors ligne, et ce que vous faites hors ligne est envoyé au retour du réseau. Des applications iOS et Android arrivent."},
@@ -66,7 +66,7 @@ var learnFAQ = map[Locale][]Question{
 		{"Peut-on apprendre :language avec OpenLingQ ?", "Oui. Importez des contenus qui vous plaisent, et le lecteur les découpe en mots que vous pouvez toucher. Chaque mot affiche une définition du Wiktionnaire, et les mots que vous gardez reviennent dans vos révisions."},
 		{"Où trouver des contenus pour apprendre :language ?", "Là où vous lisez et regardez déjà : collez l’adresse d’un article, une vidéo YouTube avec des sous-titres, un livre EPUB, ou envoyez un enregistrement pour le faire transcrire."},
 		{"Comment voir mes progrès ?", "Chaque mot que vous laissez sans le chercher en terminant une leçon compte comme connu. Le tableau de bord montre vos mots connus et leur progression jour après jour."},
-		{"Apprendre :language avec OpenLingQ est-il gratuit ?", "Oui. OpenLingQ est libre et gratuit à auto-héberger, avec toutes les langues et toutes les fonctionnalités."},
+		{"Apprendre :language avec OpenLingQ est-il gratuit ?", "Oui. OpenLingQ est open source et gratuit à auto-héberger, avec toutes les langues et toutes les fonctionnalités."},
 	},
 	Spanish: {
 		{"¿Puedo aprender :language con OpenLingQ?", "Sí. Importa contenido en :language que te guste, y el lector lo divide en palabras que puedes tocar. Cada palabra muestra una definición de Wiktionary, y las palabras que guardas vuelven en tus repasos."},
