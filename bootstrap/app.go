@@ -13,6 +13,7 @@ import (
 	"app/database/migrations"
 	"app/database/schema"
 	"app/database/seeders"
+	"app/i18n"
 	"app/jobs"
 	"app/listeners"
 	"app/models"
@@ -33,9 +34,11 @@ func Options() laravel.Options {
 			m.Web.Append(auth.Session[models.User]{})
 
 			m.Web.Append(inertia.Middleware{
-				Share:     share,
-				ErrorPage: "Error",
+				Share:          share,
+				ErrorPage:      "Error",
+				EncryptHistory: true,
 			})
+			m.Web.Append(i18n.Middleware{})
 		},
 		Views: resources.Views,
 
@@ -54,8 +57,14 @@ func Options() laravel.Options {
 }
 
 func share(r *web.Request) (inertia.Props, error) {
+	cfg := config.From(r)
+
 	return inertia.Props{
-		"name":   config.From(r).App.Name,
-		"status": r.Session().Get("status"),
+		"name":      cfg.App.Name,
+		"locale":    i18n.FromRequest(r),
+		"status":    r.Session().Get("status"),
+		"auth.user": models.CurrentUser(r),
+		// Which social logins are configured, so pages only offer those.
+		"auth.providers.google": cfg.Social.Google != nil && cfg.Social.Google.ClientID != "",
 	}, nil
 }
