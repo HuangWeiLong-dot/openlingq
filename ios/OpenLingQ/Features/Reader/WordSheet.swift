@@ -6,7 +6,7 @@ struct WordSheet: View {
 
     var body: some View {
         if let key = model.selectedKey {
-            WordPanel(model: model, key: key, context: model.selectedContext)
+            WordPanel(model: model, key: key, context: model.selectedContext, phrase: model.selectedPhrase ?? key)
                 .id(key)
         }
     }
@@ -16,6 +16,7 @@ private struct WordPanel: View {
     let model: ReaderModel
     let key: String
     let context: String?
+    let phrase: String
 
     @State private var meaning = ""
     @State private var entry: LookupEntry?
@@ -34,14 +35,8 @@ private struct WordPanel: View {
                 meaningField
                 definitions
                 if let context {
-                    Text(context)
-                        .font(.system(.callout, design: .serif))
-                        .foregroundStyle(.secondary)
-                        .padding(.leading, 12)
-                        .overlay(alignment: .leading) {
-                            Rectangle().fill(.quaternary).frame(width: 3)
-                        }
-                        .environment(\.layoutDirection, model.language?.rtl == true ? .rightToLeft : .leftToRight)
+                    MineSentence(model: model, key: key, context: context, phrase: phrase)
+                        .id(context)
                 }
                 links
             }
@@ -206,6 +201,83 @@ private struct WordPanel: View {
         // A meaning on a new word starts learning it, as on the web.
         let status: TermStatus = if case .saved(let saved) = status { saved } else { .learning }
         Task { await model.save(key, status: status, meaning: changed, context: context) }
+    }
+}
+
+/// Step one of sentence mining: save the line the word was read in, so
+/// reviews hide the word in it and ask for it.
+private struct MineSentence: View {
+    let model: ReaderModel
+    let key: String
+    let context: String
+    let phrase: String
+
+    @State private var open = false
+    @State private var translation = ""
+    @State private var saving = false
+    @State private var saved = false
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(underlined)
+                .font(.system(.callout, design: .serif))
+                .foregroundStyle(.secondary)
+                .environment(\.layoutDirection, model.language?.rtl == true ? .rightToLeft : .leftToRight)
+            if saved {
+                Label("Saved for review", systemImage: "checkmark")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("mined")
+            } else if open {
+                TextField("What the sentence means", text: $translation, axis: .vertical)
+                    .lineLimit(1...4)
+                    .focused($focused)
+                    .padding(10)
+                    .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .accessibilityLabel(Text("Translation (optional)"))
+                    .accessibilityIdentifier("mine-translation")
+                Button("Save sentence", action: save)
+                    .font(.subheadline.weight(.semibold))
+                    .brandProminent()
+                    .disabled(saving)
+                    .accessibilityIdentifier("mine-save")
+            } else {
+                Button {
+                    open = true
+                    focused = true
+                } label: {
+                    Label("Mine this sentence", systemImage: "hammer")
+                        .font(.subheadline.weight(.medium))
+                }
+                .buttonStyle(.bordered)
+                .accessibilityHint(Text("Save the line to practise the phrase in it: reviews hide the phrase and ask you for it."))
+                .accessibilityIdentifier("mine")
+            }
+        }
+        .padding(.leading, 12)
+        .overlay(alignment: .leading) {
+            Rectangle().fill(.quaternary).frame(width: 3)
+        }
+    }
+
+    /// The sentence with the selected word underlined.
+    private var underlined: AttributedString {
+        var text = AttributedString(context)
+        if let range = text.range(of: phrase) {
+            text[range].foregroundColor = .primary
+            text[range].underlineStyle = Text.LineStyle(pattern: .solid, color: .learningSwatch)
+        }
+        return text
+    }
+
+    private func save() {
+        saving = true
+        focused = false
+        Task {
+            saved = await model.mine(key, phrase: phrase, sentence: context, translation: translation)
+            saving = false
+        }
     }
 }
 

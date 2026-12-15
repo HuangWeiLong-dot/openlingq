@@ -84,7 +84,10 @@ pngquant --quality=70-90 --force --ext .png /tmp/olq-shots/*.png
 The offline screenshot is taken by hand: sign in through a proxy, then stop it.
 As the account changes, set `TEST_RUNNER_OLQ_NEW_WORD` to a word of lesson 10
 that is still new (default `tren`) and `TEST_RUNNER_OLQ_FINISH_LESSON` to a
-lesson with new words and no next chapter (default `12`).
+lesson with new words and no next chapter (default `12`). The sentence-mining
+screenshots mine `TEST_RUNNER_OLQ_MINE_WORD` (default `rápido`) in lesson
+`TEST_RUNNER_OLQ_MINE_LESSON` (default `19`), then answer due cards until a
+Fill the gap card comes up.
 
 ### Debug launch arguments
 

@@ -509,6 +509,38 @@
         }
       }
     },
+    "Add": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter"
+          }
+        }
+      }
+    },
+    "Added: it comes back in a later review.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadida: volverá en un próximo repaso."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutée : elle reviendra lors d’une prochaine révision."
+          }
+        }
+      }
+    },
     "Address": {
       "localizations": {
         "es": {
@@ -621,6 +653,22 @@
         }
       }
     },
+    "Ask a different question": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz otra pregunta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posez une autre question"
+          }
+        }
+      }
+    },
     "Back 5 seconds": {
       "localizations": {
         "es": {
@@ -697,6 +745,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les changements faits hors ligne restent sur cet appareil et sont envoyés dans l'ordre dès que le serveur revient."
+          }
+        }
+      }
+    },
+    "Check": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier"
           }
         }
       }
@@ -1081,6 +1145,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exemple"
+          }
+        }
+      }
+    },
+    "Fill the gap": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completa el hueco"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complétez le trou"
           }
         }
       }
@@ -1517,6 +1597,22 @@
         }
       }
     },
+    "Mine this sentence": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minar esta frase"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miner cette phrase"
+          }
+        }
+      }
+    },
     "More": {
       "localizations": {
         "es": {
@@ -1904,6 +2000,22 @@
         }
       }
     },
+    "Remove this sentence": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar esta frase"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer cette phrase"
+          }
+        }
+      }
+    },
     "Review": {
       "localizations": {
         "es": {
@@ -2006,6 +2118,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enregistrer"
+          }
+        }
+      }
+    },
+    "Save sentence": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar la frase"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer la phrase"
+          }
+        }
+      }
+    },
+    "Save the line to practise the phrase in it: reviews hide the phrase and ask you for it.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda la frase para practicar la expresión: los repasos la ocultan y te la piden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrez la phrase pour vous entraîner avec l’expression : les révisions la cachent et vous la demandent."
+          }
+        }
+      }
+    },
+    "Saved for review": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardada para repasar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrée pour les révisions"
+          }
+        }
+      }
+    },
+    "Say the missing words before you check.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di las palabras que faltan antes de comprobar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dites les mots manquants avant de vérifier."
           }
         }
       }
@@ -2510,6 +2686,22 @@
         }
       }
     },
+    "Translation (optional)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducción (opcional)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traduction (facultatif)"
+          }
+        }
+      }
+    },
     "Try again": {
       "localizations": {
         "es": {
@@ -2654,6 +2846,22 @@
         }
       }
     },
+    "What the sentence means": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que significa la frase"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que veut dire la phrase"
+          }
+        }
+      }
+    },
     "Which language are you learning? You can switch at any time in Settings.": {
       "localizations": {
         "es": {
@@ -2698,6 +2906,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les mots en cours reviennent ici au bon moment."
+          }
+        }
+      }
+    },
+    "Write a new sentence with “%@”. Later reviews will use it too.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe una frase nueva con «%@». Los próximos repasos también la usarán."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écrivez une nouvelle phrase avec « %@ ». Les prochaines révisions l’utiliseront aussi."
           }
         }
       }
@@ -2827,6 +3051,22 @@
         }
       }
     },
+    "Your sentence": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu frase"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre phrase"
+          }
+        }
+      }
+    },
     "Your session has ended. Please sign in again.": {
       "localizations": {
         "es": {
@@ -2869,6 +3109,9 @@
       "shouldTranslate": false
     },
     "you@example.com": {
+      "shouldTranslate": false
+    },
+    "· %@": {
       "shouldTranslate": false
     }
   },

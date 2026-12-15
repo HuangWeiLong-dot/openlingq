@@ -11,6 +11,9 @@ final class ScreenshotTests: XCTestCase {
     /// that still has new words, and at a word in lesson 10 that is still new.
     private var finishLesson = "12"
     private var newWord = "tren"
+    /// A lesson and a word in it to mine a sentence for.
+    private var mineLesson = "19"
+    private var mineWord = "rápido"
 
     override func setUp() async throws {
         continueAfterFailure = true
@@ -21,6 +24,8 @@ final class ScreenshotTests: XCTestCase {
         directory = URL(fileURLWithPath: dir)
         finishLesson = env["OLQ_FINISH_LESSON"] ?? finishLesson
         newWord = env["OLQ_NEW_WORD"] ?? newWord
+        mineLesson = env["OLQ_MINE_LESSON"] ?? mineLesson
+        mineWord = env["OLQ_MINE_WORD"] ?? mineWord
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         account = ["-OLQServer", server, "-OLQEmail", email, "-OLQPassword", password]
         XCUIDevice.shared.appearance = .light
@@ -34,6 +39,8 @@ final class ScreenshotTests: XCTestCase {
     func test4Vocabulary() { vocabularyScreens() }
     /// Before the review flow, which answers every due card.
     func test5Dark() { darkScreens() }
+    func test5Mining() { miningScreens() }
+    func test5MiningReview() { clozeScreens() }
     func test6Review() { reviewScreens() }
     func test7Settings() { settingsScreens() }
     func test8French() { frenchScreen() }
@@ -201,6 +208,62 @@ final class ScreenshotTests: XCTestCase {
         }
         settle()
         shot("28-review-done")
+    }
+
+    /// Mines a sentence in the reader, for the Fill the gap card.
+    private func miningScreens() {
+        let app = launch(["-OLQTab", "library", "-OLQLesson", mineLesson, "-OLQWord", mineWord])
+        wait(for: app.staticTexts["word-title"])
+        settle()
+        app.staticTexts["word-title"].swipeUp()
+        app.buttons["mine"].tap()
+        let translation = app.textFields["mine-translation"]
+        wait(for: translation)
+        translation.typeText("The neighbours talked fast.")
+        settle()
+        shot("43-reader-mine-sentence")
+        app.buttons["mine-save"].tap()
+        let mined = app.descendants(matching: .any)["mined"]
+        wait(for: mined)
+        // Saving dismisses the keyboard and the sheet drops back to half height.
+        app.staticTexts["word-title"].swipeUp()
+        settle()
+        shot("44-reader-mined")
+    }
+
+    /// Answers due cards until a Fill the gap card comes up, then checks it and adds a sentence of one's own.
+    private func clozeScreens() {
+        let app = launch(["-OLQTab", "review"])
+        let reveal = app.buttons["reveal"]
+        let cloze = app.staticTexts["cloze"]
+        while reveal.waitForExistence(timeout: 5), !cloze.exists {
+            reveal.tap()
+            app.buttons["rating-3"].tap()
+        }
+        wait(for: cloze)
+        settle()
+        shot("45-review-cloze")
+        reveal.tap()
+        settle()
+        shot("46-review-cloze-checked")
+
+        let own = app.textFields["own-sentence"]
+        own.tap()
+        own.typeText("Hola, buenos días.")
+        app.buttons["own-add"].tap()
+        wait(for: app.staticTexts["own-error"])
+        let word = app.staticTexts["cloze-word"].label
+        // The field keeps focus, with the cursor at the end.
+        own.clear()
+        own.typeText("Hoy todo va \(word).")
+        app.buttons["own-add"].tap()
+        wait(for: app.descendants(matching: .any)["own-added"])
+
+        // Without its sentence the card turns back into a flashcard.
+        app.buttons["remove-sentence"].tap()
+        settle()
+        XCTAssertFalse(cloze.exists)
+        app.buttons["rating-3"].tap()
     }
 
     private func settingsScreens() {

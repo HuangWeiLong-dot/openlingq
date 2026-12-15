@@ -133,6 +133,13 @@ final class ReaderModel {
         selection.map { sentences[$0.sentence].sentence.text }
     }
 
+    /// The selected word as the sentence writes it, the phrase a mined sentence hides.
+    var selectedPhrase: String? {
+        guard let selection, sentences.indices.contains(selection.sentence) else { return nil }
+        let tokens = sentences[selection.sentence].tokens
+        return tokens.indices.contains(selection.token) ? tokens[selection.token].text : nil
+    }
+
     func select(sentence: Int, token: Int) {
         let next = WordSelection(sentence: sentence, token: token)
         selection = selection == next ? nil : next
@@ -195,6 +202,36 @@ final class ReaderModel {
             await session.write(.delete("terms/\(term.id)"))
         }
         session.vocabularyRevision += 1
+    }
+
+    /// Saves the sentence a word was read in for review, which starts
+    /// learning the word. Offline it's queued; returns false when refused.
+    func mine(_ key: String, phrase: String, sentence: String, translation: String) async -> Bool {
+        guard let lesson else { return false }
+        let current = terms[key]
+        if current?.status != .learning {
+            terms[key] = TermView(id: current?.id ?? 0, text: key, status: .learning, meaning: current?.meaning, lemma: current?.lemma)
+            Haptics.impact()
+        }
+
+        struct Body: Encodable {
+            let language, text, sentence, phrase: String
+            let translation: String?
+        }
+        let typed = translation.trimmingCharacters(in: .whitespacesAndNewlines)
+        let body = Body(language: lesson.language, text: key, sentence: sentence, phrase: phrase, translation: typed.isEmpty ? nil : typed)
+        do {
+            if let data = try await session.writeOrThrow(.send("POST", "sentences", body)),
+               let mined = try? JSON.decoder.decode(Mined.self, from: data) {
+                terms[mined.term.text] = mined.term
+            }
+        } catch {
+            terms[key] = current
+            return false
+        }
+        persist()
+        session.vocabularyRevision += 1
+        return true
     }
 
     func lookup(_ key: String) async -> LookupEntry? {

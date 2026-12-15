@@ -194,6 +194,41 @@ struct Term: Codable, Hashable, Identifiable, Sendable {
     var srsReps: Int?
     var dueAt: Date?
     var lemma: Lemma?
+    /// Sentences mined for this card; reviews hide the phrase in one of them.
+    var sentences: [MinedSentence]?
+
+    /// The mined sentence to practise with: each review takes the next one, as on the web.
+    var clozeSentence: MinedSentence? {
+        let sorted = (sentences ?? []).sorted { $0.id < $1.id }
+        return sorted.isEmpty ? nil : sorted[(srsReps ?? 0) % sorted.count]
+    }
+}
+
+/// A sentence saved for review, from a lesson or written by the learner.
+struct MinedSentence: Codable, Hashable, Identifiable, Sendable {
+    let id: Int
+    var termId: Int?
+    let text: String
+    /// The words to hide, exactly as the sentence writes them.
+    let phrase: String
+    var translation: String?
+    var own: Bool?
+
+    /// Where the phrase is in the sentence, if it's there.
+    var phraseRange: Range<String.Index>? {
+        phrase.isEmpty ? nil : text.range(of: phrase)
+    }
+
+    /// The sentence with its phrase replaced by a placeholder; unchanged when the phrase isn't in it.
+    func blanked(with placeholder: String) -> String {
+        guard let range = phraseRange else { return text }
+        return text.replacingCharacters(in: range, with: placeholder)
+    }
+}
+
+struct Mined: Decodable, Sendable {
+    let sentence: MinedSentence
+    let term: TermView
 }
 
 struct TermsPage: Codable, Sendable {

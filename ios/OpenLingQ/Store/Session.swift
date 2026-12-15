@@ -88,6 +88,13 @@ final class Session {
     /// the server's answer when it was sent right away.
     @discardableResult
     func write(_ endpoint: Endpoint) async -> Data? {
+        (try? await writeOrThrow(endpoint)) ?? nil
+    }
+
+    /// Like `write`, but throws when the server refuses the write for good
+    /// (say, a validation error), so the caller can undo it.
+    @discardableResult
+    func writeOrThrow(_ endpoint: Endpoint) async throws(APIError) -> Data? {
         if await !queue.isEmpty {
             await queue.enqueue(PendingWrite(endpoint))
             await flush()
@@ -99,10 +106,9 @@ final class Session {
             return data
         } catch {
             handle(error)
-            if error.isRetryable {
-                await queue.enqueue(PendingWrite(endpoint))
-                pendingWrites = await queue.pending.count
-            }
+            guard error.isRetryable else { throw error }
+            await queue.enqueue(PendingWrite(endpoint))
+            pendingWrites = await queue.pending.count
             return nil
         }
     }
