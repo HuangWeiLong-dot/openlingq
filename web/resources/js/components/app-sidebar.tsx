@@ -1,6 +1,7 @@
 import { HelpCircleIcon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Link, router, usePage } from '@inertiajs/react';
+import type { ReactNode } from 'react';
 import {
     BookOpenTextIcon,
     BotIcon,
@@ -48,8 +49,18 @@ import {
     useSidebar,
 } from '@/components/ui/sidebar';
 import { useI18n, useLanguageName } from '@/lib/i18n';
+import { cn } from '@/lib/utils';
 import { GITHUB_URL } from '@/lib/links';
 import type { User } from '@/types/inertia';
+
+/** A nav icon on a small square of its own color, so each section is easy to spot. */
+function Tinted({ icon: Icon, tint }: { icon: (props: { className?: string }) => ReactNode; tint: string }) {
+    return (
+        <span className={cn('-ml-0.5 flex size-6 shrink-0 items-center justify-center rounded-md', tint)}>
+            <Icon className="size-3.5" />
+        </span>
+    );
+}
 
 function useIsActive() {
     const { url } = usePage();
@@ -65,15 +76,51 @@ export function AppSidebar() {
     const user = auth.user;
 
     const learn = [
-        { title: t.app.nav.dashboard, href: '/dashboard', icon: HouseIcon },
-        { title: t.app.nav.library, href: '/lessons', icon: LibraryIcon },
-        { title: t.app.nav.import, href: '/lessons/create', icon: PlusIcon },
-        { title: t.app.nav.vocabulary, href: '/vocabulary', icon: BookOpenTextIcon },
-        { title: t.app.nav.review, href: '/review', icon: RepeatIcon, badge: reviews.due },
+        {
+            title: t.app.nav.dashboard,
+            href: '/dashboard',
+            icon: HouseIcon,
+            tint: 'bg-amber-400/20 text-amber-700 dark:text-amber-300',
+        },
+        {
+            title: t.app.nav.library,
+            href: '/lessons',
+            icon: LibraryIcon,
+            tint: 'bg-sky-400/20 text-sky-700 dark:text-sky-300',
+        },
+        {
+            title: t.app.nav.import,
+            href: '/lessons/create',
+            icon: PlusIcon,
+            tint: 'bg-emerald-400/20 text-emerald-700 dark:text-emerald-300',
+        },
+        {
+            title: t.app.nav.vocabulary,
+            href: '/vocabulary',
+            icon: BookOpenTextIcon,
+            tint: 'bg-violet-400/20 text-violet-700 dark:text-violet-300',
+        },
+        {
+            title: t.app.nav.review,
+            href: '/review',
+            icon: RepeatIcon,
+            badge: reviews.due,
+            tint: 'bg-rose-400/20 text-rose-700 dark:text-rose-300',
+        },
     ];
     const admin = [
-        { title: t.app.nav.overview, href: '/admin', icon: DashboardSquareIcon },
-        { title: t.app.nav.users, href: '/admin/users', icon: UsersIcon },
+        {
+            title: t.app.nav.overview,
+            href: '/admin',
+            icon: DashboardSquareIcon,
+            tint: 'bg-orange-400/20 text-orange-700 dark:text-orange-300',
+        },
+        {
+            title: t.app.nav.users,
+            href: '/admin/users',
+            icon: UsersIcon,
+            tint: 'bg-teal-400/20 text-teal-700 dark:text-teal-300',
+        },
     ];
     const settings = [
         { title: t.app.nav.export, href: '/settings/export', icon: DownloadIcon },
@@ -112,7 +159,7 @@ export function AppSidebar() {
                                     tooltip={item.title}
                                     render={<Link href={item.href} />}
                                 >
-                                    <item.icon />
+                                    <Tinted icon={item.icon} tint={item.tint} />
                                     <span>{item.title}</span>
                                 </SidebarMenuButton>
                                 {!!item.badge && <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>}
@@ -136,7 +183,7 @@ export function AppSidebar() {
                                         tooltip={item.title}
                                         render={<Link href={item.href} />}
                                     >
-                                        <item.icon />
+                                        <Tinted icon={item.icon} tint={item.tint} />
                                         <span>{item.title}</span>
                                     </SidebarMenuButton>
                                 </SidebarMenuItem>
