@@ -3,6 +3,7 @@ import { ArrowRightIcon, PlusIcon, RepeatIcon } from '@/components/icons';
 import { useState } from 'react';
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 
+import { Illustration } from '@/components/illustration';
 import { LessonList } from '@/components/lesson-list';
 import { Button } from '@/components/ui/button';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
@@ -44,6 +45,7 @@ function ChooseLanguage() {
             <InsetCard
                 title={format(t.dashboard.welcome, { name: auth.user?.name ?? '' })}
                 description={t.app.onboarding.hint}
+                action={<Illustration name="globe" className="-mt-2 -mb-6 w-12 rotate-6 sm:w-14" />}
             >
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                     {languages.map((language) => (
@@ -149,6 +151,12 @@ function Progress({ stats, recent }: { stats: Stats; recent: LessonSummary[] }) 
                     title={t.app.nav.review}
                     description={stats.due > 0 ? t.app.review.dueHint : t.app.review.nothingDueHint}
                     footer={<span>{t.app.review.srsHint}</span>}
+                    action={
+                        <Illustration
+                            name={stats.due > 0 ? 'star' : 'moon'}
+                            className="-mt-1 w-12 rotate-6 motion-safe:transition-transform motion-safe:hover:rotate-0"
+                        />
+                    }
                 >
                     <span className="text-4xl font-semibold tracking-tight tabular-nums">{number(stats.due)}</span>
                     <Button
@@ -177,6 +185,7 @@ function Progress({ stats, recent }: { stats: Stats; recent: LessonSummary[] }) 
                     <LessonList lessons={recent} />
                 ) : (
                     <div className="flex flex-col items-start gap-3">
+                        <Illustration name="books" className="w-24 -rotate-3" />
                         <p className="text-muted-foreground">{t.app.library.emptyHint}</p>
                         <Button size="sm" nativeButton={false} render={<Link href="/lessons/create" />}>
                             <PlusIcon />

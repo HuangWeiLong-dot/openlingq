@@ -12,6 +12,7 @@ export default function Register() {
 
     return (
         <AuthLayout
+            illustration="balloon-ride"
             title={t.register.title}
             description={
                 <>

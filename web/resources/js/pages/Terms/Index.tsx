@@ -1,7 +1,8 @@
 import { Link, router, usePage } from '@inertiajs/react';
-import { BookOpenTextIcon, SearchIcon, Trash2Icon } from '@/components/icons';
+import { SearchIcon, Trash2Icon } from '@/components/icons';
 import { useEffect, useState } from 'react';
 
+import { Illustration } from '@/components/illustration';
 import { Button } from '@/components/ui/button';
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
@@ -157,8 +158,8 @@ export default function Index({
                     {rows.length === 0 ? (
                         <Empty key={url}>
                             <EmptyHeader>
-                                <EmptyMedia variant="icon">
-                                    <BookOpenTextIcon />
+                                <EmptyMedia>
+                                    <Illustration name="book" className="w-32 -rotate-3" />
                                 </EmptyMedia>
                                 <EmptyTitle>{t.app.vocabulary.emptyTitle}</EmptyTitle>
                                 <EmptyDescription>{t.app.vocabulary.emptyHint}</EmptyDescription>

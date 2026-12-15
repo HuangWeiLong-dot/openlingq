@@ -1,0 +1,18 @@
+# a small stack of books with a ribbon bookmark
+wash teal 55 12 120 380 392 380 396 440 116 440
+wash rose 55 12 140 320 372 316 380 380 132 384
+wash ochre 60 12 156 262 356 266 350 320 162 322
+dry 4
+wash lemon 30 8 380 384 392 384 392 436 380 436
+wash lemon 30 8 366 322 376 322 376 378 366 378
+wash lemon 30 8 340 268 350 268 346 318 336 318
+dry 2
+stroke indigo 6 60 6 160 412 360 412
+stroke vermilion 5 60 6 176 350 344 348
+stroke umber 5 60 6 190 292 316 292
+dry 2
+stroke vermilion 7 70 8 300 266 306 310 296 350 308 392
+ellipse moss 55 14 256 236 34 12
+stroke olive 4 60 8 256 236 262 214 272 200
+pen indigo 120 440 396 440
+pen umber 156 262 356 266

@@ -5,6 +5,7 @@ import { ArrowRightIcon, CheckIcon, ChevronDownIcon, PartyPopperIcon } from '@/c
 import { Button } from '@/components/ui/button';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Drawer, DrawerContent, DrawerTitle } from '@/components/ui/drawer';
+import { Illustration } from '@/components/illustration';
 import { InsetCard } from '@/components/ui/inset-card';
 import { Progress } from '@/components/ui/progress';
 import { useI18n } from '@/lib/i18n';
@@ -149,7 +150,7 @@ function Guide({
                 className={className}
                 title={
                     <span className="flex items-center gap-3">
-                        <Buddy happy className="size-10" />
+                        <Buddy happy className="size-12" />
                         {t.app.onboarding.ready.title}
                         <PartyPopperIcon className="size-4 text-muted-foreground" />
                     </span>
@@ -180,7 +181,7 @@ function Guide({
             className={className}
             title={
                 <span className="flex items-center gap-3">
-                    <Buddy className="size-10" />
+                    <Buddy className="size-12" />
                     {greeting}
                 </span>
             }
@@ -332,67 +333,18 @@ function StepItem({
     );
 }
 
-/** The reading buddy: a little page with a sprout, smiling wider once you're set. */
+/** The reading buddy: a seedling in a pot, which flowers once you're set. */
 function Buddy({ happy = false, className }: { happy?: boolean; className?: string }) {
     const { t } = useI18n();
 
     return (
-        <svg
-            viewBox="0 0 40 40"
-            role="img"
-            aria-label={t.app.onboarding.buddy}
-            className={cn('flex-none motion-safe:transition-transform motion-safe:hover:-rotate-6', className)}
-        >
-            <path
-                d="M20 9.5c0-3 1.6-5.4 4.6-6.2-.2 3-1.8 5.3-4.6 6.2Z"
-                className="fill-emerald-500 dark:fill-emerald-400"
-            />
-            <path
-                d="M20 9.5V6.5"
-                className="stroke-emerald-600 dark:stroke-emerald-400"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-            />
-            <rect x="5" y="9" width="30" height="27" rx="11" className="fill-amber-300 dark:fill-amber-300" />
-            <rect
-                x="5"
-                y="9"
-                width="30"
-                height="27"
-                rx="11"
-                className="fill-none stroke-amber-500/60"
-                strokeWidth="1"
-            />
-            <circle cx="11.5" cy="25" r="2.4" className="fill-rose-400/45" />
-            <circle cx="28.5" cy="25" r="2.4" className="fill-rose-400/45" />
-            {happy ? (
-                <>
-                    <path
-                        d="M12.5 20.5q2.5-2.6 5 0"
-                        className="fill-none stroke-neutral-900"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                    />
-                    <path
-                        d="M22.5 20.5q2.5-2.6 5 0"
-                        className="fill-none stroke-neutral-900"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                    />
-                    <path d="M15 25.5q5 5.5 10 0Z" className="fill-neutral-900" />
-                </>
-            ) : (
-                <>
-                    <ellipse cx="15" cy="20.5" rx="1.7" ry="2.1" className="fill-neutral-900" />
-                    <ellipse cx="25" cy="20.5" rx="1.7" ry="2.1" className="fill-neutral-900" />
-                    <path
-                        d="M16.5 26q3.5 3 7 0"
-                        className="fill-none stroke-neutral-900"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                    />
-                </>
+        <Illustration
+            name={happy ? 'sprout-bloom' : 'sprout'}
+            alt={t.app.onboarding.buddy}
+            className={cn(
+                'flex-none [filter:none] motion-safe:transition-transform motion-safe:hover:-rotate-6',
+                className,
             )}
-        </svg>
+        />
     );
 }

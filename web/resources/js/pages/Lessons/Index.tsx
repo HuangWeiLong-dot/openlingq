@@ -1,7 +1,8 @@
 import { Link } from '@inertiajs/react';
-import { BookIcon, LibraryIcon, PlusIcon } from '@/components/icons';
+import { BookIcon, PlusIcon } from '@/components/icons';
 
 import { LessonList } from '@/components/lesson-list';
+import { Illustration } from '@/components/illustration';
 import { Button } from '@/components/ui/button';
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { InsetCard } from '@/components/ui/inset-card';
@@ -23,8 +24,8 @@ export default function Index({ lessons, courses }: { lessons: LessonSummary[]; 
             <AppLayout title={t.app.nav.library}>
                 <Empty className="mx-auto max-w-lg">
                     <EmptyHeader>
-                        <EmptyMedia variant="icon">
-                            <LibraryIcon />
+                        <EmptyMedia>
+                            <Illustration name="books" className="w-32 -rotate-3" />
                         </EmptyMedia>
                         <EmptyTitle>{t.app.library.emptyTitle}</EmptyTitle>
                         <EmptyDescription>{t.app.library.emptyHint}</EmptyDescription>

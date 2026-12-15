@@ -21,6 +21,7 @@ import type { ReactNode } from 'react';
 
 import { DiscordLogo } from '@/components/discord-logo';
 import { GithubLogo } from '@/components/github-logo';
+import { Illustration, type IllustrationName } from '@/components/illustration';
 import { useI18n } from '@/lib/i18n';
 import { DISCORD_URL, GITHUB_URL } from '@/lib/links';
 import { useCloudPrices } from '@/lib/pricing';
@@ -57,7 +58,12 @@ export function Hero() {
                 />
             </div>
 
+            <HeroCharms />
+
             <div className="mx-auto flex max-w-6xl flex-col items-center px-6 pt-16 text-center sm:px-10 sm:pt-24">
+                <Reveal className="xl:hidden">
+                    <Illustration name="book" className="mb-6 w-24 -rotate-3" />
+                </Reveal>
                 <Reveal>
                     <a
                         href={DISCORD_URL}
@@ -131,6 +137,29 @@ export function Hero() {
 
 /** "I read a little every day, and every day I understand a little more." */
 const SENTENCES = LANDING_LANGUAGES.map((code) => [code, SAMPLE_SENTENCES[code]] as const);
+
+/** Watercolor charms pinned in the margins beside the headline, where there is room for them. */
+function HeroCharms() {
+    const charms: { name: IllustrationName; className: string; delay: number }[] = [
+        { name: 'speech', className: 'top-28 left-[max(1.5rem,calc(50%-37rem))] w-36 -rotate-6', delay: 300 },
+        { name: 'pear', className: 'top-[25rem] left-[max(3rem,calc(50%-34rem))] w-24 rotate-6', delay: 420 },
+        { name: 'balloon-ride', className: 'top-20 right-[max(2rem,calc(50%-36rem))] w-28 rotate-3', delay: 360 },
+        { name: 'teacup', className: 'top-[24rem] right-[max(1.5rem,calc(50%-37rem))] w-32 -rotate-3', delay: 480 },
+    ];
+
+    return (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 hidden h-[36rem] xl:block">
+            {charms.map((charm, index) => (
+                <Reveal key={charm.name} delay={charm.delay} className={cn('absolute', charm.className)}>
+                    <Illustration
+                        name={charm.name}
+                        className={cn('w-full', index % 2 ? styles.floatSlow : styles.float)}
+                    />
+                </Reveal>
+            ))}
+        </div>
+    );
+}
 
 function nativeName(code: string) {
     const name = new Intl.DisplayNames([code], { type: 'language' }).of(code) ?? code;
@@ -790,6 +819,9 @@ export function FinalCta() {
                 <div className={cn('absolute inset-0', styles.dots)} />
             </div>
             <div className="mx-auto flex max-w-3xl flex-col items-center px-6 py-24 text-center sm:py-32">
+                <Reveal>
+                    <Illustration name="paper-boat" className={cn('mb-8 w-32 sm:w-40', styles.floatSlow)} />
+                </Reveal>
                 <Reveal>
                     <h2 className="text-[2.25rem] leading-[1.02] font-semibold tracking-[-0.05em] text-balance sm:text-6xl">
                         {t.cta.title} <span className={styles.gradientText}>{t.cta.titleAccent}</span>

@@ -1,7 +1,8 @@
 import { Link, router } from '@inertiajs/react';
-import { PartyPopperIcon, Volume2Icon } from '@/components/icons';
+import { Volume2Icon } from '@/components/icons';
 import { useCallback, useEffect, useState } from 'react';
 
+import { Illustration } from '@/components/illustration';
 import { Button } from '@/components/ui/button';
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { InsetCard } from '@/components/ui/inset-card';
@@ -103,8 +104,8 @@ export default function Index({ cards }: { cards: Card[] }) {
             <AppLayout title={t.app.nav.review}>
                 <Empty className="mx-auto max-w-lg">
                     <EmptyHeader>
-                        <EmptyMedia variant="icon">
-                            <PartyPopperIcon />
+                        <EmptyMedia>
+                            <Illustration name={total > 0 ? 'star' : 'moon'} className="w-24 rotate-6" />
                         </EmptyMedia>
                         <EmptyTitle>{total > 0 ? t.app.review.finished : t.app.review.nothingDue}</EmptyTitle>
                         <EmptyDescription>

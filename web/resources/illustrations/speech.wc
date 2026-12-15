@@ -1,0 +1,11 @@
+# two speech bubbles in different colors, a conversation
+wash sky 50 16 90 120 280 110 300 180 280 240 190 250 150 290 152 246 96 236 76 180
+dry 3
+wash rose 45 16 230 230 420 240 436 300 420 360 380 370 386 416 334 370 236 360 214 296
+dry 3
+stroke indigo 6 60 6 130 160 240 156
+stroke indigo 6 60 6 130 196 200 194
+stroke vermilion 6 60 6 268 288 390 292
+stroke vermilion 6 60 6 268 324 350 326
+pen indigo 96 236 152 246 150 290
+pen umber 386 416 380 370
