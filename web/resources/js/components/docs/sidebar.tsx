@@ -1,4 +1,4 @@
-import { ArrowDown01Icon } from '@hugeicons/core-free-icons';
+import { ArrowRight01Icon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Link } from '@inertiajs/react';
 import { useState } from 'react';
@@ -6,125 +6,102 @@ import { useState } from 'react';
 import { DocsIcon } from '@/components/docs/icons';
 import { useDocsStrings } from '@/components/docs/strings';
 import type { DocsNode } from '@/components/docs/types';
+import {
+    SidebarGroup,
+    SidebarGroupLabel,
+    SidebarMenu,
+    SidebarMenuButton,
+    SidebarMenuItem,
+    SidebarMenuSub,
+    SidebarMenuSubButton,
+    SidebarMenuSubItem,
+    useSidebar,
+} from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 
 function contains(node: DocsNode, url: string): boolean {
     return node.url === url || (node.children ?? []).some((child) => contains(child, url));
 }
 
-const item =
-    'flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground';
+/** The tree cut at its separators: one sidebar group each. */
+function groups(tree: DocsNode[]) {
+    const result: { title?: string; nodes: DocsNode[] }[] = [];
+    for (const node of tree) {
+        if (node.type === 'separator') {
+            result.push({ title: node.title, nodes: [] });
+        } else {
+            if (result.length === 0) result.push({ nodes: [] });
+            result[result.length - 1].nodes.push(node);
+        }
+    }
 
-function PageLink({
-    node,
-    current,
-    nested,
-    onNavigate,
-}: {
-    node: DocsNode;
-    current: string;
-    nested?: boolean;
-    onNavigate?: () => void;
-}) {
-    const s = useDocsStrings();
-    const active = node.url === current;
-
-    return (
-        <Link
-            href={node.url ?? '/docs'}
-            onClick={onNavigate}
-            aria-current={active ? 'page' : undefined}
-            className={cn(
-                item,
-                nested && 'relative rounded-s-none ps-3 before:absolute before:inset-y-0 before:-start-px before:w-px',
-                active && 'bg-muted font-medium text-foreground',
-                active && nested && 'before:bg-yellow-500',
-            )}
-        >
-            {!nested && node.icon && (
-                <DocsIcon
-                    name={node.icon}
-                    className={cn('size-4 shrink-0', active && 'text-yellow-600 dark:text-yellow-400')}
-                />
-            )}
-            <span className="truncate">{node.overview ? s.overview : node.title}</span>
-        </Link>
-    );
+    return result.filter((group) => group.nodes.length > 0);
 }
 
-function Folder({ node, current, onNavigate }: { node: DocsNode; current: string; onNavigate?: () => void }) {
+function Folder({ node, current, close }: { node: DocsNode; current: string; close: () => void }) {
+    const s = useDocsStrings();
     const inside = contains(node, current);
     const [open, setOpen] = useState(inside);
 
     return (
-        <li>
-            <button
-                type="button"
-                aria-expanded={open}
-                onClick={() => setOpen(!open)}
-                className={cn(item, 'w-full text-start', inside && 'text-foreground')}
-            >
-                {node.icon && (
-                    <DocsIcon
-                        name={node.icon}
-                        className={cn('size-4 shrink-0', inside && 'text-yellow-600 dark:text-yellow-400')}
-                    />
-                )}
-                <span className="truncate">{node.title}</span>
+        <SidebarMenuItem>
+            <SidebarMenuButton aria-expanded={open} onClick={() => setOpen(!open)}>
+                {node.icon && <DocsIcon name={node.icon} />}
+                <span>{node.title}</span>
                 <HugeiconsIcon
-                    icon={ArrowDown01Icon}
-                    className={cn('ms-auto size-4 shrink-0 transition-transform', !open && '-rotate-90')}
+                    icon={ArrowRight01Icon}
+                    className={cn('ms-auto transition-transform', open && 'rotate-90')}
                 />
-            </button>
+            </SidebarMenuButton>
             {open && (
-                <ul className="ms-[1.15rem] mt-0.5 mb-1 flex flex-col border-s border-foreground/10">
+                <SidebarMenuSub>
                     {(node.children ?? []).map((child) => (
-                        <li key={child.url ?? child.title}>
-                            <PageLink node={child} current={current} nested onNavigate={onNavigate} />
-                        </li>
+                        <SidebarMenuSubItem key={child.url ?? child.title}>
+                            <SidebarMenuSubButton
+                                isActive={child.url === current}
+                                render={<Link href={child.url ?? '/docs'} onClick={close} />}
+                            >
+                                <span>{child.overview ? s.overview : child.title}</span>
+                            </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
                     ))}
-                </ul>
+                </SidebarMenuSub>
             )}
-        </li>
+        </SidebarMenuItem>
     );
 }
 
-/** The documentation's page tree, grouped under its separators. */
-export function DocsSidebar({
-    tree,
-    current,
-    onNavigate,
-}: {
-    tree: DocsNode[];
-    current: string;
-    onNavigate?: () => void;
-}) {
-    return (
-        <nav aria-label="Docs">
-            <ul className="flex flex-col gap-0.5">
-                {tree.map((node, index) =>
-                    node.type === 'separator' ? (
-                        <li
-                            key={`sep-${index}`}
-                            className="mt-5 mb-1 px-2.5 font-mono text-[11px] tracking-[0.12em] text-muted-foreground/80 uppercase first:mt-0"
-                        >
-                            {node.title}
-                        </li>
-                    ) : node.type === 'folder' ? (
+/** The documentation's page tree, as the inset sidebar's groups. */
+export function DocsSidebar({ tree, current }: { tree: DocsNode[]; current: string }) {
+    const { isMobile, setOpenMobile } = useSidebar();
+    const close = () => isMobile && setOpenMobile(false);
+
+    return groups(tree).map((group, index) => (
+        <SidebarGroup key={group.title ?? index}>
+            {group.title && <SidebarGroupLabel>{group.title}</SidebarGroupLabel>}
+            <SidebarMenu>
+                {group.nodes.map((node) =>
+                    node.type === 'folder' ? (
                         // Remount when the page changes, so the folder of the new page opens.
                         <Folder
                             key={`${node.title}-${contains(node, current)}`}
                             node={node}
                             current={current}
-                            onNavigate={onNavigate}
+                            close={close}
                         />
                     ) : (
-                        <li key={node.url}>
-                            <PageLink node={node} current={current} onNavigate={onNavigate} />
-                        </li>
+                        <SidebarMenuItem key={node.url}>
+                            <SidebarMenuButton
+                                isActive={node.url === current}
+                                render={<Link href={node.url ?? '/docs'} onClick={close} />}
+                            >
+                                {node.icon && <DocsIcon name={node.icon} />}
+                                <span>{node.title}</span>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
                     ),
                 )}
-            </ul>
-        </nav>
-    );
+            </SidebarMenu>
+        </SidebarGroup>
+    ));
 }

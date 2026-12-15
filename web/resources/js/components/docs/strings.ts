@@ -3,7 +3,7 @@ import type { Locale } from '@/lib/i18n/config';
 
 /** The documentation's own interface strings, kept apart from the app's dictionaries. */
 const en = {
-    docs: 'Docs',
+    docs: 'Documentation',
     search: 'Search',
     searchPlaceholder: 'Search the documentation…',
     searchLoading: 'Loading the index…',
@@ -31,7 +31,7 @@ const en = {
 type Strings = typeof en;
 
 const fr: Strings = {
-    docs: 'Docs',
+    docs: 'Documentation',
     search: 'Rechercher',
     searchPlaceholder: 'Rechercher dans la documentation…',
     searchLoading: 'Chargement de l’index…',
@@ -57,7 +57,7 @@ const fr: Strings = {
 };
 
 const es: Strings = {
-    docs: 'Docs',
+    docs: 'Documentation',
     search: 'Buscar',
     searchPlaceholder: 'Buscar en la documentación…',
     searchLoading: 'Cargando el índice…',

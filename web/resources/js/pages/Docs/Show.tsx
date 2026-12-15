@@ -1,15 +1,10 @@
-import {
-    ArrowLeft01Icon,
-    ArrowRight01Icon,
-    Menu01Icon,
-    PencilEdit02Icon,
-    TextAlignLeftIcon,
-} from '@hugeicons/core-free-icons';
+import { ArrowLeft01Icon, ArrowRight01Icon, PencilEdit02Icon, TextAlignLeftIcon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import type { MDXComponents } from 'mdx/types';
 import { Suspense, use, useCallback, useEffect, useState, type ComponentType } from 'react';
 
+import { AppLogo } from '@/components/app-logo';
 import { mdxComponents, OriginContext } from '@/components/docs/mdx-components';
 import { PageActions } from '@/components/docs/page-actions';
 import { SearchDialog, SearchTrigger, useSearchHotkey } from '@/components/docs/search-dialog';
@@ -17,11 +12,27 @@ import { DocsSidebar } from '@/components/docs/sidebar';
 import { useDocsStrings } from '@/components/docs/strings';
 import { DocsToc, TocList, useActiveHeading } from '@/components/docs/toc';
 import type { DocsLink, DocsNode, DocsPage, DocsSite } from '@/components/docs/types';
+import { GithubLogo } from '@/components/github-logo';
+import { LanguageSwitcher } from '@/components/language-switcher';
+import { ThemeSwitcher } from '@/components/theme-switcher';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
+import { Separator } from '@/components/ui/separator';
+import {
+    Sidebar,
+    SidebarContent,
+    SidebarFooter,
+    SidebarHeader,
+    SidebarInset,
+    SidebarMenu,
+    SidebarMenuButton,
+    SidebarMenuItem,
+    SidebarProvider,
+    SidebarTrigger,
+} from '@/components/ui/sidebar';
 import { Skeleton } from '@/components/ui/skeleton';
-import MarketingLayout from '@/layouts/marketing-layout';
 import { useI18n } from '@/lib/i18n';
+import { GITHUB_URL } from '@/lib/links';
+import { useLocalePath } from '@/lib/seo';
 import { cn } from '@/lib/utils';
 
 interface DocsShowProps {
@@ -97,44 +108,72 @@ function section(tree: DocsNode[], url: string) {
     return group;
 }
 
-function MobileBar({ page, docs, onSearch }: { page: DocsPage; docs: DocsSite; onSearch: () => void }) {
+/** The page's headings, as a menu in the header when there's no room for the side list. */
+function TocMenu({ page }: { page: DocsPage }) {
     const s = useDocsStrings();
-    const [menu, setMenu] = useState(false);
-    const [toc, setToc] = useState(false);
+    const [open, setOpen] = useState(false);
     const headings = page.toc ?? [];
     const active = useActiveHeading(headings);
+    if (headings.length === 0) return null;
 
     return (
-        <div className="sticky top-14 z-30 flex h-11 items-center gap-1 border-b border-foreground/[0.06] bg-background/85 px-3 backdrop-blur-lg lg:hidden">
-            <button
-                type="button"
-                onClick={() => setMenu(true)}
-                className="flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm hover:bg-muted"
-            >
-                <HugeiconsIcon icon={Menu01Icon} className="size-4" />
-                {s.menu}
-            </button>
-            <Sheet open={menu} onOpenChange={setMenu}>
-                <SheetContent side="left" className="w-80 gap-0 overflow-y-auto p-4">
-                    <SheetTitle className="mb-4 text-base">{docs.title}</SheetTitle>
-                    <DocsSidebar tree={docs.tree} current={page.url} onNavigate={() => setMenu(false)} />
-                </SheetContent>
-            </Sheet>
-            {headings.length > 0 && (
-                <Popover open={toc} onOpenChange={setToc}>
-                    <PopoverTrigger className="flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm text-muted-foreground hover:bg-muted xl:hidden">
-                        <HugeiconsIcon icon={TextAlignLeftIcon} className="size-4 shrink-0" />
-                        <span className="truncate">
-                            {headings.find((heading) => heading.id === active)?.text ?? s.onThisPage}
-                        </span>
-                    </PopoverTrigger>
-                    <PopoverContent align="start" className="max-h-[60vh] w-72 overflow-y-auto">
-                        <TocList toc={headings} active={active} onNavigate={() => setToc(false)} />
-                    </PopoverContent>
-                </Popover>
-            )}
-            <SearchTrigger onClick={onSearch} className="ms-auto w-auto border-0 bg-transparent" />
-        </div>
+        <Popover open={open} onOpenChange={setOpen}>
+            <PopoverTrigger className="flex max-w-56 min-w-0 items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm text-muted-foreground hover:bg-muted xl:hidden">
+                <HugeiconsIcon icon={TextAlignLeftIcon} className="size-4 shrink-0" />
+                <span className="truncate">
+                    {headings.find((heading) => heading.id === active)?.text ?? s.onThisPage}
+                </span>
+            </PopoverTrigger>
+            <PopoverContent align="end" className="max-h-[60vh] w-72 overflow-y-auto">
+                <TocList toc={headings} active={active} onNavigate={() => setOpen(false)} />
+            </PopoverContent>
+        </Popover>
+    );
+}
+
+function DocsNav({ docs, page, onSearch }: { docs: DocsSite; page: DocsPage; onSearch: () => void }) {
+    const s = useDocsStrings();
+    const { t } = useI18n();
+    const { auth } = usePage().props;
+    const lp = useLocalePath();
+
+    return (
+        <Sidebar variant="inset">
+            <SidebarHeader>
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton size="lg" render={<Link href={lp('/')} />}>
+                            <AppLogo className="px-1 text-base" />
+                            <span className="text-muted-foreground">{s.docs}</span>
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                </SidebarMenu>
+                <SearchTrigger onClick={onSearch} className="bg-background" />
+            </SidebarHeader>
+            <SidebarContent>
+                <DocsSidebar tree={docs.tree} current={page.url} />
+            </SidebarContent>
+            <SidebarFooter>
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton size="sm" render={<Link href={auth.user ? '/dashboard' : '/login'} />}>
+                            <HugeiconsIcon icon={ArrowRight01Icon} />
+                            <span>{auth.user ? t.nav.goToDashboard : t.nav.signIn}</span>
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton size="sm" render={<a href={GITHUB_URL} target="_blank" rel="noreferrer" />}>
+                            <GithubLogo />
+                            <span>{t.nav.github}</span>
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                </SidebarMenu>
+                <div className="flex items-center justify-between px-2 pt-1">
+                    <LanguageSwitcher />
+                    <ThemeSwitcher />
+                </div>
+            </SidebarFooter>
+        </Sidebar>
     );
 }
 
@@ -148,19 +187,28 @@ export default function DocsShow({ page, docs, neighbours }: DocsShowProps) {
     const crumb = section(docs.tree, page.url);
 
     return (
-        <MarketingLayout>
-            <OriginContext value={docs.origin}>
-                <MobileBar page={page} docs={docs} onSearch={openSearch} />
+        <OriginContext value={docs.origin}>
+            <SidebarProvider className="selection:bg-yellow-300/50 dark:selection:bg-yellow-400/30">
+                <DocsNav docs={docs} page={page} onSearch={openSearch} />
                 <SearchDialog open={searching} onOpenChange={setSearching} />
+                <SidebarInset>
+                    <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 rounded-t-xl border-b bg-background/90 px-4 backdrop-blur">
+                        <SidebarTrigger className="-ml-1 max-md:size-9" />
+                        <Separator orientation="vertical" className="mr-1 data-vertical:h-4 data-vertical:self-auto" />
+                        <div className="flex min-w-0 flex-1 items-center gap-1.5 text-sm">
+                            {crumb && (
+                                <>
+                                    <span className="hidden truncate text-muted-foreground md:inline">{crumb}</span>
+                                    <span className="hidden text-muted-foreground md:inline">/</span>
+                                </>
+                            )}
+                            <span className="truncate font-medium">{page.title}</span>
+                        </div>
+                        <TocMenu page={page} />
+                    </header>
 
-                <div className="mx-auto flex w-full max-w-[88rem]">
-                    <aside className="sticky top-14 hidden h-[calc(100svh-3.5rem)] w-64 shrink-0 flex-col gap-5 overflow-y-auto border-e border-foreground/[0.06] px-4 py-6 lg:flex">
-                        <SearchTrigger onClick={openSearch} />
-                        <DocsSidebar tree={docs.tree} current={page.url} />
-                    </aside>
-
-                    <div className="flex min-w-0 flex-1 justify-center">
-                        <article className="w-full max-w-3xl min-w-0 px-6 pt-8 pb-16 sm:px-10 lg:pt-12">
+                    <div className="flex flex-1 justify-center gap-10 px-6 sm:px-10">
+                        <article className="w-full max-w-3xl min-w-0 pt-8 pb-16 lg:pt-12">
                             {crumb && (
                                 <p className="mb-3 text-sm font-medium text-yellow-700 dark:text-yellow-400">{crumb}</p>
                             )}
@@ -206,14 +254,14 @@ export default function DocsShow({ page, docs, neighbours }: DocsShowProps) {
                                 </nav>
                             </footer>
                         </article>
-                    </div>
 
-                    <aside className="sticky top-14 hidden h-[calc(100svh-3.5rem)] w-60 shrink-0 overflow-y-auto py-12 pe-6 xl:block">
-                        <DocsToc toc={page.toc ?? []} />
-                    </aside>
-                </div>
-            </OriginContext>
-        </MarketingLayout>
+                        <aside className="sticky top-14 hidden h-[calc(100svh-4.5rem)] w-56 shrink-0 overflow-y-auto pt-12 xl:block">
+                            <DocsToc toc={page.toc ?? []} />
+                        </aside>
+                    </div>
+                </SidebarInset>
+            </SidebarProvider>
+        </OriginContext>
     );
 }
 
