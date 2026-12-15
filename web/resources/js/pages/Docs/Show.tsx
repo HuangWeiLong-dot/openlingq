@@ -158,14 +158,14 @@ function DocsNav({ docs, page, onSearch }: { docs: DocsSite; page: DocsPage; onS
             <SidebarFooter>
                 <SidebarMenu>
                     <SidebarMenuItem>
-                        <SidebarMenuButton size="sm" render={<Link href={auth.user ? '/dashboard' : '/login'} />}>
+                        <SidebarMenuButton render={<Link href={auth.user ? '/dashboard' : '/login'} />}>
                             <HugeiconsIcon icon={ArrowRight01Icon} />
                             <span>{auth.user ? t.nav.goToDashboard : t.nav.signIn}</span>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
-                        <SidebarMenuButton size="sm" render={<a href={GITHUB_URL} target="_blank" rel="noreferrer" />}>
-                            <GithubLogo />
+                        <SidebarMenuButton render={<a href={GITHUB_URL} target="_blank" rel="noreferrer" />}>
+                            <GithubLogo viewBox="-10 -10 118 116" />
                             <span>{t.nav.github}</span>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
