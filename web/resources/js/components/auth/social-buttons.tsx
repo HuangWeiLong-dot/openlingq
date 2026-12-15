@@ -1,6 +1,5 @@
 import { usePage } from '@inertiajs/react';
 
-import { BottomGradient } from '@/components/auth/bottom-gradient';
 import { GoogleIcon } from '@/components/auth/google-icon';
 import { buttonVariants } from '@/components/ui/button';
 import { FieldSeparator } from '@/components/ui/field';
@@ -24,11 +23,10 @@ export function SocialButtons() {
             {/* A plain link: the OAuth redirect leaves the app with a full page load. */}
             <a
                 href="/auth/google/redirect"
-                className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'group/btn relative w-full')}
+                className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'w-full')}
             >
                 <GoogleIcon className="size-4" />
                 {t.auth.continueWithGoogle}
-                <BottomGradient />
             </a>
             <FieldSeparator>{t.auth.or}</FieldSeparator>
         </>
