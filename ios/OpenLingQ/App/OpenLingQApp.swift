@@ -6,8 +6,8 @@ struct OpenLingQApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
-        // The accent colour is yellow, which is unreadable as text on white:
-        // alerts and plain controls use the label colour instead, like the web.
+        // Like the web, only primary buttons use the sky accent colour:
+        // alerts and plain controls use the label colour.
         UIView.appearance(whenContainedInInstancesOf: [UIAlertController.self]).tintColor = .label
     }
 
