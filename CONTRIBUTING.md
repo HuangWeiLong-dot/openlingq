@@ -30,6 +30,12 @@ go run . db:seed      # test@example.com / password, studying Spanish
 npm run dev           # http://localhost:8000
 ```
 
+## New features on every platform
+
+OpenLingQ should feel like the same app on the web, iPhone and Android. If you add a feature people can see or use, such as a new screen, a new action or a new setting, please build it for all three: `web/`, `ios/` and `android/`. They can come in one pull request or in a few linked ones.
+
+If you can't, because you only know one platform or have no way to test the others, that's fine. Say so in the pull request and list what is missing. A team member will then make sure the feature reaches the other platforms, either by porting it or by opening an issue to track it. Fixes and visual tweaks that only concern one platform don't need this.
+
 ## Before you open a pull request
 
 Run the checks for the part you changed:

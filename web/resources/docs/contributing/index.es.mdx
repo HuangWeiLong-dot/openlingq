@@ -97,6 +97,12 @@ Los tests necesitan el servidor PostgreSQL de tu `DATABASE_URL`, pero nunca toca
 
 Un test lee vídeos reales de YouTube con el yt-dlp que tengas instalado. Se omite salvo que definas `OPENLINGQ_LIVE_YOUTUBE=1`.
 
+## Las novedades en todas las plataformas
+
+OpenLingQ debe sentirse como la misma aplicación en la web, el iPhone y Android. Si añades una función que la gente pueda ver o usar, como una pantalla, una acción o un ajuste nuevos, constrúyela preferiblemente para las tres: `web/`, `ios/` y `android/`. Pueden llegar en una sola pull request o en varias enlazadas.
+
+Si no puedes, porque solo conoces una plataforma o no tienes forma de probar las demás, no pasa nada. Dilo en la pull request y enumera lo que falta. Un miembro del equipo se encargará de que la función llegue a las demás plataformas, portándola o abriendo una issue para seguirla. Las correcciones y los retoques visuales que solo afectan a una plataforma no lo necesitan.
+
 ## Antes de abrir una pull request
 
 Ejecuta las comprobaciones de [AGENTS.md](https://github.com/alexisbcz/openlingq/blob/main/AGENTS.md) y después los tests:
