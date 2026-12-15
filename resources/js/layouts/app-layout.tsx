@@ -6,7 +6,7 @@ import { AppSidebar } from '@/components/app-sidebar';
 import { OnboardingBuddy } from '@/components/onboarding-buddy';
 import { Separator } from '@/components/ui/separator';
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
-import { flushQueue } from '@/lib/api';
+import { flushQueue, setQueueUser } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
@@ -22,8 +22,10 @@ interface AppLayoutProps {
 /** The signed-in app: shadcn's inset sidebar, with the page in the inset. */
 export default function AppLayout({ title, parent, actions, children, className }: AppLayoutProps) {
     const { t } = useI18n();
-    const online = useOnline();
     const page = usePage();
+    // Set while rendering, so it's known before any page saves or flushes.
+    setQueueUser(page.props.auth.user?.id ?? null);
+    const online = useOnline();
     const { toast } = page.flash as { toast?: unknown };
 
     return (

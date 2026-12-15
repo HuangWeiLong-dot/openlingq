@@ -57,8 +57,8 @@ func TestParseHTMLKeepsBlocksAndSkipsChrome(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if doc.Title != "El título" {
-		t.Errorf("title = %q", doc.Title)
+	if doc.Title != "El título" || doc.Heading != "El título" || doc.HeadTitle != "Page" {
+		t.Errorf("title = %q, heading = %q, head title = %q", doc.Title, doc.Heading, doc.HeadTitle)
 	}
 	want := []string{"El título", "Primer párrafo.", "Segundo", "tercero", "漢字"}
 	if !slices.Equal(doc.Paragraphs, want) {

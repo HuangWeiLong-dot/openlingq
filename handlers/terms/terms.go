@@ -23,13 +23,15 @@ type Filters struct {
 	Search string `json:"search"`
 }
 
+// SaveTerm leaves out the meaning or lemma to keep it, and sends it empty or
+// null to clear it.
 type SaveTerm struct {
-	Language string            `json:"language"`
-	Text     string            `json:"text"`
-	Status   models.TermStatus `json:"status"`
-	Meaning  *string           `json:"meaning"`
-	Context  *string           `json:"context"`
-	Lemma    *string           `json:"lemma"`
+	Language string                        `json:"language"`
+	Text     string                        `json:"text"`
+	Status   models.TermStatus             `json:"status"`
+	Meaning  validation.Sometimes[*string] `json:"meaning"`
+	Context  *string                       `json:"context"`
+	Lemma    validation.Sometimes[*string] `json:"lemma"`
 }
 
 func (f *SaveTerm) Rules(r *web.Request) (validation.Rules, error) {
@@ -87,9 +89,9 @@ func Store(r *web.Request) *web.Response {
 		Language: form.Language,
 		Text:     form.Text,
 		Status:   form.Status,
-		Meaning:  trimmed(form.Meaning),
-		Context:  trimmed(form.Context),
-		Lemma:    trimmed(form.Lemma),
+		Meaning:  sent(form.Meaning),
+		Context:  form.Context,
+		Lemma:    sent(form.Lemma),
 	})
 	if errors.Is(err, actions.ErrEmptyTerm) {
 		return web.Invalid("text", err.Error())
@@ -119,13 +121,15 @@ func Destroy(r *web.Request) *web.Response {
 	return web.Back()
 }
 
-func trimmed(s *string) *string {
-	if s == nil {
+// sent is nil for a field the request left out, and "" for one it cleared.
+func sent(field validation.Sometimes[*string]) *string {
+	value, ok := field.Get()
+	if !ok {
 		return nil
 	}
-	if t := strings.TrimSpace(*s); t != "" {
-		return &t
+	if value == nil {
+		return new("")
 	}
 
-	return nil
+	return value
 }

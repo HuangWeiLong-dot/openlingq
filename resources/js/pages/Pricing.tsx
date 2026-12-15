@@ -152,7 +152,7 @@ function CloudCheckout({ interval }: { interval: Billing }) {
 
     if (!auth.user) {
         return (
-            <Link href="/register" className={cn(ctaBase, ctaPrimary)}>
+            <Link href={auth.registration ? '/register' : '/login'} className={cn(ctaBase, ctaPrimary)}>
                 {t.pricing.subscribe}
             </Link>
         );

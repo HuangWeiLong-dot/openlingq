@@ -4,9 +4,11 @@ import (
 	"fmt"
 	"testing"
 
+	"go.laravel.com/laraveltest"
 	"go.laravel.com/model"
 
 	"app/database/factories"
+	"app/database/migrations"
 	"app/models"
 	"app/tests"
 )
@@ -100,4 +102,46 @@ func TestTheGuideGoesAwayOnceFinishedAndClosed(t *testing.T) {
 	client.ActingAs(&user).Post("/onboarding/dismissal", nil)
 	user, _ = model.Query[models.User]().Find(client.Context(), user.ID)
 	client.ActingAs(&user).Get("/lessons").AssertOK().AssertPropMissing("onboarding")
+}
+
+func TestReadersWhoHadFinishedTheGuideFindItDismissed(t *testing.T) {
+	client := tests.New(t)
+	finish := func(user models.User, review bool) {
+		client.Create(factories.Lesson.For("user", user))
+		word := client.Create(factories.Term.State(factories.Owner(user)))
+		client.CreateMany(10, factories.Term.State(factories.Owner(user), factories.Status(models.Known)))
+		if review {
+			model.Create(client.Context(), &models.Review{UserID: user.ID, TermID: word.ID, Rating: 3, ReviewedAt: client.Now()})
+		}
+	}
+	finished := client.Create(factories.User.State(factories.StudyingSpanish))
+	finish(finished, true)
+	unreviewed := client.Create(factories.User.State(factories.StudyingSpanish))
+	finish(unreviewed, false)
+	newcomer := client.Create(factories.User)
+
+	runMigration(t, client, "2026_12_15_140000_dismiss_finished_onboarding")
+
+	if finished, _ = model.Query[models.User]().Find(client.Context(), finished.ID); finished.OnboardingDismissedAt == nil {
+		t.Error("the finished guide wasn't dismissed")
+	}
+	client.ActingAs(&finished).Get("/dashboard").AssertPropMissing("onboarding")
+	client.AssertDatabaseHas("users", map[string]any{"id": unreviewed.ID, "onboarding_dismissed_at": nil})
+	client.AssertDatabaseHas("users", map[string]any{"id": newcomer.ID, "onboarding_dismissed_at": nil})
+	client.ActingAs(&unreviewed).Get("/dashboard").AssertProp("onboarding.done", 4)
+}
+
+func runMigration(t *testing.T, client *laraveltest.Client, name string) {
+	t.Helper()
+
+	for _, migration := range migrations.All {
+		if migration.Name == name {
+			if err := migration.Run(client.Context()); err != nil {
+				t.Fatal(err)
+			}
+
+			return
+		}
+	}
+	t.Fatalf("no migration %s", name)
 }

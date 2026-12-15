@@ -173,3 +173,58 @@ func TestTheUserPropHidesSecrets(t *testing.T) {
 		AssertPropMissing("auth.user.remember_token").
 		AssertPropMissing("auth.user.provider_id")
 }
+
+func closedRegistration(t *testing.T) *laraveltest.Client {
+	return tests.New(t, laraveltest.Env(map[string]string{"REGISTRATION_ENABLED": "false"}))
+}
+
+func TestPagesKnowWhetherRegistrationIsOpen(t *testing.T) {
+	tests.New(t).Get("/login").AssertProp("auth.registration", true)
+	closedRegistration(t).Get("/login").AssertProp("auth.registration", false)
+}
+
+func TestClosedRegistrationSendsPeopleToSignIn(t *testing.T) {
+	client := closedRegistration(t)
+
+	client.Get("/register").
+		AssertRedirect("/login").
+		AssertFlash("error", "Sign-ups are closed on this server. Ask its administrator for an account.")
+	client.Post("/register", url.Values{
+		"name":     {"Ada Lovelace"},
+		"email":    {"ada@example.com"},
+		"password": {"correct-horse"},
+	}).AssertRedirect("/login").AssertGuest()
+
+	client.AssertDatabaseMissing("users", db.Values{"email": "ada@example.com"})
+}
+
+func TestClosedRegistrationStopsGoogleCreatingAccounts(t *testing.T) {
+	client := closedRegistration(t)
+
+	client.FakeSocial(social.Google, &social.Profile{ID: "google-123", Email: "grace@example.com", EmailVerified: true}).
+		Get("/auth/google/callback").
+		AssertRedirect("/login").
+		AssertGuest()
+
+	client.AssertDatabaseMissing("users", db.Values{"email": "grace@example.com"})
+}
+
+func TestClosedRegistrationStillLetsMembersSignInWithGoogle(t *testing.T) {
+	client := closedRegistration(t)
+	linked := client.Create(factories.User, func(u *models.User) {
+		u.Provider = new(social.Google)
+		u.ProviderID = new("google-1")
+	})
+	byEmail := client.Create(factories.User)
+
+	client.FakeSocial(social.Google, &social.Profile{ID: "google-1", Email: "other@example.com", EmailVerified: true}).
+		Get("/auth/google/callback").
+		AssertRedirect("/dashboard").
+		AssertAuthenticatedAs(&linked)
+	client.Post("/logout", nil)
+
+	client.FakeSocial(social.Google, &social.Profile{ID: "google-2", Email: byEmail.Email, EmailVerified: true}).
+		Get("/auth/google/callback").
+		AssertRedirect("/dashboard").
+		AssertAuthenticatedAs(&byEmail)
+}

@@ -21,7 +21,7 @@ The name shown in the app and on the pricing page. `.env.example` sets it to `Op
 
 <Field name="APP_ENV" type="string" default="production">
 
-`production` or `local`. In production, the app only answers requests for the host in `APP_URL`, and `migrate` asks for confirmation unless you pass `--force`. `.env.example` sets `local`; the Docker image sets `production`, but `.env` overrides it.
+`production` or `local`. In production, the app only answers requests for the host in `APP_URL`, and `migrate` asks for confirmation unless you pass `--force`. `.env.example` sets `local`. Docker Compose forces `production`, whatever `.env` says.
 
 </Field>
 
@@ -33,7 +33,7 @@ The encryption key for cookies and sessions. Generate one with `./openlingq key:
 
 <Field name="APP_DEBUG" type="boolean" default="false">
 
-Shows error details and stack traces on error pages. Keep it `false` on a server. `.env.example` sets `true`.
+Shows error details and stack traces on error pages. Keep it `false` on a server. `.env.example` sets `true`; Docker Compose forces `false`.
 
 </Field>
 
@@ -58,6 +58,22 @@ The address the server listens on. The Docker image sets `0.0.0.0`.
 <Field name="SERVER_PORT" type="number" default="8000">
 
 The port the server listens on.
+
+</Field>
+
+<Field name="TRUSTED_PROXIES" type="string" default="127.0.0.0/8,::1/128,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,fc00::/7">
+
+The reverse proxies whose `X-Forwarded-For`, `X-Forwarded-Proto` and `X-Forwarded-Host` headers the app trusts, as IP addresses or CIDR networks separated by commas. The default, the loopback and private ranges, covers Caddy or nginx on the same machine and Docker's bridge network.
+
+Behind a trusted proxy, the app sees the visitor's real IP address (sign-in rate limiting and lockout count per email and IP), marks the session cookie `Secure` when the visitor used HTTPS, and builds its URLs, such as the Google sign-in callback and the Stripe Checkout return pages, with `https` and the public host. The proxy must send `X-Forwarded-Proto` and `X-Forwarded-Host`: see [HTTPS with Caddy](/docs/self-hosting/docker#https-with-caddy).
+
+`*` trusts whichever proxy connects directly, for a cloud load balancer whose address changes. Behind several proxies, list them all instead. `none` trusts nobody: use it when the app is exposed directly, without a proxy.
+
+</Field>
+
+<Field name="REGISTRATION_ENABLED" type="boolean" default="true">
+
+Set `false` to close sign-ups on a private instance. `/register` then redirects to the sign-in page, the sign-up links (**Create an account**, **Get started**) are hidden, and Google sign-in no longer creates accounts. People who already have an account, including one linked through a verified email, still sign in with Google; anyone else sees a message that registration is closed.
 
 </Field>
 
@@ -129,7 +145,7 @@ Encrypts session data at rest.
 
 <Field name="SESSION_SECURE_COOKIE" type="boolean">
 
-Unset, the session cookie is HTTPS-only when the request came over HTTPS. Set `true` behind a reverse proxy that terminates HTTPS, since the app sees plain HTTP from the proxy.
+Unset, the session cookie is HTTPS-only when the visitor used HTTPS, which behind a proxy listed in `TRUSTED_PROXIES` the app reads from `X-Forwarded-Proto`. Set `true` to make it HTTPS-only always, for example behind a proxy you can't trust.
 
 </Field>
 
@@ -205,7 +221,7 @@ The OAuth client secret.
 
 <Field name="GOOGLE_REDIRECT_URI" type="string" default="/auth/google/callback">
 
-The callback URL. A path resolves against the request's scheme and host. Behind a reverse proxy, set the full `https://openlingq.example.com/auth/google/callback`, since the app sees plain HTTP.
+The callback URL. A path resolves against the request's scheme and host, which behind a proxy listed in `TRUSTED_PROXIES` are the public `https` address. If your proxy isn't trusted or doesn't send `X-Forwarded-Proto` and `X-Forwarded-Host`, set the full `https://openlingq.example.com/auth/google/callback`.
 
 </Field>
 
@@ -283,13 +299,13 @@ The signing secret of the webhook endpoint at `/stripe/webhook`.
 
 <Field name="STRIPE_PRICE_MONTHLY" type="string">
 
-The price ID of the monthly plan.
+The price ID of the monthly plan. Its amount and currency are the ones the app shows.
 
 </Field>
 
 <Field name="STRIPE_PRICE_ANNUALLY" type="string">
 
-The price ID of the yearly plan.
+The price ID of the yearly plan. Its amount and currency are the ones the app shows.
 
 </Field>
 

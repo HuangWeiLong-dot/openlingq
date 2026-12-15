@@ -161,7 +161,7 @@ const fr: Dictionary = {
             title: 'Importer',
             titleLabel: 'Titre',
             textLabel: 'Texte',
-            textHint: 'Une ligne vide commence un nouveau paragraphe.',
+            textHint: 'Chaque retour à la ligne commence un nouveau paragraphe.',
             urlLabel: "Adresse de l'article",
             videoLabel: 'Lien YouTube',
             bookLabel: 'Fichier EPUB',
@@ -417,7 +417,7 @@ const fr: Dictionary = {
         title: 'Apprenez les langues avec ce que vous aimez',
         hero: {
             badge: 'Logiciel libre',
-            news: 'Tout débute : suivez le projet sur Discord',
+            news: 'Prêt à héberger chez vous : rejoignez-nous sur Discord',
             title: 'Lisez ce que vous aimez.',
             titleAccent: 'Apprenez la langue.',
             description:
@@ -456,10 +456,10 @@ const fr: Dictionary = {
             interface: 'langues d’interface, et d’autres bienvenues',
         },
         features: {
-            eyebrow: 'Ce qu’il fera',
+            eyebrow: 'Ce qu’il fait',
             title: 'Un lecteur qui sait',
             titleAccent: 'quels mots vous connaissez.',
-            description: 'Voici ce que nous construisons en premier. Suivez le projet, ou aidez à le construire.',
+            description: 'Tout cela fonctionne déjà. Suivez le projet, ou aidez à construire la suite.',
             importTitle: 'Lisez de tout',
             importBody: 'Importez du texte, des livres EPUB entiers et des articles du web. Chacun devient une leçon.',
             importDrop: 'Déposez un EPUB, collez un lien ou du texte',
@@ -564,7 +564,7 @@ const fr: Dictionary = {
         billing: { label: 'Facturation', monthly: 'Mensuelle', annually: 'Annuelle', save: 'Économisez {percent}' },
         plans: {
             selfHosted: {
-                name: 'Chez vous',
+                name: 'Auto-hébergé',
                 price: 'Gratuit',
                 period: 'pour toujours',
                 limits: [
@@ -582,7 +582,7 @@ const fr: Dictionary = {
                 cta: 'Voir sur GitHub',
             },
             cloud: {
-                name: 'Chez nous',
+                name: 'Cloud',
                 monthly: 'par mois, facturé chaque mois',
                 annually: 'par an, facturé chaque année',
                 orAnnually: 'ou {price} par an, facturé chaque année',
@@ -592,7 +592,7 @@ const fr: Dictionary = {
                     { label: 'Vos mots', value: 'Exportables à tout moment' },
                     { label: 'Licence', value: 'AGPL-3.0' },
                 ],
-                featuresIntro: 'Tout ce qu’offre « Chez vous », et en plus',
+                featuresIntro: 'Tout ce qu’offre Auto-hébergé, et en plus',
                 features: ['Rien à installer', 'Sauvegardes gérées pour vous', 'Synchronisation entre vos appareils'],
                 cta: 'Rejoindre la liste d’attente sur Discord',
             },
@@ -604,14 +604,14 @@ const fr: Dictionary = {
         faq: [
             {
                 question: 'Puis-je l’utiliser aujourd’hui ?',
-                answer: 'Pas encore. {name} n’en est qu’au début, et rien n’est prêt à l’emploi. Rejoignez le Discord pour suivre le projet, ou pour aider.',
+                answer: 'Oui. La lecture, les imports, l’écoute, la révision, l’export et le serveur MCP fonctionnent déjà : hébergez-le vous-même avec un seul exécutable ou une image Docker. Seule la version hébergée arrive encore.',
             },
             {
                 question: 'L’héberger soi-même, est-ce vraiment gratuit ?',
                 answer: 'Oui. Le code est sous AGPL-3.0 : vous pouvez l’utiliser, le modifier et le partager. Aucune fonctionnalité n’est réservée aux utilisateurs payants.',
             },
             {
-                question: 'Combien coûte la version hébergée ?',
+                question: 'Combien coûte la formule Cloud ?',
                 answer: '{monthly} par mois, ou {annually} par an avec la facturation annuelle. L’hébergement chez soi reste gratuit dans tous les cas.',
             },
             {
@@ -619,7 +619,7 @@ const fr: Dictionary = {
                 answer: 'Même idée : apprendre avec de vrais contenus et suivre les mots que vous connaissez. Mais {name} est un logiciel libre, vous pouvez l’héberger vous-même, et emporter toutes vos données.',
             },
             {
-                question: 'Quelles langues seront prises en charge ?',
+                question: 'Quelles langues sont prises en charge ?',
                 answer: 'Toute langue que vous pouvez lire, avec un vrai découpage des mots pour des langues comme le japonais, le chinois, le coréen et le thaï.',
             },
             {

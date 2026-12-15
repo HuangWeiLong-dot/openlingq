@@ -3,17 +3,28 @@ title: Docker Compose
 description: Run OpenLingQ, its queue worker and PostgreSQL with Docker Compose.
 ---
 
-The repository ships a `Dockerfile` and a `compose.yaml`. Together they build the image and run three services on one machine.
+The repository ships a `Dockerfile` and a `compose.yaml`. Together they build the image and run the app, its worker and PostgreSQL on one machine.
 
 ## What compose.yaml runs
 
 | Service | Image | What it does |
 | --- | --- | --- |
-| `app` | `openlingq:local`, built from the `Dockerfile` | Runs the migrations, then serves the app on port `8000`. |
+| `migrate` | `openlingq:local`, built from the `Dockerfile` | Runs `./openlingq migrate --force` once, then exits. |
+| `app` | `openlingq:local` | Serves the app on port `8000`. |
 | `worker` | `openlingq:local` | Runs `./openlingq queue:work`: article, YouTube and audio imports, and Stripe syncs. |
 | `db` | `postgres:18-alpine` | The database, with user, password and database all named `openlingq`. |
 
-`app` and `worker` share the same settings: both read your `.env` file, and both mount the `storage` volume at `/app/storage`. Compose sets `DATABASE_URL` for them to `postgres://openlingq:openlingq@db/openlingq?sslmode=disable`, so the value in `.env` is ignored.
+`app` and `worker` start only once `migrate` has exited successfully, so neither runs before the database schema exists. If a migration fails, they don't start.
+
+`migrate`, `app` and `worker` share the same settings: they all read your `.env` file. Compose sets a few variables for them, which win over `.env`:
+
+| Variable | Value |
+| --- | --- |
+| `DATABASE_URL` | `postgres://openlingq:openlingq@db/openlingq?sslmode=disable` |
+| `APP_ENV` | `production` |
+| `APP_DEBUG` | `false` |
+
+So a `.env` copied from `.env.example`, which sets `APP_ENV=local` and `APP_DEBUG=true` for development, can't turn on debug pages in Docker.
 
 Two named volumes keep your data across restarts and rebuilds:
 
@@ -33,7 +44,9 @@ The image is Debian bookworm with:
 - Deno, the JavaScript runtime yt-dlp needs to read YouTube
 - Python 3 (which yt-dlp runs on), ffmpeg and CA certificates
 
-It runs as an unprivileged `openlingq` user, with `APP_ENV=production`, `APP_DEBUG=false`, `SERVER_HOST=0.0.0.0`, `SERVER_PORT=8000` and `LOG_CHANNEL=stderr` set. Values in your `.env` file override these.
+It runs as an unprivileged `openlingq` user, with `APP_ENV=production`, `APP_DEBUG=false`, `SERVER_HOST=0.0.0.0`, `SERVER_PORT=8000` and `LOG_CHANNEL=stderr` set. Values in your `.env` file override these, except `APP_ENV` and `APP_DEBUG`, which `compose.yaml` forces.
+
+Its default command runs `./openlingq migrate --force`, then serves, so the image also works on its own with `docker run`.
 
 ## First run
 
@@ -60,11 +73,9 @@ Compose refuses to start without it.
 cp .env.example .env
 ```
 
-`.env.example` is set up for development. Change these lines for a server:
+`.env.example` is set up for development, but Compose forces `APP_ENV=production` and `APP_DEBUG=false` anyway. For a server, change the URL:
 
 ```dotenv title=".env"
-APP_ENV=production
-APP_DEBUG=false
 APP_URL=https://openlingq.example.com
 ```
 
@@ -80,7 +91,7 @@ Add a [transcription API key](/docs/self-hosting/transcription) now if you want 
 
 ```bash
 docker compose build
-docker compose run --rm app ./openlingq key:generate --show
+docker compose run --rm --no-deps app ./openlingq key:generate --show
 ```
 
 The second command prints a key starting with `base64:`. Put it in `.env`:
@@ -99,7 +110,7 @@ APP_KEY=base64:...
 docker compose up -d
 ```
 
-The `app` container runs `./openlingq migrate --force` every time it starts, then serves. There is no separate migration step. Check that it's up:
+The `migrate` service runs `./openlingq migrate --force` every time you start the stack, then `app` and `worker` start. There is no separate migration step. Check that it's up:
 
 ```bash
 docker compose ps
@@ -120,7 +131,7 @@ Open `http://localhost:8000/register` (or your `APP_URL`) and fill in **Create y
 
 <Callout type="warn" title="Registration is open">
 
-Anyone who can reach your server can create an account at `/register`. There is no setting to turn sign-ups off, so keep the server private (a VPN, or the default `127.0.0.1` binding) if you don't want strangers to use it.
+Anyone who can reach your server can create an account at `/register`. Once your own accounts exist, set `REGISTRATION_ENABLED=false` in `.env` and run `docker compose up -d` to close sign-ups (see [Environment variables](/docs/self-hosting/configuration#app)), or keep the server private (a VPN, or the default `127.0.0.1` binding).
 
 </Callout>
 
@@ -138,18 +149,35 @@ Reload Caddy, then set the matching URL in `.env` and recreate the containers so
 
 ```dotenv title=".env"
 APP_URL=https://openlingq.example.com
-SESSION_SECURE_COOKIE=true
 ```
 
 ```bash
 docker compose up -d
 ```
 
-OpenLingQ doesn't trust `X-Forwarded-*` headers from a proxy, so behind Caddy it sees plain HTTP requests from `127.0.0.1`. `SESSION_SECURE_COOKIE=true` makes the session cookie HTTPS-only anyway. If you use [Google sign-in](/docs/self-hosting/configuration#social-login), also set `GOOGLE_REDIRECT_URI` to the full `https://` callback URL.
+Caddy's `reverse_proxy` sends the `X-Forwarded-For`, `X-Forwarded-Proto` and `X-Forwarded-Host` headers, and OpenLingQ trusts them from the addresses in `TRUSTED_PROXIES`. Its default, the loopback and private ranges, covers a proxy on the same machine and Docker's bridge network, so there is nothing to set. With them, OpenLingQ sees each visitor's real IP address (sign-in rate limiting and lockout count per email and IP), marks the session cookie `Secure` over HTTPS, and builds its URLs, such as the [Google sign-in](/docs/self-hosting/configuration#social-login) callback and the Stripe Checkout return pages, with `https` and your public host.
+
+### With nginx
+
+nginx doesn't send these headers on its own. Add them to the `location` that proxies to the app:
+
+```text title="/etc/nginx/sites-available/openlingq"
+location / {
+	proxy_pass http://127.0.0.1:8000;
+	proxy_set_header Host $host;
+	proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+	proxy_set_header X-Forwarded-Proto $scheme;
+	proxy_set_header X-Forwarded-Host $host;
+}
+```
+
+### Proxies on another machine
+
+If the proxy isn't on a private address, list its addresses or networks in `TRUSTED_PROXIES`, separated by commas. Behind a cloud load balancer whose address changes, `TRUSTED_PROXIES=*` trusts whichever proxy connects directly; behind several proxies, list them all instead. See [Environment variables](/docs/self-hosting/configuration#app).
 
 ## Opening the port without a proxy
 
-To reach the app from your network without a proxy (for example on a home server), change the port mapping in `compose.yaml` to `'8000:8000'` and run `docker compose up -d` again. Traffic is then unencrypted, and offline reading won't work from other devices, since browsers only allow it over HTTPS.
+To reach the app from your network without a proxy (for example on a home server), change the port mapping in `compose.yaml` to `'8000:8000'` and run `docker compose up -d` again. Set `TRUSTED_PROXIES=none` too, so that nobody on your network can fake their address with `X-Forwarded-*` headers. Traffic is then unencrypted, and offline reading won't work from other devices, since browsers only allow it over HTTPS.
 
 ## Everyday commands
 

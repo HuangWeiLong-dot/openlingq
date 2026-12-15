@@ -102,15 +102,15 @@ La facturación se activa cuando están definidos `STRIPE_SECRET_KEY` y los dos 
 
 </Steps>
 
-## Fijar los precios mostrados
+## Los precios mostrados
 
-Los precios que aparecen en la página de precios, en la página de inicio y en Ajustes → Suscripción no vienen de Stripe. Se definen en `resources/js/lib/pricing.ts`, en euros:
+Los precios que aparecen en la página de precios, en la página de inicio y en Ajustes → Suscripción vienen de tus dos precios de Stripe, `STRIPE_PRICE_MONTHLY` y `STRIPE_PRICE_ANNUALLY`: su importe y su moneda. La aplicación los obtiene de Stripe y los guarda en caché alrededor de una hora, así que un precio que cambies en Stripe aparece en menos de una hora. Para verlo enseguida, vacía la caché:
 
-```ts title="resources/js/lib/pricing.ts"
-export const CLOUD_PRICES: Record<Billing, number> = { monthly: 12, annually: 100 };
+```bash
+./openlingq cache:clear
 ```
 
-Cámbialos para que coincidan con tus precios de Stripe y vuelve a compilar los assets (`npm run build`, o reconstruye la imagen de Docker).
+Sin Stripe, la aplicación muestra sus precios por defecto integrados.
 
 ## Cómo se mantiene sincronizada
 

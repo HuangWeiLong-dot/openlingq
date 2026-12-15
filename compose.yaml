@@ -1,23 +1,41 @@
 # Self-host OpenLingQ: `docker compose up -d`, then open http://localhost:8000.
-# Set APP_KEY first: `docker compose run --rm app ./openlingq key:generate --show`.
+# Set APP_KEY first: `docker compose run --rm --no-deps app ./openlingq key:generate --show`.
 
 x-app: &app
     image: openlingq:local
     restart: unless-stopped
     env_file: .env
+    # These win over .env, so a copy of .env.example (made for development)
+    # can't turn on debug pages here.
     environment:
         DATABASE_URL: postgres://openlingq:openlingq@db/openlingq?sslmode=disable
         APP_URL: ${APP_URL:-http://localhost:8000}
+        APP_ENV: production
+        APP_DEBUG: 'false'
     volumes:
         - storage:/app/storage
+
+x-after-migrate: &after-migrate
     depends_on:
+        migrate:
+            condition: service_completed_successfully
         db:
             condition: service_healthy
 
 services:
-    app:
+    # Runs the migrations once, before the app and the worker start.
+    migrate:
         <<: *app
         build: .
+        restart: 'no'
+        command: ['./openlingq', 'migrate', '--force']
+        depends_on:
+            db:
+                condition: service_healthy
+
+    app:
+        <<: [*app, *after-migrate]
+        command: ['./openlingq']
         # Only this machine can reach it: put a reverse proxy (Caddy, nginx) in
         # front for HTTPS, or change it to '8000:8000' to open it to the network.
         ports:
@@ -25,13 +43,8 @@ services:
 
     # Imports (articles, videos, books, transcription) run in the background.
     worker:
-        <<: *app
+        <<: [*app, *after-migrate]
         command: ['./openlingq', 'queue:work']
-        depends_on:
-            app:
-                condition: service_started
-            db:
-                condition: service_healthy
 
     db:
         image: postgres:18-alpine

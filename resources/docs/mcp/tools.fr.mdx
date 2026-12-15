@@ -127,7 +127,7 @@ Renvoie `id`, `title`, `language`, `status`, `text` (des paragraphes séparés p
 
 ## `create_lesson`
 
-Enregistre un texte comme nouvelle leçon que l’utilisateur peut lire dans OpenLingQ. Séparez les paragraphes par des lignes vides.
+Enregistre un texte comme nouvelle leçon que l’utilisateur peut lire dans OpenLingQ. Chaque retour à la ligne commence un nouveau paragraphe.
 
 <TypeTable>
 
@@ -139,7 +139,7 @@ Le titre de la leçon, 255 caractères au maximum. Les espaces autour sont suppr
 
 <Field name="text" type="string" required>
 
-Le texte de la leçon, 200 000 octets au maximum. Chaque ligne devient un paragraphe ; les lignes vides sont ignorées.
+Le texte de la leçon, 200 000 caractères au maximum. La limite compte des caractères, pas des octets : un texte accentué ou en chinois, japonais ou coréen en profite entièrement. Chaque ligne devient un paragraphe ; les lignes vides sont ignorées et ne séparent pas les paragraphes de façon particulière.
 
 </Field>
 
@@ -179,4 +179,4 @@ Code ISO 639-1 de la langue des mots.
 
 </TypeTable>
 
-Un mot que vous n’avez pas encore enregistré est créé ; un mot existant prend le nouveau statut. Un mot qui passe à `learning` est tout de suite disponible dans les [Révisions](/docs/review). Renvoie `language`, `status` et `marked`, le nombre de mots enregistrés.
+Un mot que vous n’avez pas encore enregistré est créé ; un mot existant prend le nouveau statut et garde son sens et sa forme de base. Un mot relié à une forme de base transmet le statut à celle-ci, comme dans le lecteur. Un mot qui passe à `learning` est tout de suite disponible dans les [Révisions](/docs/review). Renvoie `language`, `status` et `marked`, le nombre de mots enregistrés.

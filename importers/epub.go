@@ -67,17 +67,17 @@ func ReadEPUB(r io.ReaderAt, size int64) (Book, error) {
 			continue
 		}
 
-		chapter, err := readChapter(archive, path.Join(path.Dir(rootfile), href))
+		doc, err := readChapter(archive, path.Join(path.Dir(rootfile), href))
 		if err != nil {
 			return Book{}, err
 		}
-		if len(chapter.Paragraphs) == 0 {
+		if len(doc.Paragraphs) == 0 {
 			continue
 		}
-		if chapter.Title == "" {
-			chapter.Title = fmt.Sprintf("Chapter %d", len(book.Chapters)+1)
-		}
-		book.Chapters = append(book.Chapters, chapter)
+		book.Chapters = append(book.Chapters, Chapter{
+			Title:      chapterTitle(doc, book.Title, len(book.Chapters)+1),
+			Paragraphs: doc.Paragraphs,
+		})
 	}
 
 	if len(book.Chapters) == 0 {
@@ -103,19 +103,32 @@ func packagePath(archive *zip.Reader) (string, error) {
 	return container.Rootfiles[0].Path, nil
 }
 
-func readChapter(archive *zip.Reader, name string) (Chapter, error) {
+func readChapter(archive *zip.Reader, name string) (reading.Document, error) {
 	file, err := archive.Open(unescape(name))
 	if err != nil {
-		return Chapter{}, nil
+		return reading.Document{}, nil
 	}
 	defer file.Close()
 
 	doc, err := reading.ParseHTML(io.LimitReader(file, 32<<20))
 	if err != nil {
-		return Chapter{}, fmt.Errorf("reading %s: %w", name, err)
+		return reading.Document{}, fmt.Errorf("reading %s: %w", name, err)
 	}
 
-	return Chapter{Title: doc.Title, Paragraphs: doc.Paragraphs}, nil
+	return doc, nil
+}
+
+// chapterTitle prefers the chapter's <title>, unless the book just repeats
+// its own title in every chapter, then the chapter's first heading.
+func chapterTitle(doc reading.Document, bookTitle string, number int) string {
+	switch {
+	case doc.HeadTitle != "" && !strings.EqualFold(doc.HeadTitle, bookTitle):
+		return doc.HeadTitle
+	case doc.Heading != "":
+		return doc.Heading
+	default:
+		return fmt.Sprintf("Chapter %d", number)
+	}
 }
 
 func decodeXML(archive *zip.Reader, name string, v any) error {

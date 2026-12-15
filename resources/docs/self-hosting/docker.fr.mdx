@@ -3,17 +3,28 @@ title: Docker Compose
 description: Faites tourner OpenLingQ, son worker de file d’attente et PostgreSQL avec Docker Compose.
 ---
 
-Le dépôt fournit un `Dockerfile` et un `compose.yaml`. Ensemble, ils construisent l’image et lancent trois services sur une même machine.
+Le dépôt fournit un `Dockerfile` et un `compose.yaml`. Ensemble, ils construisent l’image et lancent l’application, son worker et PostgreSQL sur une même machine.
 
 ## Ce que lance compose.yaml
 
 | Service | Image | Rôle |
 | --- | --- | --- |
-| `app` | `openlingq:local`, construite à partir du `Dockerfile` | Exécute les migrations, puis sert l’application sur le port `8000`. |
+| `migrate` | `openlingq:local`, construite à partir du `Dockerfile` | Exécute `./openlingq migrate --force` une fois, puis s’arrête. |
+| `app` | `openlingq:local` | Sert l’application sur le port `8000`. |
 | `worker` | `openlingq:local` | Exécute `./openlingq queue:work` : imports d’articles, de vidéos YouTube et d’audio, et synchronisations Stripe. |
 | `db` | `postgres:18-alpine` | La base de données ; l’utilisateur, le mot de passe et la base s’appellent tous `openlingq`. |
 
-`app` et `worker` partagent les mêmes réglages : les deux lisent votre fichier `.env`, et les deux montent le volume `storage` sur `/app/storage`. Compose leur fixe `DATABASE_URL` à `postgres://openlingq:openlingq@db/openlingq?sslmode=disable`, donc la valeur de `.env` est ignorée.
+`app` et `worker` ne démarrent qu’une fois que `migrate` s’est terminé avec succès : aucun des deux ne tourne avant que le schéma de la base existe. Si une migration échoue, ils ne démarrent pas.
+
+`migrate`, `app` et `worker` partagent les mêmes réglages : tous lisent votre fichier `.env`. Compose leur fixe quelques variables, qui l’emportent sur `.env` :
+
+| Variable | Valeur |
+| --- | --- |
+| `DATABASE_URL` | `postgres://openlingq:openlingq@db/openlingq?sslmode=disable` |
+| `APP_ENV` | `production` |
+| `APP_DEBUG` | `false` |
+
+Un `.env` copié depuis `.env.example`, qui fixe `APP_ENV=local` et `APP_DEBUG=true` pour le développement, ne peut donc pas activer les pages de débogage dans Docker.
 
 Deux volumes nommés conservent vos données entre les redémarrages et les reconstructions :
 
@@ -33,7 +44,9 @@ L’image est une Debian bookworm avec :
 - Deno, le runtime JavaScript dont yt-dlp a besoin pour lire YouTube
 - Python 3 (sur lequel tourne yt-dlp), ffmpeg et les certificats d’autorité
 
-Elle s’exécute avec un utilisateur non privilégié `openlingq`, et définit `APP_ENV=production`, `APP_DEBUG=false`, `SERVER_HOST=0.0.0.0`, `SERVER_PORT=8000` et `LOG_CHANNEL=stderr`. Les valeurs de votre fichier `.env` remplacent celles-ci.
+Elle s’exécute avec un utilisateur non privilégié `openlingq`, et définit `APP_ENV=production`, `APP_DEBUG=false`, `SERVER_HOST=0.0.0.0`, `SERVER_PORT=8000` et `LOG_CHANNEL=stderr`. Les valeurs de votre fichier `.env` remplacent celles-ci, sauf `APP_ENV` et `APP_DEBUG`, que `compose.yaml` impose.
+
+Sa commande par défaut exécute `./openlingq migrate --force`, puis sert l’application : l’image fonctionne donc aussi seule avec `docker run`.
 
 ## Premier lancement
 
@@ -60,11 +73,9 @@ Compose refuse de démarrer sans lui.
 cp .env.example .env
 ```
 
-`.env.example` est prévu pour le développement. Modifiez ces lignes pour un serveur :
+`.env.example` est prévu pour le développement, mais Compose impose de toute façon `APP_ENV=production` et `APP_DEBUG=false`. Pour un serveur, changez l’URL :
 
 ```dotenv title=".env"
-APP_ENV=production
-APP_DEBUG=false
 APP_URL=https://openlingq.example.com
 ```
 
@@ -80,7 +91,7 @@ Ajoutez dès maintenant une [clé d’API de transcription](/docs/self-hosting/t
 
 ```bash
 docker compose build
-docker compose run --rm app ./openlingq key:generate --show
+docker compose run --rm --no-deps app ./openlingq key:generate --show
 ```
 
 La seconde commande affiche une clé qui commence par `base64:`. Mettez-la dans `.env` :
@@ -99,7 +110,7 @@ APP_KEY=base64:...
 docker compose up -d
 ```
 
-Le conteneur `app` exécute `./openlingq migrate --force` à chaque démarrage, puis sert l’application. Il n’y a pas d’étape de migration séparée. Vérifiez qu’il tourne :
+Le service `migrate` exécute `./openlingq migrate --force` à chaque démarrage de l’ensemble, puis `app` et `worker` démarrent. Il n’y a pas d’étape de migration séparée. Vérifiez qu’il tourne :
 
 ```bash
 docker compose ps
@@ -120,7 +131,7 @@ Ouvrez `http://localhost:8000/register` (ou votre `APP_URL`) et remplissez **Cr�
 
 <Callout type="warn" title="Les inscriptions sont ouvertes">
 
-Toute personne qui peut atteindre votre serveur peut créer un compte sur `/register`. Aucun réglage ne permet de fermer les inscriptions : gardez le serveur privé (un VPN, ou l’écoute par défaut sur `127.0.0.1`) si vous ne voulez pas que des inconnus l’utilisent.
+Toute personne qui peut atteindre votre serveur peut créer un compte sur `/register`. Une fois vos propres comptes créés, mettez `REGISTRATION_ENABLED=false` dans `.env` et lancez `docker compose up -d` pour fermer les inscriptions (voir [Variables d’environnement](/docs/self-hosting/configuration#application)), ou gardez le serveur privé (un VPN, ou l’écoute par défaut sur `127.0.0.1`).
 
 </Callout>
 
@@ -138,18 +149,35 @@ Rechargez Caddy, puis définissez l’URL correspondante dans `.env` et recréez
 
 ```dotenv title=".env"
 APP_URL=https://openlingq.example.com
-SESSION_SECURE_COOKIE=true
 ```
 
 ```bash
 docker compose up -d
 ```
 
-OpenLingQ ne fait pas confiance aux en-têtes `X-Forwarded-*` d’un proxy : derrière Caddy, il voit des requêtes HTTP simples venant de `127.0.0.1`. `SESSION_SECURE_COOKIE=true` réserve quand même le cookie de session au HTTPS. Si vous utilisez la [connexion avec Google](/docs/self-hosting/configuration#connexion-avec-google), définissez aussi `GOOGLE_REDIRECT_URI` avec l’URL de callback complète en `https://`.
+Le `reverse_proxy` de Caddy envoie les en-têtes `X-Forwarded-For`, `X-Forwarded-Proto` et `X-Forwarded-Host`, et OpenLingQ les croit quand ils viennent des adresses de `TRUSTED_PROXIES`. Sa valeur par défaut, les plages locales et privées, couvre un proxy sur la même machine et le réseau bridge de Docker : il n’y a rien à régler. Grâce à eux, OpenLingQ voit la vraie adresse IP de chaque visiteur (la limitation et le blocage des tentatives de connexion se comptent par e-mail et par IP), marque le cookie de session `Secure` en HTTPS, et construit ses URL, comme le callback de la [connexion avec Google](/docs/self-hosting/configuration#connexion-avec-google) et les pages de retour de Stripe Checkout, avec `https` et votre hôte public.
+
+### Avec nginx
+
+nginx n’envoie pas ces en-têtes de lui-même. Ajoutez-les au `location` qui transmet les requêtes à l’application :
+
+```text title="/etc/nginx/sites-available/openlingq"
+location / {
+	proxy_pass http://127.0.0.1:8000;
+	proxy_set_header Host $host;
+	proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+	proxy_set_header X-Forwarded-Proto $scheme;
+	proxy_set_header X-Forwarded-Host $host;
+}
+```
+
+### Proxy sur une autre machine
+
+Si le proxy n’a pas une adresse privée, indiquez ses adresses ou ses réseaux dans `TRUSTED_PROXIES`, séparés par des virgules. Derrière un load balancer cloud dont l’adresse change, `TRUSTED_PROXIES=*` fait confiance au proxy qui se connecte directement, quel qu’il soit ; derrière plusieurs proxies, listez-les plutôt tous. Voir [Variables d’environnement](/docs/self-hosting/configuration#application).
 
 ## Ouvrir le port sans proxy
 
-Pour atteindre l’application depuis votre réseau sans proxy (par exemple sur un serveur domestique), changez le mappage de port dans `compose.yaml` en `'8000:8000'` et relancez `docker compose up -d`. Le trafic n’est alors pas chiffré, et la lecture hors ligne ne fonctionnera pas depuis d’autres appareils, puisque les navigateurs ne l’autorisent qu’en HTTPS.
+Pour atteindre l’application depuis votre réseau sans proxy (par exemple sur un serveur domestique), changez le mappage de port dans `compose.yaml` en `'8000:8000'` et relancez `docker compose up -d`. Mettez aussi `TRUSTED_PROXIES=none`, pour que personne sur votre réseau ne puisse se faire passer pour une autre adresse avec des en-têtes `X-Forwarded-*`. Le trafic n’est alors pas chiffré, et la lecture hors ligne ne fonctionnera pas depuis d’autres appareils, puisque les navigateurs ne l’autorisent qu’en HTTPS.
 
 ## Commandes courantes
 

@@ -1,15 +1,36 @@
 /**
  * JSON requests for the reader and reviews, which save as you go without an
  * Inertia visit. Saves made while offline wait in localStorage and are sent
- * once the connection is back, so reading works on a plane.
+ * once the connection is back, so reading works on a plane. Each account has
+ * its own queue, so one person's changes are never sent as another's.
  */
 
-const QUEUE_KEY = 'openlingq:pending';
+const QUEUE_PREFIX = 'openlingq:pending';
 
 interface Pending {
+    user: number;
     method: string;
     url: string;
     body?: unknown;
+}
+
+let user: number | null = null;
+
+/** Tells the queue who is signed in. The app layout calls it on every page. */
+export function setQueueUser(id: number | null) {
+    user = id;
+}
+
+function queueKey(id: number) {
+    return `${QUEUE_PREFIX}:${id}`;
+}
+
+/** Drops the changes still waiting to be sent, as signing out does. */
+export function clearQueue() {
+    localStorage.removeItem(QUEUE_PREFIX);
+    if (user !== null) {
+        localStorage.removeItem(queueKey(user));
+    }
 }
 
 export class ApiError extends Error {
@@ -60,7 +81,7 @@ export function getJSON<T>(url: string): Promise<T> {
  */
 export async function save<T>(method: 'POST' | 'DELETE', url: string, body?: unknown): Promise<T | null> {
     if (!navigator.onLine) {
-        enqueue({ method, url, body });
+        enqueue(method, url, body);
         return null;
     }
 
@@ -68,43 +89,47 @@ export async function save<T>(method: 'POST' | 'DELETE', url: string, body?: unk
         return await send<T>(method, url, body);
     } catch (error) {
         if (error instanceof TypeError) {
-            enqueue({ method, url, body });
+            enqueue(method, url, body);
             return null;
         }
         throw error;
     }
 }
 
-function enqueue(pending: Pending) {
-    const queue = readQueue();
-    queue.push(pending);
-    localStorage.setItem(QUEUE_KEY, JSON.stringify(queue));
+function enqueue(method: string, url: string, body?: unknown) {
+    if (user === null) {
+        return;
+    }
+    const queue = readQueue(user);
+    queue.push({ user, method, url, body });
+    localStorage.setItem(queueKey(user), JSON.stringify(queue));
 }
 
-function readQueue(): Pending[] {
+function readQueue(id: number): Pending[] {
     try {
-        return JSON.parse(localStorage.getItem(QUEUE_KEY) ?? '[]') as Pending[];
+        const queue = JSON.parse(localStorage.getItem(queueKey(id)) ?? '[]') as Pending[];
+
+        return queue.filter((pending) => pending.user === id);
     } catch {
         return [];
     }
-}
-
-export function pendingCount(): number {
-    return readQueue().length;
 }
 
 let flushing = false;
 
 /** Sends the changes made while offline, in order. */
 export async function flushQueue(): Promise<void> {
-    if (flushing || !navigator.onLine) {
+    const id = user;
+    if (flushing || !navigator.onLine || id === null) {
         return;
     }
     flushing = true;
+    // Changes queued before queues had owners can't be sent safely.
+    localStorage.removeItem(QUEUE_PREFIX);
 
     try {
-        let queue = readQueue();
-        while (queue.length > 0) {
+        let queue = readQueue(id);
+        while (queue.length > 0 && user === id) {
             const [next, ...rest] = queue;
             try {
                 await send(next.method, next.url, next.body);
@@ -115,7 +140,7 @@ export async function flushQueue(): Promise<void> {
                 // The server refused it (say, the word was deleted); drop it.
             }
             queue = rest;
-            localStorage.setItem(QUEUE_KEY, JSON.stringify(queue));
+            localStorage.setItem(queueKey(id), JSON.stringify(queue));
         }
     } finally {
         flushing = false;

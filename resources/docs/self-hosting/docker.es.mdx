@@ -3,17 +3,28 @@ title: Docker Compose
 description: Ejecuta OpenLingQ, su worker de la cola y PostgreSQL con Docker Compose.
 ---
 
-El repositorio incluye un `Dockerfile` y un `compose.yaml`. Juntos construyen la imagen y ejecutan tres servicios en una sola máquina.
+El repositorio incluye un `Dockerfile` y un `compose.yaml`. Juntos construyen la imagen y ejecutan la aplicación, su worker y PostgreSQL en una sola máquina.
 
 ## Qué ejecuta compose.yaml
 
 | Servicio | Imagen | Qué hace |
 | --- | --- | --- |
-| `app` | `openlingq:local`, construida a partir del `Dockerfile` | Ejecuta las migraciones y después sirve la aplicación en el puerto `8000`. |
+| `migrate` | `openlingq:local`, construida a partir del `Dockerfile` | Ejecuta `./openlingq migrate --force` una vez y termina. |
+| `app` | `openlingq:local` | Sirve la aplicación en el puerto `8000`. |
 | `worker` | `openlingq:local` | Ejecuta `./openlingq queue:work`: importaciones de artículos, de YouTube y de audio, y sincronizaciones con Stripe. |
 | `db` | `postgres:18-alpine` | La base de datos, con usuario, contraseña y base de datos llamados `openlingq`. |
 
-`app` y `worker` comparten los mismos ajustes: los dos leen tu archivo `.env` y los dos montan el volumen `storage` en `/app/storage`. Compose les fija `DATABASE_URL` a `postgres://openlingq:openlingq@db/openlingq?sslmode=disable`, así que se ignora el valor de `.env`.
+`app` y `worker` solo arrancan cuando `migrate` ha terminado bien, así que ninguno de los dos se ejecuta antes de que exista el esquema de la base de datos. Si una migración falla, no arrancan.
+
+`migrate`, `app` y `worker` comparten los mismos ajustes: todos leen tu archivo `.env`. Compose les fija algunas variables, que tienen prioridad sobre `.env`:
+
+| Variable | Valor |
+| --- | --- |
+| `DATABASE_URL` | `postgres://openlingq:openlingq@db/openlingq?sslmode=disable` |
+| `APP_ENV` | `production` |
+| `APP_DEBUG` | `false` |
+
+Así, un `.env` copiado de `.env.example`, que fija `APP_ENV=local` y `APP_DEBUG=true` para desarrollo, no puede activar las páginas de depuración en Docker.
 
 Dos volúmenes con nombre conservan tus datos entre reinicios y reconstrucciones:
 
@@ -33,7 +44,9 @@ La imagen es Debian bookworm con:
 - Deno, el runtime de JavaScript que yt-dlp necesita para leer YouTube
 - Python 3 (con el que funciona yt-dlp), ffmpeg y certificados de CA
 
-Se ejecuta con un usuario sin privilegios, `openlingq`, con `APP_ENV=production`, `APP_DEBUG=false`, `SERVER_HOST=0.0.0.0`, `SERVER_PORT=8000` y `LOG_CHANNEL=stderr` definidos. Los valores de tu `.env` tienen prioridad sobre estos.
+Se ejecuta con un usuario sin privilegios, `openlingq`, con `APP_ENV=production`, `APP_DEBUG=false`, `SERVER_HOST=0.0.0.0`, `SERVER_PORT=8000` y `LOG_CHANNEL=stderr` definidos. Los valores de tu `.env` tienen prioridad sobre estos, salvo `APP_ENV` y `APP_DEBUG`, que impone `compose.yaml`.
+
+Su comando por defecto ejecuta `./openlingq migrate --force` y después sirve la aplicación, así que la imagen también funciona sola con `docker run`.
 
 ## Primer arranque
 
@@ -60,11 +73,9 @@ Compose no arranca sin él.
 cp .env.example .env
 ```
 
-`.env.example` está preparado para desarrollo. Cambia estas líneas para un servidor:
+`.env.example` está preparado para desarrollo, pero Compose impone igualmente `APP_ENV=production` y `APP_DEBUG=false`. Para un servidor, cambia la URL:
 
 ```dotenv title=".env"
-APP_ENV=production
-APP_DEBUG=false
 APP_URL=https://openlingq.example.com
 ```
 
@@ -80,7 +91,7 @@ Añade ahora una [clave de la API de transcripción](/docs/self-hosting/transcri
 
 ```bash
 docker compose build
-docker compose run --rm app ./openlingq key:generate --show
+docker compose run --rm --no-deps app ./openlingq key:generate --show
 ```
 
 El segundo comando muestra una clave que empieza por `base64:`. Ponla en `.env`:
@@ -99,7 +110,7 @@ APP_KEY=base64:...
 docker compose up -d
 ```
 
-El contenedor `app` ejecuta `./openlingq migrate --force` cada vez que arranca y después sirve la aplicación. No hay un paso de migración aparte. Comprueba que está en marcha:
+El servicio `migrate` ejecuta `./openlingq migrate --force` cada vez que arrancas el conjunto, y después arrancan `app` y `worker`. No hay un paso de migración aparte. Comprueba que está en marcha:
 
 ```bash
 docker compose ps
@@ -120,7 +131,7 @@ Abre `http://localhost:8000/register` (o tu `APP_URL`) y rellena **Crea tu cuent
 
 <Callout type="warn" title="El registro está abierto">
 
-Cualquiera que pueda acceder a tu servidor puede crear una cuenta en `/register`. No hay ningún ajuste para desactivar los registros, así que mantén el servidor privado (una VPN, o la escucha en `127.0.0.1` por defecto) si no quieres que lo usen desconocidos.
+Cualquiera que pueda acceder a tu servidor puede crear una cuenta en `/register`. Cuando ya existan tus propias cuentas, fija `REGISTRATION_ENABLED=false` en `.env` y ejecuta `docker compose up -d` para cerrar el registro (consulta [Variables de entorno](/docs/self-hosting/configuration#aplicación)), o mantén el servidor privado (una VPN, o la escucha en `127.0.0.1` por defecto).
 
 </Callout>
 
@@ -138,18 +149,35 @@ Recarga Caddy, fija la URL correspondiente en `.env` y vuelve a crear los conten
 
 ```dotenv title=".env"
 APP_URL=https://openlingq.example.com
-SESSION_SECURE_COOKIE=true
 ```
 
 ```bash
 docker compose up -d
 ```
 
-OpenLingQ no confía en las cabeceras `X-Forwarded-*` de un proxy, así que detrás de Caddy ve peticiones HTTP sin cifrar que llegan de `127.0.0.1`. `SESSION_SECURE_COOKIE=true` hace que la cookie de sesión sea solo HTTPS de todos modos. Si usas el [inicio de sesión con Google](/docs/self-hosting/configuration#inicio-de-sesión-social), define también `GOOGLE_REDIRECT_URI` con la URL de callback completa en `https://`.
+El `reverse_proxy` de Caddy envía las cabeceras `X-Forwarded-For`, `X-Forwarded-Proto` y `X-Forwarded-Host`, y OpenLingQ las acepta cuando llegan de las direcciones de `TRUSTED_PROXIES`. Su valor por defecto, los rangos locales y privados, cubre un proxy en la misma máquina y la red bridge de Docker, así que no hay nada que configurar. Con ellas, OpenLingQ ve la IP real de cada visitante (la limitación y el bloqueo de intentos de inicio de sesión se cuentan por email e IP), marca la cookie de sesión como `Secure` por HTTPS, y genera sus URL, como el callback del [inicio de sesión con Google](/docs/self-hosting/configuration#inicio-de-sesión-social) y las páginas de vuelta de Stripe Checkout, con `https` y tu host público.
+
+### Con nginx
+
+nginx no envía estas cabeceras por sí solo. Añádelas al `location` que reenvía las peticiones a la aplicación:
+
+```text title="/etc/nginx/sites-available/openlingq"
+location / {
+	proxy_pass http://127.0.0.1:8000;
+	proxy_set_header Host $host;
+	proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+	proxy_set_header X-Forwarded-Proto $scheme;
+	proxy_set_header X-Forwarded-Host $host;
+}
+```
+
+### Proxies en otra máquina
+
+Si el proxy no tiene una dirección privada, indica sus direcciones o redes en `TRUSTED_PROXIES`, separadas por comas. Detrás de un balanceador de carga en la nube cuya dirección cambia, `TRUSTED_PROXIES=*` confía en el proxy que se conecte directamente, sea cual sea; detrás de varios proxies, mejor enuméralos todos. Consulta [Variables de entorno](/docs/self-hosting/configuration#aplicación).
 
 ## Abrir el puerto sin proxy
 
-Para acceder a la aplicación desde tu red sin proxy (por ejemplo, en un servidor doméstico), cambia el mapeo de puertos en `compose.yaml` a `'8000:8000'` y vuelve a ejecutar `docker compose up -d`. El tráfico deja de ir cifrado, y la lectura sin conexión no funcionará desde otros dispositivos, ya que los navegadores solo la permiten por HTTPS.
+Para acceder a la aplicación desde tu red sin proxy (por ejemplo, en un servidor doméstico), cambia el mapeo de puertos en `compose.yaml` a `'8000:8000'` y vuelve a ejecutar `docker compose up -d`. Fija también `TRUSTED_PROXIES=none`, para que nadie en tu red pueda hacerse pasar por otra dirección con cabeceras `X-Forwarded-*`. El tráfico deja de ir cifrado, y la lectura sin conexión no funcionará desde otros dispositivos, ya que los navegadores solo la permiten por HTTPS.
 
 ## Comandos habituales
 

@@ -6,8 +6,10 @@ import (
 	"strings"
 	"testing"
 
+	"go.laravel.com/db"
 	"go.laravel.com/laraveltest"
 	"go.laravel.com/model"
+	"go.laravel.com/webtest"
 
 	"app/database/factories"
 	"app/models"
@@ -128,6 +130,24 @@ func TestAssistantsCreateLessonsAndMarkWords(t *testing.T) {
 		AssertJSONPath("result.isError", true)
 }
 
+func TestMarkingWordsKeepsTheirMeaningAndLemma(t *testing.T) {
+	client := tests.New(t)
+	user := client.Create(factories.User.State(factories.StudyingSpanish))
+	lemma := client.Create(factories.Term.State(factories.Owner(user), factories.Text("ir")))
+	client.Create(factories.Term.State(factories.Owner(user), factories.Text("fuimos")), func(term *models.Term) {
+		term.Meaning = new("we went")
+		term.LemmaID = &lemma.ID
+	})
+	mcp := client.WithToken(mcpToken(t, client, user))
+
+	mcp.PostJSON("/mcp", rpc(1, "tools/call", map[string]any{"name": "mark_words", "arguments": map[string]any{
+		"words": []string{"fuimos"}, "status": "known",
+	}})).AssertJSONPath("result.structuredContent.marked", 1)
+
+	client.AssertDatabaseHas("terms", db.Values{"text": "fuimos", "status": "known", "meaning": "we went", "lemma_id": lemma.ID})
+	client.AssertDatabaseHas("terms", db.Values{"text": "ir", "status": "known"})
+}
+
 func TestAssistantsCannotReadOtherPeoplesLessons(t *testing.T) {
 	client := tests.New(t)
 	user := client.Create(factories.User.State(factories.StudyingSpanish))
@@ -136,6 +156,21 @@ func TestAssistantsCannotReadOtherPeoplesLessons(t *testing.T) {
 
 	mcp.PostJSON("/mcp", rpc(1, "tools/call", map[string]any{"name": "get_lesson", "arguments": map[string]any{"id": other.ID}})).
 		AssertJSONPath("result.isError", true)
+}
+
+func TestAssistantLessonsAreLimitedInCharactersNotBytes(t *testing.T) {
+	client := tests.New(t)
+	user := client.Create(factories.User.State(factories.StudyingSpanish))
+	mcp := client.WithToken(mcpToken(t, client, user))
+	create := func(text string) *webtest.Response {
+		return mcp.PostJSON("/mcp", rpc(1, "tools/call", map[string]any{"name": "create_lesson", "arguments": map[string]any{
+			"title": "Saludos", "text": text,
+		}}))
+	}
+
+	// 190,000 characters, but 218,500 bytes.
+	create(strings.Repeat("¿Qué tal, señorita? ", 9_500)).AssertJSONPath("result.isError", false)
+	create(strings.Repeat("a", 200_001)).AssertJSONPath("result.isError", true)
 }
 
 func mcpToken(t *testing.T, client *laraveltest.Client, user models.User) string {

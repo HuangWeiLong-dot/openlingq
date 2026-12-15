@@ -2,6 +2,7 @@ package bootstrap
 
 import (
 	"context"
+	"log/slog"
 
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
@@ -29,8 +30,19 @@ import (
 	"app/support/languages"
 )
 
+// privateNetworks are trusted as proxies unless TRUSTED_PROXIES says
+// otherwise: a proxy on the same machine, or on Docker's bridge network.
+var privateNetworks = []string{"127.0.0.0/8", "::1/128", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fc00::/7"}
+
 func Options() laravel.Options {
+	// Configure sees the environment and Middleware doesn't, so the proxies
+	// are read in one and set in the other.
+	var proxies []string
+
 	return laravel.Options{
+		Configure: func(cfg *config.Config, env *config.Env) {
+			proxies = trustedProxies(cfg, env)
+		},
 		Routes: laravel.Routes{
 			Web:      routes.Web,
 			API:      routes.API,
@@ -39,6 +51,9 @@ func Options() laravel.Options {
 			Health:   "/up",
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
+			if proxies != nil {
+				m.Proxies = proxies
+			}
 			m.Web.Append(auth.Session[models.User]{})
 
 			m.Web.Append(inertia.Middleware{
@@ -80,6 +95,22 @@ func Options() laravel.Options {
 	}
 }
 
+// trustedProxies reads TRUSTED_PROXIES: addresses and networks, "*" for
+// whichever proxy calls, or "none". Unset, it trusts private networks, except
+// on Laravel Cloud, which trusts its own proxy.
+func trustedProxies(cfg *config.Config, env *config.Env) []string {
+	switch list := env.List("TRUSTED_PROXIES"); {
+	case len(list) == 1 && list[0] == "none":
+		return []string{}
+	case len(list) > 0:
+		return list
+	case cfg.App.Cloud:
+		return nil
+	default:
+		return privateNetworks
+	}
+}
+
 func share(r *web.Request) (inertia.Props, error) {
 	cfg := config.From(r)
 
@@ -100,6 +131,14 @@ func share(r *web.Request) (inertia.Props, error) {
 		}
 		plan["paid"] = sub.Paid()
 	}
+	if stripe.Enabled() {
+		// Pages fall back to their built-in prices if Stripe can't be reached.
+		if prices, err := billing.Prices(r); err != nil {
+			slog.WarnContext(r, "Couldn't read the prices from Stripe.", "error", err)
+		} else {
+			plan["prices"] = prices
+		}
+	}
 
 	props := inertia.Props{
 		"billing":     plan,
@@ -111,6 +150,8 @@ func share(r *web.Request) (inertia.Props, error) {
 		"auth.user":   models.CurrentUser(r),
 		// Which social logins are configured, so pages only offer those.
 		"auth.providers.google": cfg.Social.Google != nil && cfg.Social.Google.ClientID != "",
+		// Whether to offer sign-up links at all.
+		"auth.registration": services.From(r).Registration,
 	}
 
 	// Lazy, so the guide is read after the handler runs and skipped by

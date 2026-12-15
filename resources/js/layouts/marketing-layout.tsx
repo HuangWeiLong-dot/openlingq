@@ -65,9 +65,11 @@ function SiteHeader() {
             <Link href="/login" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-muted">
                 {t.nav.signIn}
             </Link>
-            <Link href="/register" className={smallCta}>
-                {t.nav.getStarted}
-            </Link>
+            {auth.registration && (
+                <Link href="/register" className={smallCta}>
+                    {t.nav.getStarted}
+                </Link>
+            )}
         </>
     );
 

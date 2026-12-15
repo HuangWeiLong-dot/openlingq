@@ -41,6 +41,7 @@ Todas las palabras y expresiones que has guardado, en todos los idiomas.
 
 | Columna | Contenido |
 | --- | --- |
+| `id` | El ID de la palabra |
 | `language` | Código del idioma, como `es` |
 | `word` | La palabra o la expresión, en minúsculas |
 | `status` | `learning`, `known` o `ignored` |
@@ -73,7 +74,7 @@ Una fila por cada repaso que has hecho.
 
 | Columna | Contenido |
 | --- | --- |
-| `word_id` | El ID de la palabra repasada |
+| `word_id` | El ID de la palabra repasada, es decir, el `id` de una fila de `words.csv` |
 | `rating` | `1` Otra vez, `2` Difícil, `3` Bien, `4` Fácil |
 | `reviewed_at` | Cuándo la repasaste |
 

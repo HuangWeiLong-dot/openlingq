@@ -46,7 +46,7 @@ docker compose build --no-cache
 docker compose up -d
 ```
 
-`--no-cache` also fetches the latest yt-dlp. Compose recreates the `app` and `worker` containers with the new image. The `app` container runs `./openlingq migrate --force` before it starts serving, so the migrations run here. Your volumes are kept.
+`--no-cache` also fetches the latest yt-dlp; without it, `docker compose up -d --build` rebuilds and restarts in one command. Either way, Compose first runs the `migrate` service with the new image, which applies the migrations, then recreates the `app` and `worker` containers once it has finished. Your volumes are kept.
 
 </Step>
 
@@ -56,10 +56,10 @@ docker compose up -d
 
 ```bash
 docker compose ps
-docker compose logs app
+docker compose logs migrate app
 ```
 
-If a migration fails, the server doesn't start, and the container keeps restarting. The logs show the error.
+If a migration fails, `migrate` exits with an error and `app` and `worker` don't start. Its logs show the error.
 
 </Step>
 

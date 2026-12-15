@@ -12,7 +12,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LessonText, statusOf, type TokenizedSentence } from '@/components/reader/lesson-text';
 import { audioPlayer, MediaControls, useSentenceSync, useYouTube, type Player } from '@/components/reader/media';
 import type { Selection, Sentence, TermView, WordStatus } from '@/components/reader/types';
-import { WordPanel, type WordChange } from '@/components/reader/word-panel';
+import { changeFor, draftOf, WordPanel, type WordChange, type WordDraft } from '@/components/reader/word-panel';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Drawer, DrawerContent, DrawerTitle } from '@/components/ui/drawer';
@@ -187,6 +187,9 @@ function Reader({ lesson, sentences, terms: initialTerms, language, hasAudio, pr
               .join(joiner)
         : '';
     const selectedTerm = terms.get(selectedText);
+    // What is typed in the word panel, so the status keys save it too.
+    const [edit, setEdit] = useState<(WordDraft & { text: string }) | null>(null);
+    const draft: WordDraft = edit && edit.text === selectedText ? edit : draftOf(selectedTerm);
     const drawerOpen = isMobile && !!selectedText;
 
     useEffect(() => {
@@ -227,14 +230,16 @@ function Reader({ lesson, sentences, terms: initialTerms, language, hasAudio, pr
 
     const update = useCallback(
         async (text: string, change: WordChange) => {
+            const current = terms.get(text);
             const optimistic: TermView = {
-                id: terms.get(text)?.id ?? 0,
+                id: current?.id ?? 0,
                 text,
                 status: change.status,
-                meaning: change.meaning,
-                lemma: change.lemma,
+                meaning: change.meaning === undefined ? (current?.meaning ?? null) : change.meaning || null,
+                lemma: change.lemma === undefined ? (current?.lemma ?? null) : change.lemma || null,
             };
             setTerms((map) => new Map(map).set(text, optimistic));
+            setEdit(null);
 
             const saved = await save<TermView>('POST', '/terms', {
                 language: lesson.language,
@@ -321,25 +326,10 @@ function Reader({ lesson, sentences, terms: initialTerms, language, hasAudio, pr
             };
             if (selectedText) {
                 keys['0'] = () => void forget(selectedText);
-                keys['1'] = () =>
-                    void update(selectedText, {
-                        status: 'learning',
-                        meaning: selectedTerm?.meaning ?? null,
-                        lemma: selectedTerm?.lemma ?? null,
-                    });
-                keys['2'] = () =>
-                    void update(selectedText, {
-                        status: 'known',
-                        meaning: selectedTerm?.meaning ?? null,
-                        lemma: selectedTerm?.lemma ?? null,
-                    });
+                keys['1'] = () => void update(selectedText, changeFor('learning', draft, selectedTerm));
+                keys['2'] = () => void update(selectedText, changeFor('known', draft, selectedTerm));
                 keys['k'] = keys['2'];
-                keys['x'] = () =>
-                    void update(selectedText, {
-                        status: 'ignored',
-                        meaning: selectedTerm?.meaning ?? null,
-                        lemma: selectedTerm?.lemma ?? null,
-                    });
+                keys['x'] = () => void update(selectedText, changeFor('ignored', draft, selectedTerm));
             }
             if (player) {
                 keys[' '] = () => (player.isPlaying() ? player.pause() : player.play());
@@ -353,7 +343,7 @@ function Reader({ lesson, sentences, terms: initialTerms, language, hasAudio, pr
         window.addEventListener('keydown', onKey);
 
         return () => window.removeEventListener('keydown', onKey);
-    }, [moveSelection, selectedText, selectedTerm, update, forget, player]);
+    }, [moveSelection, selectedText, selectedTerm, draft, update, forget, player]);
 
     const finish = async () => {
         const result = await save<{ known: number }>('POST', `/lessons/${lesson.id}/completion`, { words: newWords });
@@ -379,6 +369,8 @@ function Reader({ lesson, sentences, terms: initialTerms, language, hasAudio, pr
             context={selected?.sentence.text ?? ''}
             term={selectedTerm}
             status={selectedStatus}
+            draft={draft}
+            onDraftChange={(next) => setEdit({ ...next, text: selectedText })}
             onChange={(change) => void update(selectedText, change)}
             onForget={() => void forget(selectedText)}
             onExtend={

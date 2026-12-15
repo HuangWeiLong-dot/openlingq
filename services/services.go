@@ -20,6 +20,9 @@ type Services struct {
 	DictionaryURL string
 	Stripe        Stripe
 	Docs          *docs.Library
+	// Registration is whether new people may sign up, with a password or
+	// Google. A private install turns it off.
+	Registration bool
 }
 
 // Stripe sells the hosted version. Self-hosted installs leave it unset, and
@@ -59,6 +62,7 @@ func New(env *config.Env, app *laravel.App) Services {
 		YTDLP:         env.String("YTDLP_PATH", "yt-dlp"),
 		Docs:          docsLibrary(env),
 		DictionaryURL: env.String("DICTIONARY_URL", "https://en.wiktionary.org/api/rest_v1"),
+		Registration:  env.Bool("REGISTRATION_ENABLED", true),
 		Stripe: Stripe{
 			API: httpclient.BaseURL("https://api.stripe.com/v1").
 				Token(env.String("STRIPE_SECRET_KEY", "")).

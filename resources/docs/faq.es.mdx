@@ -124,7 +124,7 @@ Las grabaciones las transcribe un servicio de transcripción compatible con Open
 
 <Accordion title="¿Pueden otras personas registrarse en mi servidor?">
 
-Sí: cualquiera que pueda acceder a él puede crear una cuenta, y no hay ningún ajuste para desactivar los registros. La configuración de Docker Compose solo escucha en `127.0.0.1` (esta máquina) hasta que la cambias o pones un proxy inverso delante.
+Por defecto, sí: cualquiera que pueda acceder a él puede crear una cuenta. Fija `REGISTRATION_ENABLED=false` para cerrar el registro cuando ya existan tus propias cuentas; consulta [Variables de entorno](/docs/self-hosting/configuration#aplicación). La configuración de Docker Compose solo escucha en `127.0.0.1` (esta máquina) hasta que la cambias o pones un proxy inverso delante.
 
 </Accordion>
 

@@ -20,12 +20,17 @@ export default function Login() {
         <AuthLayout
             title={t.login.title}
             description={
-                <>
-                    {t.login.newHere}{' '}
-                    <Link href="/register" className="font-medium text-foreground underline-offset-4 hover:underline">
-                        {t.login.createAccount}
-                    </Link>
-                </>
+                props.auth.registration && (
+                    <>
+                        {t.login.newHere}{' '}
+                        <Link
+                            href="/register"
+                            className="font-medium text-foreground underline-offset-4 hover:underline"
+                        >
+                            {t.login.createAccount}
+                        </Link>
+                    </>
+                )
             }
         >
             {typeof notice === 'string' && notice !== '' && (

@@ -10,7 +10,7 @@ Cette page s’adresse aux personnes qui font tourner OpenLingQ pour d’autres 
 La facturation se résume à une seule formule payante, appelée Cloud, facturée au mois ou à l’année via Stripe. Elle ne débloque rien : toutes les fonctionnalités marchent de la même façon avec ou sans abonnement. Elle ajoute seulement un moyen de payer :
 
 - un lien **Abonnement** dans la barre latérale de l’application, vers [Paramètres → Abonnement](/settings/billing), qui affiche la formule, son statut, la date du prochain renouvellement et la carte enregistrée
-- un bouton **S’abonner** sur la formule Cloud (**Chez nous** en français) de la [page des tarifs](/pricing), à la place de **Rejoindre la liste d’attente sur Discord**. Les visiteurs non connectés sont d’abord invités à créer un compte ; les abonnés voient **Gérer la facturation** à la place
+- un bouton **S’abonner** sur la formule Cloud de la [page des tarifs](/pricing), à la place de **Rejoindre la liste d’attente sur Discord**. Les visiteurs non connectés sont d’abord invités à créer un compte ; les abonnés voient **Gérer la facturation** à la place
 - Stripe Checkout pour s’abonner, avec les codes promotionnels autorisés, et le portail client de Stripe pour changer de formule, mettre à jour la carte, consulter les factures ou résilier
 
 Un abonnement compte comme payé tant que son statut Stripe est `active`, `trialing` ou `past_due`.
@@ -102,15 +102,15 @@ La facturation s’active quand `STRIPE_SECRET_KEY` et les deux identifiants de 
 
 </Steps>
 
-## Définir les prix affichés
+## Les prix affichés
 
-Les prix affichés sur la page des tarifs, la page d’accueil et Paramètres → Abonnement ne viennent pas de Stripe. Ils sont définis dans `resources/js/lib/pricing.ts`, en euros :
+Les prix affichés sur la page des tarifs, la page d’accueil et Paramètres → Abonnement viennent de vos deux prix Stripe, `STRIPE_PRICE_MONTHLY` et `STRIPE_PRICE_ANNUALLY` : leur montant et leur devise. L’application les récupère auprès de Stripe et les garde en cache environ une heure : un prix modifié dans Stripe apparaît donc dans l’heure. Pour l’afficher tout de suite, videz le cache :
 
-```ts title="resources/js/lib/pricing.ts"
-export const CLOUD_PRICES: Record<Billing, number> = { monthly: 12, annually: 100 };
+```bash
+./openlingq cache:clear
 ```
 
-Modifiez-les pour qu’ils correspondent à vos prix Stripe, puis recompilez les assets (`npm run build`, ou reconstruisez l’image Docker).
+Sans Stripe, l’application affiche ses prix par défaut intégrés.
 
 ## Comment tout reste synchronisé
 

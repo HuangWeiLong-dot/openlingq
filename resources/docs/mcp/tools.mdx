@@ -127,7 +127,7 @@ Returns `id`, `title`, `language`, `status`, `text` (paragraphs separated by a b
 
 ## `create_lesson`
 
-Saves a text as a new lesson the user can read in openlingq. Separate paragraphs with blank lines.
+Saves a text as a new lesson the user can read in openlingq. Every line break starts a new paragraph.
 
 <TypeTable>
 
@@ -139,7 +139,7 @@ The lesson's title, at most 255 characters. Spaces around it are removed.
 
 <Field name="text" type="string" required>
 
-The lesson's text, at most 200,000 bytes. Each line becomes a paragraph; empty lines are skipped.
+The lesson's text, at most 200,000 characters. The limit counts characters, not bytes, so accented and CJK text gets all of it. Each line becomes a paragraph; blank lines are ignored and don't separate paragraphs in any special way.
 
 </Field>
 
@@ -179,4 +179,4 @@ ISO 639-1 code of the words' language.
 
 </TypeTable>
 
-A word you haven't saved yet is created; one you have gets the new status. A word that becomes `learning` is due in [Review](/docs/review) right away. Returns `language`, `status` and `marked`, the number of words saved.
+A word you haven't saved yet is created; one you have gets the new status and keeps its meaning and root form. A word linked to a root form passes the status on to the root form, as in the reader. A word that becomes `learning` is due in [Review](/docs/review) right away. Returns `language`, `status` and `marked`, the number of words saved.

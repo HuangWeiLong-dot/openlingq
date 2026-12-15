@@ -41,6 +41,7 @@ Every word and phrase you have saved, in every language.
 
 | Column | Contents |
 | --- | --- |
+| `id` | The word's ID |
 | `language` | Language code, such as `es` |
 | `word` | The word or phrase, lowercased |
 | `status` | `learning`, `known` or `ignored` |
@@ -73,7 +74,7 @@ One row per review you have done.
 
 | Column | Contents |
 | --- | --- |
-| `word_id` | The ID of the word reviewed |
+| `word_id` | The ID of the word reviewed, the `id` of a row in `words.csv` |
 | `rating` | `1` Again, `2` Hard, `3` Good, `4` Easy |
 | `reviewed_at` | When you reviewed it |
 

@@ -1,6 +1,7 @@
 package reading
 
 import (
+	"cmp"
 	"io"
 	"strings"
 
@@ -10,7 +11,12 @@ import (
 
 // Document is the readable text of an HTML page.
 type Document struct {
-	Title      string
+	// Title is the first heading, or the <title> when there is none.
+	Title string
+	// Heading is the first h1, h2 or h3.
+	Heading string
+	// HeadTitle is the <title>.
+	HeadTitle  string
 	Paragraphs []string
 }
 
@@ -27,7 +33,7 @@ var skipped = map[atom.Atom]bool{
 }
 
 // ParseHTML collects the text of each block element as a paragraph, and the
-// first heading (or the <title>) as the document's title. Ruby annotations
+// first heading and the <title>. Ruby annotations
 // (furigana) are skipped so Japanese reads as written.
 func ParseHTML(r io.Reader) (Document, error) {
 	root, err := html.Parse(r)
@@ -35,9 +41,8 @@ func ParseHTML(r io.Reader) (Document, error) {
 		return Document{}, err
 	}
 
-	var doc Document
+	doc := Document{HeadTitle: collapseSpaces(textOf(find(root, atom.Title)))}
 	var current strings.Builder
-	var title string
 
 	flush := func() {
 		if text := collapseSpaces(current.String()); text != "" {
@@ -53,15 +58,11 @@ func ParseHTML(r io.Reader) (Document, error) {
 			current.WriteString(n.Data)
 			return
 		case html.ElementNode:
-			if n.DataAtom == atom.Title && title == "" {
-				title = collapseSpaces(textOf(n))
+			if skipped[n.DataAtom] || n.DataAtom == atom.Title {
 				return
 			}
-			if skipped[n.DataAtom] {
-				return
-			}
-			if isHeading(n.DataAtom) && doc.Title == "" {
-				doc.Title = collapseSpaces(textOf(n))
+			if isHeading(n.DataAtom) && doc.Heading == "" {
+				doc.Heading = collapseSpaces(textOf(n))
 			}
 		}
 
@@ -79,11 +80,24 @@ func ParseHTML(r io.Reader) (Document, error) {
 	walk(root)
 	flush()
 
-	if doc.Title == "" {
-		doc.Title = title
-	}
+	doc.Title = cmp.Or(doc.Heading, doc.HeadTitle)
 
 	return doc, nil
+}
+
+// find returns the first element of type a, or nil. It looks inside skipped
+// elements too, since <title> lives in <head>.
+func find(n *html.Node, a atom.Atom) *html.Node {
+	if n.Type == html.ElementNode && n.DataAtom == a {
+		return n
+	}
+	for child := n.FirstChild; child != nil; child = child.NextSibling {
+		if found := find(child, a); found != nil {
+			return found
+		}
+	}
+
+	return nil
 }
 
 func isHeading(a atom.Atom) bool {
@@ -91,6 +105,10 @@ func isHeading(a atom.Atom) bool {
 }
 
 func textOf(n *html.Node) string {
+	if n == nil {
+		return ""
+	}
+
 	var b strings.Builder
 	var walk func(*html.Node)
 	walk = func(n *html.Node) {

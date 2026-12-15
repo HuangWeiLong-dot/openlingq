@@ -51,7 +51,7 @@ Solo se guarda el texto del libro. El archivo EPUB no se conserva en el servidor
 OpenLingQ sigue el orden de lectura del libro y convierte cada parte en un capítulo:
 
 - **El título y el autor del libro** salen de los metadatos del EPUB. Sin título, el libro toma el nombre de su primer capítulo.
-- **Los títulos de los capítulos** salen del primer encabezado de cada capítulo. Un capítulo sin encabezado se llama `Chapter 1`, `Chapter 2`, etc.
+- **Los títulos de los capítulos** salen del `<title>` del archivo de cada capítulo. Si falta o solo repite el título del libro, se usa el primer encabezado del capítulo (de `h1` a `h3`). Un capítulo sin ninguno de los dos se llama `Chapter 1`, `Chapter 2`, etc.
 - **Las partes sin texto**, como una imagen de portada, se omiten.
 - **Los furigana** (anotaciones ruby sobre los kanji japoneses) se omiten, así el texto se lee tal como está escrito.
 

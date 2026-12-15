@@ -161,7 +161,7 @@ const en = {
             title: 'Import',
             titleLabel: 'Title',
             textLabel: 'Text',
-            textHint: 'Blank lines start a new paragraph.',
+            textHint: 'Each line break starts a new paragraph.',
             urlLabel: 'Article address',
             videoLabel: 'YouTube link',
             bookLabel: 'EPUB file',
@@ -418,7 +418,7 @@ const en = {
         title: 'Learn languages from things you love',
         hero: {
             badge: 'Open source',
-            news: 'Early days: follow along on Discord',
+            news: 'Ready to self-host: join us on Discord',
             title: 'Read what you love.',
             titleAccent: 'Learn the language.',
             description:
@@ -457,10 +457,10 @@ const en = {
             interface: 'interface languages, more welcome',
         },
         features: {
-            eyebrow: 'What it will do',
+            eyebrow: 'What it does',
             title: 'A reader that knows',
             titleAccent: 'which words you know.',
-            description: "This is what we're building first. Follow along, or help build it.",
+            description: "All of this works today. Follow along, or help build what's next.",
             importTitle: 'Read anything',
             importBody: 'Import plain text, whole EPUB books and web articles. Each one becomes a lesson.',
             importDrop: 'Drop an EPUB, paste a link or some text',
@@ -593,14 +593,14 @@ const en = {
         faq: [
             {
                 question: 'Can I use it today?',
-                answer: 'Not yet. {name} is in its early days, and nothing is ready to use. Join the Discord to follow along, or to help.',
+                answer: 'Yes. Reading, imports, listening, review, export and the MCP server all work today: self-host it with one binary or a Docker image. Only the hosted version is still on the way.',
             },
             {
                 question: 'Is self-hosting really free?',
                 answer: 'Yes. The code is AGPL-3.0: you can run it, change it and share it. No feature is kept for paying users.',
             },
             {
-                question: 'What does the cloud version cost?',
+                question: 'What does the Cloud plan cost?',
                 answer: '{monthly} a month, or {annually} a year when billed annually. Self-hosting stays free either way.',
             },
             {
@@ -608,7 +608,7 @@ const en = {
                 answer: 'Same idea: learn from real content and keep track of the words you know. But {name} is open source, you can host it yourself, and you can take all your data with you.',
             },
             {
-                question: 'Which languages will it support?',
+                question: 'Which languages does it support?',
                 answer: 'Any language you can read, with proper word splitting for languages like Japanese, Chinese, Korean and Thai.',
             },
             {

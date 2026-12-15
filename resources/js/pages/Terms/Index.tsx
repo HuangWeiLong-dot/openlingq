@@ -66,13 +66,8 @@ export default function Index({
 
     const setStatus = async (term: Term, status: TermStatus) => {
         setRows((list) => list.map((row) => (row.id === term.id ? { ...row, status } : row)));
-        await save('POST', '/terms', {
-            language: term.language,
-            text: term.text,
-            status,
-            meaning: term.meaning,
-            context: term.context,
-        });
+        // Leaving out the meaning and root form keeps them as they are.
+        await save('POST', '/terms', { language: term.language, text: term.text, status });
     };
     const forget = async (term: Term) => {
         setRows((list) => list.filter((row) => row.id !== term.id));

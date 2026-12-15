@@ -82,7 +82,9 @@ L’exécutable fait les deux, selon la façon dont vous le lancez :
 | `./openlingq` | Le serveur web, sur `127.0.0.1:8000` par défaut (`SERVER_HOST`, `SERVER_PORT`). |
 | `./openlingq queue:work` | Le worker de file d’attente, qui exécute les imports. |
 
-Lancez-en un de chaque. L’adresse par défaut du serveur n’est accessible que depuis la machine elle-même : placez [Caddy](/docs/self-hosting/docker#https-avec-caddy) ou un autre reverse proxy devant, ou définissez `SERVER_HOST=0.0.0.0`.
+Lancez-en un de chaque. L’adresse par défaut du serveur n’est accessible que depuis la machine elle-même : placez [Caddy ou nginx](/docs/self-hosting/docker#https-avec-caddy) devant, ou définissez `SERVER_HOST=0.0.0.0`.
+
+Un proxy sur la même machine est de confiance par défaut (`TRUSTED_PROXIES` couvre les plages locales et privées) : l’application voit la vraie adresse IP des visiteurs et construit des URL en `https` pour votre hôte public, à condition que le proxy envoie `X-Forwarded-Proto` et `X-Forwarded-Host`. Si vous exposez le serveur directement avec `SERVER_HOST=0.0.0.0`, mettez `TRUSTED_PROXIES=none`. Voir [Variables d’environnement](/docs/self-hosting/configuration#application).
 
 Lancez `./openlingq list` pour voir toutes les commandes.
 
@@ -142,6 +144,6 @@ Ouvrez ensuite `/register` sur votre serveur pour créer votre compte.
 
 <Callout type="warn" title="Les inscriptions sont ouvertes">
 
-Toute personne qui peut atteindre le serveur peut créer un compte. Aucun réglage ne permet de fermer les inscriptions.
+Toute personne qui peut atteindre le serveur peut créer un compte. Une fois vos propres comptes créés, mettez `REGISTRATION_ENABLED=false` dans `.env` et redémarrez le serveur pour fermer les inscriptions.
 
 </Callout>

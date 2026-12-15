@@ -82,7 +82,9 @@ El binario hace las dos cosas, según cómo lo arranques:
 | `./openlingq` | El servidor web, en `127.0.0.1:8000` por defecto (`SERVER_HOST`, `SERVER_PORT`). |
 | `./openlingq queue:work` | El worker de la cola, que ejecuta las importaciones. |
 
-Ejecuta uno de cada. La dirección por defecto del servidor solo es accesible desde la propia máquina: pon [Caddy](/docs/self-hosting/docker#https-con-caddy) u otro proxy inverso delante, o define `SERVER_HOST=0.0.0.0`.
+Ejecuta uno de cada. La dirección por defecto del servidor solo es accesible desde la propia máquina: pon [Caddy o nginx](/docs/self-hosting/docker#https-con-caddy) delante, o define `SERVER_HOST=0.0.0.0`.
+
+Un proxy en la misma máquina es de confianza por defecto (`TRUSTED_PROXIES` cubre los rangos locales y privados), así que la aplicación ve la IP real de los visitantes y genera URL en `https` para tu host público, siempre que el proxy envíe `X-Forwarded-Proto` y `X-Forwarded-Host`. Si expones el servidor directamente con `SERVER_HOST=0.0.0.0`, fija `TRUSTED_PROXIES=none`. Consulta [Variables de entorno](/docs/self-hosting/configuration#aplicación).
 
 Ejecuta `./openlingq list` para ver todos los comandos.
 
@@ -142,6 +144,6 @@ Después abre `/register` en tu servidor para crear tu cuenta.
 
 <Callout type="warn" title="El registro está abierto">
 
-Cualquiera que pueda acceder al servidor puede crear una cuenta. No hay ningún ajuste para desactivar los registros.
+Cualquiera que pueda acceder al servidor puede crear una cuenta. Cuando ya existan tus propias cuentas, fija `REGISTRATION_ENABLED=false` en `.env` y reinicia el servidor para cerrar el registro.
 
 </Callout>

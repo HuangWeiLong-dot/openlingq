@@ -41,6 +41,7 @@ Chaque mot et chaque expression que vous avez enregistrés, dans toutes les lang
 
 | Colonne | Contenu |
 | --- | --- |
+| `id` | L’identifiant du mot |
 | `language` | Code de la langue, comme `es` |
 | `word` | Le mot ou l’expression, en minuscules |
 | `status` | `learning`, `known` ou `ignored` |
@@ -73,7 +74,7 @@ Une ligne par révision effectuée.
 
 | Colonne | Contenu |
 | --- | --- |
-| `word_id` | L’identifiant du mot révisé |
+| `word_id` | L’identifiant du mot révisé, soit l’`id` d’une ligne de `words.csv` |
 | `rating` | `1` À revoir, `2` Difficile, `3` Bien, `4` Facile |
 | `reviewed_at` | Quand vous l’avez révisé |
 

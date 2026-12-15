@@ -161,7 +161,7 @@ const es: Dictionary = {
             title: 'Importar',
             titleLabel: 'Título',
             textLabel: 'Texto',
-            textHint: 'Una línea en blanco empieza un párrafo nuevo.',
+            textHint: 'Cada salto de línea empieza un párrafo nuevo.',
             urlLabel: 'Dirección del artículo',
             videoLabel: 'Enlace de YouTube',
             bookLabel: 'Archivo EPUB',
@@ -418,7 +418,7 @@ const es: Dictionary = {
         title: 'Aprende idiomas con lo que te gusta',
         hero: {
             badge: 'Código abierto',
-            news: 'Recién empezamos: síguenos en Discord',
+            news: 'Listo para alojarlo tú: únete en Discord',
             title: 'Lee lo que te gusta.',
             titleAccent: 'Aprende el idioma.',
             description:
@@ -457,10 +457,10 @@ const es: Dictionary = {
             interface: 'idiomas de interfaz, y más bienvenidos',
         },
         features: {
-            eyebrow: 'Lo que hará',
+            eyebrow: 'Lo que hace',
             title: 'Un lector que sabe',
             titleAccent: 'qué palabras conoces.',
-            description: 'Esto es lo que estamos construyendo primero. Síguelo, o ayúdanos a construirlo.',
+            description: 'Todo esto ya funciona. Síguelo, o ayúdanos a construir lo que viene.',
             importTitle: 'Lee de todo',
             importBody:
                 'Importa texto, libros EPUB enteros y artículos de la web. Cada uno se convierte en una lección.',
@@ -578,7 +578,7 @@ const es: Dictionary = {
                 cta: 'Ver en GitHub',
             },
             cloud: {
-                name: 'Nube',
+                name: 'Cloud',
                 monthly: 'al mes, facturado cada mes',
                 annually: 'al año, facturado cada año',
                 orAnnually: 'o {price} al año, facturado cada año',
@@ -604,14 +604,14 @@ const es: Dictionary = {
         faq: [
             {
                 question: '¿Puedo usarlo hoy?',
-                answer: 'Todavía no. {name} está en sus inicios y nada está listo para usar. Únete al Discord para seguir el proyecto, o para ayudar.',
+                answer: 'Sí. La lectura, las importaciones, la escucha, el repaso, la exportación y el servidor MCP ya funcionan: alójalo tú mismo con un solo binario o una imagen de Docker. Solo la versión alojada está todavía en camino.',
             },
             {
                 question: '¿Alojarlo yo mismo es realmente gratis?',
                 answer: 'Sí. El código es AGPL-3.0: puedes usarlo, modificarlo y compartirlo. Ninguna función se reserva para usuarios de pago.',
             },
             {
-                question: '¿Cuánto cuesta la versión en la nube?',
+                question: '¿Cuánto cuesta el plan Cloud?',
                 answer: '{monthly} al mes, o {annually} al año con facturación anual. Alojarlo tú mismo seguirá siendo gratis en cualquier caso.',
             },
             {
@@ -619,7 +619,7 @@ const es: Dictionary = {
                 answer: 'La misma idea: aprender con contenido real y llevar la cuenta de las palabras que conoces. Pero {name} es de código abierto, puedes alojarlo tú mismo y llevarte todos tus datos.',
             },
             {
-                question: '¿Qué idiomas admitirá?',
+                question: '¿Qué idiomas admite?',
                 answer: 'Cualquier idioma que puedas leer, con una separación de palabras adecuada para idiomas como el japonés, el chino, el coreano y el tailandés.',
             },
             {

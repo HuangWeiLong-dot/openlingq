@@ -51,7 +51,7 @@ Only the book's text is saved. The EPUB file itself isn't kept on the server, an
 OpenLingQ follows the book's reading order and makes each part of it a chapter:
 
 - **Book title and author** come from the EPUB's metadata. Without a title, the book is named after its first chapter.
-- **Chapter titles** come from each chapter's first heading. A chapter without one is called `Chapter 1`, `Chapter 2`, and so on.
+- **Chapter titles** come from the `<title>` of each chapter's file. When it is missing or just repeats the book's title, the chapter's first heading (`h1` to `h3`) is used. A chapter with neither is called `Chapter 1`, `Chapter 2`, and so on.
 - **Parts without text**, such as a cover image, are skipped.
 - **Furigana** (ruby annotations over Japanese kanji) is left out, so the text reads as written.
 

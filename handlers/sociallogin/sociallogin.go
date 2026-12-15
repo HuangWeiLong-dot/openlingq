@@ -19,6 +19,7 @@ import (
 
 	"app/i18n"
 	"app/models"
+	"app/services"
 )
 
 // Redirect sends the user to the provider. Google always shows its account
@@ -41,6 +42,11 @@ func Callback(r *web.Request) *web.Response {
 	}
 
 	user, err := findOrCreateUser(r, profile)
+	if errors.Is(err, errRegistrationClosed) {
+		inertia.Flash(r, "error", i18n.T(r).RegistrationClosed)
+
+		return web.RedirectRoute("login")
+	}
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -57,9 +63,14 @@ func Callback(r *web.Request) *web.Response {
 	return auth.RedirectIntendedRoute("dashboard")
 }
 
+// errRegistrationClosed means the profile matches no account, and the
+// install takes no new ones.
+var errRegistrationClosed = errors.New("sociallogin: registration is closed")
+
 // findOrCreateUser looks the user up by their provider account first, then
-// links an existing account by verified email address, then creates one. It
-// returns nil when the provider gave no verified email address.
+// links an existing account by verified email address, then creates one
+// unless registration is closed. It returns nil when the provider gave no
+// verified email address.
 func findOrCreateUser(ctx context.Context, profile *social.Profile) (*models.User, error) {
 	linked, err := model.Query[models.User]().
 		Where("provider", "=", profile.Provider).
@@ -78,6 +89,9 @@ func findOrCreateUser(ctx context.Context, profile *social.Profile) (*models.Use
 	}
 
 	user, err := model.Query[models.User]().Where("email", "=", email).First(ctx)
+	if errors.Is(err, sql.ErrNoRows) && !services.From(ctx).Registration {
+		return nil, errRegistrationClosed
+	}
 	if errors.Is(err, sql.ErrNoRows) {
 		now := date.Now(ctx)
 		user = models.User{

@@ -7,7 +7,7 @@ An open source alternative to LingQ.
 
 Read and listen to things you like in the language you're learning. Click the words you don't know. The app remembers them.
 
-Early days. Nothing works yet. Come say hi on [Discord](https://discord.gg/G7SZgjTDQr).
+Almost everything on the roadmap below works today: you can self-host it now with a single binary or a Docker image. Only the hosted version is still on the way. The [docs](resources/docs/index.mdx) cover getting started and self-hosting. Come say hi on [Discord](https://discord.gg/G7SZgjTDQr).
 
 ## Roadmap
 

@@ -9,6 +9,12 @@ export interface Language {
     rtl: boolean;
 }
 
+/** A Stripe price: amount in the currency's smallest unit, such as cents. */
+export interface Price {
+    amount: number;
+    currency: string;
+}
+
 export type TermStatus = 'learning' | 'known' | 'ignored';
 
 export interface User {
@@ -53,13 +59,20 @@ declare module '@inertiajs/core' {
             locale: Locale;
             languages: Language[];
             reviews: { due: number };
-            billing: { enabled: boolean; paid: boolean };
+            billing: {
+                enabled: boolean;
+                paid: boolean;
+                /** From Stripe; missing without billing or when Stripe can't be reached. */
+                prices?: Record<'monthly' | 'annually', Price>;
+            };
             /** Missing for guests and once the reader has put the guide away. */
             onboarding?: Onboarding;
             status?: string | null;
             auth: {
                 user: User | null;
                 providers: { google: boolean };
+                /** False when the install takes no new accounts. */
+                registration: boolean;
             };
         };
     }

@@ -124,7 +124,7 @@ Recordings are transcribed by an OpenAI-compatible transcription service (OpenAI
 
 <Accordion title="Can other people sign up on my server?">
 
-Yes: anyone who can reach it can create an account, and there is no setting to turn sign-ups off. The Docker Compose setup only listens on `127.0.0.1` (this machine) until you change it or put a reverse proxy in front.
+By default, yes: anyone who can reach it can create an account. Set `REGISTRATION_ENABLED=false` to close sign-ups once your own accounts exist; see [Environment variables](/docs/self-hosting/configuration#app). The Docker Compose setup only listens on `127.0.0.1` (this machine) until you change it or put a reverse proxy in front.
 
 </Accordion>
 

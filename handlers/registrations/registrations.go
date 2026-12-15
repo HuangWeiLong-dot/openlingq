@@ -12,6 +12,7 @@ import (
 
 	"app/i18n"
 	"app/models"
+	"app/services"
 )
 
 type SignUp struct {
@@ -44,11 +45,19 @@ func (f *SignUp) Rules(r *web.Request) (validation.Rules, error) {
 
 // Create shows the sign-up page.
 func Create(r *web.Request) *web.Response {
+	if !services.From(r).Registration {
+		return closed(r)
+	}
+
 	return inertia.Render("Auth/Register", nil)
 }
 
 // Store creates the account and signs the new user in.
 func Store(r *web.Request) *web.Response {
+	if !services.From(r).Registration {
+		return closed(r)
+	}
+
 	form, err := r.Validate[SignUp]()
 	if err != nil {
 		return web.Fail(err)
@@ -69,4 +78,11 @@ func Store(r *web.Request) *web.Response {
 	}
 
 	return web.RedirectRoute("dashboard")
+}
+
+// closed sends people to sign in when the install takes no new accounts.
+func closed(r *web.Request) *web.Response {
+	inertia.Flash(r, "error", i18n.T(r).RegistrationClosed)
+
+	return web.RedirectRoute("login")
 }

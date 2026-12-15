@@ -3,6 +3,7 @@ package actions
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"go.laravel.com/db"
 	"go.laravel.com/model"
@@ -59,7 +60,13 @@ func FillTimedLesson(ctx context.Context, lesson *models.Lesson, title string, c
 	})
 }
 
+// FailLesson marks a lesson failed with the reason. An import that timed out
+// has a cancelled ctx, so the write gets a few seconds of its own, or the
+// lesson would stay processing forever.
 func FailLesson(ctx context.Context, lesson *models.Lesson, cause error) error {
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 10*time.Second)
+	defer cancel()
+
 	return model.Update(ctx, lesson, db.Values{"status": models.LessonFailed, "error": cause.Error()})
 }
 

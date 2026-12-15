@@ -82,7 +82,9 @@ The binary does both, depending on how you start it:
 | `./openlingq` | The web server, on `127.0.0.1:8000` by default (`SERVER_HOST`, `SERVER_PORT`). |
 | `./openlingq queue:work` | The queue worker, which runs imports. |
 
-Run one of each. The server's default address is only reachable from the machine itself: put [Caddy](/docs/self-hosting/docker#https-with-caddy) or another reverse proxy in front of it, or set `SERVER_HOST=0.0.0.0`.
+Run one of each. The server's default address is only reachable from the machine itself: put [Caddy or nginx](/docs/self-hosting/docker#https-with-caddy) in front of it, or set `SERVER_HOST=0.0.0.0`.
+
+A proxy on the same machine is trusted by default (`TRUSTED_PROXIES` covers the loopback and private ranges), so the app sees visitors' real IP addresses and builds `https` URLs for your public host, as long as the proxy sends `X-Forwarded-Proto` and `X-Forwarded-Host`. If you expose the server directly with `SERVER_HOST=0.0.0.0`, set `TRUSTED_PROXIES=none`. See [Environment variables](/docs/self-hosting/configuration#app).
 
 Run `./openlingq list` to see every command.
 
@@ -142,6 +144,6 @@ Then open `/register` on your server to create your account.
 
 <Callout type="warn" title="Registration is open">
 
-Anyone who can reach the server can create an account. There is no setting to turn sign-ups off.
+Anyone who can reach the server can create an account. Once your own accounts exist, set `REGISTRATION_ENABLED=false` in `.env` and restart the server to close sign-ups.
 
 </Callout>

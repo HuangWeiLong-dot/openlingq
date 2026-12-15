@@ -249,3 +249,35 @@ func TestStripeOutagesSendTheUserBackWithAnError(t *testing.T) {
 		AssertInertia("Settings/Billing").
 		AssertFlash("error", "We couldn't reach Stripe. Please try again in a moment.")
 }
+
+func TestPricesComeFromStripeAndAreCached(t *testing.T) {
+	client := withStripe(t)
+	stripe := httpclienttest.New(client).
+		Respond("api.stripe.com/v1/prices/price_monthly", httpclienttest.JSON(map[string]any{"id": "price_monthly", "unit_amount": 1500, "currency": "usd"})).
+		Respond("api.stripe.com/v1/prices/price_annually", httpclienttest.JSON(map[string]any{"id": "price_annually", "unit_amount": 12000, "currency": "usd"})).
+		PreventStrayRequests()
+
+	client.Get("/pricing").AssertOK().
+		AssertProp("billing.prices.monthly", map[string]any{"amount": 1500, "currency": "USD"}).
+		AssertProp("billing.prices.annually", map[string]any{"amount": 12000, "currency": "USD"})
+	client.Get("/").AssertProp("billing.prices.monthly.amount", 1500)
+
+	stripe.AssertSentCount(2)
+	stripe.AssertSent(func(req *httpclienttest.Request) bool {
+		return req.Method == "GET" && req.HasHeader("Authorization", "Bearer sk_test_123")
+	})
+}
+
+func TestPagesKeepTheirBuiltInPricesWhenStripeIsDown(t *testing.T) {
+	client := withStripe(t)
+	httpclienttest.New(client).Respond("api.stripe.com/*", httpclienttest.Status(500))
+
+	client.Get("/pricing").AssertOK().AssertProp("billing.enabled", true).AssertPropMissing("billing.prices")
+}
+
+func TestSelfHostedInstallsShareNoPrices(t *testing.T) {
+	client := tests.New(t)
+	httpclienttest.New(client).PreventStrayRequests()
+
+	client.Get("/pricing").AssertOK().AssertPropMissing("billing.prices")
+}

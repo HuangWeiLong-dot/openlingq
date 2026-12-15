@@ -127,7 +127,7 @@ Devuelve `id`, `title`, `language`, `status`, `text` (párrafos separados por un
 
 ## `create_lesson`
 
-Guarda un texto como una lección nueva que el usuario puede leer en OpenLingQ. Separa los párrafos con líneas en blanco.
+Guarda un texto como una lección nueva que el usuario puede leer en OpenLingQ. Cada salto de línea empieza un párrafo nuevo.
 
 <TypeTable>
 
@@ -139,7 +139,7 @@ El título de la lección, como máximo 255 caracteres. Se eliminan los espacios
 
 <Field name="text" type="string" required>
 
-El texto de la lección, como máximo 200 000 bytes. Cada línea se convierte en un párrafo; las líneas vacías se omiten.
+El texto de la lección, como máximo 200 000 caracteres. El límite cuenta caracteres, no bytes, así que un texto con acentos o en chino, japonés o coreano lo aprovecha entero. Cada línea se convierte en un párrafo; las líneas vacías se omiten y no separan los párrafos de ninguna forma especial.
 
 </Field>
 
@@ -179,4 +179,4 @@ Código ISO 639-1 del idioma de las palabras.
 
 </TypeTable>
 
-Una palabra que aún no has guardado se crea; una que ya tienes recibe el estado nuevo. Una palabra que pasa a `learning` queda pendiente en [Repaso](/docs/review) de inmediato. Devuelve `language`, `status` y `marked`, el número de palabras guardadas.
+Una palabra que aún no has guardado se crea; una que ya tienes recibe el estado nuevo y conserva su significado y su forma base. Una palabra vinculada a una forma base le pasa el estado, como en el lector. Una palabra que pasa a `learning` queda pendiente en [Repaso](/docs/review) de inmediato. Devuelve `language`, `status` y `marked`, el número de palabras guardadas.

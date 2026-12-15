@@ -21,10 +21,34 @@ interface Entry {
     lemma: string;
 }
 
+/** A change to a word. A meaning or lemma left undefined stays as it is; an empty one is cleared. */
 export interface WordChange {
     status: TermStatus;
-    meaning: string | null;
-    lemma: string | null;
+    meaning?: string;
+    lemma?: string;
+}
+
+/** What is typed in the panel, which may not be saved yet. */
+export interface WordDraft {
+    meaning: string;
+    lemma: string;
+}
+
+export function draftOf(term: TermView | undefined): WordDraft {
+    return { meaning: term?.meaning ?? '', lemma: term?.lemma ?? '' };
+}
+
+/** The change that saves a status along with whatever the draft changed. */
+export function changeFor(status: TermStatus, draft: WordDraft, term: TermView | undefined): WordChange {
+    const saved = draftOf(term);
+    const meaning = draft.meaning.trim();
+    const lemma = draft.lemma.trim();
+
+    return {
+        status,
+        meaning: meaning === saved.meaning ? undefined : meaning,
+        lemma: lemma === saved.lemma ? undefined : lemma,
+    };
 }
 
 interface WordPanelProps {
@@ -33,6 +57,8 @@ interface WordPanelProps {
     context: string;
     term: TermView | undefined;
     status: WordStatus;
+    draft: WordDraft;
+    onDraftChange: (draft: WordDraft) => void;
     onChange: (change: WordChange) => void;
     onForget: () => void;
     onExtend?: () => void;
@@ -63,16 +89,21 @@ function dictionaries(language: string, text: string) {
 }
 
 /** Everything about the selected word: its status, meaning, root form and definitions. */
-export function WordPanel({ text, language, context, term, status, onChange, onForget, onExtend }: WordPanelProps) {
+export function WordPanel({
+    text,
+    language,
+    context,
+    term,
+    status,
+    draft,
+    onDraftChange,
+    onChange,
+    onForget,
+    onExtend,
+}: WordPanelProps) {
     const { t } = useI18n();
-    const [meaning, setMeaning] = useState(term?.meaning ?? '');
-    const [lemma, setLemma] = useState(term?.lemma ?? '');
+    const { meaning, lemma } = draft;
     const [entry, setEntry] = useState<Entry | null>(null);
-
-    useEffect(() => {
-        setMeaning(term?.meaning ?? '');
-        setLemma(term?.lemma ?? '');
-    }, [text, term?.meaning, term?.lemma]);
 
     useEffect(() => {
         let cancelled = false;
@@ -86,19 +117,19 @@ export function WordPanel({ text, language, context, term, status, onChange, onF
         };
     }, [language, text]);
 
-    const current = { meaning: meaning.trim() || null, lemma: lemma.trim() || null };
+    const saving = status === 'new' ? 'learning' : status;
     const choose = (next: WordStatus) => {
         if (next === 'new') {
             onForget();
         } else {
-            onChange({ status: next, ...current });
+            onChange(changeFor(next, draft, term));
         }
     };
-    const saveText = () => {
-        if (current.meaning === (term?.meaning ?? null) && current.lemma === (term?.lemma ?? null)) {
-            return;
+    const saveText = (next: WordDraft = draft) => {
+        const change = changeFor(saving, next, term);
+        if (change.meaning !== undefined || change.lemma !== undefined) {
+            onChange(change);
         }
-        onChange({ status: status === 'new' ? 'learning' : status, ...current });
     };
     const speak = () => {
         const utterance = new SpeechSynthesisUtterance(text);
@@ -168,8 +199,8 @@ export function WordPanel({ text, language, context, term, status, onChange, onF
                     rows={2}
                     value={meaning}
                     placeholder={t.app.reader.meaningPlaceholder}
-                    onChange={(e) => setMeaning(e.target.value)}
-                    onBlur={saveText}
+                    onChange={(e) => onDraftChange({ ...draft, meaning: e.target.value })}
+                    onBlur={() => saveText()}
                     onKeyDown={(e) => {
                         e.stopPropagation();
                         if (e.key === 'Enter' && !e.shiftKey) {
@@ -187,8 +218,8 @@ export function WordPanel({ text, language, context, term, status, onChange, onF
                     lang={language}
                     value={lemma}
                     placeholder={entry?.lemma || t.app.reader.rootFormPlaceholder}
-                    onChange={(e) => setLemma(e.target.value)}
-                    onBlur={saveText}
+                    onChange={(e) => onDraftChange({ ...draft, lemma: e.target.value })}
+                    onBlur={() => saveText()}
                     onKeyDown={(e) => {
                         e.stopPropagation();
                         if (e.key === 'Enter') {
@@ -201,14 +232,7 @@ export function WordPanel({ text, language, context, term, status, onChange, onF
                         <button
                             type="button"
                             className="underline underline-offset-2 hover:text-foreground"
-                            onClick={() => {
-                                setLemma(entry.lemma);
-                                onChange({
-                                    status: status === 'new' ? 'learning' : status,
-                                    meaning: current.meaning,
-                                    lemma: entry.lemma,
-                                });
-                            }}
+                            onClick={() => saveText({ ...draft, lemma: entry.lemma })}
                         >
                             {t.app.reader.useLemma.replace('{lemma}', entry.lemma)}
                         </button>
@@ -233,7 +257,7 @@ export function WordPanel({ text, language, context, term, status, onChange, onF
                                 <button
                                     type="button"
                                     className="text-left hover:underline"
-                                    onClick={() => setMeaning((m) => (m ? m : d.text))}
+                                    onClick={() => saveText({ ...draft, meaning: d.text })}
                                 >
                                     {d.text}
                                 </button>

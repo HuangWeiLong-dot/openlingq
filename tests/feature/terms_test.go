@@ -94,6 +94,37 @@ func TestAFormShowsItsLemmasStatusAndMeaning(t *testing.T) {
 		AssertProp("terms.0.lemma", "ir")
 }
 
+func TestChangingOnlyTheStatusKeepsTheMeaningAndLemma(t *testing.T) {
+	client := tests.New(t)
+	user := client.Create(factories.User.State(factories.StudyingSpanish))
+	lemma := client.Create(factories.Term.State(factories.Owner(user), factories.Text("ir")))
+	client.Create(factories.Term.State(factories.Owner(user), factories.Text("fuimos")), func(term *models.Term) {
+		term.Meaning = new("we went")
+		term.LemmaID = &lemma.ID
+	})
+
+	client.ActingAs(&user).PostJSON("/terms", map[string]any{"language": "es", "text": "fuimos", "status": "known"}).
+		AssertOK().AssertJSON(map[string]any{"status": "known", "meaning": "we went", "lemma": "ir"})
+
+	client.AssertDatabaseHas("terms", db.Values{"text": "fuimos", "meaning": "we went", "lemma_id": lemma.ID})
+	client.AssertDatabaseHas("terms", db.Values{"text": "ir", "status": "known"})
+}
+
+func TestAnEmptyMeaningOrLemmaClearsIt(t *testing.T) {
+	client := tests.New(t)
+	user := client.Create(factories.User.State(factories.StudyingSpanish))
+	lemma := client.Create(factories.Term.State(factories.Owner(user), factories.Text("ir")))
+	client.Create(factories.Term.State(factories.Owner(user), factories.Text("fuimos")), func(term *models.Term) {
+		term.Meaning = new("we went")
+		term.LemmaID = &lemma.ID
+	})
+
+	client.ActingAs(&user).PostJSON("/terms", map[string]any{"language": "es", "text": "fuimos", "status": "learning", "meaning": " ", "lemma": ""}).
+		AssertOK().AssertJSON(map[string]any{"meaning": nil, "lemma": nil})
+
+	client.AssertDatabaseHas("terms", db.Values{"text": "fuimos", "meaning": nil, "lemma_id": nil})
+}
+
 func TestSavingAWordValidatesIt(t *testing.T) {
 	client := tests.New(t)
 	user := client.Create(factories.User.State(factories.StudyingSpanish))

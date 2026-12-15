@@ -51,7 +51,7 @@ Seul le texte du livre est enregistré. Le fichier EPUB lui-même n’est pas co
 OpenLingQ suit l’ordre de lecture du livre et fait de chacune de ses parties un chapitre :
 
 - **Le titre et l’auteur du livre** viennent des métadonnées de l’EPUB. Sans titre, le livre prend le nom de son premier chapitre.
-- **Les titres des chapitres** viennent du premier intertitre de chaque chapitre. Un chapitre qui n’en a pas s’appelle `Chapter 1`, `Chapter 2`, et ainsi de suite.
+- **Les titres des chapitres** viennent du `<title>` du fichier de chaque chapitre. S’il manque ou ne fait que répéter le titre du livre, c’est le premier intertitre du chapitre (`h1` à `h3`) qui sert. Un chapitre qui n’a ni l’un ni l’autre s’appelle `Chapter 1`, `Chapter 2`, et ainsi de suite.
 - **Les parties sans texte**, comme une image de couverture, sont ignorées.
 - **Les furigana** (annotations ruby au-dessus des kanji japonais) sont retirés : le texte se lit tel qu’il est écrit.
 

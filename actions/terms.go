@@ -18,13 +18,15 @@ import (
 var ErrEmptyTerm = errors.New("the word is empty")
 
 // TermChange is what the reader knows about a word after the user edits it.
+// A nil Meaning or Lemma leaves it as it is, so a status change keeps them;
+// an empty one clears it.
 type TermChange struct {
 	Language string
 	Text     string
 	Status   models.TermStatus
 	Meaning  *string
 	Context  *string
-	// Lemma is the word's dictionary form (go for went), or nil for none.
+	// Lemma is the word's dictionary form (go for went).
 	Lemma *string
 }
 
@@ -52,26 +54,40 @@ func SaveTerm(ctx context.Context, user *models.User, change TermChange) (TermVi
 			return err
 		}
 
-		values := db.Values{"meaning": change.Meaning, "lemma_id": nil}
+		values := db.Values{}
+		if change.Meaning != nil {
+			values["meaning"] = blankToNil(*change.Meaning)
+		}
 		if term.Context == nil && change.Context != nil {
 			values["context"] = change.Context
 		}
 
+		lemmaID := term.LemmaID
 		if change.Lemma != nil {
+			lemmaID = nil
 			if lemmaText := reading.Normalize(*change.Lemma); lemmaText != "" && lemmaText != text {
 				lemma, err := findOrCreateTerm(ctx, user, change.Language, lemmaText, change.Status)
 				if err != nil {
 					return err
 				}
-				if err := setStatus(ctx, &lemma, change.Status); err != nil {
-					return err
-				}
-				values["lemma_id"] = lemma.ID
+				lemmaID = &lemma.ID
+			}
+			values["lemma_id"] = lemmaID
+		}
+		if lemmaID != nil {
+			lemma, err := model.Find[models.Term](ctx, *lemmaID)
+			if err != nil {
+				return err
+			}
+			if err := setStatus(ctx, &lemma, change.Status); err != nil {
+				return err
 			}
 		}
 
-		if err := model.Update(ctx, &term, values); err != nil {
-			return err
+		if len(values) > 0 {
+			if err := model.Update(ctx, &term, values); err != nil {
+				return err
+			}
 		}
 
 		return setStatus(ctx, &term, change.Status)
@@ -211,6 +227,14 @@ func findOrCreateTerm(ctx context.Context, user *models.User, language, text str
 	)
 
 	return term, err
+}
+
+func blankToNil(s string) *string {
+	if s == "" {
+		return nil
+	}
+
+	return &s
 }
 
 func setStatus(ctx context.Context, term *models.Term, status models.TermStatus) error {

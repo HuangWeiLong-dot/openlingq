@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"unicode/utf8"
 
 	"go.laravel.com/model"
 	"go.laravel.com/urls"
@@ -76,7 +77,7 @@ var tools = []tool{
 	},
 	{
 		Name:        "create_lesson",
-		Description: "Saves a text as a new lesson the user can read in openlingq. Separate paragraphs with blank lines.",
+		Description: "Saves a text as a new lesson the user can read in openlingq. Every line break starts a new paragraph, and blank lines are dropped, so keep each paragraph on one line.",
 		InputSchema: schema([]string{"title", "text"}, map[string]any{
 			"language": languageProperty,
 			"title":    map[string]any{"type": "string", "maxLength": 255},
@@ -285,7 +286,7 @@ func createLesson(ctx context.Context, user *models.User, arguments json.RawMess
 	switch {
 	case title == "" || len([]rune(title)) > 255:
 		return nil, errors.New("title is required, and at most 255 characters")
-	case len(paragraphs) == 0 || len(args.Text) > 200_000:
+	case len(paragraphs) == 0 || utf8.RuneCountInString(args.Text) > 200_000:
 		return nil, errors.New("text is required, and at most 200,000 characters")
 	}
 

@@ -18,6 +18,7 @@ type Messages struct {
 	Credentials        string
 	TooManyAttempts    string
 	SocialEmailMissing string
+	RegistrationClosed string
 
 	TitleRequired      string
 	TitleTooLong       string
@@ -48,6 +49,7 @@ var en = Messages{
 	Credentials:        "This email and password don't match an account.",
 	TooManyAttempts:    "Too many sign-in attempts. Please try again in a minute.",
 	SocialEmailMissing: "We couldn't confirm your email address with that account.",
+	RegistrationClosed: "Sign-ups are closed on this server. Ask its administrator for an account.",
 
 	TitleRequired:      "Please give the lesson a title.",
 	TitleTooLong:       "The title must be at most 255 characters.",
@@ -78,6 +80,7 @@ var fr = Messages{
 	Credentials:        "Cette adresse électronique et ce mot de passe ne correspondent à aucun compte.",
 	TooManyAttempts:    "Trop de tentatives de connexion. Réessayez dans une minute.",
 	SocialEmailMissing: "Nous n’avons pas pu confirmer votre adresse électronique avec ce compte.",
+	RegistrationClosed: "Les inscriptions sont fermées sur ce serveur. Demandez un compte à son administrateur.",
 
 	TitleRequired:      "Veuillez donner un titre à la leçon.",
 	TitleTooLong:       "Le titre doit comporter au plus 255 caractères.",
@@ -108,6 +111,7 @@ var es = Messages{
 	Credentials:        "Este correo y esta contraseña no coinciden con ninguna cuenta.",
 	TooManyAttempts:    "Demasiados intentos de inicio de sesión. Vuelve a intentarlo en un minuto.",
 	SocialEmailMissing: "No hemos podido confirmar tu correo electrónico con esa cuenta.",
+	RegistrationClosed: "El registro está cerrado en este servidor. Pide una cuenta a su administrador.",
 
 	TitleRequired:      "Ponle un título a la lección.",
 	TitleTooLong:       "El título debe tener como máximo 255 caracteres.",

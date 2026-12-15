@@ -21,7 +21,7 @@ El nombre que se muestra en la aplicación y en la página de precios. `.env.exa
 
 <Field name="APP_ENV" type="string" default="production">
 
-`production` o `local`. En producción, la aplicación solo responde a las peticiones para el host de `APP_URL`, y `migrate` pide confirmación salvo que pases `--force`. `.env.example` fija `local`; la imagen de Docker fija `production`, pero `.env` tiene prioridad.
+`production` o `local`. En producción, la aplicación solo responde a las peticiones para el host de `APP_URL`, y `migrate` pide confirmación salvo que pases `--force`. `.env.example` fija `local`. Docker Compose impone `production`, diga lo que diga `.env`.
 
 </Field>
 
@@ -33,7 +33,7 @@ La clave de cifrado de las cookies y las sesiones. Genera una con `./openlingq k
 
 <Field name="APP_DEBUG" type="boolean" default="false">
 
-Muestra los detalles de los errores y las trazas en las páginas de error. Déjalo en `false` en un servidor. `.env.example` fija `true`.
+Muestra los detalles de los errores y las trazas en las páginas de error. Déjalo en `false` en un servidor. `.env.example` fija `true`; Docker Compose impone `false`.
 
 </Field>
 
@@ -58,6 +58,22 @@ La dirección en la que escucha el servidor. La imagen de Docker fija `0.0.0.0`.
 <Field name="SERVER_PORT" type="number" default="8000">
 
 El puerto en el que escucha el servidor.
+
+</Field>
+
+<Field name="TRUSTED_PROXIES" type="string" default="127.0.0.0/8,::1/128,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,fc00::/7">
+
+Los proxies inversos cuyas cabeceras `X-Forwarded-For`, `X-Forwarded-Proto` y `X-Forwarded-Host` acepta la aplicación, como direcciones IP o redes CIDR separadas por comas. El valor por defecto, los rangos locales y privados, cubre Caddy o nginx en la misma máquina y la red bridge de Docker.
+
+Detrás de un proxy de confianza, la aplicación ve la IP real del visitante (la limitación y el bloqueo de intentos de inicio de sesión se cuentan por email e IP), marca la cookie de sesión como `Secure` cuando el visitante usó HTTPS, y genera sus URL, como el callback del inicio de sesión con Google y las páginas de vuelta de Stripe Checkout, con `https` y el host público. El proxy tiene que enviar `X-Forwarded-Proto` y `X-Forwarded-Host`: consulta [HTTPS con Caddy](/docs/self-hosting/docker#https-con-caddy).
+
+`*` confía en el proxy que se conecte directamente, sea cual sea, para un balanceador de carga en la nube cuya dirección cambia. Detrás de varios proxies, mejor enuméralos todos. `none` no confía en nadie: úsalo cuando la aplicación está expuesta directamente, sin proxy.
+
+</Field>
+
+<Field name="REGISTRATION_ENABLED" type="boolean" default="true">
+
+Fíjala en `false` para cerrar el registro en una instancia privada. `/register` redirige entonces a la página de inicio de sesión, los enlaces de registro (**Crea una cuenta**, **Empezar**) se ocultan, y el inicio de sesión con Google ya no crea cuentas. Quien ya tiene una cuenta, incluida una vinculada por un email verificado, sigue entrando con Google; los demás ven un mensaje que dice que el registro está cerrado.
 
 </Field>
 
@@ -129,7 +145,7 @@ Cifra los datos de sesión almacenados.
 
 <Field name="SESSION_SECURE_COOKIE" type="boolean">
 
-Sin definir, la cookie de sesión es solo HTTPS cuando la petición llegó por HTTPS. Fija `true` detrás de un proxy inverso que termina el HTTPS, ya que la aplicación recibe HTTP sin cifrar del proxy.
+Sin definir, la cookie de sesión es solo HTTPS cuando el visitante usó HTTPS, algo que la aplicación lee de `X-Forwarded-Proto` detrás de un proxy incluido en `TRUSTED_PROXIES`. Fija `true` para que sea siempre solo HTTPS, por ejemplo detrás de un proxy del que no puedes fiarte.
 
 </Field>
 
@@ -205,7 +221,7 @@ El secreto de cliente OAuth.
 
 <Field name="GOOGLE_REDIRECT_URI" type="string" default="/auth/google/callback">
 
-La URL de callback. Una ruta se resuelve con el esquema y el host de la petición. Detrás de un proxy inverso, define la URL completa `https://openlingq.example.com/auth/google/callback`, ya que la aplicación recibe HTTP sin cifrar.
+La URL de callback. Una ruta se resuelve con el esquema y el host de la petición, que son la dirección pública en `https` detrás de un proxy incluido en `TRUSTED_PROXIES`. Si tu proxy no es de confianza o no envía `X-Forwarded-Proto` y `X-Forwarded-Host`, define la URL completa `https://openlingq.example.com/auth/google/callback`.
 
 </Field>
 
@@ -283,13 +299,13 @@ El secreto de firma del endpoint de webhook en `/stripe/webhook`.
 
 <Field name="STRIPE_PRICE_MONTHLY" type="string">
 
-El ID del precio del plan mensual.
+El ID del precio del plan mensual. La aplicación muestra su importe y su moneda.
 
 </Field>
 
 <Field name="STRIPE_PRICE_ANNUALLY" type="string">
 
-El ID del precio del plan anual.
+El ID del precio del plan anual. La aplicación muestra su importe y su moneda.
 
 </Field>
 

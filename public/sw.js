@@ -4,7 +4,7 @@
 
 const PAGES = 'openlingq-pages-v1';
 const ASSETS = 'openlingq-assets-v1';
-const OFFLINE_PATHS = ['/dashboard', '/lessons', '/vocabulary', '/review'];
+const OFFLINE_PATHS = ['/dashboard', '/lessons', '/courses', '/vocabulary', '/review'];
 const PAGE_DATA = /(<script data-page="app" type="application\/json">)([\s\S]*?)(<\/script>)/;
 
 // The page that installs the worker loaded its scripts before the worker
@@ -49,6 +49,12 @@ function pageKey(url, inertia) {
     }
 
     return key.toString();
+}
+
+// Lesson audio streams in range requests, whose partial (206) responses the
+// Cache API refuses, so it goes straight to the network.
+function isAudio(url) {
+    return /^\/lessons\/[^/]+\/audio$/.test(url.pathname);
 }
 
 function isReadable(url) {
@@ -110,7 +116,7 @@ self.addEventListener('fetch', (event) => {
                     return hit;
                 }
                 const response = await fetch(request);
-                if (response.ok) {
+                if (response.status === 200) {
                     cache.put(request, response.clone());
                 }
 
@@ -120,7 +126,12 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    if (!isReadable(url) || request.headers.get('X-Inertia-Partial-Data')) {
+    if (
+        !isReadable(url) ||
+        isAudio(url) ||
+        request.headers.has('Range') ||
+        request.headers.get('X-Inertia-Partial-Data')
+    ) {
         return;
     }
 
@@ -139,7 +150,7 @@ self.addEventListener('fetch', (event) => {
                 throw error;
             }
 
-            if (response.ok && !response.redirected) {
+            if (response.status === 200 && !response.redirected) {
                 cache.put(pageKey(url, inertia), response.clone());
             } else if (response.status >= 500) {
                 // The server is down behind a proxy; the copy we have beats an error page.

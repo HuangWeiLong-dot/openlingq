@@ -157,10 +157,11 @@ func csvArchive(data export) ([]byte, error) {
 		if t.Lemma != nil {
 			lemma = t.Lemma.Text
 		}
-		terms = append(terms, []string{t.Language, t.Text, string(t.Status), deref(t.Meaning), lemma, deref(t.Context),
+		terms = append(terms, []string{strconv.FormatInt(t.ID, 10), t.Language, t.Text, string(t.Status), deref(t.Meaning), lemma, deref(t.Context),
 			strconv.FormatInt(t.SRSInterval, 10), timestamp(t.DueAt), timestamp(t.KnownAt), t.CreatedAt.Format(time.RFC3339)})
 	}
-	if err := write("words.csv", []string{"language", "word", "status", "meaning", "lemma", "context", "interval_days", "due_at", "known_at", "created_at"}, terms); err != nil {
+	// reviews.csv's word_id is the id column here.
+	if err := write("words.csv", []string{"id", "language", "word", "status", "meaning", "lemma", "context", "interval_days", "due_at", "known_at", "created_at"}, terms); err != nil {
 		return nil, err
 	}
 

@@ -102,15 +102,15 @@ Billing turns on when `STRIPE_SECRET_KEY` and both price IDs are set. Restart th
 
 </Steps>
 
-## Set the displayed prices
+## The displayed prices
 
-The prices shown on the pricing page, the home page and Settings → Billing don't come from Stripe. They're set in `resources/js/lib/pricing.ts`, in euros:
+The prices shown on the pricing page, the home page and Settings → Billing come from your two Stripe prices, `STRIPE_PRICE_MONTHLY` and `STRIPE_PRICE_ANNUALLY`: their amount and their currency. The app fetches them from Stripe and caches them for about an hour, so a price you change in Stripe shows up within the hour. To show it right away, clear the cache:
 
-```ts title="resources/js/lib/pricing.ts"
-export const CLOUD_PRICES: Record<Billing, number> = { monthly: 12, annually: 100 };
+```bash
+./openlingq cache:clear
 ```
 
-Change them to match your Stripe prices, then rebuild the assets (`npm run build`, or rebuild the Docker image).
+Without Stripe, the app shows its built-in default prices.
 
 ## How it stays in sync
 

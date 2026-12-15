@@ -124,7 +124,7 @@ Les enregistrements sont transcrits par un service de transcription compatible O
 
 <Accordion title="D’autres personnes peuvent-elles s’inscrire sur mon serveur ?">
 
-Oui : toute personne qui peut l’atteindre peut créer un compte, et aucun réglage ne permet de fermer les inscriptions. L’installation Docker Compose n’écoute que sur `127.0.0.1` (la machine elle-même) tant que vous ne changez rien ou ne placez pas de reverse proxy devant.
+Par défaut, oui : toute personne qui peut l’atteindre peut créer un compte. Mettez `REGISTRATION_ENABLED=false` pour fermer les inscriptions une fois vos propres comptes créés ; voir [Variables d’environnement](/docs/self-hosting/configuration#application). L’installation Docker Compose n’écoute que sur `127.0.0.1` (la machine elle-même) tant que vous ne changez rien ou ne placez pas de reverse proxy devant.
 
 </Accordion>
 

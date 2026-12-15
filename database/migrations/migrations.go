@@ -17,4 +17,5 @@ var All = []db.Migration{
 	{Name: "2026_12_15_120000_add_stripe_customer_id_to_users_table", Run: addStripeCustomerIDToUsersTable},
 	{Name: "2026_12_15_120001_create_subscriptions_table", Run: createSubscriptionsTable},
 	{Name: "2026_12_15_130000_add_onboarding_dismissed_at_to_users_table", Run: addOnboardingDismissedAtToUsersTable},
+	{Name: "2026_12_15_140000_dismiss_finished_onboarding", Run: dismissFinishedOnboarding},
 }

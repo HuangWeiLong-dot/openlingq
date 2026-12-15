@@ -3,6 +3,7 @@ import { createInertiaApp, router } from '@inertiajs/react';
 
 import { ThemeHotkey } from '@/components/theme-switcher';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { clearQueue } from '@/lib/api';
 import { isLocale } from '@/lib/i18n/config';
 
 // The server sets <html lang> on full page loads; keep it right after every
@@ -20,9 +21,11 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
     window.addEventListener('load', () => void navigator.serviceWorker.register('/sw.js'));
 }
 
-// Signing out drops the pages kept for offline reading.
+// Signing out drops the pages kept for offline reading and the changes still
+// waiting to be sent, so the next person to sign in gets neither.
 router.on('before', (event) => {
     if (event.detail.visit.url.pathname === '/logout') {
+        clearQueue();
         navigator.serviceWorker?.controller?.postMessage('sign-out');
     }
 });
