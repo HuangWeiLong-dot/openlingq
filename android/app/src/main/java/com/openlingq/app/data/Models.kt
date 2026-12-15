@@ -20,8 +20,13 @@ val ApiJson = Json {
 data class Instance(
     val name: String,
     val registration: Boolean = false,
+    val providers: Providers = Providers(),
     val languages: List<Language> = emptyList(),
 )
+
+/** Which outside sign-in providers the server is set up for. */
+@Serializable
+data class Providers(val google: Boolean = false)
 
 @Serializable
 data class Language(
@@ -41,6 +46,9 @@ data class User(
 
 @Serializable
 data class Credentials(val email: String, val password: String, val deviceName: String)
+
+@Serializable
+data class SocialCode(val code: String, val verifier: String)
 
 @Serializable
 data class SignedIn(val token: String, val user: User)

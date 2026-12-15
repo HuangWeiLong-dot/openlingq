@@ -25,9 +25,11 @@ import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -56,15 +58,25 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.openlingq.app.R
+import com.openlingq.app.ui.components.appContainer
 import com.openlingq.app.ui.components.openInBrowser
 import com.openlingq.app.ui.theme.fieldColors
+import com.openlingq.app.ui.theme.neutralOutlinedButtonColors
 import com.openlingq.app.ui.theme.neutralTextButtonColors
 
 @Composable
 fun SignInScreen(lastServer: String?, model: SignInViewModel = viewModel()) {
     val state by model.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val container = appContainer()
+    val authCallback by container.authCallback.collectAsStateWithLifecycle()
     LaunchedEffect(lastServer) { model.prefill(lastServer) }
+    LaunchedEffect(authCallback) {
+        authCallback?.let {
+            container.authCallback.value = null
+            model.finishGoogle(it)
+        }
+    }
 
     Surface(Modifier.fillMaxSize()) {
         Box(
@@ -97,6 +109,10 @@ fun SignInScreen(lastServer: String?, model: SignInViewModel = viewModel()) {
                             busy = state.busy,
                             error = state.error,
                             registration = state.instance?.registration == true,
+                            google = state.instance?.providers?.google == true,
+                            googleBusy = state.googleBusy,
+                            googleError = state.googleError,
+                            onGoogle = { model.startGoogle()?.let { openInBrowser(context, it) } },
                             onEmailChange = model::setEmail,
                             onPasswordChange = model::setPassword,
                             onSignIn = model::signIn,
@@ -150,6 +166,10 @@ private fun CredentialsForm(
     busy: Boolean,
     error: String?,
     registration: Boolean,
+    google: Boolean,
+    googleBusy: Boolean,
+    googleError: String?,
+    onGoogle: () -> Unit,
     onEmailChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
     onSignIn: () -> Unit,
@@ -170,6 +190,10 @@ private fun CredentialsForm(
                 )
                 TextButton(colors = neutralTextButtonColors(), onClick = onChangeServer) { Text(stringResource(R.string.change_server)) }
             }
+        }
+        if (google) {
+            GoogleButton(busy = googleBusy, enabled = !busy, error = googleError, onClick = onGoogle)
+            OrDivider()
         }
         OutlinedTextField(
             colors = fieldColors(),
@@ -206,7 +230,7 @@ private fun CredentialsForm(
         BusyButton(
             stringResource(R.string.sign_in),
             busy,
-            enabled = email.isNotBlank() && password.isNotEmpty(),
+            enabled = email.isNotBlank() && password.isNotEmpty() && !googleBusy,
             onClick = onSignIn,
         )
         if (registration) {
@@ -234,5 +258,47 @@ private fun BusyButton(label: String, busy: Boolean, enabled: Boolean, onClick: 
             Spacer(Modifier.size(8.dp))
         }
         Text(label)
+    }
+}
+
+/** An outline button like the web's, neutral rather than sky, with Google's own colours in the G. */
+@Composable
+private fun GoogleButton(busy: Boolean, enabled: Boolean, error: String?, onClick: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(
+            onClick = onClick,
+            enabled = enabled && !busy,
+            colors = neutralOutlinedButtonColors(),
+            modifier = Modifier.fillMaxWidth().height(48.dp).testTag("google"),
+        ) {
+            if (busy) {
+                CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onSurface)
+            } else {
+                Image(painterResource(R.drawable.ic_google), contentDescription = null, modifier = Modifier.size(18.dp))
+            }
+            Spacer(Modifier.size(8.dp))
+            Text(stringResource(R.string.continue_with_google))
+        }
+        if (error != null) {
+            Text(
+                error,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.testTag("google_error"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun OrDivider() {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        HorizontalDivider(Modifier.weight(1f))
+        Text(
+            stringResource(R.string.or),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        HorizontalDivider(Modifier.weight(1f))
     }
 }

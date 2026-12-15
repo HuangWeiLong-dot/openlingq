@@ -73,6 +73,9 @@ class AppContainer(val context: Context) {
     fun api(): Api = api(session.current?.server ?: throw IOException("Not signed in"))
 
     val outbox = Outbox(database.outbox(), ::deliver)
+
+    /** The last `openlingq://auth` address the browser opened, until the sign-in screen handles it. */
+    val authCallback = MutableStateFlow<String?>(null)
     val account = AccountRepository(this)
     val learning = LearningRepository(this)
 

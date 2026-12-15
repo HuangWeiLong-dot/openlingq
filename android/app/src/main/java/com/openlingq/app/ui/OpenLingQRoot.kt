@@ -104,7 +104,11 @@ fun OpenLingQRoot() {
         SessionState.Loading -> Surface(Modifier.fillMaxSize()) { Loading() }
         is SessionState.SignedOut -> SignInScreen(current.lastServer)
         is SessionState.SignedIn -> {
-            LaunchedEffect(current.session.token) { container.account.refresh() }
+            LaunchedEffect(current.session.token) {
+                // A Google redirect that arrived while signed in has nothing left to finish.
+                container.authCallback.value = null
+                container.account.refresh()
+            }
             if (current.session.user.studyLanguage == null) {
                 LanguagePickerScreen(onChosen = {}, onBack = null)
             } else {

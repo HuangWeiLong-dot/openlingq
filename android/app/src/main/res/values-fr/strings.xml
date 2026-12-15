@@ -18,6 +18,8 @@
     <string name="sign_in">Se connecter</string>
     <string name="new_here">Nouveau ici ?</string>
     <string name="create_account">Créer un compte</string>
+    <string name="continue_with_google">Continuer avec Google</string>
+    <string name="or">ou</string>
 
     <string name="error_unreachable">Impossible de joindre le serveur. Vérifiez votre connexion.</string>
     <string name="error_generic">Une erreur est survenue. Veuillez réessayer.</string>

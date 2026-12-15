@@ -22,6 +22,9 @@ interface Api {
     @POST("sessions")
     suspend fun signIn(@Body credentials: Credentials): SignedIn
 
+    @POST("sessions/social")
+    suspend fun signInWithCode(@Body code: SocialCode): SignedIn
+
     @DELETE("sessions/current")
     suspend fun signOut(): Response<Unit>
 

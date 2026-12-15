@@ -30,6 +30,7 @@ class JsonTest {
     fun instance() {
         val instance = ApiJson.decodeFromString(Instance.serializer(), fixture("instance.json"))
         assertEquals("OpenLingQ", instance.name)
+        assertFalse(instance.providers.google)
         val japanese = instance.languages.first { it.code == "ja" }
         assertTrue(japanese.spaceless)
         assertTrue(instance.languages.first { it.code == "ar" }.rtl)

@@ -22,6 +22,8 @@
     <string name="sign_in">Sign in</string>
     <string name="new_here">New here?</string>
     <string name="create_account">Create an account</string>
+    <string name="continue_with_google">Continue with Google</string>
+    <string name="or">or</string>
 
     <!-- Common -->
     <string name="error_unreachable">Can\'t reach the server. Check your connection.</string>
