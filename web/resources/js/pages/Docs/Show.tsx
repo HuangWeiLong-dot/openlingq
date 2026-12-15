@@ -188,7 +188,7 @@ export default function DocsShow({ page, docs, neighbours }: DocsShowProps) {
 
     return (
         <OriginContext value={docs.origin}>
-            <SidebarProvider className="selection:bg-yellow-300/50 dark:selection:bg-yellow-400/30">
+            <SidebarProvider className="selection:bg-sky-300/50 dark:selection:bg-sky-400/30">
                 <DocsNav docs={docs} page={page} onSearch={openSearch} />
                 <SearchDialog open={searching} onOpenChange={setSearching} />
                 <SidebarInset>
@@ -210,7 +210,7 @@ export default function DocsShow({ page, docs, neighbours }: DocsShowProps) {
                     <div className="flex flex-1 justify-center gap-10 px-6 sm:px-10">
                         <article className="w-full max-w-3xl min-w-0 pt-8 pb-16 lg:pt-12">
                             {crumb && (
-                                <p className="mb-3 text-sm font-medium text-yellow-700 dark:text-yellow-400">{crumb}</p>
+                                <p className="mb-3 text-sm font-medium text-sky-700 dark:text-sky-400">{crumb}</p>
                             )}
                             <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
                                 {page.title}

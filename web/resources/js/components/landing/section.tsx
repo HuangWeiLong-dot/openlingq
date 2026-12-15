@@ -6,9 +6,9 @@ import { cn } from '@/lib/utils';
 
 import { Reveal } from './motion';
 
-/** Yellow like a highlighter, with dark ink: the one loud button on a page. */
+/** Solid sky blue with white text: the one loud button on a page. */
 export const primaryCta =
-    'group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[linear-gradient(#fde047,#facc15)] px-5 text-[15px] font-semibold tracking-[-0.01em] text-yellow-950 shadow-[0_0_0_1px_#ca8a04,inset_0_1px_0_rgb(255_255_255/0.45),0_8px_24px_-6px_rgb(234_179_8/0.55)] transition-[filter,scale] duration-150 hover:brightness-[1.04] active:scale-[0.98]';
+    'group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-sky-600 px-5 text-[15px] font-semibold tracking-[-0.01em] text-white shadow-[0_0_0_1px_#0369a1,inset_0_1px_0_rgb(255_255_255/0.2)] transition-[filter,scale] duration-150 hover:bg-sky-500 active:scale-[0.98]';
 
 export const secondaryCta =
     'inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-white px-5 text-[15px] font-medium tracking-[-0.01em] shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] transition-colors hover:bg-neutral-50 dark:bg-background dark:shadow-[0_0_0_1px_rgb(255_255_255/0.12)] dark:hover:bg-muted/60';
@@ -49,11 +49,11 @@ export function Section({
 
 export function Eyebrow({ children, icon }: { children: ReactNode; icon?: IconSvgElement }) {
     return (
-        <p className="inline-flex items-center gap-2 font-mono text-[11.5px] font-medium tracking-[0.12em] text-yellow-700 uppercase dark:text-yellow-400">
+        <p className="inline-flex items-center gap-2 font-mono text-[11.5px] font-medium tracking-[0.12em] text-sky-700 uppercase dark:text-sky-400">
             {icon ? (
                 <HugeiconsIcon icon={icon} className="size-3.5" aria-hidden="true" />
             ) : (
-                <span className="size-1.5 rounded-full bg-yellow-500" />
+                <span className="size-1.5 rounded-full bg-sky-500" />
             )}
             {children}
         </p>

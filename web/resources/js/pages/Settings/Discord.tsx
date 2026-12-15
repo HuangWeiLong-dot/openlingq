@@ -19,7 +19,7 @@ export default function Discord() {
                 <InsetCard
                     title={
                         <span className="flex items-center gap-2">
-                            <DiscordLogo className="size-4 text-[#5865F2]" />
+                            <DiscordLogo className="size-4 text-[#5865F2] dark:text-[#949cf7]" />
                             {d.title}
                         </span>
                     }

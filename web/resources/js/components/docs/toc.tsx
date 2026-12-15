@@ -61,7 +61,7 @@ export function TocList({
                         className={cn(
                             '-ms-px block border-s border-transparent py-1 leading-snug text-muted-foreground transition-colors hover:text-foreground',
                             heading.depth === 3 ? 'ps-6' : 'ps-3',
-                            heading.id === active && 'border-yellow-500 text-foreground',
+                            heading.id === active && 'border-sky-500 text-foreground',
                         )}
                     >
                         {heading.text}

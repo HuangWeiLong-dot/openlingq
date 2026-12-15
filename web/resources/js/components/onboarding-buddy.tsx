@@ -283,7 +283,7 @@ function StepItem({
                 className={cn(
                     'mt-px flex size-5 flex-none items-center justify-center rounded-full border text-[10px] font-semibold tabular-nums',
                     step.done && 'border-transparent bg-primary text-primary-foreground',
-                    current && 'border-yellow-500 text-yellow-700 dark:text-yellow-400',
+                    current && 'border-sky-500 text-sky-700 dark:text-sky-400',
                     !step.done && !current && 'text-muted-foreground',
                     extra && !step.done && 'border-dashed',
                 )}

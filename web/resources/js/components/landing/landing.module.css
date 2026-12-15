@@ -1,5 +1,5 @@
 /* Motion and backgrounds of the public pages, after podcastlookup.com's
-   landing page, in yellow. Every animation stops for visitors who prefer
+   landing page, in sky blue. Every animation stops for visitors who prefer
    reduced motion. */
 
 /* Grid of thin lines fading out from the top centre. */
@@ -19,89 +19,12 @@
     mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, black 20%, transparent 100%);
 }
 
-/* Two yellow spotlights sweeping in from the top corners. */
-.spotlight {
-    position: absolute;
-    top: -40%;
-    width: 70%;
-    height: 160%;
-    pointer-events: none;
-    background: conic-gradient(from 180deg at 50% 0%, transparent 42%, rgb(250 204 21 / 0.18) 50%, transparent 58%);
-    filter: blur(18px);
-    animation: sweep 9s ease-in-out infinite alternate;
-}
-.spotlightLeft {
-    left: -12%;
-    transform-origin: 50% 0;
-    rotate: -22deg;
-}
-.spotlightRight {
-    right: -12%;
-    transform-origin: 50% 0;
-    rotate: 22deg;
-    animation-delay: -4.5s;
-}
-:global(.dark) .spotlight {
-    background: conic-gradient(from 180deg at 50% 0%, transparent 42%, rgb(250 204 21 / 0.16) 50%, transparent 58%);
-}
-@keyframes sweep {
-    from {
-        translate: -4% 0;
-        opacity: 0.75;
-    }
-    to {
-        translate: 4% 0;
-        opacity: 1;
-    }
-}
-
-/* Text with a yellow sheen, dark enough to read on white. */
+/* The accent half of a headline. */
 .gradientText {
-    background: linear-gradient(100deg, #854d0e 0%, #ca8a04 30%, #eab308 50%, #ca8a04 70%, #854d0e 100%);
-    background-size: 200% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: sheen 6s linear infinite;
+    color: #0284c7;
 }
 :global(.dark) .gradientText {
-    background-image: linear-gradient(100deg, #eab308 0%, #fde047 30%, #fef9c3 50%, #fde047 70%, #eab308 100%);
-}
-@keyframes sheen {
-    to {
-        background-position: -200% 0;
-    }
-}
-
-/* A light travelling around a pill's border. */
-.beamBorder {
-    position: relative;
-    isolation: isolate;
-}
-.beamBorder::before {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    z-index: -1;
-    border-radius: inherit;
-    padding: 1px;
-    background: conic-gradient(from var(--beam-angle), transparent 70%, #eab308 85%, #fef08a 90%, transparent 100%);
-    -webkit-mask:
-        linear-gradient(#000 0 0) content-box,
-        linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    animation: beam 4s linear infinite;
-}
-@property --beam-angle {
-    syntax: '<angle>';
-    initial-value: 0deg;
-    inherits: false;
-}
-@keyframes beam {
-    to {
-        --beam-angle: 360deg;
-    }
+    color: #38bdf8;
 }
 
 /* Endless horizontal scroll; the track holds the items twice. */
@@ -139,7 +62,7 @@
     height: 1em;
     margin-left: 2px;
     vertical-align: -0.15em;
-    background: #eab308;
+    background: #0ea5e9;
     animation: blink 1s steps(1) infinite;
 }
 @keyframes blink {
@@ -161,15 +84,6 @@
     }
 }
 
-/* Lamp glow above the final call to action. */
-.lamp {
-    background: radial-gradient(ellipse 50% 100% at 50% 0%, rgb(234 179 8 / 0.3), transparent 70%);
-}
-.lampLine {
-    background: linear-gradient(to right, transparent, #eab308, #fef08a, #eab308, transparent);
-    box-shadow: 0 0 24px 2px rgb(234 179 8 / 0.55);
-}
-
 /* Cards with a glow that follows the pointer (--x, --y set by GlowCard). */
 .glow {
     position: relative;
@@ -185,8 +99,8 @@
     pointer-events: none;
     background: radial-gradient(
         320px circle at var(--x, -999px) var(--y, -999px),
-        rgb(234 179 8 / 0.9),
-        rgb(234 179 8 / 0.15) 40%,
+        rgb(14 165 233 / 0.9),
+        rgb(14 165 233 / 0.15) 40%,
         transparent 70%
     );
     -webkit-mask:
@@ -206,7 +120,7 @@
     pointer-events: none;
     background: radial-gradient(
         400px circle at var(--x, -999px) var(--y, -999px),
-        rgb(234 179 8 / 0.07),
+        rgb(14 165 233 / 0.07),
         transparent 60%
     );
     opacity: 0;
@@ -244,9 +158,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .spotlight,
-    .gradientText,
-    .beamBorder::before,
     .marquee,
     .caret,
     .float,

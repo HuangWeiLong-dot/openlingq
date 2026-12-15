@@ -29,7 +29,6 @@ import { LANDING_LANGUAGES, SAMPLE_SENTENCES } from '@/lib/sample-sentences';
 import { useLocalePath } from '@/lib/seo';
 import { cn } from '@/lib/utils';
 
-import { DitherGradient } from './dither-gradient';
 import styles from './landing.module.css';
 import { useCodeTokens } from '@/components/code-block';
 
@@ -50,12 +49,6 @@ export function Hero() {
         <section className="relative isolate overflow-hidden">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
                 <div className={cn('absolute inset-0', styles.grid)} />
-                <div className={cn(styles.spotlight, styles.spotlightLeft)} />
-                <div className={cn(styles.spotlight, styles.spotlightRight)} />
-                <DitherGradient
-                    opacity={0.2}
-                    className="bottom-1/2 [mask-image:radial-gradient(ellipse_50%_80%_at_top,black,transparent)]"
-                />
             </div>
 
             <HeroCharms />
@@ -69,10 +62,9 @@ export function Hero() {
                         href={DISCORD_URL}
                         className={cn(
                             'inline-flex items-center gap-2 rounded-full bg-background/80 py-1 pr-3 pl-1 text-[13px] font-medium shadow-sm ring-1 ring-foreground/[0.08] backdrop-blur',
-                            styles.beamBorder,
                         )}
                     >
-                        <span className="shrink-0 rounded-full bg-yellow-400/25 px-2 py-0.5 whitespace-nowrap text-[11.5px] font-semibold text-yellow-800 dark:text-yellow-300">
+                        <span className="shrink-0 rounded-full bg-sky-400/25 px-2 py-0.5 whitespace-nowrap text-[11.5px] font-semibold text-sky-800 dark:text-sky-300">
                             {hero.badge}
                         </span>
                         {hero.news}
@@ -284,7 +276,7 @@ function BentoCard({
             </div>
             <div className="flex flex-col gap-1.5 p-6">
                 <h3 className="flex items-center gap-2 text-[15px] font-semibold tracking-[-0.01em]">
-                    <HugeiconsIcon icon={icon} className="size-4 text-yellow-600 dark:text-yellow-400" />
+                    <HugeiconsIcon icon={icon} className="size-4 text-sky-600 dark:text-sky-400" />
                     {title}
                 </h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
@@ -324,7 +316,7 @@ function ImportSkeleton() {
                         <span className="text-[13px] font-medium">{kind}</span>
                         <span className="ml-auto h-1.5 w-1/3 overflow-hidden rounded-full bg-foreground/[0.07]">
                             <span
-                                className="block h-full rounded-full bg-yellow-400"
+                                className="block h-full rounded-full bg-sky-400"
                                 style={{ width: `${80 - index * 30}%` }}
                             />
                         </span>
@@ -342,8 +334,8 @@ function LookupSkeleton() {
     return (
         <div aria-hidden="true" className="absolute inset-0 flex flex-col justify-center gap-3 p-6 text-[14px]">
             <p lang="es" className="leading-loose">
-                Ahora <span className="rounded-[5px] bg-sky-500/15 px-1 py-0.5 ring-2 ring-yellow-500">reconoce</span>{' '}
-                casi todas las palabras.
+                Ahora <span className="rounded-[5px] bg-sky-500/15 px-1 py-0.5 ring-2 ring-sky-500">reconoce</span> casi
+                todas las palabras.
             </p>
             <div className="rounded-xl bg-background p-3 shadow-sm ring-1 ring-foreground/[0.08]">
                 <p lang="es" className="font-semibold">
@@ -351,7 +343,7 @@ function LookupSkeleton() {
                 </p>
                 <div className="mt-2 grid grid-cols-3 gap-1 text-[11px] font-medium">
                     <span className="rounded-md px-1.5 py-1 text-center ring-1 ring-foreground/10">{r.new}</span>
-                    <span className="rounded-md bg-yellow-300/50 px-1.5 py-1 text-center text-yellow-950 ring-1 ring-yellow-500/40 dark:bg-yellow-400/20 dark:text-yellow-100">
+                    <span className="rounded-md bg-amber-300/50 px-1.5 py-1 text-center text-amber-950 ring-1 ring-amber-500/40 dark:bg-amber-400/20 dark:text-amber-100">
                         {r.learning}
                     </span>
                     <span className="rounded-md px-1.5 py-1 text-center ring-1 ring-foreground/10">{r.known}</span>
@@ -375,7 +367,7 @@ function LemmaSkeleton() {
                 <div key={form} className="flex items-center gap-2.5">
                     <span className={cn(chip, 'w-20 text-center')}>{form}</span>
                     <span className="h-px flex-1 border-t border-dashed border-foreground/20" />
-                    <span className="w-20 rounded-md bg-yellow-300/40 px-1.5 py-0.5 text-center font-medium dark:bg-yellow-400/20">
+                    <span className="w-20 rounded-md bg-sky-300/40 px-1.5 py-0.5 text-center font-medium dark:bg-sky-400/20">
                         {lemma}
                     </span>
                 </div>
@@ -403,9 +395,7 @@ function ListenSkeleton() {
                         key={sentence}
                         className={cn(
                             'rounded-lg px-2.5 py-1.5',
-                            index === 1
-                                ? 'bg-yellow-300/40 font-medium dark:bg-yellow-400/15'
-                                : 'text-muted-foreground',
+                            index === 1 ? 'bg-sky-300/40 font-medium dark:bg-sky-400/15' : 'text-muted-foreground',
                         )}
                     >
                         {sentence}
@@ -420,9 +410,7 @@ function ListenSkeleton() {
                         style={{ height: `${height}%` }}
                     />
                 ))}
-                <span
-                    className={cn('absolute inset-y-0 w-px bg-yellow-500 shadow-[0_0_8px_#eab308]', styles.playhead)}
-                />
+                <span className={cn('absolute inset-y-0 w-px bg-sky-500', styles.playhead)} />
             </div>
         </div>
     );
@@ -588,7 +576,7 @@ export function YourData() {
                     {d.steps.map((step, index) => (
                         <Reveal key={step.title} delay={index * 80}>
                             <li className="grid h-full grid-cols-[28px_1fr] gap-3 rounded-xl bg-background/60 p-4 ring-1 ring-foreground/[0.07]">
-                                <span className="grid size-7 place-items-center rounded-full bg-yellow-400/15 text-yellow-700 ring-1 ring-yellow-500/25 dark:text-yellow-300">
+                                <span className="grid size-7 place-items-center rounded-full bg-sky-400/15 text-sky-700 ring-1 ring-sky-500/25 dark:text-sky-300">
                                     <HugeiconsIcon icon={icons[index] ?? ServerStack01Icon} className="size-3.5" />
                                 </span>
                                 <div>
@@ -606,10 +594,7 @@ export function YourData() {
                 </ol>
 
                 <Reveal delay={120} className="relative min-w-0">
-                    <div
-                        aria-hidden="true"
-                        className="absolute -inset-10 -z-10 rounded-full bg-yellow-400/15 blur-3xl"
-                    />
+                    <div aria-hidden="true" className="hidden" />
                     <div className="overflow-hidden rounded-2xl bg-white text-neutral-800 shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_30px_60px_-20px_rgb(0_0_0/0.25)] dark:bg-neutral-950 dark:text-neutral-200 dark:shadow-[0_0_0_1px_rgb(255_255_255/0.08),0_30px_60px_-20px_rgb(0_0_0/0.5)]">
                         <div className="flex items-center gap-2 border-b border-black/[0.06] bg-neutral-50 px-4 py-2.5 font-mono text-[12px] text-neutral-500 dark:border-white/10 dark:bg-transparent dark:text-neutral-400">
                             <HugeiconsIcon icon={Download04Icon} className="size-3.5" />
@@ -749,9 +734,7 @@ export function PricingTeaser() {
                         <div
                             className={cn(
                                 'relative flex h-full flex-col rounded-2xl p-7',
-                                featured
-                                    ? 'bg-card shadow-[0_30px_60px_-24px_rgb(234_179_8/0.35)] ring-2 ring-yellow-400'
-                                    : 'border border-foreground/[0.08] bg-card',
+                                featured ? 'bg-card ring-2 ring-sky-400' : 'border border-foreground/[0.08] bg-card',
                             )}
                         >
                             <p className="text-sm font-semibold">{plan.name}</p>
@@ -760,7 +743,7 @@ export function PricingTeaser() {
                                 {plan.period && <span className="text-sm text-muted-foreground">{plan.period}</span>}
                             </p>
                             {plan.note && (
-                                <p className="mt-1 text-[13px] text-yellow-700 dark:text-yellow-300">{plan.note}</p>
+                                <p className="mt-1 text-[13px] text-sky-700 dark:text-sky-300">{plan.note}</p>
                             )}
                             <p className="mt-2 text-sm text-muted-foreground">{plan.featuresIntro}</p>
                             <ul className="mt-6 flex flex-1 flex-col gap-2.5">
@@ -770,7 +753,7 @@ export function PricingTeaser() {
                                             icon={Tick02Icon}
                                             className={cn(
                                                 'size-4 shrink-0',
-                                                featured ? 'text-yellow-500' : 'text-emerald-500',
+                                                featured ? 'text-sky-500' : 'text-emerald-500',
                                             )}
                                         />
                                         {feature}
@@ -812,10 +795,6 @@ export function FinalCta() {
     return (
         <section className="relative isolate overflow-hidden border-t border-foreground/[0.06]">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-                <div className={cn('absolute inset-x-0 top-0 h-80', styles.lamp)} />
-                <div
-                    className={cn('absolute top-0 left-1/2 h-px w-[min(640px,80%)] -translate-x-1/2', styles.lampLine)}
-                />
                 <div className={cn('absolute inset-0', styles.dots)} />
             </div>
             <div className="mx-auto flex max-w-3xl flex-col items-center px-6 py-24 text-center sm:py-32">

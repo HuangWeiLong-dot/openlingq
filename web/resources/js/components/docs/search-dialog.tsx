@@ -80,7 +80,7 @@ function Snippet({ text, query }: { text: string; query: string }) {
     const pattern = new RegExp(`(${terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
     const parts: ReactNode[] = slice.split(pattern).map((part, i) =>
         i % 2 === 1 ? (
-            <mark key={i} className="rounded-sm bg-yellow-300/50 text-foreground dark:bg-yellow-400/30">
+            <mark key={i} className="rounded-sm bg-sky-300/50 text-foreground dark:bg-sky-400/30">
                 {part}
             </mark>
         ) : (

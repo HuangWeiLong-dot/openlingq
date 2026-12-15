@@ -31,8 +31,8 @@ interface PlanIcons {
 }
 
 const SERVER_LIMITS: PlanIcons['limits'] = [
-    [ServerStack01Icon, 'text-yellow-500'],
-    [Refresh01Icon, 'text-yellow-500'],
+    [ServerStack01Icon, 'text-sky-500'],
+    [Refresh01Icon, 'text-sky-500'],
     [Database01Icon, 'text-violet-500'],
     [LicenseIcon, 'text-teal-500'],
 ];
@@ -43,13 +43,13 @@ const ICONS: Record<'selfHosted' | 'cloud', PlanIcons> = {
         features: [
             [PackageIcon, 'text-teal-500'],
             [Download04Icon, 'text-violet-500'],
-            [CodeIcon, 'text-yellow-500'],
+            [CodeIcon, 'text-sky-500'],
         ],
     },
     cloud: {
         limits: SERVER_LIMITS,
         features: [
-            [SparklesIcon, 'text-yellow-500'],
+            [SparklesIcon, 'text-sky-500'],
             [Database01Icon, 'text-violet-500'],
             [Refresh01Icon, 'text-teal-500'],
         ],
@@ -61,7 +61,7 @@ const ctaBase =
 const ctaSecondary =
     'bg-neutral-100 text-neutral-950 hover:brightness-95 dark:bg-neutral-800 dark:text-neutral-50 dark:hover:brightness-125';
 const ctaPrimary =
-    'bg-[linear-gradient(#fde047,#facc15)] font-semibold text-yellow-950 shadow-[0_0_0_1px_#ca8a04,inset_0_1px_0_rgb(255_255_255/0.45)] hover:brightness-[1.04]';
+    'bg-sky-600 font-semibold text-white shadow-[0_0_0_1px_#0369a1,inset_0_1px_0_rgb(255_255_255/0.2)] hover:bg-sky-500';
 
 export default function Pricing() {
     const { name, billing: plan } = usePage().props;
@@ -207,11 +207,11 @@ function PlanCard({
                 <div className="flex flex-col gap-4">
                     <div className="flex min-h-6 items-center justify-between gap-3 text-sm font-medium">
                         <h2 className="flex items-center gap-2">
-                            <span className="size-2 shrink-0 rounded-full bg-yellow-400" aria-hidden="true" />
+                            <span className="size-2 shrink-0 rounded-full bg-sky-400" aria-hidden="true" />
                             {plan.name}
                         </h2>
                         {badge && (
-                            <p className="rounded-full bg-yellow-400 px-2 py-1 text-[0.6875rem]/4 font-medium text-yellow-950">
+                            <p className="rounded-full bg-sky-400 px-2 py-1 text-[0.6875rem]/4 font-medium text-sky-950">
                                 {badge}
                             </p>
                         )}

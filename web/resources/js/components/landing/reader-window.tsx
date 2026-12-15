@@ -72,7 +72,7 @@ type SampleCode = keyof typeof SAMPLES;
 const STYLES: Record<Status, string> = {
     new: 'bg-sky-500/15 shadow-sky-500/15 text-sky-950 dark:text-sky-100',
     learning:
-        'bg-yellow-300/50 shadow-yellow-300/50 text-yellow-950 dark:bg-yellow-400/20 dark:shadow-yellow-400/20 dark:text-yellow-100',
+        'bg-amber-300/50 shadow-amber-300/50 text-amber-950 dark:bg-amber-400/20 dark:shadow-amber-400/20 dark:text-amber-100',
     known: 'shadow-transparent hover:bg-muted hover:shadow-muted',
 };
 
@@ -175,7 +175,7 @@ export function ReaderWindow() {
                                         <span className="block text-[11px] text-muted-foreground">{lesson.kind}</span>
                                         <span className="mt-1.5 block h-1 w-24 overflow-hidden rounded-full bg-foreground/[0.07]">
                                             <span
-                                                className="block h-full rounded-full bg-yellow-400"
+                                                className="block h-full rounded-full bg-sky-400"
                                                 style={{ width: `${[Math.round(coverage * 100), 35, 10][index]}%` }}
                                             />
                                         </span>
@@ -203,7 +203,7 @@ export function ReaderWindow() {
                                         })}
                                         className={cn(
                                             // The highlight is a shadow, not padding, so punctuation stays snug.
-                                            'rounded-[3px] shadow-[0_0_0_3px] transition-colors aria-pressed:outline-2 aria-pressed:outline-offset-[3px] aria-pressed:outline-yellow-500',
+                                            'rounded-[3px] shadow-[0_0_0_3px] transition-colors aria-pressed:outline-2 aria-pressed:outline-offset-[3px] aria-pressed:outline-sky-500',
                                             STYLES[statusOf(part.segment)],
                                         )}
                                     >
@@ -294,8 +294,8 @@ export function ReaderWindow() {
                 <p className="text-[11px] text-muted-foreground">{t.home.features.lemmaTitle}</p>
                 <p lang={code} className="mt-1.5 flex items-center gap-2 text-[13px] font-medium">
                     {sample.lemma[0]}
-                    <HugeiconsIcon icon={ArrowRight02Icon} className="size-3.5 text-yellow-600" />
-                    <span className="rounded-md bg-yellow-300/40 px-1.5 dark:bg-yellow-400/20">{sample.lemma[1]}</span>
+                    <HugeiconsIcon icon={ArrowRight02Icon} className="size-3.5 text-sky-600" />
+                    <span className="rounded-md bg-sky-300/40 px-1.5 dark:bg-sky-400/20">{sample.lemma[1]}</span>
                 </p>
             </div>
 
