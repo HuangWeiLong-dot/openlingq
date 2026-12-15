@@ -32,6 +32,9 @@ Early days. Nothing works yet. Come say hi on [Discord](https://discord.gg/G7SZg
 - [ ] Self-host with a single binary or Docker image
 - [ ] Hosted version for people who don't want to self-host
 
+### Integrations
+- [ ] MCP server, so Claude and other AI assistants can read your known words and turn any text into a lesson at your level
+
 ### Everywhere
 - [ ] Works well on phones and tablets
 - [ ] Sync across devices
