@@ -1,4 +1,5 @@
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useI18n } from '@/lib/i18n';
 import { setTheme, useTheme, useThemeHotkey } from '@/lib/theme';
 
@@ -26,20 +27,25 @@ export function ThemeSwitcher() {
     return (
         <ToggleGroup aria-label={t.theme.label} className="theme-switcher" value={theme ? [theme] : []}>
             {themeModes.map(({ value, paths }) => (
-                <ToggleGroupItem
-                    key={value}
-                    value={value}
-                    aria-label={t.theme[value]}
-                    title={t.theme[value]}
-                    onClick={() => setTheme(value)}
-                    className="theme-switcher-option"
-                >
-                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                        {paths.map((path) => (
-                            <path key={path} d={path} />
-                        ))}
-                    </svg>
-                </ToggleGroupItem>
+                <Tooltip key={value}>
+                    <TooltipTrigger
+                        render={
+                            <ToggleGroupItem
+                                value={value}
+                                aria-label={t.theme[value]}
+                                onClick={() => setTheme(value)}
+                                className="theme-switcher-option"
+                            />
+                        }
+                    >
+                        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            {paths.map((path) => (
+                                <path key={path} d={path} />
+                            ))}
+                        </svg>
+                    </TooltipTrigger>
+                    <TooltipContent>{t.theme[value]}</TooltipContent>
+                </Tooltip>
             ))}
         </ToggleGroup>
     );

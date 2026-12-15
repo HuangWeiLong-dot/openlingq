@@ -15,6 +15,7 @@ import { useState } from 'react';
 import { SegmentedControl } from '@/components/affect/segmented-control';
 import { DiscordLogo } from '@/components/discord-logo';
 import { Faq } from '@/components/faq';
+import { Section } from '@/components/landing/section';
 import { Spinner } from '@/components/ui/spinner';
 import MarketingLayout from '@/layouts/marketing-layout';
 import { useI18n, type I18n } from '@/lib/i18n';
@@ -60,7 +61,7 @@ const ctaBase =
 const ctaSecondary =
     'bg-neutral-100 text-neutral-950 hover:brightness-95 dark:bg-neutral-800 dark:text-neutral-50 dark:hover:brightness-125';
 const ctaPrimary =
-    'bg-neutral-950 text-white hover:brightness-125 dark:bg-neutral-50 dark:text-neutral-950 dark:hover:brightness-95';
+    'bg-[linear-gradient(#fde047,#facc15)] font-semibold text-yellow-950 shadow-[0_0_0_1px_#ca8a04,inset_0_1px_0_rgb(255_255_255/0.45)] hover:brightness-[1.04]';
 
 export default function Pricing() {
     const { name, billing: plan } = usePage().props;
@@ -73,12 +74,14 @@ export default function Pricing() {
 
     return (
         <MarketingLayout>
-            <div className="mx-auto w-full max-w-4xl px-6 pt-10 pb-20 sm:px-8 sm:pt-16">
-                <div className="flex w-full flex-col gap-8">
-                    <div className="flex flex-wrap items-end justify-between gap-4">
-                        <div className="flex flex-col gap-2">
-                            <h1 className="text-[2rem] leading-none font-semibold tracking-[-0.06em]">{p.title}</h1>
-                            <p className="text-sm text-muted-foreground">{p.intro}</p>
+            <Section className="sm:py-24">
+                <div className="flex w-full flex-col gap-10">
+                    <div className="flex flex-wrap items-end justify-between gap-6">
+                        <div className="flex max-w-2xl flex-col gap-4">
+                            <h1 className="text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.05em] text-balance sm:text-6xl">
+                                {p.title}
+                            </h1>
+                            <p className="text-[17px] leading-relaxed text-pretty text-muted-foreground">{p.intro}</p>
                         </div>
                         <div className="flex items-center gap-2">
                             <SegmentedControl<Billing>
@@ -127,16 +130,17 @@ export default function Pricing() {
                             .
                         </p>
                     </div>
-
-                    <Faq
-                        title={p.faqTitle}
-                        items={p.faq.map((item) => ({
-                            question: item.question,
-                            answer: format(item.answer, { name, ...prices }),
-                        }))}
-                    />
                 </div>
-            </div>
+            </Section>
+            <Section>
+                <Faq
+                    title={p.faqTitle}
+                    items={p.faq.map((item) => ({
+                        question: item.question,
+                        answer: format(item.answer, { name, ...prices }),
+                    }))}
+                />
+            </Section>
         </MarketingLayout>
     );
 }

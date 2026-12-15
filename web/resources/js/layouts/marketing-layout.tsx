@@ -10,6 +10,7 @@ import { GithubLogo } from '@/components/github-logo';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { ThemeSwitcher } from '@/components/theme-switcher';
 import { Button } from '@/components/ui/button';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useI18n } from '@/lib/i18n';
 import { DISCORD_URL, GITHUB_URL } from '@/lib/links';
 import { capitalize, useLocalePath } from '@/lib/seo';
@@ -193,20 +194,34 @@ function SiteFooter() {
                     </Link>
                     <p className="max-w-xs text-sm text-muted-foreground">{t.footer.tagline}</p>
                     <div className="mt-1 flex items-center gap-2">
-                        <a
-                            href={GITHUB_URL}
-                            aria-label={t.footer.github}
-                            className="grid size-8 place-items-center rounded-lg text-muted-foreground ring-1 ring-foreground/[0.08] transition-colors hover:text-foreground"
-                        >
-                            <GithubLogo className="size-4" />
-                        </a>
-                        <a
-                            href={DISCORD_URL}
-                            aria-label={t.footer.discord}
-                            className="grid size-8 place-items-center rounded-lg text-muted-foreground ring-1 ring-foreground/[0.08] transition-colors hover:text-[#5865F2]"
-                        >
-                            <DiscordLogo className="size-4" />
-                        </a>
+                        <Tooltip>
+                            <TooltipTrigger
+                                render={
+                                    <a
+                                        href={GITHUB_URL}
+                                        aria-label={t.footer.github}
+                                        className="grid size-8 place-items-center rounded-lg text-muted-foreground ring-1 ring-foreground/[0.08] transition-colors hover:text-foreground"
+                                    />
+                                }
+                            >
+                                <GithubLogo className="size-4" />
+                            </TooltipTrigger>
+                            <TooltipContent>{t.footer.github}</TooltipContent>
+                        </Tooltip>
+                        <Tooltip>
+                            <TooltipTrigger
+                                render={
+                                    <a
+                                        href={DISCORD_URL}
+                                        aria-label={t.footer.discord}
+                                        className="grid size-8 place-items-center rounded-lg text-muted-foreground ring-1 ring-foreground/[0.08] transition-colors hover:text-[#5865F2]"
+                                    />
+                                }
+                            >
+                                <DiscordLogo className="size-4" />
+                            </TooltipTrigger>
+                            <TooltipContent>{t.footer.discord}</TooltipContent>
+                        </Tooltip>
                     </div>
                 </div>
 

@@ -541,7 +541,8 @@ export function YourData() {
     const { t } = useI18n();
     const d = t.home.data;
     const icons = [ServerStack01Icon, Download04Icon, AiChat02Icon];
-    const sampleTokens = useCodeTokens(EXPORT_SAMPLE, 'json', 'pierre-dark');
+    const lightTokens = useCodeTokens(EXPORT_SAMPLE, 'json', 'pierre-light');
+    const darkTokens = useCodeTokens(EXPORT_SAMPLE, 'json', 'pierre-dark');
 
     return (
         <Section id="data">
@@ -580,8 +581,8 @@ export function YourData() {
                         aria-hidden="true"
                         className="absolute -inset-10 -z-10 rounded-full bg-yellow-400/15 blur-3xl"
                     />
-                    <div className="overflow-hidden rounded-2xl bg-neutral-950 text-neutral-200 shadow-[0_0_0_1px_rgb(255_255_255/0.08),0_30px_60px_-20px_rgb(0_0_0/0.5)]">
-                        <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5 font-mono text-[12px] text-neutral-400">
+                    <div className="overflow-hidden rounded-2xl bg-white text-neutral-800 shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_30px_60px_-20px_rgb(0_0_0/0.25)] dark:bg-neutral-950 dark:text-neutral-200 dark:shadow-[0_0_0_1px_rgb(255_255_255/0.08),0_30px_60px_-20px_rgb(0_0_0/0.5)]">
+                        <div className="flex items-center gap-2 border-b border-black/[0.06] bg-neutral-50 px-4 py-2.5 font-mono text-[12px] text-neutral-500 dark:border-white/10 dark:bg-transparent dark:text-neutral-400">
                             <HugeiconsIcon icon={Download04Icon} className="size-3.5" />
                             words.json
                         </div>
@@ -589,12 +590,17 @@ export function YourData() {
                             <code>
                                 {EXPORT_SAMPLE.split('\n').map((line, index) => (
                                     <span key={index} className="block">
-                                        <span className="mr-5 inline-block w-5 text-right text-neutral-600 select-none">
+                                        <span className="mr-5 inline-block w-5 text-right text-neutral-400 select-none dark:text-neutral-600">
                                             {index + 1}
                                         </span>
-                                        {sampleTokens?.[index]
-                                            ? sampleTokens[index].map((token, position) => (
-                                                  <span key={position} style={{ color: token.color }}>
+                                        {lightTokens?.[index] && darkTokens?.[index]
+                                            ? lightTokens[index].map((token, position) => (
+                                                  <span
+                                                      key={position}
+                                                      style={{
+                                                          color: `light-dark(${token.color}, ${darkTokens[index][position]?.color ?? token.color})`,
+                                                      }}
+                                                  >
                                                       {token.content}
                                                   </span>
                                               ))
