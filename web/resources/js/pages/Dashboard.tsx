@@ -35,7 +35,7 @@ export default function Dashboard({ stats, recent }: { stats: Stats | null; rece
 }
 
 function ChooseLanguage() {
-    const { languages, auth } = usePage().props;
+    const { languages, auth, errors } = usePage().props;
     const languageName = useLanguageName();
     const { t, format } = useI18n();
     const [pending, setPending] = useState<string | null>(null);
@@ -73,6 +73,7 @@ function ChooseLanguage() {
                         </button>
                     ))}
                 </div>
+                {errors.language && <p className="mt-3 text-sm text-destructive">{errors.language}</p>}
             </InsetCard>
         </div>
     );
