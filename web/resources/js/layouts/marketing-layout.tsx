@@ -10,6 +10,14 @@ import { GithubLogo } from '@/components/github-logo';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { ThemeSwitcher } from '@/components/theme-switcher';
 import { Button } from '@/components/ui/button';
+import {
+    NavigationMenu,
+    NavigationMenuContent,
+    NavigationMenuItem,
+    NavigationMenuLink,
+    NavigationMenuList,
+    NavigationMenuTrigger,
+} from '@/components/ui/navigation-menu';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useI18n } from '@/lib/i18n';
 import { DISCORD_URL, GITHUB_URL } from '@/lib/links';
@@ -21,7 +29,7 @@ interface MarketingLayoutProps {
 }
 
 const smallCta =
-    'inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[linear-gradient(#fde047,#facc15)] px-3.5 text-sm font-semibold text-yellow-950 shadow-[0_0_0_1px_#ca8a04,inset_0_1px_0_rgb(255_255_255/0.45)] transition-[filter] hover:brightness-[1.04]';
+    'inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-sky-600 px-3.5 text-sm font-semibold text-white shadow-[0_0_0_1px_#0369a1,inset_0_1px_0_rgb(255_255_255/0.2)] transition-[filter] hover:bg-sky-500';
 
 /**
  * Public pages: a sticky header, the page, and a site footer. Their titles and
@@ -30,7 +38,7 @@ const smallCta =
 export default function MarketingLayout({ children }: MarketingLayoutProps) {
     return (
         <>
-            <div className="flex min-h-svh flex-col overflow-x-clip selection:bg-yellow-300/50 dark:selection:bg-yellow-400/30">
+            <div className="flex min-h-svh flex-col overflow-x-clip selection:bg-sky-300/50 dark:selection:bg-sky-400/30">
                 <SiteHeader />
                 <main className="flex flex-1 flex-col">{children}</main>
                 <SiteFooter />
@@ -42,19 +50,41 @@ export default function MarketingLayout({ children }: MarketingLayoutProps) {
 function SiteHeader() {
     const { auth } = usePage().props;
     const path = usePage().url.split(/[?#]/)[0];
-    const { t } = useI18n();
+    const { t, format } = useI18n();
     const { docs } = useDocsStrings();
     const lp = useLocalePath();
     const [open, setOpen] = useState(false);
 
-    const links = [
-        { label: t.nav.features, href: lp('/#features') },
-        { label: t.nav.roadmap, href: lp('/#roadmap') },
-        { label: t.nav.pricing, href: lp('/pricing') },
-        { label: t.nav.languages, href: lp('/learn') },
-        { label: docs, href: lp('/docs') },
-        { label: t.nav.github, href: GITHUB_URL },
+    const { languages } = usePage().props;
+    const m = t.nav.menu;
+    const columns = [
+        {
+            title: m.learn,
+            items: [
+                { ...m.features, href: lp('/#features') },
+                {
+                    ...m.languages,
+                    description: format(m.languages.description, { count: languages.length }),
+                    href: lp('/learn'),
+                },
+                { ...m.roadmap, href: lp('/#roadmap') },
+            ],
+        },
+        {
+            title: m.run,
+            items: [
+                { ...m.selfHost, href: lp('/docs/self-hosting') },
+                { ...m.assistants, href: lp('/docs/mcp') },
+                { ...m.contribute, href: lp('/docs/contributing') },
+            ],
+        },
     ];
+    const links = [
+        { label: docs, href: lp('/docs') },
+        { label: t.nav.pricing, href: lp('/pricing') },
+    ];
+    const isCurrent = (href: string) =>
+        href === path || (href.startsWith('/') && path.startsWith(href + '/')) ? 'page' : undefined;
 
     const actions = auth.user ? (
         <Button variant="ghost" render={<Link href="/dashboard" />} nativeButton={false}>
@@ -85,25 +115,79 @@ function SiteHeader() {
                     <AppLogo />
                 </Link>
 
-                <nav aria-label={t.nav.label} className="hidden items-center gap-1 md:flex">
-                    {links.map((link) => (
-                        <a
-                            key={link.href}
-                            href={link.href}
-                            aria-current={
-                                link.href === path || (link.href.startsWith('/') && path.startsWith(link.href + '/'))
-                                    ? 'page'
-                                    : undefined
-                            }
-                            className="rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
-                        >
-                            {link.label}
-                        </a>
-                    ))}
-                </nav>
+                <NavigationMenu aria-label={t.nav.label} className="hidden md:flex">
+                    <NavigationMenuList className="gap-1">
+                        <NavigationMenuItem>
+                            <NavigationMenuTrigger className="h-8 bg-transparent px-2.5 text-muted-foreground hover:text-foreground data-popup-open:text-foreground">
+                                {t.nav.product}
+                            </NavigationMenuTrigger>
+                            <NavigationMenuContent className="p-0">
+                                <div className="grid w-[34rem] grid-cols-2 gap-x-6 gap-y-1 p-4">
+                                    {columns.map((column) => (
+                                        <div key={column.title} className="flex flex-col gap-1">
+                                            <span className="px-2.5 pb-1 text-xs text-muted-foreground">
+                                                {column.title}
+                                            </span>
+                                            {column.items.map((item) => (
+                                                <NavigationMenuLink
+                                                    key={item.href}
+                                                    href={item.href}
+                                                    className="flex flex-col items-start gap-0.5 rounded-lg px-2.5 py-2 hover:bg-muted"
+                                                >
+                                                    <span className="text-sm font-medium">{item.title}</span>
+                                                    <span className="text-xs text-muted-foreground">
+                                                        {item.description}
+                                                    </span>
+                                                </NavigationMenuLink>
+                                            ))}
+                                        </div>
+                                    ))}
+                                </div>
+                                <div className="flex items-center justify-between gap-4 border-t bg-muted/50 px-6 py-3 text-xs">
+                                    <span className="text-muted-foreground">{m.license}</span>
+                                    <a
+                                        href={DISCORD_URL}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="flex items-center gap-1.5 font-medium hover:underline"
+                                    >
+                                        <DiscordLogo className="size-3.5 text-[#5865F2] dark:text-[#949cf7]" />
+                                        {m.discord}
+                                    </a>
+                                </div>
+                            </NavigationMenuContent>
+                        </NavigationMenuItem>
+                        {links.map((link) => (
+                            <NavigationMenuItem key={link.href}>
+                                <a
+                                    href={link.href}
+                                    aria-current={isCurrent(link.href)}
+                                    className="rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
+                                >
+                                    {link.label}
+                                </a>
+                            </NavigationMenuItem>
+                        ))}
+                    </NavigationMenuList>
+                </NavigationMenu>
 
-                <div className="ml-auto hidden items-center gap-2 md:flex">
-                    <ThemeSwitcher />
+                <div className="ml-auto hidden items-center gap-1 md:flex">
+                    <Tooltip>
+                        <TooltipTrigger
+                            render={
+                                <a
+                                    href={GITHUB_URL}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    aria-label={t.nav.github}
+                                    className="inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
+                                />
+                            }
+                        >
+                            <GithubLogo className="size-4" />
+                        </TooltipTrigger>
+                        <TooltipContent>{t.nav.github}</TooltipContent>
+                    </Tooltip>
                     {actions}
                 </div>
 
@@ -120,7 +204,13 @@ function SiteHeader() {
 
             <div className={cn('border-t border-foreground/[0.06] px-6 py-4 md:hidden', !open && 'hidden')}>
                 <nav aria-label={t.nav.label} className="flex flex-col gap-1">
-                    {links.map((link) => (
+                    {[
+                        ...columns.flatMap((column) =>
+                            column.items.map((item) => ({ label: item.title, href: item.href })),
+                        ),
+                        ...links,
+                        { label: t.nav.github, href: GITHUB_URL },
+                    ].map((link) => (
                         <a
                             key={link.href}
                             href={link.href}
@@ -178,7 +268,7 @@ function SiteFooter() {
                 {
                     label: t.footer.discord,
                     href: DISCORD_URL,
-                    icon: <DiscordLogo className="size-4 text-[#5865F2]" />,
+                    icon: <DiscordLogo className="size-4 text-[#5865F2] dark:text-[#949cf7]" />,
                 },
                 { label: t.footer.github, href: GITHUB_URL, icon: <GithubLogo className="size-4" /> },
             ],
@@ -214,7 +304,7 @@ function SiteFooter() {
                                     <a
                                         href={DISCORD_URL}
                                         aria-label={t.footer.discord}
-                                        className="grid size-8 place-items-center rounded-lg text-muted-foreground ring-1 ring-foreground/[0.08] transition-colors hover:text-[#5865F2]"
+                                        className="grid size-8 place-items-center rounded-lg text-[#5865F2] ring-1 ring-foreground/[0.08] transition-colors hover:bg-muted dark:text-[#949cf7]"
                                     />
                                 }
                             >

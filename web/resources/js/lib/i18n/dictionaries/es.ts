@@ -528,6 +528,19 @@ const es: Dictionary = {
     },
     nav: {
         label: 'Principal',
+        product: 'Producto',
+        menu: {
+            learn: 'Aprender',
+            run: 'En tu servidor',
+            features: { title: 'Funciones', description: 'Leer, buscar palabras, minar frases, repasar' },
+            languages: { title: 'Idiomas', description: '{count} idiomas, cada uno con su guía' },
+            roadmap: { title: 'Hoja de ruta', description: 'Lo que ya funciona y lo que viene' },
+            selfHost: { title: 'Autoalojamiento', description: 'Docker Compose o un solo binario' },
+            assistants: { title: 'Asistentes de IA', description: 'Conecta Claude a tu vocabulario' },
+            contribute: { title: 'Contribuir', description: 'Código, diseño y traducciones' },
+            license: 'Código abierto bajo AGPL-3.0',
+            discord: 'Únete en Discord',
+        },
         languages: 'Idiomas',
         features: 'Funciones',
         roadmap: 'Hoja de ruta',
@@ -545,10 +558,10 @@ const es: Dictionary = {
         hero: {
             badge: 'Código abierto',
             news: 'Listo para alojarlo tú: únete en Discord',
-            title: 'Lee lo que entiendes.',
+            title: 'Aprende leyendo.',
             titleAccent: 'La fluidez llega sola.',
             description:
-                'Se llama input comprensible: un idioma se aprende entendiéndolo. Importa libros, artículos y vídeos en el idioma que estás aprendiendo, haz clic en las palabras que no conoces: {name} las recuerda todas, y cada página es más fácil que la anterior.',
+                'Input comprensible a partir de los libros, artículos y vídeos que te gustan. {name} recuerda cada palabra que buscas.',
             primary: 'Empezar',
             secondary: 'Estrella en GitHub',
             free: 'Gratis y de código abierto',

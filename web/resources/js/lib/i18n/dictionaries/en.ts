@@ -527,6 +527,19 @@ const en = {
     },
     nav: {
         label: 'Main',
+        product: 'Product',
+        menu: {
+            learn: 'Learn',
+            run: 'Run your own',
+            features: { title: 'Features', description: 'Read, look up words, mine sentences, review' },
+            languages: { title: 'Languages', description: '{count} languages, each with a guide' },
+            roadmap: { title: 'Roadmap', description: 'What works today and what comes next' },
+            selfHost: { title: 'Self-hosting', description: 'Docker Compose or a single binary' },
+            assistants: { title: 'AI assistants', description: 'Connect Claude to your vocabulary' },
+            contribute: { title: 'Contribute', description: 'Code, design and translations' },
+            license: 'Open source under AGPL-3.0',
+            discord: 'Join us on Discord',
+        },
         languages: 'Languages',
         features: 'Features',
         roadmap: 'Roadmap',
@@ -544,10 +557,10 @@ const en = {
         hero: {
             badge: 'Open source',
             news: 'Ready to self-host: join us on Discord',
-            title: 'Read what you understand.',
+            title: 'Learn by reading.',
             titleAccent: 'Fluency follows.',
             description:
-                "It's called comprehensible input: you learn a language by understanding it. Import books, articles and videos in the language you're learning, click the words you don't know, and {name} keeps track of every one, so each page gets easier than the last.",
+                'Comprehensible input from the books, articles and videos you love. {name} remembers every word you look up.',
             primary: 'Get started',
             secondary: 'Star on GitHub',
             free: 'Free and open source',

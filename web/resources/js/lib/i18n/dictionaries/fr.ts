@@ -529,6 +529,19 @@ const fr: Dictionary = {
     },
     nav: {
         label: 'Principale',
+        product: 'Produit',
+        menu: {
+            learn: 'Apprendre',
+            run: 'Chez vous',
+            features: { title: 'Fonctionnalités', description: 'Lire, chercher des mots, miner des phrases, réviser' },
+            languages: { title: 'Langues', description: '{count} langues, chacune avec son guide' },
+            roadmap: { title: 'Feuille de route', description: 'Ce qui marche déjà et ce qui arrive' },
+            selfHost: { title: 'Auto-hébergement', description: 'Docker Compose ou un seul binaire' },
+            assistants: { title: 'Assistants IA', description: 'Reliez Claude à votre vocabulaire' },
+            contribute: { title: 'Contribuer', description: 'Code, design et traductions' },
+            license: 'Open source sous licence AGPL-3.0',
+            discord: 'Rejoignez-nous sur Discord',
+        },
         languages: 'Langues',
         features: 'Fonctionnalités',
         roadmap: 'Feuille de route',
@@ -546,10 +559,10 @@ const fr: Dictionary = {
         hero: {
             badge: 'Open source',
             news: 'Prêt à héberger chez vous : rejoignez-nous sur Discord',
-            title: 'Lisez ce que vous comprenez.',
+            title: 'Apprenez en lisant.',
             titleAccent: 'La langue suivra.',
             description:
-                'C’est l’input compréhensible : on apprend une langue en la comprenant. Importez des livres, des articles et des vidéos dans la langue que vous apprenez, cliquez sur les mots que vous ne connaissez pas : {name} les retient tous, et chaque page devient plus facile que la précédente.',
+                'De l’input compréhensible tiré des livres, articles et vidéos que vous aimez. {name} retient chaque mot que vous cherchez.',
             primary: 'Commencer',
             secondary: 'Ajouter une étoile sur GitHub',
             free: 'Gratuit et open source',
