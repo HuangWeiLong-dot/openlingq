@@ -20,6 +20,7 @@ import {
 } from 'react';
 
 import { DocsCodeBlock } from '@/components/docs/code-block';
+import { ORIGIN_PLACEHOLDER } from '@/components/docs/mdx-plugins';
 import { DocsIcon } from '@/components/docs/icons';
 import { useDocsStrings } from '@/components/docs/strings';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -97,12 +98,19 @@ function InlineCode({ children }: { children?: ReactNode }) {
     );
 }
 
-function Pre({ children, ...props }: ComponentProps<'pre'> & { 'data-title'?: string }) {
+function Pre({ children, ...props }: ComponentProps<'pre'> & { 'data-title'?: string; 'data-html'?: string }) {
     const code = Children.only(children) as ReactElement<{ className?: string; children?: ReactNode }>;
     const language = /language-(\S+)/.exec(code.props.className ?? '')?.[1];
-    const text = useOrigin(textOf(code.props.children));
+    const origin = useContext(OriginContext);
+    const text = textOf(code.props.children).replaceAll(ORIGIN_TOKEN, origin);
+    // Highlighted while building (mdx-plugins.ts); the address is the only part left to fill in.
+    const html = props['data-html']?.replaceAll(ORIGIN_PLACEHOLDER, escapeHtml(origin));
 
-    return <DocsCodeBlock code={text} language={language} title={props['data-title']} />;
+    return <DocsCodeBlock code={text} language={language} title={props['data-title']} html={html} />;
+}
+
+function escapeHtml(text: string) {
+    return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 }
 
 const CALLOUTS = {

@@ -7,7 +7,7 @@ import remarkFrontmatter from 'remark-frontmatter';
 import remarkGfm from 'remark-gfm';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
-import { rehypeCodeTitles, rehypeHeadingIds } from './resources/js/components/docs/mdx-plugins';
+import { rehypeCodeTitles, rehypeHeadingIds, rehypeHighlight } from './resources/js/components/docs/mdx-plugins';
 
 export default defineConfig({
     lint: {
@@ -45,7 +45,7 @@ export default defineConfig({
             enforce: 'pre',
             ...mdx({
                 remarkPlugins: [remarkFrontmatter, remarkGfm],
-                rehypePlugins: [rehypeHeadingIds, rehypeCodeTitles],
+                rehypePlugins: [rehypeHeadingIds, rehypeCodeTitles, rehypeHighlight],
             }),
         },
         react(),

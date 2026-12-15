@@ -57,3 +57,83 @@ export function rehypeCodeTitles() {
         });
     };
 }
+
+/** Stands in for the site's address while highlighting: the page puts the real one back. */
+export const ORIGIN_PLACEHOLDER = '__OLQ_ORIGIN__';
+const ORIGIN_TOKEN = 'https://openlingq.example.com';
+
+/** Fence languages to Highlights' lexers; others stay plain text. */
+const LEXERS: Record<string, string> = {
+    bash: 'shellscript',
+    sh: 'shellscript',
+    shell: 'shellscript',
+    json: 'json',
+    yaml: 'yaml',
+    yml: 'yaml',
+    dotenv: 'dotenv',
+    env: 'dotenv',
+    docker: 'docker',
+    dockerfile: 'docker',
+    go: 'go',
+    ts: 'typescript',
+    typescript: 'typescript',
+    tsx: 'tsx',
+    sql: 'sql',
+    ini: 'ini',
+};
+
+type Highlighter = import('@pierre/highlights/core').RegisteredHighlighter;
+let highlighter: Promise<Highlighter> | undefined;
+
+function loadHighlighter(): Promise<Highlighter> {
+    highlighter ??= (async () => {
+        const core = await import('@pierre/highlights/core');
+        const names = [...new Set(Object.values(LEXERS))];
+        const langs = await Promise.all(names.map((name) => import(`@pierre/highlights/langs/${name}`)));
+        const [light, dark] = await Promise.all([
+            import('@pierre/highlights/themes/pierre-light'),
+            import('@pierre/highlights/themes/pierre-dark'),
+        ]);
+
+        return core.createHighlighter({
+            langs: langs.map((lang) => lang.default),
+            themes: [light.default, dark.default],
+        });
+    })();
+
+    return highlighter;
+}
+
+/**
+ * Highlight fenced code while building, so the server-rendered page already has
+ * its colors and the browser loads no highlighter for the documentation.
+ */
+export function rehypeHighlight() {
+    return async (tree: Node) => {
+        const blocks: { pre: Node; code: string; lang: string }[] = [];
+        visit(tree, (node, parent) => {
+            if (node.type !== 'element' || node.tagName !== 'code' || parent?.tagName !== 'pre') {
+                return;
+            }
+            const classes = (node.properties?.className as string[] | undefined) ?? [];
+            const fence = classes.find((name) => name.startsWith('language-'))?.slice('language-'.length);
+            const lang = fence ? LEXERS[fence] : undefined;
+            if (lang) {
+                blocks.push({ pre: parent, code: text(node).replace(/\n$/, ''), lang });
+            }
+        });
+        if (blocks.length === 0) {
+            return;
+        }
+
+        const h = await loadHighlighter();
+        for (const { pre, code, lang } of blocks) {
+            const html = h.codeToHtml(code.replaceAll(ORIGIN_TOKEN, ORIGIN_PLACEHOLDER), {
+                lang,
+                themes: { light: 'pierre-light', dark: 'pierre-dark' },
+                defaultColor: 'light-dark()',
+            });
+            pre.properties = { ...pre.properties, dataHtml: new TextDecoder().decode(html) };
+        }
+    };
+}

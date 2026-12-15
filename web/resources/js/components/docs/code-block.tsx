@@ -105,9 +105,21 @@ export function CopyButton({ text, className }: { text: () => string; className?
 }
 
 /** A fenced code block: highlighted once its lexer loads, with a copy button and an optional file name. */
-export function DocsCodeBlock({ code, language, title }: { code: string; language?: string; title?: ReactNode }) {
+export function DocsCodeBlock({
+    code,
+    language,
+    title,
+    html: prebuilt,
+}: {
+    code: string;
+    language?: string;
+    title?: ReactNode;
+    /** Markup highlighted while building; without it, the block highlights once its lexer loads. */
+    html?: string;
+}) {
     const value = code.replace(/\n$/, '');
-    const html = useHighlighted(value, language);
+    const loaded = useHighlighted(prebuilt ? '' : value, prebuilt ? undefined : language);
+    const html = prebuilt ?? loaded;
     const body = 'overflow-x-auto p-3.5 pe-12 font-mono text-[13px] leading-relaxed';
 
     return (
