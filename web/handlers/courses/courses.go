@@ -6,6 +6,7 @@ import (
 	"go.laravel.com/model"
 	"go.laravel.com/web"
 
+	"app/actions"
 	"app/models"
 )
 
@@ -15,11 +16,7 @@ func Show(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	lessons, err := model.Query[models.Lesson]().
-		WhereEq("course_id", course.ID).
-		WithCount("sentences").
-		OrderBy("position").
-		Get(r)
+	lessons, err := actions.CourseLessons(r, &course)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -35,6 +32,9 @@ func Destroy(r *web.Request) *web.Response {
 
 	if err := model.Delete(r, &course); err != nil {
 		return web.Fail(err)
+	}
+	if r.WantsJSON() {
+		return web.NoContent()
 	}
 
 	return web.RedirectRoute("lessons.index")

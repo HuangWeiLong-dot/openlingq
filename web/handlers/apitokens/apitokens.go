@@ -3,6 +3,7 @@
 package apitokens
 
 import (
+	"context"
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
@@ -58,14 +59,8 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	secret := make([]byte, 20)
-	if _, err := rand.Read(secret); err != nil {
-		return web.Fail(err)
-	}
-	plain := prefix + hex.EncodeToString(secret)
-
-	token := models.APIToken{UserID: models.CurrentUser(r).ID, Name: strings.TrimSpace(form.Name), TokenHash: hash(plain)}
-	if err := model.Create(r, &token); err != nil {
+	plain, err := Issue(r, models.CurrentUser(r), form.Name)
+	if err != nil {
 		return web.Fail(err)
 	}
 
@@ -85,6 +80,28 @@ func Destroy(r *web.Request) *web.Response {
 	}
 
 	return web.RedirectRoute("tokens.index")
+}
+
+// Issue creates a token for the user and returns it; only its hash is kept,
+// so this is the one time it can be read.
+func Issue(ctx context.Context, user *models.User, name string) (string, error) {
+	secret := make([]byte, 20)
+	if _, err := rand.Read(secret); err != nil {
+		return "", err
+	}
+	plain := prefix + hex.EncodeToString(secret)
+
+	token := models.APIToken{UserID: user.ID, Name: strings.TrimSpace(name), TokenHash: hash(plain)}
+
+	return plain, model.Create(ctx, &token)
+}
+
+// Revoke deletes the token a request was made with, which is how the apps
+// sign out.
+func Revoke(r *web.Request) error {
+	_, err := model.Query[models.APIToken]().WhereEq("token_hash", hash(r.BearerToken())).Delete(r)
+
+	return err
 }
 
 // User is the request guard for API routes: it finds the user whose token is

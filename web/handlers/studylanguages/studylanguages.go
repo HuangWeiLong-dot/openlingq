@@ -34,8 +34,14 @@ func Update(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	if err := model.Update(r, models.CurrentUser(r), db.Values{"study_language": form.Language}); err != nil {
+	user := models.CurrentUser(r)
+	if err := model.Update(r, user, db.Values{"study_language": form.Language}); err != nil {
 		return web.Fail(err)
+	}
+	if r.WantsJSON() {
+		user.StudyLanguage = &form.Language
+
+		return web.JSON(user)
 	}
 
 	return web.Back()

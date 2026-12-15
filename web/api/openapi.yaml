@@ -1,0 +1,599 @@
+openapi: 3.1.0
+info:
+  title: OpenLingQ app API
+  version: '1'
+  description: |
+    The API the iOS and Android apps use. Every server, cloud or self-hosted,
+    serves it at /api/v1.
+
+    Sign in with POST /sessions to get a token, then send it on every request
+    as `Authorization: Bearer <token>`. Always send `Accept: application/json`:
+    some endpoints are shared with the web app and answer JSON only when asked.
+    Errors are JSON. Validation errors answer 422 with
+    `{ "message": "...", "errors": { "field": ["..."] } }`, in the language of
+    the `Accept-Language` header (en, fr or es).
+  license:
+    name: AGPL-3.0-only
+servers:
+  - url: '{server}/api/v1'
+    variables:
+      server:
+        default: http://localhost:8000
+security:
+  - token: []
+
+paths:
+  /instance:
+    get:
+      summary: Check that a server is an OpenLingQ server
+      security: []
+      responses:
+        '200':
+          description: The server
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Instance' }
+
+  /sessions:
+    post:
+      summary: Sign in
+      description: Five failed attempts a minute per email and IP, like the web.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+                device_name: { type: string, maxLength: 100, description: 'Shown in Settings → API tokens.' }
+      responses:
+        '201':
+          description: Signed in
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [token, user]
+                properties:
+                  token: { type: string, example: olq_1f2e… }
+                  user: { $ref: '#/components/schemas/User' }
+        '422': { $ref: '#/components/responses/Invalid' }
+
+  /sessions/current:
+    delete:
+      summary: Sign out, revoking the token
+      responses:
+        '204': { description: Signed out }
+
+  /profile:
+    get:
+      summary: The signed-in user
+      responses:
+        '200':
+          description: The user and how many words are due for review
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [user, due]
+                properties:
+                  user: { $ref: '#/components/schemas/User' }
+                  due: { type: integer }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+
+  /profile/study-language:
+    put:
+      summary: Choose the language to study
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [language]
+              properties:
+                language: { type: string, example: es }
+      responses:
+        '200':
+          description: The user
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+        '422': { $ref: '#/components/responses/Invalid' }
+
+  /dashboard:
+    get:
+      summary: Progress and recently opened lessons
+      responses:
+        '200':
+          description: The dashboard. `stats` is null until a language is chosen.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [stats, recent]
+                properties:
+                  stats:
+                    oneOf:
+                      - $ref: '#/components/schemas/Stats'
+                      - type: 'null'
+                  recent:
+                    type: array
+                    items: { $ref: '#/components/schemas/Lesson' }
+
+  /lessons:
+    get:
+      summary: The library in the study language
+      responses:
+        '200':
+          description: Lessons not in a course, and courses
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [lessons, courses]
+                properties:
+                  lessons: { type: array, items: { $ref: '#/components/schemas/Lesson' } }
+                  courses: { type: array, items: { $ref: '#/components/schemas/Course' } }
+    post:
+      summary: Create a lesson from text
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title, language, text]
+              properties:
+                title: { type: string, maxLength: 255 }
+                language: { type: string }
+                text: { type: string, maxLength: 200000 }
+      responses:
+        '201':
+          description: The lesson
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Lesson' }
+        '422': { $ref: '#/components/responses/Invalid' }
+
+  /lessons/{lesson}:
+    parameters:
+      - { name: lesson, in: path, required: true, schema: { type: integer } }
+    get:
+      summary: Open a lesson in the reader
+      description: Also records the lesson as the one opened last.
+      responses:
+        '200':
+          description: The reader
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Reader' }
+        '404': { description: No such lesson, or someone else's }
+    patch:
+      summary: Rename a lesson
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title]
+              properties:
+                title: { type: string, maxLength: 255 }
+      responses:
+        '200':
+          description: The lesson
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Lesson' }
+    delete:
+      summary: Delete a lesson
+      responses:
+        '204': { description: Deleted }
+
+  /lessons/{lesson}/audio:
+    parameters:
+      - { name: lesson, in: path, required: true, schema: { type: integer } }
+    get:
+      summary: The lesson's recording, with range requests
+      responses:
+        '200': { description: Audio file }
+        '206': { description: Part of the audio file }
+        '404': { description: The lesson has no recording }
+
+  /lessons/{lesson}/completion:
+    parameters:
+      - { name: lesson, in: path, required: true, schema: { type: integer } }
+    post:
+      summary: Finish a lesson; its remaining new words become known
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                words:
+                  type: array
+                  description: The lesson's words that were still new (blue).
+                  items: { type: string, maxLength: 255 }
+      responses:
+        '200':
+          description: How many words became known
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [known]
+                properties:
+                  known: { type: integer }
+    delete:
+      summary: Mark a lesson as not finished
+      responses:
+        '204': { description: Reopened }
+
+  /imports/articles:
+    post:
+      summary: Import a web article
+      description: Answers right away with a processing lesson; poll the lesson until its status is ready or failed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LinkImport' }
+      responses:
+        '201':
+          description: The processing lesson
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Lesson' }
+        '422': { $ref: '#/components/responses/Invalid' }
+
+  /imports/videos:
+    post:
+      summary: Import a YouTube video with its subtitles
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LinkImport' }
+      responses:
+        '201':
+          description: The processing lesson
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Lesson' }
+        '422': { $ref: '#/components/responses/Invalid' }
+
+  /imports/books:
+    post:
+      summary: Import an EPUB book as a course
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [book, language]
+              properties:
+                book: { type: string, format: binary }
+                language: { type: string }
+      responses:
+        '201':
+          description: The course
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Course' }
+
+  /imports/audio:
+    post:
+      summary: Import a recording, transcribed in the background
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [audio, language]
+              properties:
+                audio: { type: string, format: binary }
+                language: { type: string }
+                title: { type: string }
+      responses:
+        '201':
+          description: The processing lesson
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Lesson' }
+
+  /courses/{course}:
+    parameters:
+      - { name: course, in: path, required: true, schema: { type: integer } }
+    get:
+      summary: A course and its chapters
+      responses:
+        '200':
+          description: The course
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [course, lessons]
+                properties:
+                  course: { $ref: '#/components/schemas/Course' }
+                  lessons: { type: array, items: { $ref: '#/components/schemas/Lesson' } }
+    delete:
+      summary: Delete a course and its lessons
+      responses:
+        '204': { description: Deleted }
+
+  /terms:
+    get:
+      summary: The vocabulary, 50 a page
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [learning, known, ignored] } }
+        - { name: search, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+      responses:
+        '200':
+          description: A page of terms
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, current_page, last_page, total]
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Term' } }
+                  current_page: { type: integer }
+                  last_page: { type: integer }
+                  total: { type: integer }
+    post:
+      summary: Save a word or phrase, creating or updating it
+      description: Leave out meaning or lemma to keep them; send them empty or null to clear them.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [language, text, status]
+              properties:
+                language: { type: string }
+                text: { type: string, maxLength: 255 }
+                status: { $ref: '#/components/schemas/TermStatus' }
+                meaning: { type: [string, 'null'], maxLength: 2000 }
+                context: { type: [string, 'null'], maxLength: 2000 }
+                lemma: { type: [string, 'null'], maxLength: 255 }
+      responses:
+        '200':
+          description: The term as the reader shows it
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TermView' }
+
+  /terms/{term}:
+    parameters:
+      - { name: term, in: path, required: true, schema: { type: integer } }
+    delete:
+      summary: Forget a word; the reader shows it as new again
+      responses:
+        '204': { description: Forgotten }
+
+  /lookup:
+    get:
+      summary: Look a word up in the dictionary
+      parameters:
+        - { name: language, in: query, required: true, schema: { type: string } }
+        - { name: word, in: query, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: The entry; definitions is empty when nothing was found
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [definitions]
+                properties:
+                  lemma: { type: string }
+                  definitions:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        part_of_speech: { type: string }
+                        text: { type: string }
+
+  /reviews:
+    get:
+      summary: The words due for review, at most 100
+      responses:
+        '200':
+          description: The cards
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [cards]
+                properties:
+                  cards: { type: array, items: { $ref: '#/components/schemas/Term' } }
+    post:
+      summary: Answer a card
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [term_id, rating]
+              properties:
+                term_id: { type: integer }
+                rating: { type: integer, enum: [1, 2, 3, 4], description: '1 again, 2 hard, 3 good, 4 easy' }
+      responses:
+        '200':
+          description: The term with its next due date
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Term' }
+
+components:
+  securitySchemes:
+    token:
+      type: http
+      scheme: bearer
+
+  responses:
+    Unauthenticated:
+      description: No token, or a revoked one
+    Invalid:
+      description: Validation failed
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message: { type: string }
+              errors:
+                type: object
+                additionalProperties: { type: array, items: { type: string } }
+
+  schemas:
+    Instance:
+      type: object
+      required: [name, registration, languages]
+      properties:
+        name: { type: string, const: OpenLingQ }
+        registration: { type: boolean, description: 'Whether new accounts can sign up (on the web).' }
+        languages: { type: array, items: { $ref: '#/components/schemas/Language' } }
+
+    Language:
+      type: object
+      required: [code, name, spaceless, rtl]
+      properties:
+        code: { type: string, example: ja }
+        name: { type: string, example: Japanese }
+        spaceless: { type: boolean, description: 'Written without spaces between words.' }
+        rtl: { type: boolean }
+
+    User:
+      type: object
+      required: [id, name, email]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        email: { type: string }
+        study_language: { type: [string, 'null'] }
+
+    Stats:
+      type: object
+      properties:
+        known: { type: integer }
+        learning: { type: integer }
+        due: { type: integer }
+        lessons: { type: integer }
+        completed: { type: integer }
+        reviewed_today: { type: integer }
+        history:
+          type: array
+          items:
+            type: object
+            properties:
+              day: { type: string, format: date }
+              total: { type: integer }
+
+    LessonKind: { type: string, enum: [text, article, book, youtube, audio] }
+    LessonStatus: { type: string, enum: [ready, processing, failed] }
+
+    Lesson:
+      type: object
+      required: [id, title, language, kind, status]
+      properties:
+        id: { type: integer }
+        course_id: { type: [integer, 'null'] }
+        position: { type: integer }
+        language: { type: string }
+        title: { type: string }
+        kind: { $ref: '#/components/schemas/LessonKind' }
+        status: { $ref: '#/components/schemas/LessonStatus' }
+        error: { type: [string, 'null'] }
+        source_url: { type: [string, 'null'] }
+        youtube_id: { type: [string, 'null'] }
+        opened_at: { type: [string, 'null'], format: date-time }
+        completed_at: { type: [string, 'null'], format: date-time }
+        created_at: { type: string, format: date-time }
+        sentences_count: { type: integer }
+        course: { $ref: '#/components/schemas/Course' }
+
+    Course:
+      type: object
+      required: [id, title, language]
+      properties:
+        id: { type: integer }
+        language: { type: string }
+        title: { type: string }
+        author: { type: [string, 'null'] }
+        lessons_count: { type: integer }
+        updated_at: { type: string, format: date-time }
+
+    Sentence:
+      type: object
+      required: [id, position, paragraph, text]
+      properties:
+        id: { type: integer }
+        position: { type: integer }
+        paragraph: { type: integer }
+        text: { type: string }
+        start_ms: { type: [integer, 'null'] }
+        end_ms: { type: [integer, 'null'] }
+
+    Reader:
+      type: object
+      required: [lesson, sentences, terms, language, has_audio]
+      properties:
+        lesson: { $ref: '#/components/schemas/Lesson' }
+        sentences: { type: array, items: { $ref: '#/components/schemas/Sentence' } }
+        terms:
+          type: array
+          description: The user's words that appear in the lesson. Every other word is new.
+          items: { $ref: '#/components/schemas/TermView' }
+        language: { $ref: '#/components/schemas/Language' }
+        has_audio: { type: boolean }
+        previous: { $ref: '#/components/schemas/Neighbour' }
+        next: { $ref: '#/components/schemas/Neighbour' }
+
+    Neighbour:
+      type: [object, 'null']
+      properties:
+        id: { type: integer }
+        title: { type: string }
+
+    TermStatus: { type: string, enum: [learning, known, ignored] }
+
+    TermView:
+      type: object
+      required: [id, text, status]
+      properties:
+        id: { type: integer }
+        text: { type: string, description: 'Lowercased, without surrounding punctuation.' }
+        status: { $ref: '#/components/schemas/TermStatus' }
+        meaning: { type: [string, 'null'] }
+        lemma: { type: [string, 'null'] }
+
+    Term:
+      type: object
+      required: [id, language, text, status]
+      properties:
+        id: { type: integer }
+        lemma_id: { type: [integer, 'null'] }
+        language: { type: string }
+        text: { type: string }
+        status: { $ref: '#/components/schemas/TermStatus' }
+        meaning: { type: [string, 'null'] }
+        context: { type: [string, 'null'] }
+        srs_interval: { type: integer }
+        srs_reps: { type: integer }
+        due_at: { type: [string, 'null'], format: date-time }
+        lemma: { $ref: '#/components/schemas/Term' }

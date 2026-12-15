@@ -5,7 +5,6 @@ package lessons
 import (
 	"strings"
 
-	"go.laravel.com/date"
 	"go.laravel.com/db"
 	"go.laravel.com/inertia"
 	"go.laravel.com/model"
@@ -51,30 +50,12 @@ func (f *RenameLesson) Rules(r *web.Request) (validation.Rules, error) {
 
 // Index lists the lessons and books in the language the user is studying.
 func Index(r *web.Request) *web.Response {
-	user := models.CurrentUser(r)
-
-	lessons, err := model.Query[models.Lesson]().
-		WhereEq("user_id", user.ID).
-		WhereEq("language", user.Language()).
-		WhereNull("course_id").
-		OrderByRaw("coalesce(opened_at, created_at) desc, id desc").
-		Limit(200).
-		Get(r)
+	library, err := actions.LibraryOf(r, models.CurrentUser(r))
 	if err != nil {
 		return web.Fail(err)
 	}
 
-	courses, err := model.Query[models.Course]().
-		WhereEq("user_id", user.ID).
-		WhereEq("language", user.Language()).
-		WithCount("lessons").
-		Latest("updated_at").
-		Get(r)
-	if err != nil {
-		return web.Fail(err)
-	}
-
-	return inertia.Render("Lessons/Index", inertia.Props{"lessons": lessons, "courses": courses})
+	return inertia.Render("Lessons/Index", inertia.Props{"lessons": library.Lessons, "courses": library.Courses})
 }
 
 // Create shows the ways to add something to read.
@@ -98,6 +79,10 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	if r.WantsJSON() {
+		return web.Created(lesson)
+	}
+
 	return web.RedirectRoute("lessons.show", "lesson", &lesson)
 }
 
@@ -108,41 +93,19 @@ func Show(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	sentences, err := model.Query[models.Sentence]().WhereEq("lesson_id", lesson.ID).OrderBy("position").Get(r)
-	if err != nil {
-		return web.Fail(err)
-	}
-
-	var text strings.Builder
-	for _, s := range sentences {
-		text.WriteString(s.Text)
-		text.WriteString("\n")
-	}
-	terms, err := actions.TermsIn(r, models.CurrentUser(r), lesson.Language, text.String())
-	if err != nil {
-		return web.Fail(err)
-	}
-
-	if lesson.Status == models.LessonReady {
-		if err := model.Update(r, &lesson, db.Values{"opened_at": date.Now(r)}); err != nil {
-			return web.Fail(err)
-		}
-	}
-
-	language, _ := languages.Find(lesson.Language)
-	previous, next, err := neighbours(r, &lesson)
+	reader, err := actions.OpenLesson(r, models.CurrentUser(r), &lesson)
 	if err != nil {
 		return web.Fail(err)
 	}
 
 	return inertia.Render("Lessons/Show", inertia.Props{
-		"lesson":    lesson,
-		"sentences": sentences,
-		"terms":     terms,
-		"language":  language,
-		"hasAudio":  lesson.HasAudio(),
-		"previous":  previous,
-		"next":      next,
+		"lesson":    reader.Lesson,
+		"sentences": reader.Sentences,
+		"terms":     reader.Terms,
+		"language":  reader.Language,
+		"hasAudio":  reader.HasAudio,
+		"previous":  reader.Previous,
+		"next":      reader.Next,
 	})
 }
 
@@ -160,6 +123,9 @@ func Update(r *web.Request) *web.Response {
 	if err := model.Update(r, &lesson, db.Values{"title": strings.TrimSpace(form.Title)}); err != nil {
 		return web.Fail(err)
 	}
+	if r.WantsJSON() {
+		return web.JSON(lesson)
+	}
 
 	return web.Back()
 }
@@ -176,6 +142,9 @@ func Destroy(r *web.Request) *web.Response {
 	if lesson.AudioPath != nil {
 		_ = storage.Delete(r, *lesson.AudioPath)
 	}
+	if r.WantsJSON() {
+		return web.NoContent()
+	}
 
 	if lesson.CourseID != nil {
 		return web.RedirectRoute("courses.show", "course", *lesson.CourseID)
@@ -191,43 +160,4 @@ func find(r *web.Request) (models.Lesson, error) {
 		Scope(models.OwnedBy[models.Lesson](models.CurrentUser(r))).
 		With("course").
 		FromRoute(r, "lesson")
-}
-
-type neighbour struct {
-	ID    int64  `json:"id"`
-	Title string `json:"title"`
-}
-
-// neighbours returns the chapters before and after a lesson in its course.
-func neighbours(r *web.Request, lesson *models.Lesson) (*neighbour, *neighbour, error) {
-	if lesson.CourseID == nil {
-		return nil, nil, nil
-	}
-
-	pick := func(op string, desc bool) (*neighbour, error) {
-		q := model.Query[models.Lesson]().WhereEq("course_id", *lesson.CourseID).Where("position", op, lesson.Position)
-		if desc {
-			q = q.OrderByDesc("position")
-		} else {
-			q = q.OrderBy("position")
-		}
-
-		found, err := q.First(r)
-		if db.IsNotFound(err) {
-			return nil, nil
-		}
-		if err != nil {
-			return nil, err
-		}
-
-		return &neighbour{ID: found.ID, Title: found.Title}, nil
-	}
-
-	previous, err := pick("<", true)
-	if err != nil {
-		return nil, nil, err
-	}
-	next, err := pick(">", false)
-
-	return previous, next, err
 }

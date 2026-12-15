@@ -7,13 +7,73 @@ import (
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
+	apicourses "app/handlers/api/courses"
+	apidashboard "app/handlers/api/dashboard"
+	"app/handlers/api/instance"
+	apilessons "app/handlers/api/lessons"
+	"app/handlers/api/profile"
+	apireviews "app/handlers/api/reviews"
+	apisessions "app/handlers/api/sessions"
+	apiterms "app/handlers/api/terms"
 	"app/handlers/apitokens"
+	"app/handlers/articleimports"
+	"app/handlers/audioimports"
+	"app/handlers/bookimports"
+	"app/handlers/courses"
+	"app/handlers/lessonaudio"
+	"app/handlers/lessoncompletions"
+	"app/handlers/lessons"
+	"app/handlers/lookups"
 	"app/handlers/mcp"
+	"app/handlers/reviews"
 	"app/handlers/stripewebhooks"
+	"app/handlers/studylanguages"
+	"app/handlers/terms"
+	"app/handlers/videoimports"
 )
 
 func API(route *routing.Router, cfg *config.Config) {
 	route.Get("/version", version)
+
+	// The iOS and Android apps. Described in api/openapi.yaml; the apps send
+	// Accept: application/json, so the web handlers reused here answer JSON.
+	route.Prefix("/v1").Group(func(route *routing.Router) {
+		route.Get("/instance", instance.Show)
+		route.Post("/sessions", apisessions.Store)
+
+		route.Middleware(auth.Via(apitokens.User), auth.Authenticate{}).Group(func(route *routing.Router) {
+			route.Delete("/sessions/current", apisessions.Destroy)
+
+			route.Get("/profile", profile.Show)
+			route.Put("/profile/study-language", studylanguages.Update)
+			route.Get("/dashboard", apidashboard.Show)
+
+			route.Get("/lessons", apilessons.Index)
+			route.Post("/lessons", lessons.Store)
+			route.Get("/lessons/{lesson}", apilessons.Show)
+			route.Patch("/lessons/{lesson}", lessons.Update)
+			route.Delete("/lessons/{lesson}", lessons.Destroy)
+			route.Get("/lessons/{lesson}/audio", lessonaudio.Show)
+			route.Post("/lessons/{lesson}/completion", lessoncompletions.Store)
+			route.Delete("/lessons/{lesson}/completion", lessoncompletions.Destroy)
+
+			route.Post("/imports/articles", articleimports.Store)
+			route.Post("/imports/videos", videoimports.Store)
+			route.Post("/imports/books", bookimports.Store).Limits(web.Limits{Uploads: (bookimports.MaxUploadMB + 1) << 20})
+			route.Post("/imports/audio", audioimports.Store).Limits(web.Limits{Uploads: (audioimports.MaxUploadMB + 1) << 20})
+
+			route.Get("/courses/{course}", apicourses.Show)
+			route.Delete("/courses/{course}", courses.Destroy)
+
+			route.Get("/terms", apiterms.Index)
+			route.Post("/terms", terms.Store)
+			route.Delete("/terms/{term}", terms.Destroy)
+			route.Get("/lookup", lookups.Show)
+
+			route.Get("/reviews", apireviews.Index)
+			route.Post("/reviews", reviews.Store)
+		})
+	})
 }
 
 // Bare routes have no session or CSRF check, for callers that aren't browsers.

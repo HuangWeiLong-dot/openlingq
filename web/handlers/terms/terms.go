@@ -4,7 +4,6 @@ package terms
 
 import (
 	"errors"
-	"strings"
 
 	"go.laravel.com/inertia"
 	"go.laravel.com/model"
@@ -56,20 +55,7 @@ func Index(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	query := model.Query[models.Term]().
-		Scope(models.OwnedBy[models.Term](user)).
-		WhereEq("language", user.Language()).
-		With("lemma")
-	if filters.Status == string(models.Learning) || filters.Status == string(models.Known) || filters.Status == string(models.Ignored) {
-		query = query.WhereEq("status", filters.Status)
-	}
-	if search := strings.ToLower(strings.TrimSpace(filters.Search)); search != "" {
-		query = query.WhereGroup(func(q *model.Builder[models.Term]) *model.Builder[models.Term] {
-			return q.WhereLike("text", "%"+search+"%", false).OrWhereLike("meaning", "%"+search+"%", false)
-		})
-	}
-
-	terms, err := query.OrderByDesc("updated_at").OrderByDesc("id").Paginate(r, r.Page(50))
+	terms, err := actions.Vocabulary(user, filters.Status, filters.Search).Paginate(r, r.Page(50))
 	if err != nil {
 		return web.Fail(err)
 	}

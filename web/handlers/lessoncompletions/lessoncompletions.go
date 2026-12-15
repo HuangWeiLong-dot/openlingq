@@ -56,5 +56,9 @@ func Destroy(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	if r.WantsJSON() {
+		return web.NoContent()
+	}
+
 	return web.Back()
 }

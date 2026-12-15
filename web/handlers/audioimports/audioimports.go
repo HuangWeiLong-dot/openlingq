@@ -69,5 +69,9 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	if r.WantsJSON() {
+		return web.Created(lesson)
+	}
+
 	return web.RedirectRoute("lessons.show", "lesson", &lesson)
 }

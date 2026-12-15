@@ -2,7 +2,6 @@ package dashboard
 
 import (
 	"go.laravel.com/inertia"
-	"go.laravel.com/model"
 	"go.laravel.com/web"
 
 	"app/actions"
@@ -22,13 +21,7 @@ func Show(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	recent, err := model.Query[models.Lesson]().
-		Scope(models.OwnedBy[models.Lesson](user)).
-		WhereEq("language", user.Language()).
-		WhereNotNull("opened_at").
-		Latest("opened_at").
-		Limit(4).
-		Get(r)
+	recent, err := actions.RecentLessons(r, user, 4)
 	if err != nil {
 		return web.Fail(err)
 	}
