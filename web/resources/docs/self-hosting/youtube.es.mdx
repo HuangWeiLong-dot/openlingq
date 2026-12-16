@@ -91,3 +91,8 @@ Escribe el archivo de configuración en la carpeta personal del usuario con el q
 ```
 
 Asegúrate de que ese usuario puede escribir en el archivo de cookies. Las cookies exportadas caducan: cuando vuelva la comprobación antibots, exporta unas nuevas.
+
+
+## Sin cookies: ScrapeCreators
+
+En lugar de cookies, puedes definir `SCRAPECREATORS_API_KEY` con una clave de API de [ScrapeCreators](https://scrapecreators.com). Cuando la comprobación antibots bloquea yt-dlp, el worker pide a ScrapeCreators los subtítulos del vídeo en el idioma de la lección, y la lección se importa como siempre. Cada una de esas importaciones cuesta un crédito de ScrapeCreators; los vídeos que yt-dlp puede leer no cuestan nada.

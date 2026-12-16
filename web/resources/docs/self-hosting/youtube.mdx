@@ -91,3 +91,8 @@ Write the configuration file in the home directory of the user the worker runs a
 ```
 
 Make the cookies file writable by that user. Exported cookies expire: when the bot check comes back, export fresh ones.
+
+
+## Without cookies: ScrapeCreators
+
+Instead of cookies, you can set `SCRAPECREATORS_API_KEY` to a [ScrapeCreators](https://scrapecreators.com) API key. When the bot check stops yt-dlp, the worker then asks ScrapeCreators for the video's subtitles in the lesson's language, and the lesson is imported as usual. Each such import costs one ScrapeCreators credit; videos yt-dlp can read cost nothing.

@@ -69,7 +69,12 @@ func FetchYouTube(ctx context.Context, id, language string) (Video, error) {
 		"--dump-single-json", "--skip-download", "--no-warnings", "--no-playlist",
 		"https://www.youtube.com/watch?v="+id)
 	if err != nil {
-		return Video{}, ytdlpError(err)
+		err = ytdlpError(err)
+		if errors.Is(err, ErrBotCheck) && services.From(ctx).ScrapeCreatorsKey != "" {
+			return fetchFromScrapeCreators(ctx, id, language)
+		}
+
+		return Video{}, err
 	}
 
 	var info struct {

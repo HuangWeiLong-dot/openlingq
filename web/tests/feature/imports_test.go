@@ -213,6 +213,31 @@ func TestVideoImportsExplainWhyYTDLPFailed(t *testing.T) {
 	}
 }
 
+func TestVideosYouTubeHidesFromTheServerAreReadThroughScrapeCreators(t *testing.T) {
+	client := tests.New(t, laraveltest.Env(map[string]string{"SCRAPECREATORS_API_KEY": "sc-test"}))
+	user := client.Create(factories.User.State(factories.StudyingSpanish))
+	processtest.New(client).Respond("yt-dlp *", processtest.Result{ExitCode: 1, ErrorOutput: "ERROR: [youtube] dQw4w9WgXcQ: Sign in to confirm you’re not a bot.\n"})
+	http := httpclienttest.New(client).
+		Respond("api.scrapecreators.com/*", httpclienttest.JSON(map[string]any{"transcript": []any{
+			map[string]any{"text": "¿Cómo estás?", "startMs": "1200", "endMs": "2750"},
+			map[string]any{"text": "Buenos días.", "startMs": "0", "endMs": "1200"},
+		}})).
+		Respond("www.youtube.com/oembed*", httpclienttest.JSON(map[string]any{"title": "Charla"}))
+
+	client.ActingAs(&user).Post("/imports/videos", url.Values{"url": {"https://youtu.be/dQw4w9WgXcQ"}, "language": {"es"}})
+
+	http.AssertSent(func(req *httpclienttest.Request) bool {
+		return req.HasHeader("x-api-key", "sc-test")
+	})
+	lesson, sentences := onlyLesson(t, client, user)
+	if lesson.Status != models.LessonReady || lesson.Title != "Charla" {
+		t.Fatalf("lesson = %+v", lesson)
+	}
+	if strings.Join(sentences, "|") != "Buenos días.|¿Cómo estás?" {
+		t.Errorf("sentences = %q", sentences)
+	}
+}
+
 func TestVideoImportsNeedAYouTubeLink(t *testing.T) {
 	client := tests.New(t)
 	user := client.Create(factories.User.State(factories.StudyingSpanish))

@@ -16,6 +16,9 @@ type Services struct {
 	Transcription Transcription
 	// YTDLP is the yt-dlp program that reads YouTube videos' subtitles.
 	YTDLP string
+	// ScrapeCreatorsKey is an api.scrapecreators.com key. With one, YouTube
+	// imports that YouTube's bot check blocks are read through that service.
+	ScrapeCreatorsKey string
 	// DictionaryURL is the Wiktionary REST API that word lookups use.
 	DictionaryURL string
 	Stripe        Stripe
@@ -69,13 +72,14 @@ func New(env *config.Env, app *laravel.App) Services {
 			Key:   env.String("TRANSCRIPTION_API_KEY", ""),
 			Model: env.String("TRANSCRIPTION_MODEL", "whisper-1"),
 		},
-		YTDLP:          env.String("YTDLP_PATH", "yt-dlp"),
-		Docs:           docsLibrary(env),
-		DictionaryURL:  env.String("DICTIONARY_URL", "https://en.wiktionary.org/api/rest_v1"),
-		Registration:   env.Bool("REGISTRATION_ENABLED", true),
-		SearchIndexing: env.Bool("SEARCH_INDEXING", false),
-		DiscordEnabled: env.String("DISCORD_CLIENT_ID", "") != "" && env.String("DISCORD_CLIENT_SECRET", "") != "",
-		GoogleEnabled:  env.String("GOOGLE_CLIENT_ID", "") != "" && env.String("GOOGLE_CLIENT_SECRET", "") != "",
+		YTDLP:             env.String("YTDLP_PATH", "yt-dlp"),
+		ScrapeCreatorsKey: env.String("SCRAPECREATORS_API_KEY", ""),
+		Docs:              docsLibrary(env),
+		DictionaryURL:     env.String("DICTIONARY_URL", "https://en.wiktionary.org/api/rest_v1"),
+		Registration:      env.Bool("REGISTRATION_ENABLED", true),
+		SearchIndexing:    env.Bool("SEARCH_INDEXING", false),
+		DiscordEnabled:    env.String("DISCORD_CLIENT_ID", "") != "" && env.String("DISCORD_CLIENT_SECRET", "") != "",
+		GoogleEnabled:     env.String("GOOGLE_CLIENT_ID", "") != "" && env.String("GOOGLE_CLIENT_SECRET", "") != "",
 		Stripe: Stripe{
 			API: httpclient.BaseURL("https://api.stripe.com/v1").
 				Token(env.String("STRIPE_SECRET_KEY", "")).

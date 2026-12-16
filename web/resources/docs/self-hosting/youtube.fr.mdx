@@ -91,3 +91,8 @@ docker compose up -d
 ```
 
 Rendez le fichier de cookies accessible en écriture à cet utilisateur. Les cookies exportés expirent : quand la vérification anti-bot revient, exportez-en de nouveaux.
+
+
+## Sans cookies : ScrapeCreators
+
+Au lieu des cookies, vous pouvez renseigner `SCRAPECREATORS_API_KEY` avec une clé d'API [ScrapeCreators](https://scrapecreators.com). Quand la vérification anti-bot bloque yt-dlp, le worker demande alors à ScrapeCreators les sous-titres de la vidéo dans la langue de la leçon, et la leçon est importée normalement. Chacun de ces imports coûte un crédit ScrapeCreators ; les vidéos que yt-dlp lit ne coûtent rien.
