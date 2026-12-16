@@ -19,11 +19,14 @@ type Library struct {
 	Courses []models.Course `json:"courses"`
 }
 
+// LibraryOf leaves out failed imports: there is nothing in them to read, and
+// the reader already told the user why when the import failed.
 func LibraryOf(ctx context.Context, user *models.User) (Library, error) {
 	lessons, err := model.Query[models.Lesson]().
 		WhereEq("user_id", user.ID).
 		WhereEq("language", user.Language()).
 		WhereNull("course_id").
+		WhereNe("status", models.LessonFailed).
 		OrderByRaw("coalesce(opened_at, created_at) desc, id desc").
 		Limit(200).
 		Get(ctx)
@@ -48,6 +51,7 @@ func RecentLessons(ctx context.Context, user *models.User, limit int) ([]models.
 		Scope(models.OwnedBy[models.Lesson](user)).
 		WhereEq("language", user.Language()).
 		WhereNotNull("opened_at").
+		WhereNe("status", models.LessonFailed).
 		Latest("opened_at").
 		Limit(limit).
 		Get(ctx)

@@ -44,6 +44,7 @@ func TestTheLibraryListsOnlyTheUsersLessonsInTheirLanguage(t *testing.T) {
 	client.Create(factories.Lesson.For("user", user), func(l *models.Lesson) { l.Title = "Mi lección" })
 	client.Create(factories.Lesson.For("user", user), func(l *models.Lesson) { l.Title = "Ma leçon"; l.Language = "fr" })
 	client.Create(factories.Lesson, func(l *models.Lesson) { l.Title = "Someone else's" })
+	client.Create(factories.Lesson.For("user", user), func(l *models.Lesson) { l.Title = "Failed import"; l.Status = models.LessonFailed })
 
 	client.ActingAs(&user).Get("/lessons").
 		AssertOK().
