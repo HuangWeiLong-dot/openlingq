@@ -117,6 +117,18 @@
     <string name="import_submit_article">Import article</string>
     <string name="import_submit_video">Import video</string>
     <string name="import_youtube_footer">Needs subtitles in that language.</string>
+    <string name="import_tab_audio">Audio</string>
+    <string name="import_audio_description">A podcast episode or any recording. Its words become the lesson, synced to the audio.</string>
+    <string name="import_submit_audio">Import recording</string>
+    <string name="import_audio_pick">Choose a recording</string>
+    <string name="import_audio_on_device">Transcribed on this phone with Voz by Desert Ant Labs. The first time downloads a %1$d MB model.</string>
+    <string name="import_audio_on_server">The server transcribes it, so the lesson takes a few minutes.</string>
+    <string name="import_audio_reading">Reading the recording…</string>
+    <string name="import_audio_downloading">Downloading the speech model, only this once…</string>
+    <string name="import_audio_transcribing">Transcribing on this phone…</string>
+    <string name="import_audio_uploading">Uploading…</string>
+    <string name="import_detected_language">Looks like %1$s</string>
+    <string name="import_use_detected_language">Use it</string>
 
     <!-- Reader -->
     <string name="reader_unique_words">%1$s unique words</string>
@@ -222,6 +234,11 @@
     <string name="settings_appearance">Appearance</string>
     <string name="settings_dynamic_color">Wallpaper colors</string>
     <string name="settings_dynamic_color_hint">Tint the app with your wallpaper\'s colors.</string>
+    <string name="settings_on_device">On-device AI</string>
+    <string name="settings_transcribe_on_device">Transcribe recordings on this phone</string>
+    <string name="settings_transcribe_on_device_hint">Voz by Desert Ant Labs. Downloads a %1$d MB model the first time.</string>
+    <string name="settings_detect_language">Detect a text\'s language</string>
+    <string name="settings_detect_language_hint">Tongue by Desert Ant Labs suggests the language of a pasted text.</string>
     <string name="settings_about">About</string>
     <string name="settings_docs">Documentation</string>
     <string name="settings_source">Source code</string>

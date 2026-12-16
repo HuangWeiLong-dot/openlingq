@@ -110,6 +110,18 @@
     <string name="import_submit_article">Importer l\'article</string>
     <string name="import_submit_video">Importer la vidéo</string>
     <string name="import_youtube_footer">Il faut des sous-titres dans cette langue.</string>
+    <string name="import_tab_audio">Audio</string>
+    <string name="import_audio_description">Un épisode de podcast ou n\'importe quel enregistrement. Ses mots deviennent la leçon, synchronisés avec l\'audio.</string>
+    <string name="import_submit_audio">Importer l\'enregistrement</string>
+    <string name="import_audio_pick">Choisir un enregistrement</string>
+    <string name="import_audio_on_device">Transcrit sur ce téléphone avec Voz de Desert Ant Labs. La première fois, un modèle de %1$d Mo est téléchargé.</string>
+    <string name="import_audio_on_server">Le serveur le transcrit : la leçon prend quelques minutes.</string>
+    <string name="import_audio_reading">Lecture de l\'enregistrement…</string>
+    <string name="import_audio_downloading">Téléchargement du modèle vocal, une seule fois…</string>
+    <string name="import_audio_transcribing">Transcription sur ce téléphone…</string>
+    <string name="import_audio_uploading">Envoi…</string>
+    <string name="import_detected_language">Langue détectée : %1$s</string>
+    <string name="import_use_detected_language">Utiliser</string>
 
     <string name="reader_unique_words">%1$s mots différents</string>
     <string name="reader_new_words">%1$s nouveaux</string>
@@ -212,6 +224,11 @@
     <string name="settings_appearance">Apparence</string>
     <string name="settings_dynamic_color">Couleurs du fond d\'écran</string>
     <string name="settings_dynamic_color_hint">Teinter l\'app avec les couleurs de votre fond d\'écran.</string>
+    <string name="settings_on_device">IA sur l\'appareil</string>
+    <string name="settings_transcribe_on_device">Transcrire les enregistrements sur ce téléphone</string>
+    <string name="settings_transcribe_on_device_hint">Voz de Desert Ant Labs. Télécharge un modèle de %1$d Mo la première fois.</string>
+    <string name="settings_detect_language">Détecter la langue d\'un texte</string>
+    <string name="settings_detect_language_hint">Tongue de Desert Ant Labs propose la langue d\'un texte collé.</string>
     <string name="settings_about">À propos</string>
     <string name="settings_docs">Documentation</string>
     <string name="settings_source">Code source</string>

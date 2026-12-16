@@ -2,6 +2,11 @@ package com.openlingq.app.data
 
 import com.openlingq.app.AppContainer
 import java.io.IOException
+import kotlinx.serialization.builtins.ListSerializer
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
+import okhttp3.RequestBody.Companion.toRequestBody
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -69,6 +74,19 @@ class LearningRepository(private val container: AppContainer) {
     suspend fun importArticle(url: String, language: String) = api.importArticle(LinkImport(url.trim(), language))
 
     suspend fun importVideo(url: String, language: String) = api.importVideo(LinkImport(url.trim(), language))
+
+    /**
+     * Uploads a recording. With [words], transcribed on this device, the lesson
+     * is ready at once; without, the server transcribes it in the background.
+     */
+    suspend fun importAudio(audio: RequestBody, fileName: String, title: String, language: String, words: List<TimedWord>?): Lesson {
+        val text = "text/plain".toMediaTypeOrNull()
+        val file = MultipartBody.Part.createFormData("audio", fileName, audio)
+        val transcript = words?.takeIf { it.isNotEmpty() }?.let {
+            ApiJson.encodeToString(ListSerializer(TimedWord.serializer()), it).toRequestBody(text)
+        }
+        return api.importAudio(file, language.toRequestBody(text), title.trim().toRequestBody(text), transcript)
+    }
 
     suspend fun renameLesson(id: Long, title: String) = api.renameLesson(id, LessonTitle(title.trim()))
 

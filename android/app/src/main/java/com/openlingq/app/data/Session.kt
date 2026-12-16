@@ -80,6 +80,16 @@ class SessionStore(context: Context, scope: CoroutineScope, private val cipher: 
         .map { it[DYNAMIC_COLOR] ?: false }
         .stateIn(scope, SharingStarted.Eagerly, false)
 
+    /** Whether recordings are transcribed on this device with Voz before they're uploaded. */
+    val transcribeOnDevice: StateFlow<Boolean> = store.data
+        .map { it[TRANSCRIBE_ON_DEVICE] ?: true }
+        .stateIn(scope, SharingStarted.Eagerly, true)
+
+    /** Whether a pasted text's language is detected on this device with Tongue. */
+    val detectLanguage: StateFlow<Boolean> = store.data
+        .map { it[DETECT_LANGUAGE] ?: true }
+        .stateIn(scope, SharingStarted.Eagerly, true)
+
     /** The signed-in session right now, for interceptors that can't suspend. */
     val current: Session? get() = (state.value as? SessionState.SignedIn)?.session
 
@@ -106,6 +116,14 @@ class SessionStore(context: Context, scope: CoroutineScope, private val cipher: 
         store.edit { it[DYNAMIC_COLOR] = enabled }
     }
 
+    suspend fun setTranscribeOnDevice(enabled: Boolean) {
+        store.edit { it[TRANSCRIBE_ON_DEVICE] = enabled }
+    }
+
+    suspend fun setDetectLanguage(enabled: Boolean) {
+        store.edit { it[DETECT_LANGUAGE] = enabled }
+    }
+
     /** Forgets the token and the account but remembers the server for next time. */
     suspend fun signOut() {
         store.edit {
@@ -129,5 +147,7 @@ class SessionStore(context: Context, scope: CoroutineScope, private val cipher: 
         val USER = stringPreferencesKey("user")
         val INSTANCE = stringPreferencesKey("instance")
         val DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
+        val TRANSCRIBE_ON_DEVICE = booleanPreferencesKey("transcribe_on_device")
+        val DETECT_LANGUAGE = booleanPreferencesKey("detect_language")
     }
 }

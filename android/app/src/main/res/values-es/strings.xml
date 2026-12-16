@@ -110,6 +110,18 @@
     <string name="import_submit_article">Importar artículo</string>
     <string name="import_submit_video">Importar vídeo</string>
     <string name="import_youtube_footer">Necesita subtítulos en ese idioma.</string>
+    <string name="import_tab_audio">Audio</string>
+    <string name="import_audio_description">Un episodio de pódcast o cualquier grabación. Sus palabras se convierten en la lección, sincronizadas con el audio.</string>
+    <string name="import_submit_audio">Importar grabación</string>
+    <string name="import_audio_pick">Elegir una grabación</string>
+    <string name="import_audio_on_device">Se transcribe en este teléfono con Voz de Desert Ant Labs. La primera vez descarga un modelo de %1$d MB.</string>
+    <string name="import_audio_on_server">La transcribe el servidor, así que la lección tarda unos minutos.</string>
+    <string name="import_audio_reading">Leyendo la grabación…</string>
+    <string name="import_audio_downloading">Descargando el modelo de voz, solo esta vez…</string>
+    <string name="import_audio_transcribing">Transcribiendo en este teléfono…</string>
+    <string name="import_audio_uploading">Subiendo…</string>
+    <string name="import_detected_language">Idioma detectado: %1$s</string>
+    <string name="import_use_detected_language">Usar</string>
 
     <string name="reader_unique_words">%1$s palabras distintas</string>
     <string name="reader_new_words">%1$s nuevas</string>
@@ -212,6 +224,11 @@
     <string name="settings_appearance">Apariencia</string>
     <string name="settings_dynamic_color">Colores del fondo de pantalla</string>
     <string name="settings_dynamic_color_hint">Tiñe la app con los colores de tu fondo de pantalla.</string>
+    <string name="settings_on_device">IA en el dispositivo</string>
+    <string name="settings_transcribe_on_device">Transcribir grabaciones en este teléfono</string>
+    <string name="settings_transcribe_on_device_hint">Voz de Desert Ant Labs. Descarga un modelo de %1$d MB la primera vez.</string>
+    <string name="settings_detect_language">Detectar el idioma de un texto</string>
+    <string name="settings_detect_language_hint">Tongue de Desert Ant Labs propone el idioma de un texto pegado.</string>
     <string name="settings_about">Acerca de</string>
     <string name="settings_docs">Documentación</string>
     <string name="settings_source">Código fuente</string>

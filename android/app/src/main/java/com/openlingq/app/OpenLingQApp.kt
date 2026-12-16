@@ -14,6 +14,7 @@ import com.openlingq.app.data.PendingWrite
 import com.openlingq.app.data.ServerAddress
 import com.openlingq.app.data.SessionState
 import com.openlingq.app.data.SessionStore
+import com.openlingq.app.ondevice.OnDeviceModels
 import java.io.IOException
 import java.util.Locale
 import java.util.concurrent.TimeUnit
@@ -78,6 +79,7 @@ class AppContainer(val context: Context) {
     val authCallback = MutableStateFlow<String?>(null)
     val account = AccountRepository(this)
     val learning = LearningRepository(this)
+    val onDevice = OnDeviceModels(context)
 
     fun start() {
         scope.launch {
@@ -99,8 +101,9 @@ class AppContainer(val context: Context) {
     private fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
         val builder = request.newBuilder().header("Accept-Language", interfaceLanguage())
-        // The audio endpoint streams a file: let the player negotiate it.
-        if (!request.url.encodedPath.endsWith("/audio")) builder.header("Accept", "application/json")
+        // The audio endpoint streams a file: let the player negotiate it. Uploading one answers in JSON.
+        val path = request.url.encodedPath
+        if (!path.endsWith("/audio") || path.endsWith("/imports/audio")) builder.header("Accept", "application/json")
         val signedIn = session.current
         if (signedIn != null && request.url.toString().startsWith(signedIn.server)) {
             builder.header("Authorization", "Bearer ${signedIn.token}")

@@ -22,7 +22,15 @@ data class Instance(
     val registration: Boolean = false,
     val providers: Providers = Providers(),
     val languages: List<Language> = emptyList(),
+    val desertant: DesertAntSettings = DesertAntSettings(),
 )
+
+/**
+ * Desert Ant Labs' on-device models (desertant.com). Servers from before the
+ * field leave it out: the models then run, without a key.
+ */
+@Serializable
+data class DesertAntSettings(val enabled: Boolean = true, val apiKey: String = "")
 
 /** Which outside sign-in providers the server is set up for. */
 @Serializable
@@ -132,6 +140,10 @@ data class NewLesson(val title: String, val language: String, val text: String)
 
 @Serializable
 data class LinkImport(val url: String, val language: String)
+
+/** A word the device heard in a recording, in seconds from its start: POST /imports/audio's transcript. */
+@Serializable
+data class TimedWord(val text: String, val start: Double, val end: Double)
 
 @Serializable
 data class LessonTitle(val title: String)

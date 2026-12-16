@@ -34,6 +34,24 @@ class JsonTest {
         val japanese = instance.languages.first { it.code == "ja" }
         assertTrue(japanese.spaceless)
         assertTrue(instance.languages.first { it.code == "ar" }.rtl)
+        // Recorded before the server described Desert Ant: the models run, without a key.
+        assertTrue(instance.desertant.enabled)
+        assertEquals("", instance.desertant.apiKey)
+    }
+
+    @Test
+    fun instanceWithDesertAnt() {
+        val json = """{"name":"OpenLingQ","desertant":{"enabled":false,"api_key":"dal_x"}}"""
+        val instance = ApiJson.decodeFromString(Instance.serializer(), json)
+        assertFalse(instance.desertant.enabled)
+        assertEquals("dal_x", instance.desertant.apiKey)
+    }
+
+    @Test
+    fun transcript() {
+        val words = listOf(com.openlingq.app.data.TimedWord("Hola", 0.08, 0.4))
+        val json = ApiJson.encodeToString(kotlinx.serialization.builtins.ListSerializer(com.openlingq.app.data.TimedWord.serializer()), words)
+        assertEquals("""[{"text":"Hola","start":0.08,"end":0.4}]""", json)
     }
 
     @Test

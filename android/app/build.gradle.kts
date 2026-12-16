@@ -101,6 +101,10 @@ dependencies {
     implementation(libs.androidx.media3.session)
     implementation(libs.androidx.media3.datasource.okhttp)
     implementation(libs.androidx.browser)
+    // Desert Ant Labs' on-device models: Voz transcribes recordings, Tongue names a text's language.
+    implementation(platform(libs.desertant.bom))
+    implementation(libs.desertant.voz)
+    implementation(libs.desertant.tongue)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 

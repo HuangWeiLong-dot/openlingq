@@ -11,10 +11,12 @@ import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.Dns
+import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Translate
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -41,6 +43,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.openlingq.app.BuildConfig
 import com.openlingq.app.R
 import com.openlingq.app.data.SessionState
+import com.openlingq.app.ondevice.OnDeviceModels
 import com.openlingq.app.ui.components.Readable
 import com.openlingq.app.ui.components.appContainer
 import com.openlingq.app.ui.components.openInBrowser
@@ -58,6 +61,8 @@ fun SettingsScreen(onChangeLanguage: () -> Unit) {
     val scope = rememberCoroutineScope()
     val state by container.session.state.collectAsStateWithLifecycle()
     val dynamicColor by container.session.dynamicColor.collectAsStateWithLifecycle()
+    val transcribeOnDevice by container.session.transcribeOnDevice.collectAsStateWithLifecycle()
+    val detectLanguage by container.session.detectLanguage.collectAsStateWithLifecycle()
     val session = (state as? SessionState.SignedIn)?.session ?: return
     val language = session.user.studyLanguage.orEmpty().let { code ->
         languageName(code, session.instance?.languages?.firstOrNull { it.code == code }?.name ?: code, appLocale())
@@ -90,6 +95,23 @@ fun SettingsScreen(onChangeLanguage: () -> Unit) {
                             Switch(checked = dynamicColor, onCheckedChange = { scope.launch { container.session.setDynamicColor(it) } })
                         },
                     )
+                }
+
+                if (session.instance?.desertant?.enabled != false) {
+                    HorizontalDivider(Modifier.padding(vertical = 8.dp))
+                    Header(stringResource(R.string.settings_on_device))
+                    Toggle(
+                        Icons.Outlined.GraphicEq,
+                        stringResource(R.string.settings_transcribe_on_device),
+                        stringResource(R.string.settings_transcribe_on_device_hint, OnDeviceModels.VOZ_DOWNLOAD_MB),
+                        transcribeOnDevice,
+                    ) { scope.launch { container.session.setTranscribeOnDevice(it) } }
+                    Toggle(
+                        Icons.Outlined.Language,
+                        stringResource(R.string.settings_detect_language),
+                        stringResource(R.string.settings_detect_language_hint),
+                        detectLanguage,
+                    ) { scope.launch { container.session.setDetectLanguage(it) } }
                 }
 
                 HorizontalDivider(Modifier.padding(vertical = 8.dp))
@@ -138,5 +160,16 @@ private fun Row(icon: ImageVector, title: String, value: String?, onClick: (() -
         leadingContent = { Icon(icon, null) },
         headlineContent = { Text(title) },
         supportingContent = value?.let { { Text(it) } },
+    )
+}
+
+@Composable
+private fun Toggle(icon: ImageVector, title: String, hint: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    ListItem(
+        modifier = Modifier.clickable { onChange(!checked) },
+        leadingContent = { Icon(icon, null) },
+        headlineContent = { Text(title) },
+        supportingContent = { Text(hint) },
+        trailingContent = { Switch(checked = checked, onCheckedChange = onChange) },
     )
 }
