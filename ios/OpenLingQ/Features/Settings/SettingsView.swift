@@ -5,6 +5,8 @@ struct SettingsView: View {
     @Environment(Session.self) private var session
     @State private var web: IdentifiedURL?
     @State private var confirmingSignOut = false
+    @AppStorage(OnDevice.transcribeKey) private var transcribeOnDevice = true
+    @AppStorage(OnDevice.detectLanguageKey) private var detectLanguage = true
 
     private static let sourceCode = URL(string: "https://github.com/alexisbcz/openlingq")!
 
@@ -41,6 +43,17 @@ struct SettingsView: View {
                     Text("Server")
                 } footer: {
                     Text("Changes made offline are kept on this device and sent in order when the server is back.")
+                }
+
+                if session.instance.runsOnDeviceModels {
+                    Section {
+                        Toggle("Transcribe recordings on this device", isOn: $transcribeOnDevice)
+                        Toggle("Detect a text's language", isOn: $detectLanguage)
+                    } header: {
+                        Text("On-device AI")
+                    } footer: {
+                        Text("Desert Ant Labs' models run on your iPhone, so recordings and texts stay private. The speech model is downloaded the first time you use it (337 MB).")
+                    }
                 }
 
                 Section("About") {

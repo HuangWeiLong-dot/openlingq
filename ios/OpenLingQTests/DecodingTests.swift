@@ -27,6 +27,18 @@ struct DecodingTests {
         #expect(!instance.offersGoogle)
     }
 
+    @Test func anOlderServerLeavesTheOnDeviceModelsOn() throws {
+        let instance = try JSON.decoder.decode(Instance.self, from: Data(#"{"name":"OpenLingQ","registration":true,"languages":[]}"#.utf8))
+        #expect(instance.runsOnDeviceModels)
+        #expect(instance.desertant?.apiKey == nil)
+    }
+
+    @Test func decodesTheDesertAntSettings() throws {
+        let instance = try JSON.decoder.decode(Instance.self, from: Data(#"{"name":"OpenLingQ","registration":true,"languages":[],"desertant":{"enabled":false,"api_key":"atk_x"}}"#.utf8))
+        #expect(!instance.runsOnDeviceModels)
+        #expect(instance.desertant?.apiKey == "atk_x")
+    }
+
     @Test func decodesASignIn() throws {
         let signedIn: SignedIn = try Fixtures.decode("session")
         #expect(signedIn.token == "olq_fixture")

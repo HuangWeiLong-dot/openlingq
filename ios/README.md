@@ -2,7 +2,11 @@
 
 The native iPhone and iPad app: read lessons with tappable, colour-coded words,
 look words up, review them with flashcards, and keep working offline. SwiftUI,
-iOS 18+, Swift 6, no third-party dependencies. It talks to any OpenLingQ
+iOS 18+, Swift 6. Its one dependency is Desert Ant Labs'
+[on-device models](https://github.com/Desert-Ant-Labs/desert-ant-core): Voz
+transcribes a recording before it's uploaded (the 337 MB model downloads on
+first use), Tongue suggests a pasted text's language. Both can be turned off in
+Settings, or for every user with the server's `desertant.enabled`. It talks to any OpenLingQ
 server, cloud or self-hosted, through the API described in
 [`web/api/openapi.yaml`](../web/api/openapi.yaml).
 
@@ -25,7 +29,7 @@ ios/
 
 ## Build
 
-You need Xcode 16 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen):
+You need Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen):
 
 ```sh
 brew install xcodegen

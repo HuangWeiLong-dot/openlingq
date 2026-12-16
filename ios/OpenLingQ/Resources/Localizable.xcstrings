@@ -461,6 +461,22 @@
         }
       }
     },
+    "A podcast episode or any recording, up to 100 MB.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un episodio de pódcast o cualquier grabación, hasta 100 MB."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un épisode de podcast ou n'importe quel enregistrement, jusqu'à 100 Mo."
+          }
+        }
+      }
+    },
     "About": {
       "localizations": {
         "es": {
@@ -669,6 +685,22 @@
         }
       }
     },
+    "Audio": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio"
+          }
+        }
+      }
+    },
     "Back 5 seconds": {
       "localizations": {
         "es": {
@@ -761,6 +793,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vérifier"
+          }
+        }
+      }
+    },
+    "Choose a recording": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir una grabación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir un enregistrement"
+          }
+        }
+      }
+    },
+    "Choose a recording of 100 MB or less.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una grabación de 100 MB o menos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un enregistrement de 100 Mo maximum."
           }
         }
       }
@@ -1005,6 +1069,38 @@
         }
       }
     },
+    "Desert Ant Labs' models run on your iPhone, so recordings and texts stay private. The speech model is downloaded the first time you use it (337 MB).": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los modelos de Desert Ant Labs funcionan en tu iPhone, así que tus grabaciones y textos son privados. El modelo de voz se descarga la primera vez que lo usas (337 MB)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les modèles de Desert Ant Labs tournent sur votre iPhone : vos enregistrements et vos textes restent privés. Le modèle vocal est téléchargé à la première utilisation (337 Mo)."
+          }
+        }
+      }
+    },
+    "Detect a text's language": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detectar el idioma de un texto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Détecter la langue d'un texte"
+          }
+        }
+      }
+    },
     "Dictionary": {
       "localizations": {
         "es": {
@@ -1065,6 +1161,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Téléchargement et découpage en phrases. La page se met à jour toute seule."
+          }
+        }
+      }
+    },
+    "Downloading the speech model…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargando el modelo de voz…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargement du modèle vocal…"
           }
         }
       }
@@ -1629,6 +1741,22 @@
         }
       }
     },
+    "Looks like %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parece estar en: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langue détectée : %@"
+          }
+        }
+      }
+    },
     "Meaning": {
       "localizations": {
         "es": {
@@ -1901,6 +2029,22 @@
         }
       }
     },
+    "On-device AI": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IA en el dispositivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IA sur l'appareil"
+          }
+        }
+      }
+    },
     "Open the original": {
       "localizations": {
         "es": {
@@ -2028,6 +2172,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Préparation de la leçon…"
+          }
+        }
+      }
+    },
+    "Private and fast, with Voz by Desert Ant Labs. The first time, the app downloads the speech model (337 MB).": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privado y rápido, con Voz de Desert Ant Labs. La primera vez, la app descarga el modelo de voz (337 MB)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privé et rapide, avec Voz de Desert Ant Labs. La première fois, l'app télécharge le modèle vocal (337 Mo)."
+          }
+        }
+      }
+    },
+    "Private and fast, with Voz by Desert Ant Labs. The lesson is ready as soon as it's uploaded.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privado y rápido, con Voz de Desert Ant Labs. La lección está lista en cuanto se sube."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privé et rapide, avec Voz de Desert Ant Labs. La leçon est prête dès qu'elle est envoyée."
           }
         }
       }
@@ -2702,6 +2878,38 @@
         }
       }
     },
+    "The server transcribes the recording, which takes a few minutes.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor transcribe la grabación, lo que tarda unos minutos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le serveur transcrit l'enregistrement, ce qui prend quelques minutes."
+          }
+        }
+      }
+    },
+    "The speech model doesn't know this language yet, so the server transcribes the recording.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El modelo de voz aún no conoce este idioma, así que el servidor transcribe la grabación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le modèle vocal ne connaît pas encore cette langue, c'est donc le serveur qui transcrit l'enregistrement."
+          }
+        }
+      }
+    },
     "This address doesn't look like an OpenLingQ server.": {
       "localizations": {
         "es": {
@@ -2750,6 +2958,54 @@
         }
       }
     },
+    "Transcribe on this device": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcribir en este dispositivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcrire sur cet appareil"
+          }
+        }
+      }
+    },
+    "Transcribe recordings on this device": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcribir grabaciones en este dispositivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcrire les enregistrements sur cet appareil"
+          }
+        }
+      }
+    },
+    "Transcribing on this device…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcribiendo en este dispositivo…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcription sur cet appareil…"
+          }
+        }
+      }
+    },
     "Translation (optional)": {
       "localizations": {
         "es": {
@@ -2782,6 +3038,22 @@
         }
       }
     },
+    "Uploading…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subiendo…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoi…"
+          }
+        }
+      }
+    },
     "Use as meaning": {
       "localizations": {
         "es": {
@@ -2794,6 +3066,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Utiliser comme sens"
+          }
+        }
+      }
+    },
+    "Use it": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usarlo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'utiliser"
           }
         }
       }
@@ -2874,6 +3162,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "On garde l'article, sans menus, publicités ni commentaires."
+          }
+        }
+      }
+    },
+    "We transcribe it, and the lesson plays it sentence by sentence.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La transcribimos y la lección la reproduce frase por frase."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nous le transcrivons, et la leçon le lit phrase par phrase."
           }
         }
       }

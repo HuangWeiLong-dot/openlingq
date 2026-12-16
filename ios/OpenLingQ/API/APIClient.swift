@@ -52,6 +52,10 @@ struct Endpoint: Sendable {
     var path: String
     var query: [URLQueryItem] = []
     var body: Data?
+    /// The body's type, when it isn't JSON.
+    var contentType: String?
+    /// Seconds to wait, when longer than usual (uploads).
+    var timeout: TimeInterval?
 
     static func get(_ path: String, query: [String: String?] = [:]) -> Endpoint {
         Endpoint(
@@ -67,6 +71,21 @@ struct Endpoint: Sendable {
 
     static func delete(_ path: String) -> Endpoint {
         Endpoint(method: "DELETE", path: path)
+    }
+
+    /// A file upload: text fields and one file, as multipart/form-data.
+    static func upload(_ path: String, fields: [(String, String)], file: (field: String, name: String, mimeType: String, data: Data)) -> Endpoint {
+        let boundary = "OpenLingQ-\(UUID().uuidString)"
+        var body = Data()
+        func append(_ text: String) { body.append(Data(text.utf8)) }
+        for (name, value) in fields {
+            append("--\(boundary)\r\nContent-Disposition: form-data; name=\"\(name)\"\r\n\r\n\(value)\r\n")
+        }
+        let filename = file.name.replacingOccurrences(of: "\"", with: "")
+        append("--\(boundary)\r\nContent-Disposition: form-data; name=\"\(file.field)\"; filename=\"\(filename)\"\r\nContent-Type: \(file.mimeType)\r\n\r\n")
+        body.append(file.data)
+        append("\r\n--\(boundary)--\r\n")
+        return Endpoint(method: "POST", path: path, body: body, contentType: "multipart/form-data; boundary=\(boundary)", timeout: 600)
     }
 }
 
@@ -87,14 +106,14 @@ struct APIClient: Sendable {
     func request(_ endpoint: Endpoint) -> URLRequest {
         var components = URLComponents(url: apiBase.appending(path: endpoint.path), resolvingAgainstBaseURL: false)!
         if !endpoint.query.isEmpty { components.queryItems = endpoint.query }
-        var request = URLRequest(url: components.url!, timeoutInterval: 20)
+        var request = URLRequest(url: components.url!, timeoutInterval: endpoint.timeout ?? 20)
         request.httpMethod = endpoint.method
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         request.setValue(Self.acceptLanguage, forHTTPHeaderField: "Accept-Language")
         if let token { request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
         if let body = endpoint.body {
             request.httpBody = body
-            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            request.setValue(endpoint.contentType ?? "application/json", forHTTPHeaderField: "Content-Type")
         }
         return request
     }

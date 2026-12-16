@@ -20,10 +20,20 @@ struct Instance: Codable, Sendable {
     /// Missing from servers older than Sign in with Google, and from instances saved by older versions of the app.
     let providers: Providers?
     let languages: [Language]
+    /// Desert Ant Labs' on-device models. Missing from older servers, which leave them on.
+    let desertant: DesertAntSettings?
 
     struct Providers: Codable, Sendable {
         let google: Bool
     }
+
+    struct DesertAntSettings: Codable, Sendable {
+        let enabled: Bool?
+        let apiKey: String?
+    }
+
+    /// Whether the server lets the app run Desert Ant's on-device models.
+    var runsOnDeviceModels: Bool { desertant?.enabled ?? true }
 
     /// Whether the server offers Sign in with Google.
     var offersGoogle: Bool { providers?.google ?? false }
