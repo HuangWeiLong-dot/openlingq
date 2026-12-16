@@ -134,7 +134,7 @@ export function AppSidebar() {
     return (
         <Sidebar variant="inset">
             <SidebarHeader>
-                <SidebarMenu>
+                <SidebarMenu className="gap-2">
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" render={<Link href="/dashboard" />}>
                             <AppLogo className="px-1 text-base" />
