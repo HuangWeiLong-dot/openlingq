@@ -183,7 +183,7 @@ const es: Dictionary = {
             bookHint: 'EPUB sin DRM, hasta 50 MB. Cada capítulo se convierte en una lección.',
             audioLabel: 'Archivo de audio',
             audioHint: 'MP3, M4A, OGG, WAV o WebM, hasta 100 MB.',
-            detected: 'Parece {language}.',
+            detected: 'Idioma detectado: {language}.',
             useDetected: 'Usarlo',
             onDevice: {
                 label: 'Transcribir en este dispositivo',
