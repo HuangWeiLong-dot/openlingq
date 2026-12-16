@@ -56,7 +56,8 @@ export function OnboardingBuddy() {
             {!folded && (
                 <div
                     className={cn(
-                        'fixed right-4 bottom-4 z-40 hidden w-[22rem] md:block',
+                        // The card's tints are see-through, so it floats on a solid backdrop.
+                        'fixed right-4 bottom-4 z-40 hidden w-[22rem] rounded-[calc(var(--radius)+4px)] bg-background md:block',
                         animate &&
                             'motion-safe:animate-in motion-safe:duration-300 motion-safe:fade-in motion-safe:slide-in-from-bottom-2',
                     )}
