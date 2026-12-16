@@ -47,6 +47,7 @@ type Messages struct {
 	BookInvalid        string
 	AudioRequired      string
 	AudioInvalid       string
+	TranscriptInvalid  string
 	TokenNameRequired  string
 	BillingUnavailable string
 
@@ -108,6 +109,7 @@ var en = Messages{
 	BookInvalid:        "This file isn't an EPUB book.",
 	AudioRequired:      "Please choose an audio file.",
 	AudioInvalid:       "This file must be an audio recording of at most 100 MB.",
+	TranscriptInvalid:  "The transcript made on your device couldn't be read. Try again, or let the server transcribe it.",
 	TokenNameRequired:  "Please name the token, so you know where it's used.",
 	BillingUnavailable: "We couldn't reach Stripe. Please try again in a moment.",
 
@@ -165,6 +167,7 @@ var fr = Messages{
 	BookInvalid:        "Ce fichier n’est pas un livre EPUB.",
 	AudioRequired:      "Veuillez choisir un fichier audio.",
 	AudioInvalid:       "Ce fichier doit être un enregistrement audio de 100 Mo au plus.",
+	TranscriptInvalid:  "La transcription faite sur votre appareil est illisible. Réessayez, ou laissez le serveur la transcrire.",
 	TokenNameRequired:  "Veuillez nommer le jeton, pour savoir où il sert.",
 	BillingUnavailable: "Impossible de joindre Stripe. Réessayez dans un instant.",
 
@@ -222,6 +225,7 @@ var es = Messages{
 	BookInvalid:        "Este archivo no es un libro EPUB.",
 	AudioRequired:      "Elige un archivo de audio.",
 	AudioInvalid:       "Este archivo debe ser una grabación de audio de 100 MB como máximo.",
+	TranscriptInvalid:  "No se pudo leer la transcripción hecha en tu dispositivo. Inténtalo de nuevo o deja que el servidor la transcriba.",
 	TokenNameRequired:  "Ponle un nombre al token, para saber dónde se usa.",
 	BillingUnavailable: "No hemos podido contactar con Stripe. Inténtalo de nuevo en un momento.",
 

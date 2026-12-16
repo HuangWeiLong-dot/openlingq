@@ -183,6 +183,16 @@ const en = {
             bookHint: 'DRM-free EPUB, up to 50 MB. Each chapter becomes a lesson.',
             audioLabel: 'Audio file',
             audioHint: 'MP3, M4A, OGG, WAV or WebM, up to 100 MB.',
+            detected: 'Looks like {language}.',
+            useDetected: 'Use it',
+            onDevice: {
+                label: 'Transcribe on this device',
+                hint: 'Private and free: Voz by Desert Ant Labs runs in your browser. The first time, it downloads its model (about 400 MB).',
+                downloading: 'Downloading the speech model…',
+                transcribing: 'Transcribing on your device…',
+                done: 'Transcribed. The lesson will be ready as soon as it uploads.',
+                failed: "Couldn't transcribe here; the server will do it instead.",
+            },
             languageLabel: 'Language',
             sources: {
                 text: {

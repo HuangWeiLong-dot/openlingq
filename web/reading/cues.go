@@ -225,3 +225,38 @@ func timestamp(h, m, s, ms string) int64 {
 
 	return ((hours*60+minutes)*60+seconds)*1000 + millis
 }
+
+// Word is one word of a transcript made on the user's device, with its
+// times in seconds, as speech-to-text models such as Voz give them.
+type Word struct {
+	Text  string  `json:"text"`
+	Start float64 `json:"start"`
+	End   float64 `json:"end"`
+}
+
+// CuesFromWords groups a transcript's words into cues: a cue ends with a
+// sentence, at a pause, or after a few seconds, so even an unpunctuated
+// transcript reads as lines.
+func CuesFromWords(words []Word) []Cue {
+	const pauseMs, longestMs = 1200, 8000
+
+	var cues []Cue
+	for _, w := range words {
+		text := strings.TrimSpace(w.Text)
+		if text == "" {
+			continue
+		}
+		start, end := int64(w.Start*1000), int64(w.End*1000)
+		if n := len(cues); n > 0 {
+			last := &cues[n-1]
+			if !endsSentence(last.Text) && start-last.EndMs < pauseMs && end-last.StartMs < longestMs {
+				last.Text = joinText(last.Text, text)
+				last.EndMs = end
+				continue
+			}
+		}
+		cues = append(cues, Cue{StartMs: start, EndMs: end, Text: text})
+	}
+
+	return cues
+}

@@ -1,6 +1,9 @@
 import { Form, usePage } from '@inertiajs/react';
 import { BookIcon, FileTextIcon, HeadphonesIcon, NewspaperIcon, YoutubeIcon } from '@/components/icons';
-import type { ReactNode } from 'react';
+import { useCallback, useState, type ReactNode } from 'react';
+
+import { LanguageHint } from '@/components/desertant/language-hint';
+import { OnDeviceTranscription } from '@/components/desertant/on-device-transcription';
 
 import { Button } from '@/components/ui/button';
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
@@ -50,7 +53,7 @@ export default function Create() {
 
                 <TabsContent value="text">
                     <ImportForm source="text" action="/lessons">
-                        {(errors) => (
+                        {(errors, form) => (
                             <>
                                 <Field data-invalid={!!errors.title}>
                                     <FieldLabel htmlFor="title">{t.app.import.titleLabel}</FieldLabel>
@@ -74,6 +77,7 @@ export default function Create() {
                                         rows={12}
                                         className="min-h-64 font-serif"
                                         aria-invalid={!!errors.text}
+                                        onChange={(e) => form.setSample(e.target.value)}
                                     />
                                     <FieldDescription>{t.app.import.textHint}</FieldDescription>
                                     <FieldError>{errors.text}</FieldError>
@@ -143,7 +147,7 @@ export default function Create() {
 
                 <TabsContent value="audio">
                     <ImportForm source="audio" action="/imports/audio">
-                        {(errors) => (
+                        {(errors, form) => (
                             <>
                                 <Field data-invalid={!!errors.title}>
                                     <FieldLabel htmlFor="audio-title">{t.app.import.titleLabel}</FieldLabel>
@@ -166,6 +170,7 @@ export default function Create() {
                                         required
                                         accept="audio/*,.mp3,.m4a,.ogg,.opus,.wav,.webm"
                                         aria-invalid={!!errors.audio}
+                                        onChange={(e) => form.setFile(e.target.files?.[0] ?? null)}
                                     />
                                     <FieldDescription>{t.app.import.audioHint}</FieldDescription>
                                     <FieldError>{errors.audio}</FieldError>
@@ -179,6 +184,12 @@ export default function Create() {
     );
 }
 
+/** What a tab's fields tell the form: the text to read its language from, the recording to transcribe. */
+interface FormState {
+    setSample: (text: string) => void;
+    setFile: (file: File | null) => void;
+}
+
 function ImportForm({
     source,
     action,
@@ -186,12 +197,17 @@ function ImportForm({
 }: {
     source: Source;
     action: string;
-    children: (errors: Record<string, string>) => ReactNode;
+    children: (errors: Record<string, string>, form: FormState) => ReactNode;
 }) {
     const { t } = useI18n();
     const { auth, languages } = usePage().props;
     const languageName = useLanguageName();
     const copy = t.app.import.sources[source];
+    const [language, setLanguage] = useState(auth.user?.study_language ?? '');
+    const [sample, setSample] = useState('');
+    const [file, setFile] = useState<File | null>(null);
+    const [busy, setBusy] = useState(false);
+    const onBusy = useCallback((value: boolean) => setBusy(value), []);
 
     return (
         <Form action={action} method="post">
@@ -202,7 +218,7 @@ function ImportForm({
                     footer={
                         <>
                             <span>{progress ? `${Math.round(progress.percentage ?? 0)}%` : copy.footer}</span>
-                            <Button type="submit" size="sm" disabled={processing}>
+                            <Button type="submit" size="sm" disabled={processing || busy}>
                                 {processing && <Spinner data-icon="inline-start" />}
                                 {copy.submit}
                             </Button>
@@ -210,13 +226,14 @@ function ImportForm({
                     }
                 >
                     <FieldGroup>
-                        {children(errors)}
+                        {children(errors, { setSample, setFile })}
                         <Field data-invalid={!!errors.language}>
                             <FieldLabel htmlFor={`${source}-language`}>{t.app.import.languageLabel}</FieldLabel>
                             <NativeSelect
                                 id={`${source}-language`}
                                 name="language"
-                                defaultValue={auth.user?.study_language ?? ''}
+                                value={language}
+                                onChange={(e) => setLanguage(e.target.value)}
                             >
                                 {languages.map((language) => (
                                     <NativeSelectOption key={language.code} value={language.code}>
@@ -224,8 +241,12 @@ function ImportForm({
                                     </NativeSelectOption>
                                 ))}
                             </NativeSelect>
+                            <LanguageHint sample={sample} language={language} onUse={setLanguage} />
                             <FieldError>{errors.language}</FieldError>
                         </Field>
+                        {source === 'audio' && (
+                            <OnDeviceTranscription file={file} language={language} onBusy={onBusy} />
+                        )}
                     </FieldGroup>
                 </InsetCard>
             )}

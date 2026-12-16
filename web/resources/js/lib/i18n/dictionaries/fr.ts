@@ -184,6 +184,16 @@ const fr: Dictionary = {
             bookHint: 'EPUB sans DRM, 50 Mo maximum. Chaque chapitre devient une leçon.',
             audioLabel: 'Fichier audio',
             audioHint: 'MP3, M4A, OGG, WAV ou WebM, 100 Mo maximum.',
+            detected: 'On dirait du {language}.',
+            useDetected: 'L’utiliser',
+            onDevice: {
+                label: 'Transcrire sur cet appareil',
+                hint: 'Privé et gratuit : Voz, de Desert Ant Labs, tourne dans votre navigateur. La première fois, il télécharge son modèle (environ 400 Mo).',
+                downloading: 'Téléchargement du modèle de parole…',
+                transcribing: 'Transcription sur votre appareil…',
+                done: 'Transcrit. La leçon sera prête dès l’envoi terminé.',
+                failed: 'Impossible de transcrire ici ; le serveur s’en chargera.',
+            },
             languageLabel: 'Langue',
             sources: {
                 text: {

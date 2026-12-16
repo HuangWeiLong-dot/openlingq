@@ -326,7 +326,7 @@ paths:
 
     /imports/audio:
         post:
-            summary: Import a recording, transcribed in the background
+            summary: Import a recording, transcribed in the background unless the device sends its own transcript
             requestBody:
                 required: true
                 content:
@@ -338,9 +338,12 @@ paths:
                                 audio: { type: string, format: binary }
                                 language: { type: string }
                                 title: { type: string }
+                                transcript:
+                                    type: string
+                                    description: 'Optional. A JSON array of the words the device transcribed (with Desert Ant Voz), each { "text": string, "start": seconds, "end": seconds }. With it the lesson is ready at once and the server transcribes nothing.'
             responses:
                 '201':
-                    description: The processing lesson
+                    description: The lesson, processing, or ready when a transcript was sent
                     content:
                         application/json:
                             schema: { $ref: '#/components/schemas/Lesson' }
@@ -563,7 +566,7 @@ components:
 
         Instance:
             type: object
-            required: [name, registration, providers, languages]
+            required: [name, registration, providers, languages, desertant]
             properties:
                 name: { type: string, const: OpenLingQ }
                 registration: { type: boolean, description: 'Whether new accounts can sign up (on the web).' }
@@ -573,6 +576,13 @@ components:
                     properties:
                         google: { type: boolean, description: 'Whether the apps can offer Sign in with Google (POST /sessions/social).' }
                 languages: { type: array, items: { $ref: '#/components/schemas/Language' } }
+                desertant:
+                    type: object
+                    required: [enabled, api_key]
+                    description: "Desert Ant Labs' on-device models (desertant.com): Voz transcribes recordings before upload, Tongue detects a pasted text's language. On by default."
+                    properties:
+                        enabled: { type: boolean, description: 'Whether the apps should run them.' }
+                        api_key: { type: string, description: 'The key to pass to DesertAnt.configure before the first model loads; empty in development.' }
 
         Language:
             type: object

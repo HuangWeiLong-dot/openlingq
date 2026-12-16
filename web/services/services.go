@@ -22,6 +22,7 @@ type Services struct {
 	// DictionaryURL is the Wiktionary REST API that word lookups use.
 	DictionaryURL string
 	Stripe        Stripe
+	Desertant     Desertant
 	Docs          *docs.Library
 	// Registration is whether new people may sign up, with a password or
 	// Google. A private install turns it off.
@@ -36,6 +37,16 @@ type Services struct {
 	// GoogleEnabled is whether people can sign in with Google, which the apps
 	// read from /api/v1/instance.
 	GoogleEnabled bool
+}
+
+// Desertant is Desert Ant Labs' on-device models (desertant.com), which the
+// browser and the apps run themselves: Voz transcribes recordings and Tongue
+// tells which language a text is in. They're on unless a server turns them
+// off. A production install sets its free API key from platform.desertant.com;
+// the key ships to devices, like any client key.
+type Desertant struct {
+	Enabled bool   `json:"enabled"`
+	APIKey  string `json:"api_key"`
 }
 
 // Stripe sells the hosted version. Self-hosted installs leave it unset, and
@@ -75,11 +86,15 @@ func New(env *config.Env, app *laravel.App) Services {
 		YTDLP:             env.String("YTDLP_PATH", "yt-dlp"),
 		ScrapeCreatorsKey: env.String("SCRAPECREATORS_API_KEY", ""),
 		Docs:              docsLibrary(env),
-		DictionaryURL:     env.String("DICTIONARY_URL", "https://en.wiktionary.org/api/rest_v1"),
-		Registration:      env.Bool("REGISTRATION_ENABLED", true),
-		SearchIndexing:    env.Bool("SEARCH_INDEXING", false),
-		DiscordEnabled:    env.String("DISCORD_CLIENT_ID", "") != "" && env.String("DISCORD_CLIENT_SECRET", "") != "",
-		GoogleEnabled:     env.String("GOOGLE_CLIENT_ID", "") != "" && env.String("GOOGLE_CLIENT_SECRET", "") != "",
+		Desertant: Desertant{
+			Enabled: env.Bool("DESERTANT_ENABLED", true),
+			APIKey:  env.String("DESERTANT_API_KEY", ""),
+		},
+		DictionaryURL:  env.String("DICTIONARY_URL", "https://en.wiktionary.org/api/rest_v1"),
+		Registration:   env.Bool("REGISTRATION_ENABLED", true),
+		SearchIndexing: env.Bool("SEARCH_INDEXING", false),
+		DiscordEnabled: env.String("DISCORD_CLIENT_ID", "") != "" && env.String("DISCORD_CLIENT_SECRET", "") != "",
+		GoogleEnabled:  env.String("GOOGLE_CLIENT_ID", "") != "" && env.String("GOOGLE_CLIENT_SECRET", "") != "",
 		Stripe: Stripe{
 			API: httpclient.BaseURL("https://api.stripe.com/v1").
 				Token(env.String("STRIPE_SECRET_KEY", "")).

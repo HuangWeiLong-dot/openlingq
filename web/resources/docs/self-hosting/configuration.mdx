@@ -285,6 +285,26 @@ An API key for [ScrapeCreators](https://scrapecreators.com). Set, videos that Yo
 
 </TypeTable>
 
+## On-device models
+
+[Desert Ant Labs](https://desertant.com)' models run in the browser and in the apps, never on the server. Voz transcribes a recording on the device before it uploads, so the lesson is ready at once and the server's transcription API is only a fallback (for the languages Voz doesn't know, or a browser that can't run it). Tongue tells which language a pasted text is in and offers to switch to it. People can turn on-device transcription off for each import.
+
+<TypeTable>
+
+<Field name="DESERTANT_ENABLED" type="boolean" default="true">
+
+Set `false` to keep pages and apps from running the models.
+
+</Field>
+
+<Field name="DESERTANT_API_KEY" type="string">
+
+The key the models need in production, free from [platform.desertant.com](https://platform.desertant.com) up to 100,000 monthly active devices. It is sent to browsers and apps, like any client key. Development works without one.
+
+</Field>
+
+</TypeTable>
+
 ## Dictionary
 
 <TypeTable>

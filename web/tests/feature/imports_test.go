@@ -271,6 +271,35 @@ var wav = func() []byte {
 	return b.Bytes()
 }()
 
+func TestRecordingsTranscribedOnTheDeviceAreReadyAtOnce(t *testing.T) {
+	client := tests.New(t, laraveltest.FakeDisk())
+	user := client.Create(factories.User.State(factories.StudyingSpanish))
+	q := queuetest.New(client)
+	transcript := `[{"text":"Buenos","start":0,"end":0.4},{"text":"días.","start":0.4,"end":1.2},{"text":"¿Cómo","start":1.3,"end":1.8},{"text":"estás?","start":1.8,"end":2.75}]`
+
+	client.ActingAs(&user).Upload("/imports/audio", url.Values{"title": {"Podcast 1"}, "language": {"es"}, "transcript": {transcript}}, webtest.File{
+		Field: "audio", Name: "episode.wav", Content: wav,
+	})
+
+	q.AssertNothingPushed()
+	lesson, sentences := onlyLesson(t, client, user)
+	if lesson.Status != models.LessonReady || lesson.AudioPath == nil {
+		t.Fatalf("lesson = %+v", lesson)
+	}
+	if strings.Join(sentences, "|") != "Buenos días.|¿Cómo estás?" {
+		t.Errorf("sentences = %q", sentences)
+	}
+}
+
+func TestATranscriptThatIsntJSONIsRefused(t *testing.T) {
+	client := tests.New(t, laraveltest.FakeDisk())
+	user := client.Create(factories.User.State(factories.StudyingSpanish))
+
+	client.ActingAs(&user).Upload("/imports/audio", url.Values{"title": {"Podcast 1"}, "language": {"es"}, "transcript": {"nope"}}, webtest.File{
+		Field: "audio", Name: "episode.wav", Content: wav,
+	}).AssertInvalid("transcript")
+}
+
 func TestRecordingsAreTranscribedSentenceBySentence(t *testing.T) {
 	client := tests.New(t,
 		laraveltest.FakeDisk(),

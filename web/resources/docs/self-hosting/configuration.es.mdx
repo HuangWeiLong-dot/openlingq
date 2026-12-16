@@ -285,6 +285,26 @@ Una clave de API de [ScrapeCreators](https://scrapecreators.com). Si está defin
 
 </TypeTable>
 
+## Modelos en el dispositivo
+
+Los modelos de [Desert Ant Labs](https://desertant.com) funcionan en el navegador y en las apps, nunca en el servidor. Voz transcribe una grabación en el dispositivo antes de subirla, así que la lección está lista enseguida y la API de transcripción del servidor queda como respaldo (para los idiomas que Voz no conoce o un navegador que no puede ejecutarlo). Tongue reconoce el idioma de un texto pegado y ofrece elegirlo. Cada importación permite desactivar la transcripción en el dispositivo.
+
+<TypeTable>
+
+<Field name="DESERTANT_ENABLED" type="boolean" default="true">
+
+Pon `false` para que las páginas y las apps no ejecuten estos modelos.
+
+</Field>
+
+<Field name="DESERTANT_API_KEY" type="string">
+
+La clave que los modelos necesitan en producción, gratis en [platform.desertant.com](https://platform.desertant.com) hasta 100 000 dispositivos activos al mes. Se envía a los navegadores y a las apps, como cualquier clave de cliente. En desarrollo no hace falta.
+
+</Field>
+
+</TypeTable>
+
 ## Diccionario
 
 <TypeTable>

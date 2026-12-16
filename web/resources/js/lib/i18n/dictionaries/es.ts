@@ -183,6 +183,16 @@ const es: Dictionary = {
             bookHint: 'EPUB sin DRM, hasta 50 MB. Cada capítulo se convierte en una lección.',
             audioLabel: 'Archivo de audio',
             audioHint: 'MP3, M4A, OGG, WAV o WebM, hasta 100 MB.',
+            detected: 'Parece {language}.',
+            useDetected: 'Usarlo',
+            onDevice: {
+                label: 'Transcribir en este dispositivo',
+                hint: 'Privado y gratis: Voz, de Desert Ant Labs, funciona en tu navegador. La primera vez descarga su modelo (unos 400 MB).',
+                downloading: 'Descargando el modelo de voz…',
+                transcribing: 'Transcribiendo en tu dispositivo…',
+                done: 'Transcrito. La lección estará lista en cuanto se suba.',
+                failed: 'No se pudo transcribir aquí; lo hará el servidor.',
+            },
             languageLabel: 'Idioma',
             sources: {
                 text: {

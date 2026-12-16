@@ -15,6 +15,9 @@ type Instance struct {
 	// Providers are the sign-ins the apps can offer besides a password.
 	Providers Providers            `json:"providers"`
 	Languages []languages.Language `json:"languages"`
+	// Desertant says whether the apps should run Desert Ant's on-device
+	// models, and with which key.
+	Desertant services.Desertant `json:"desertant"`
 }
 
 type Providers struct {
@@ -27,5 +30,6 @@ func Show(r *web.Request) *web.Response {
 		Registration: services.From(r).Registration,
 		Providers:    Providers{Google: services.From(r).GoogleEnabled},
 		Languages:    languages.All,
+		Desertant:    services.From(r).Desertant,
 	})
 }

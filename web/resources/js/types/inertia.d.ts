@@ -64,6 +64,8 @@ declare module '@inertiajs/core' {
             reviews: { due: number };
             /** Whether people can link a Discord account in Settings. */
             discord: { enabled: boolean };
+            /** Desert Ant Labs' on-device models: whether to run them, and their key. */
+            desertant: { enabled: boolean; api_key: string };
             billing: {
                 enabled: boolean;
                 paid: boolean;

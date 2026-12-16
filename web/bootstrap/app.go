@@ -171,6 +171,8 @@ func share(r *web.Request) (inertia.Props, error) {
 		"auth.providers.google": cfg.Social.Google != nil && cfg.Social.Google.ClientID != "",
 		// Whether people can link a Discord account in Settings.
 		"discord.enabled": services.From(r).DiscordEnabled,
+		// The on-device models pages may run, and their key.
+		"desertant": services.From(r).Desertant,
 		// Whether to offer sign-up links at all.
 		"auth.registration": services.From(r).Registration,
 	}

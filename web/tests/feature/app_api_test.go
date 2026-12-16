@@ -37,7 +37,8 @@ func TestTheAppsCheckTheServerBeforeSigningIn(t *testing.T) {
 		AssertJSONPath("name", "OpenLingQ").
 		AssertJSONPath("registration", true).
 		AssertJSONPath("providers.google", true).
-		AssertJSONPath("languages.0.code", "ar")
+		AssertJSONPath("languages.0.code", "ar").
+		AssertJSONPath("desertant.enabled", true)
 }
 
 func TestTheAppsSignInWithAnEmailAndPassword(t *testing.T) {

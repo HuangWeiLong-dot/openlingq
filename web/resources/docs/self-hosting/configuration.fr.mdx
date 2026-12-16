@@ -279,7 +279,27 @@ Le programme yt-dlp que lance le worker, sous forme de nom présent dans le `PAT
 
 <Field name="SCRAPECREATORS_API_KEY" type="string">
 
-Une clé d'API [ScrapeCreators](https://scrapecreators.com). Renseignée, les vidéos que la vérification anti-bot de YouTube refuse à yt-dlp sont lues par ce service. Voir [La vérification anti-bot](/docs/self-hosting/youtube#sans-cookies--scrapecreators).
+Une clé d'API [ScrapeCreators](https://scrapecreators.com). Renseignée, les vidéos que la vérification anti-bot de YouTube refuse à yt-dlp sont lues par ce service. Voir [La vérification anti-bot](/docs/self-hosting/youtube#sans-cookies-scrapecreators).
+
+</Field>
+
+</TypeTable>
+
+## Modèles sur l'appareil
+
+Les modèles de [Desert Ant Labs](https://desertant.com) tournent dans le navigateur et dans les apps, jamais sur le serveur. Voz transcrit un enregistrement sur l'appareil avant l'envoi : la leçon est prête tout de suite, et l'API de transcription du serveur ne sert plus que de secours (pour les langues que Voz ne connaît pas, ou un navigateur qui ne peut pas le lancer). Tongue reconnaît la langue d'un texte collé et propose de la choisir. Chaque import permet de désactiver la transcription sur l'appareil.
+
+<TypeTable>
+
+<Field name="DESERTANT_ENABLED" type="boolean" default="true">
+
+Mettez `false` pour que les pages et les apps ne lancent pas ces modèles.
+
+</Field>
+
+<Field name="DESERTANT_API_KEY" type="string">
+
+La clé dont les modèles ont besoin en production, gratuite sur [platform.desertant.com](https://platform.desertant.com) jusqu'à 100 000 appareils actifs par mois. Elle est envoyée aux navigateurs et aux apps, comme toute clé client. En développement, on s'en passe.
 
 </Field>
 

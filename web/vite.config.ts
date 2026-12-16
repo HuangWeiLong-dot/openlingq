@@ -5,9 +5,33 @@ import react from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
 import remarkFrontmatter from 'remark-frontmatter';
 import remarkGfm from 'remark-gfm';
+import { cpSync, globSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
 import { rehypeCodeTitles, rehypeHeadingIds, rehypeHighlight } from './resources/js/components/docs/mdx-plugins';
+
+// Voz's worker loads its WebAssembly cores from a folder at run time, which
+// no bundler follows: copy the worker and the Voz cores into the build, and
+// lib/desertant.ts points Voz at them.
+const antWeb = 'node_modules/@desert-ant-labs/ant-web';
+const antWebFiles = ['src/**', 'builds/cores.js', 'builds/*/antpar.wasm', 'builds/*/*voz.*'];
+function copyAntWeb() {
+    return {
+        name: 'copy-ant-web',
+        apply: 'build' as const,
+        writeBundle(options: { dir?: string }) {
+            if (!options.dir || options.dir.includes('ssr')) {
+                return;
+            }
+            for (const file of globSync(antWebFiles, { cwd: antWeb })) {
+                const to = join(options.dir, 'ant-web', file);
+                mkdirSync(dirname(to), { recursive: true });
+                cpSync(join(antWeb, file), to, { recursive: true });
+            }
+        },
+    };
+}
 
 export default defineConfig({
     lint: {
@@ -50,10 +74,14 @@ export default defineConfig({
         },
         react(),
         tailwindcss(),
+        copyAntWeb(),
     ]),
     // The SSR bundle carries its dependencies, so the Docker image runs it
     // with Node alone, without node_modules.
     ssr: { noExternal: true },
+    // Desert Ant's packages load their WebAssembly cores from beside their own
+    // files, which the dev server's dependency pre-bundling would lose.
+    optimizeDeps: { exclude: ['@desert-ant-labs/tongue', '@desert-ant-labs/voz', '@desert-ant-labs/ant-web'] },
     server: {
         host: 'localhost',
         watch: { ignored: ['**/storage/**'] },

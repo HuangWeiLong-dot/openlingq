@@ -16,6 +16,8 @@
     },
     "dependencies": {
         "@base-ui/react": "^1.9.0",
+        "@desert-ant-labs/tongue": "^7.0.0",
+        "@desert-ant-labs/voz": "^7.0.0",
         "@fontsource-variable/inter": "^5.3.2",
         "@hugeicons/core-free-icons": "^4.5.0",
         "@hugeicons/react": "^1.1.11",

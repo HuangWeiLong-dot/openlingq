@@ -3,6 +3,7 @@
 package audioimports
 
 import (
+	"encoding/json"
 	"strings"
 
 	"go.laravel.com/model"
@@ -12,9 +13,11 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/actions"
 	"app/i18n"
 	"app/jobs"
 	"app/models"
+	"app/reading"
 	"app/support/languages"
 )
 
@@ -26,6 +29,19 @@ type NewRecording struct {
 	Title    string      `json:"title"`
 	Language string      `json:"language"`
 	Audio    *web.Upload `json:"audio"`
+	// Transcript is the recording's words with their times, as JSON, when
+	// the device transcribed it already (Voz in the browser or the apps).
+	// The lesson is then ready at once, and the server transcribes nothing.
+	Transcript string `json:"transcript"`
+}
+
+func (f *NewRecording) words() []reading.Word {
+	var words []reading.Word
+	if json.Unmarshal([]byte(f.Transcript), &words) != nil {
+		return nil
+	}
+
+	return words
 }
 
 func (f *NewRecording) Rules(r *web.Request) (validation.Rules, error) {
@@ -39,6 +55,7 @@ func (f *NewRecording) Rules(r *web.Request) (validation.Rules, error) {
 			rule.Mimes("audio/*", "video/mp4", "video/webm").Message(t.AudioInvalid),
 			rule.Max(MaxUploadMB*1024).Message(t.AudioInvalid),
 		),
+		rule.Field(&f.Transcript, rule.When(f.Transcript != "", rule.JSON.Message(t.TranscriptInvalid))),
 	), nil
 }
 
@@ -61,12 +78,18 @@ func Store(r *web.Request) *web.Response {
 		Status:    models.LessonProcessing,
 		AudioPath: &path,
 	}
-	if err := model.Create(r, &lesson); err != nil {
-		return web.Fail(err)
-	}
-
-	if _, err := queue.Dispatch(r, jobs.TranscribeAudio{Lesson: lesson}); err != nil {
-		return web.Fail(err)
+	if cues := reading.CuesFromWords(form.words()); len(cues) > 0 {
+		lesson.Status = models.LessonReady
+		if err := actions.CreateTimedLesson(r, &lesson, reading.MergeCues(cues, 20000)); err != nil {
+			return web.Fail(err)
+		}
+	} else {
+		if err := model.Create(r, &lesson); err != nil {
+			return web.Fail(err)
+		}
+		if _, err := queue.Dispatch(r, jobs.TranscribeAudio{Lesson: lesson}); err != nil {
+			return web.Fail(err)
+		}
 	}
 
 	if r.WantsJSON() {
