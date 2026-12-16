@@ -16,9 +16,16 @@ import type { TermStatus } from '@/types/inertia';
 
 import type { TermView, WordStatus } from './types';
 
+interface Definition {
+    part_of_speech: string;
+    text: string;
+}
+
 interface Entry {
-    definitions: { part_of_speech: string; text: string }[];
+    definitions: Definition[];
     lemma: string;
+    /** The root form's own definitions, for an inflected word. */
+    lemma_definitions?: Definition[];
 }
 
 /** A change to a word. A meaning or lemma left undefined stays as it is; an empty one is cleared. */
@@ -110,18 +117,20 @@ export function WordPanel({
     const { t } = useI18n();
     const { meaning, lemma } = draft;
     const [entry, setEntry] = useState<Entry | null>(null);
+    const savedLemma = term?.lemma ?? '';
 
     useEffect(() => {
         let cancelled = false;
         setEntry(null);
-        getJSON<Entry>(`/lookup?language=${language}&word=${encodeURIComponent(text)}`)
+        const root = savedLemma ? `&lemma=${encodeURIComponent(savedLemma)}` : '';
+        getJSON<Entry>(`/lookup?language=${language}&word=${encodeURIComponent(text)}${root}`)
             .then((found) => !cancelled && setEntry(found))
             .catch(() => !cancelled && setEntry({ definitions: [], lemma: '' }));
 
         return () => {
             cancelled = true;
         };
-    }, [language, text]);
+    }, [language, text, savedLemma]);
 
     const saving = status === 'new' ? 'learning' : status;
     const choose = (next: WordStatus) => {
@@ -256,22 +265,24 @@ export function WordPanel({
                 ) : entry.definitions.length === 0 ? (
                     <p className="text-muted-foreground">{t.app.reader.noDefinitions}</p>
                 ) : (
-                    <ol className="flex list-decimal flex-col gap-1 ps-5 lg:max-h-48 lg:overflow-y-auto">
-                        {entry.definitions.slice(0, 8).map((d, i) => (
-                            <li key={i}>
-                                <span className="text-xs text-muted-foreground italic">{d.part_of_speech}</span>{' '}
-                                <button
-                                    type="button"
-                                    className="text-left hover:underline"
-                                    onClick={() => saveText({ ...draft, meaning: d.text })}
-                                >
-                                    {d.text}
-                                </button>
-                            </li>
-                        ))}
-                    </ol>
+                    <Definitions
+                        definitions={entry.definitions}
+                        onPick={(text) => saveText({ ...draft, meaning: text })}
+                    />
                 )}
             </div>
+
+            {entry && (entry.lemma_definitions?.length ?? 0) > 0 && (
+                <div className="flex flex-col gap-2">
+                    <span className="text-xs font-medium text-muted-foreground">
+                        {t.app.reader.rootDefinitions.replace('{lemma}', savedLemma || entry.lemma)}
+                    </span>
+                    <Definitions
+                        definitions={entry.lemma_definitions ?? []}
+                        onPick={(text) => saveText({ ...draft, meaning: text })}
+                    />
+                </div>
+            )}
 
             {context && <MineSentence language={language} context={context} phrase={phrase} onMine={onMine} />}
 
@@ -282,6 +293,21 @@ export function WordPanel({
                 </Button>
             )}
         </InsetCard>
+    );
+}
+
+function Definitions({ definitions, onPick }: { definitions: Definition[]; onPick: (text: string) => void }) {
+    return (
+        <ol className="flex list-decimal flex-col gap-1 ps-5 lg:max-h-48 lg:overflow-y-auto">
+            {definitions.slice(0, 8).map((d, i) => (
+                <li key={i}>
+                    <span className="text-xs text-muted-foreground italic">{d.part_of_speech}</span>{' '}
+                    <button type="button" className="text-left hover:underline" onClick={() => onPick(d.text)}>
+                        {d.text}
+                    </button>
+                </li>
+            ))}
+        </ol>
     );
 }
 

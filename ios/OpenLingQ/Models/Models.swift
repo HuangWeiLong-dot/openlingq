@@ -255,6 +255,17 @@ struct LookupEntry: Codable, Sendable {
 
     let lemma: String?
     let definitions: [Definition]
+    /// The root form's definitions, when the word is an inflected form.
+    var lemmaDefinitions: [Definition] = []
+
+    private enum CodingKeys: String, CodingKey { case lemma, definitions, lemmaDefinitions }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        lemma = try container.decodeIfPresent(String.self, forKey: .lemma)
+        definitions = try container.decode([Definition].self, forKey: .definitions)
+        lemmaDefinitions = try container.decodeIfPresent([Definition].self, forKey: .lemmaDefinitions) ?? []
+    }
 }
 
 struct ReviewSession: Codable, Sendable {

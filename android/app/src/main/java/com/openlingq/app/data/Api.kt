@@ -81,7 +81,7 @@ interface Api {
     suspend fun deleteTerm(@Path("id") id: Long): Response<Unit>
 
     @GET("lookup")
-    suspend fun lookup(@Query("language") language: String, @Query("word") word: String): Entry
+    suspend fun lookup(@Query("language") language: String, @Query("word") word: String, @Query("lemma") lemma: String? = null): Entry
 
     @GET("reviews")
     suspend fun reviews(): Cards

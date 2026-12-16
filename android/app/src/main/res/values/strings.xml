@@ -155,6 +155,7 @@
     <string name="root_form">Root form</string>
     <string name="root_form_placeholder">e.g. the infinitive</string>
     <string name="use_lemma">Link to %1$s</string>
+    <string name="root_definitions">Dictionary: %1$s</string>
     <string name="dictionary">Dictionary</string>
     <string name="no_definitions">No definitions found. Try the links below.</string>
     <string name="extend_phrase">Add the next word (phrase)</string>

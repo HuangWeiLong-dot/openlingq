@@ -238,7 +238,12 @@ data class SaveTerm(
 )
 
 @Serializable
-data class Entry(val lemma: String? = null, val definitions: List<Definition> = emptyList())
+data class Entry(
+    val lemma: String? = null,
+    val definitions: List<Definition> = emptyList(),
+    /** The root form's definitions, when the word is an inflected form. */
+    val lemmaDefinitions: List<Definition> = emptyList(),
+)
 
 @Serializable
 data class Definition(val partOfSpeech: String? = null, val text: String = "")

@@ -22,6 +22,9 @@ type Entry struct {
 	// Lemma is the dictionary form, when the word is an inflected form of
 	// another (fue → ser).
 	Lemma string `json:"lemma"`
+	// LemmaDefinitions define the lemma, since an inflected form's own
+	// definitions only say which form it is ("third-person singular of …").
+	LemmaDefinitions []Definition `json:"lemma_definitions"`
 }
 
 type Definition struct {

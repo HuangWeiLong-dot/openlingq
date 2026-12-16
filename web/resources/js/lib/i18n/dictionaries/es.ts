@@ -108,6 +108,7 @@ const es: Dictionary = {
             useLemma: 'Vincular a {lemma}',
             dictionary: 'Diccionario',
             noDefinitions: 'No hay definiciones. Prueba los enlaces de abajo.',
+            rootDefinitions: 'Diccionario: {lemma}',
             extend: 'Añadir la palabra siguiente (expresión)',
             mine: 'Minar esta frase',
             mineHint: 'Guarda la frase para practicar la expresión: los repasos la ocultan y te la piden.',

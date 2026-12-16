@@ -1021,6 +1021,22 @@
         }
       }
     },
+    "Dictionary: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diccionario: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictionnaire : %@"
+          }
+        }
+      }
+    },
     "Documentation": {
       "localizations": {
         "es": {

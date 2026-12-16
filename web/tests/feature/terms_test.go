@@ -171,13 +171,17 @@ func TestLookupsReturnWiktionaryDefinitionsAndTheLemma(t *testing.T) {
 				}},
 			}},
 			"en": []any{map[string]any{"partOfSpeech": "Noun", "definitions": []any{map[string]any{"definition": "not Spanish"}}}},
+		})).
+		Respond("en.wiktionary.org/api/rest_v1/page/definition/ser", httpclienttest.JSON(map[string]any{
+			"es": []any{map[string]any{"partOfSpeech": "Verb", "definitions": []any{map[string]any{"definition": "to be"}}}},
 		}))
 
 	client.ActingAs(&user).GetJSON("/lookup?language=es&word=Fue").
 		AssertOK().
 		AssertJSON(map[string]any{
-			"lemma":       "ser",
-			"definitions": []any{map[string]any{"part_of_speech": "Verb", "text": "third-person singular preterite indicative of ser"}},
+			"lemma":             "ser",
+			"definitions":       []any{map[string]any{"part_of_speech": "Verb", "text": "third-person singular preterite indicative of ser"}},
+			"lemma_definitions": []any{map[string]any{"part_of_speech": "Verb", "text": "to be"}},
 		}).
 		AssertJSONCount("definitions", 1)
 }
@@ -187,7 +191,7 @@ func TestLookupsOfUnknownWordsAreEmpty(t *testing.T) {
 	user := client.Create(factories.User.State(factories.StudyingSpanish))
 	httpclienttest.New(client).Respond("*", httpclienttest.Status(404))
 
-	client.ActingAs(&user).GetJSON("/lookup?language=es&word=xyzzy").AssertOK().AssertJSON(map[string]any{"lemma": ""}).AssertJSONCount("definitions", 0)
+	client.ActingAs(&user).GetJSON("/lookup?language=es&word=xyzzy").AssertOK().AssertJSON(map[string]any{"lemma": ""}).AssertJSONCount("definitions", 0).AssertJSONCount("lemma_definitions", 0)
 }
 
 func TestReviewsShowTheWordsThatAreDue(t *testing.T) {

@@ -34,6 +34,7 @@ private struct WordPanel: View {
                 statusButtons
                 meaningField
                 definitions
+                lemmaDefinitions
                 if let context {
                     MineSentence(model: model, key: key, context: context, phrase: phrase)
                         .id(context)
@@ -128,36 +129,53 @@ private struct WordPanel: View {
                     Text("Another one").redacted(reason: .placeholder)
                 }
             } else if let definitions = entry?.definitions.filter({ $0.text?.isEmpty == false }), !definitions.isEmpty {
-                ForEach(Array(definitions.prefix(8).enumerated()), id: \.offset) { index, definition in
-                    Button {
-                        meaning = definition.text ?? ""
-                        saveMeaning()
-                    } label: {
-                        HStack(alignment: .firstTextBaseline, spacing: 8) {
-                            Text("\(index + 1).")
-                                .monospacedDigit()
-                                .foregroundStyle(.secondary)
-                            VStack(alignment: .leading, spacing: 2) {
-                                if let part = definition.partOfSpeech, !part.isEmpty {
-                                    Text(part).font(.caption).italic().foregroundStyle(.secondary)
-                                }
-                                Text(definition.text ?? "")
-                                    .foregroundStyle(.primary)
-                                    .multilineTextAlignment(.leading)
-                            }
-                            Spacer(minLength: 0)
-                            Image(systemName: "plus.circle")
-                                .foregroundStyle(.secondary)
-                                .accessibilityLabel(Text("Use as meaning"))
-                        }
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                }
+                definitionList(definitions)
             } else {
                 Text("No definitions found. Try the links below.")
                     .foregroundStyle(.secondary)
             }
+        }
+    }
+
+    /// The root form's definitions, when the word is an inflected form.
+    @ViewBuilder private var lemmaDefinitions: some View {
+        if let definitions = entry?.lemmaDefinitions.filter({ $0.text?.isEmpty == false }), !definitions.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Dictionary: \(term?.lemma ?? entry?.lemma ?? "")")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                definitionList(definitions)
+            }
+        }
+    }
+
+    /// Up to eight definitions, each tappable to use as the meaning.
+    private func definitionList(_ definitions: [LookupEntry.Definition]) -> some View {
+        ForEach(Array(definitions.prefix(8).enumerated()), id: \.offset) { index, definition in
+            Button {
+                meaning = definition.text ?? ""
+                saveMeaning()
+            } label: {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text("\(index + 1).")
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 2) {
+                        if let part = definition.partOfSpeech, !part.isEmpty {
+                            Text(part).font(.caption).italic().foregroundStyle(.secondary)
+                        }
+                        Text(definition.text ?? "")
+                            .foregroundStyle(.primary)
+                            .multilineTextAlignment(.leading)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "plus.circle")
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel(Text("Use as meaning"))
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
         }
     }
 

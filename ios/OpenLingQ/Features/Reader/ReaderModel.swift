@@ -237,7 +237,9 @@ final class ReaderModel {
     func lookup(_ key: String) async -> LookupEntry? {
         if let entry = lookups[key] { return entry }
         guard let lesson else { return nil }
-        let entry: LookupEntry? = try? await session.client.send(.get("lookup", query: ["language": lesson.language, "word": key]))
+        var query: [String: String?] = ["language": lesson.language, "word": key]
+        if let lemma = terms[key]?.lemma, !lemma.isEmpty { query["lemma"] = lemma }
+        let entry: LookupEntry? = try? await session.client.send(.get("lookup", query: query))
         lookups[key] = entry
         return entry
     }

@@ -56,6 +56,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.openlingq.app.R
+import com.openlingq.app.data.Definition
 import com.openlingq.app.data.Entry
 import com.openlingq.app.data.TermStatus
 import com.openlingq.app.data.TermView
@@ -157,7 +158,7 @@ fun WordSheet(
                 modifier = Modifier.fillMaxWidth(),
             )
 
-            Definitions(entry) { definition ->
+            Definitions(entry, term?.lemma ?: entry?.lemma) { definition ->
                 val chosen = draft.copy(meaning = definition)
                 draft = chosen
                 onSave(chosen)
@@ -228,13 +229,9 @@ private fun StatusButtons(current: WordStatus, onChoose: (WordStatus) -> Unit) {
 }
 
 @Composable
-private fun Definitions(entry: Entry?, onUse: (String) -> Unit) {
+private fun Definitions(entry: Entry?, lemma: String?, onUse: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(
-            stringResource(R.string.dictionary),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        DefinitionsLabel(stringResource(R.string.dictionary))
         when {
             entry == null -> repeat(2) {
                 Surface(
@@ -248,24 +245,43 @@ private fun Definitions(entry: Entry?, onUse: (String) -> Unit) {
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            else -> entry.definitions.take(8).forEachIndexed { index, definition ->
-                Row(
-                    Modifier.fillMaxWidth().clickable { onUse(definition.text) }.padding(vertical = 4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text("${index + 1}.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Column {
-                        definition.partOfSpeech?.takeIf { it.isNotBlank() }?.let {
-                            Text(
-                                it,
-                                style = MaterialTheme.typography.labelSmall,
-                                fontStyle = FontStyle.Italic,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Text(definition.text, style = MaterialTheme.typography.bodyMedium)
-                    }
+            else -> DefinitionList(entry.definitions, onUse)
+        }
+    }
+    // The root form's definitions, when the word is an inflected form.
+    val root = entry?.lemmaDefinitions.orEmpty()
+    if (root.isNotEmpty()) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            DefinitionsLabel(stringResource(R.string.root_definitions, lemma.orEmpty()))
+            DefinitionList(root, onUse)
+        }
+    }
+}
+
+@Composable
+private fun DefinitionsLabel(text: String) {
+    Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+/** Up to eight definitions, each tappable to use as the meaning. */
+@Composable
+private fun DefinitionList(definitions: List<Definition>, onUse: (String) -> Unit) {
+    definitions.take(8).forEachIndexed { index, definition ->
+        Row(
+            Modifier.fillMaxWidth().clickable { onUse(definition.text) }.padding(vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text("${index + 1}.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Column {
+                definition.partOfSpeech?.takeIf { it.isNotBlank() }?.let {
+                    Text(
+                        it,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontStyle = FontStyle.Italic,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
+                Text(definition.text, style = MaterialTheme.typography.bodyMedium)
             }
         }
     }

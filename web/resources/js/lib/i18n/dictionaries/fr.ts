@@ -108,6 +108,7 @@ const fr: Dictionary = {
             useLemma: 'Relier à {lemma}',
             dictionary: 'Dictionnaire',
             noDefinitions: 'Aucune définition trouvée. Essayez les liens ci-dessous.',
+            rootDefinitions: 'Dictionnaire : {lemma}',
             extend: 'Ajouter le mot suivant (expression)',
             mine: 'Miner cette phrase',
             mineHint:

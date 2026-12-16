@@ -139,7 +139,8 @@ class ReaderViewModel(private val container: AppContainer, private val id: Long)
     fun lookup(word: String, language: String) {
         if (word.isBlank() || _entries.value.containsKey(word)) return
         viewModelScope.launch {
-            val entry = runCatching { learning.lookup(language, word) }.getOrElse { Entry() }
+            val lemma = _state.value.terms[word]?.lemma?.takeIf { it.isNotBlank() }
+            val entry = runCatching { learning.lookup(language, word, lemma) }.getOrElse { Entry() }
             _entries.update { it + (word to entry) }
         }
     }

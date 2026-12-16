@@ -108,6 +108,7 @@ const en = {
             useLemma: 'Link to {lemma}',
             dictionary: 'Dictionary',
             noDefinitions: 'No definitions found. Try the links below.',
+            rootDefinitions: 'Dictionary: {lemma}',
             extend: 'Add the next word (phrase)',
             mine: 'Mine this sentence',
             mineHint: 'Save the line to practise the phrase in it: reviews hide the phrase and ask you for it.',

@@ -58,9 +58,9 @@ class LearningRepository(private val container: AppContainer) {
     suspend fun reviews() = load("reviews:$language", Cards.serializer()) { api.reviews() }
         .also { setDue(it.value.cards.size) }
 
-    suspend fun lookup(language: String, word: String): Entry {
-        val key = "lookup:$language:$word"
-        return load(key, Entry.serializer()) { api.lookup(language, word) }.value
+    suspend fun lookup(language: String, word: String, lemma: String? = null): Entry {
+        val key = "lookup:$language:$word" + lemma?.let { ":$it" }.orEmpty()
+        return load(key, Entry.serializer()) { api.lookup(language, word, lemma) }.value
     }
 
     suspend fun createLesson(title: String, language: String, text: String) =

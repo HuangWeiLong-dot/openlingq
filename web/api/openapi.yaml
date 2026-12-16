@@ -424,9 +424,10 @@ paths:
             parameters:
                 - { name: language, in: query, required: true, schema: { type: string } }
                 - { name: word, in: query, required: true, schema: { type: string } }
+                - { name: lemma, in: query, required: false, description: 'The root form the user gave the word; defaults to the one the dictionary names', schema: { type: string } }
             responses:
                 '200':
-                    description: The entry; definitions is empty when nothing was found
+                    description: The entry; definitions is empty when nothing was found. lemma_definitions define the root form, for an inflected word
                     content:
                         application/json:
                             schema:
@@ -434,6 +435,13 @@ paths:
                                 required: [definitions]
                                 properties:
                                     lemma: { type: string }
+                                    lemma_definitions:
+                                        type: array
+                                        items:
+                                            type: object
+                                            properties:
+                                                part_of_speech: { type: string }
+                                                text: { type: string }
                                     definitions:
                                         type: array
                                         items:

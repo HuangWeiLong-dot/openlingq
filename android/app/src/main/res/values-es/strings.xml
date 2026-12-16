@@ -147,6 +147,7 @@
     <string name="root_form">Forma base</string>
     <string name="root_form_placeholder">p. ej. el infinitivo</string>
     <string name="use_lemma">Vincular a %1$s</string>
+    <string name="root_definitions">Diccionario: %1$s</string>
     <string name="dictionary">Diccionario</string>
     <string name="no_definitions">No hay definiciones. Prueba los enlaces de abajo.</string>
     <string name="extend_phrase">Añadir la palabra siguiente (expresión)</string>
