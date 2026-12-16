@@ -33,14 +33,18 @@ type Definition struct {
 }
 
 var (
-	formOf = regexp.MustCompile(`form-of-definition-link[^>]*>(?:<[^>]+>)*<a[^>]*>([^<]+)</a>`)
-	tags   = regexp.MustCompile(`<[^>]*>`)
+	formOf = regexp.MustCompile(`form-of-definition-link[^>]*>(?:<[^>]+>)*<a([^>]*)>([^<]+)</a>`)
+	// The link's title is the entry's page name, which drops the stress
+	// marks and macrons its text shows (разгова́ривать → разговаривать).
+	title = regexp.MustCompile(`title="([^"#]+)`)
+	tags  = regexp.MustCompile(`<[^>]*>`)
 )
 
 // Lookup returns the English definitions of a word in a language. A word the
 // dictionary doesn't have returns an empty entry, not an error.
 func Lookup(ctx context.Context, language, word string) (Entry, error) {
-	key := "dictionary:" + language + ":" + word
+	// v2: lemmas lost their stress marks.
+	key := "dictionary:v2:" + language + ":" + word
 
 	return cache.Remember(ctx, key, 30*24*time.Hour, func(ctx context.Context) (Entry, error) {
 		for _, candidate := range uniq(word, strings.ToLower(word)) {
@@ -90,7 +94,10 @@ func fetch(ctx context.Context, language, word string) (Entry, bool, error) {
 		for _, d := range s.Definitions {
 			if entry.Lemma == "" {
 				if m := formOf.FindStringSubmatch(d.Definition); m != nil {
-					entry.Lemma = html.UnescapeString(m[1])
+					entry.Lemma = html.UnescapeString(m[2])
+					if t := title.FindStringSubmatch(m[1]); t != nil {
+						entry.Lemma = html.UnescapeString(t[1])
+					}
 				}
 			}
 			if text := plain(d.Definition); text != "" {

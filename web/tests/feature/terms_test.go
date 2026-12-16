@@ -186,6 +186,19 @@ func TestLookupsReturnWiktionaryDefinitionsAndTheLemma(t *testing.T) {
 		AssertJSONCount("definitions", 1)
 }
 
+func TestLookupsNameTheLemmaByItsPageWithoutStressMarks(t *testing.T) {
+	client := tests.New(t)
+	user := client.Create(factories.User.State(factories.StudyingSpanish))
+	httpclienttest.New(client).
+		Respond("en.wiktionary.org/api/rest_v1/page/definition/*", httpclienttest.JSON(map[string]any{
+			"ru": []any{map[string]any{"partOfSpeech": "Verb", "definitions": []any{map[string]any{
+				"definition": `first-person plural of <span class="form-of-definition-link"><i class="Cyrl mention" lang="ru"><a rel="mw:WikiLink" href="/wiki/%D1%80#Russian" title="разговаривать">разгова́ривать</a></i></span>`,
+			}}}},
+		}))
+
+	client.ActingAs(&user).GetJSON("/lookup?language=ru&word=разговариваем").AssertOK().AssertJSON(map[string]any{"lemma": "разговаривать"})
+}
+
 func TestLookupsOfUnknownWordsAreEmpty(t *testing.T) {
 	client := tests.New(t)
 	user := client.Create(factories.User.State(factories.StudyingSpanish))
