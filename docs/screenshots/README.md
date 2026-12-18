@@ -2,7 +2,7 @@
 
 Every screen of OpenLingQ on the web, iOS and Android, captured on the project's Mac mini against a test server with the seeded account.
 
-- **Web:** Chromium through Playwright, 1440×900 (phone shots at 390×844). [`web.mjs`](web.mjs) captures them all again: `node web.mjs <folder>` with the app on `localhost:8000`.
+- **Web:** Chromium through Playwright, 1440×900 (phone shots at 390×844). [`web.mjs`](web.mjs) captures them all again, against a throwaway database: `migrate`, `db:seed`, `courses:import`, then [`web-fixtures.sql`](web-fixtures.sql) for the lessons, the book, the words and the reviews the screens open. Then run `OLQ_URL=http://localhost:8000 OLQ_DATABASE_URL=postgres://… node web.mjs <folder>` (the guided course screens read the right answers from that database; `OLQ_SHOTS=guided` takes only them), and `pngquant --quality=70-90 --force --ext .png <folder>/*.png`.
 - **iOS:** the iPhone 17 simulator (and an iPad Air 11-inch), through the UI test in `ios/OpenLingQUITests/ScreenshotTests.swift`. See `ios/README.md`.
 - **Android:** a Pixel 7 emulator (and a Pixel Tablet emulator). See `android/README.md`.
 
@@ -95,6 +95,48 @@ Every screen of OpenLingQ on the web, iOS and Android, captured on the project's
 | Phone: review | Phone: home page |
 |---|---|
 | <img src="web/64-mobile-review.png" alt="Phone: review"> | <img src="web/65-mobile-landing.png" alt="Phone: home page"> |
+
+### Guided courses
+
+| Guided courses, with the streak and the daily goal | A course's path of units and lessons | Before a lesson: its tip and new words |
+|---|---|---|
+| <img src="web/66-guided-courses.png" alt="Guided courses, with the streak and the daily goal"> | <img src="web/67-guided-path.png" alt="A course's path of units and lessons"> | <img src="web/68-guided-intro.png" alt="Before a lesson: its tip and new words"> |
+
+| Choose the right translation | A right answer | Match the pairs |
+|---|---|---|
+| <img src="web/69-guided-choose.png" alt="Choose the right translation"> | <img src="web/70-guided-choose-checked.png" alt="A right answer"> | <img src="web/71-guided-match.png" alt="Match the pairs"> |
+
+| Match the pairs, all matched | Listen: which sentence do you hear? | Write the translation |
+|---|---|---|
+| <img src="web/72-guided-match-checked.png" alt="Match the pairs, all matched"> | <img src="web/73-guided-listen-pick.png" alt="Listen: which sentence do you hear?"> | <img src="web/74-guided-translate.png" alt="Write the translation"> |
+
+| A wrong answer, which comes back | Choose the missing word | Build the sentence with tiles |
+|---|---|---|
+| <img src="web/75-guided-wrong.png" alt="A wrong answer, which comes back"> | <img src="web/76-guided-gap-choose.png" alt="Choose the missing word"> | <img src="web/77-guided-build.png" alt="Build the sentence with tiles"> |
+
+| Say the sentence | The retry round | Lesson results |
+|---|---|---|
+| <img src="web/78-guided-speak.png" alt="Say the sentence"> | <img src="web/79-guided-retry-round.png" alt="The retry round"> | <img src="web/80-guided-results.png" alt="Lesson results"> |
+
+| After a lesson: the streak and the daily goal | Listen: write what you hear | Latin: the path |
+|---|---|---|
+| <img src="web/81-guided-streak-goal.png" alt="After a lesson: the streak and the daily goal"> | <img src="web/82-guided-listen-type.png" alt="Listen: write what you hear"> | <img src="web/83-guided-latin-path.png" alt="Latin: the path"> |
+
+| Latin: the first lesson, on sounds and greetings | Latin: an exercise | Greek: the path |
+|---|---|---|
+| <img src="web/84-guided-latin-intro.png" alt="Latin: the first lesson, on sounds and greetings"> | <img src="web/85-guided-latin-exercise.png" alt="Latin: an exercise"> | <img src="web/86-guided-greek-path.png" alt="Greek: the path"> |
+
+| Greek: the first lesson of the alphabet | Greek: matching letters and words | A course's path (dark) |
+|---|---|---|
+| <img src="web/87-guided-greek-intro.png" alt="Greek: the first lesson of the alphabet"> | <img src="web/88-guided-greek-exercise.png" alt="Greek: matching letters and words"> | <img src="web/89-guided-path-dark.png" alt="A course's path (dark)"> |
+
+| An exercise (dark) | Guided courses in French | A course's path in French |
+|---|---|---|
+| <img src="web/90-guided-exercise-dark.png" alt="An exercise (dark)"> | <img src="web/91-guided-courses-fr.png" alt="Guided courses in French"> | <img src="web/92-guided-path-fr.png" alt="A course's path in French"> |
+
+| An exercise in French | Phone: a course's path | Phone: an exercise |
+|---|---|---|
+| <img src="web/93-guided-exercise-fr.png" alt="An exercise in French"> | <img src="web/94-guided-path-mobile.png" alt="Phone: a course's path"> | <img src="web/95-guided-exercise-mobile.png" alt="Phone: an exercise"> |
 
 ## iOS
 
@@ -270,9 +312,9 @@ Every screen of OpenLingQ on the web, iOS and Android, captured on the project's
 |---|---|---|---|
 | <img src="android/82-choose-dark.png" alt="Choose with word meanings, dark"> | <img src="android/83-match-dark.png" alt="Match, dark"> | <img src="android/84-wrong-dark.png" alt="A wrong answer, dark"> | <img src="android/85-home-fr.png" alt="Home with the streak in French"> |
 
-| Guided courses in French | A lesson in French | Latin: no voice, so no listen buttons | Listening without a voice: the meaning instead |
+| Guided courses in French | A lesson in French | Latin: no voice, so no listen buttons | Listen: which sentence do you hear? |
 |---|---|---|---|
-| <img src="android/86-courses-fr.png" alt="Guided courses in French"> | <img src="android/87-player-fr.png" alt="A lesson in French"> | <img src="android/88-latin-intro.png" alt="Latin: no voice, so no listen buttons"> | <img src="android/89-listen-no-voice.png" alt="Listening without a voice: the meaning instead"> |
+| <img src="android/86-courses-fr.png" alt="Guided courses in French"> | <img src="android/87-player-fr.png" alt="A lesson in French"> | <img src="android/88-latin-intro.png" alt="Latin: no voice, so no listen buttons"> | <img src="android/89-listen-no-voice.png" alt="Listen: which sentence do you hear?"> |
 
 | Tablet: guided courses | Tablet: path | Tablet: a lesson |
 |---|---|---|
