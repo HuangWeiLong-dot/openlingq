@@ -1,0 +1,713 @@
+id: health
+title: Health
+description: Name the parts of the body, say what hurts, see a doctor, and give and follow advice.
+cefr: A2
+
+words:
+    # Lesson body
+    - { text: Körper, gloss: 'der Körper: body' }
+    - { text: Kopf, gloss: 'der Kopf: head' }
+    - { text: Bauch, gloss: 'der Bauch: stomach; belly' }
+    - { text: Rücken, gloss: 'der Rücken: back' }
+    - { text: Hals, gloss: 'der Hals: throat; neck' }
+    - { text: Arm, gloss: 'der Arm: arm' }
+    - { text: Arme, gloss: arms, lemma: Arm }
+    - { text: Bein, gloss: 'das Bein: leg' }
+    - { text: Beine, gloss: legs, lemma: Bein }
+    - { text: Hand, gloss: 'die Hand: hand' }
+    - { text: Hände, gloss: hands, lemma: Hand }
+    - { text: Auge, gloss: 'das Auge: eye' }
+    - { text: Augen, gloss: eyes, lemma: Auge }
+    - { text: Ohr, gloss: 'das Ohr: ear' }
+    - { text: Ohren, gloss: ears, lemma: Ohr }
+    - { text: Zahn, gloss: 'der Zahn: tooth' }
+    - { text: Zähne, gloss: teeth, lemma: Zahn }
+    - { text: Mensch, gloss: 'der Mensch: person; human being' }
+    - { text: blaue, gloss: blue (with plurals), lemma: blau }
+    - { text: kalte, gloss: cold (with plurals), lemma: kalt }
+
+    # Lesson hurts
+    - { text: wehtun, gloss: to hurt (es tut … weh) }
+    - { text: tun, gloss: to do }
+    - { text: tut, gloss: '(er, sie, es) does (tut weh: hurts)', lemma: tun }
+    - { text: tun weh, gloss: hurt (with plurals) }
+    - { text: tust, gloss: (du) do, lemma: tun }
+    - { text: weh, gloss: sore (in wehtun) }
+    - { text: ihm, gloss: (to) him; (to) it }
+    - { text: Schmerzen, gloss: 'die Schmerzen (plural): pain' }
+    - { text: Kopfschmerzen, gloss: 'die Kopfschmerzen (plural): headache' }
+    - { text: Bauchschmerzen, gloss: 'die Bauchschmerzen (plural): stomach ache' }
+    - { text: Halsschmerzen, gloss: 'die Halsschmerzen (plural): sore throat' }
+    - { text: krank, gloss: ill; sick }
+    - { text: fehlen, gloss: to be missing; to be wrong (with someone) }
+    - { text: fehlt, gloss: "(er, sie, es) is missing (was fehlt Ihnen: what's wrong?)", lemma: fehlen }
+
+    # Lesson doctor
+    - { text: Praxis, gloss: "die Praxis: doctor's surgery; practice" }
+    - { text: Termin, gloss: 'der Termin: appointment' }
+    - { text: Fieber, gloss: 'das Fieber: fever; temperature' }
+    - { text: Husten, gloss: 'der Husten: cough' }
+    - { text: Schnupfen, gloss: 'der Schnupfen: runny nose; cold' }
+    - { text: Erkältung, gloss: 'die Erkältung: cold (illness)' }
+    - { text: erkältet, gloss: "having a cold (ich bin erkältet: I've got a cold)" }
+    - { text: seit, gloss: since; for (with the dative) }
+    - { text: gestern, gloss: yesterday }
+    - { text: Tagen, gloss: days (in the dative), lemma: Tag }
+    - { text: beim, gloss: at the (bei dem) }
+    - { text: geschlossen, gloss: closed }
+
+    # Lesson advice
+    - { text: sollen, gloss: 'should; to be supposed to; (wir, sie, Sie) should' }
+    - { text: soll, gloss: '(ich, er, sie, es) should; is to', lemma: sollen }
+    - { text: sollst, gloss: (du) should, lemma: sollen }
+    - { text: sagen, gloss: to say; to tell }
+    - { text: sagt, gloss: '(er, sie, es) says', lemma: sagen }
+    - { text: Tablette, gloss: 'die Tablette: tablet; pill' }
+    - { text: Tabletten, gloss: tablets; pills, lemma: Tablette }
+    - { text: Medikament, gloss: 'das Medikament: medicine; medication' }
+    - { text: Rezept, gloss: 'das Rezept: prescription; recipe' }
+    - { text: bleib, gloss: stay! (to a friend), lemma: bleiben }
+    - { text: trink, gloss: drink! (to a friend), lemma: trinken }
+    - { text: bekommen, gloss: to get; to receive; (Sie) get }
+    - { text: dreimal, gloss: three times }
+    - { text: Gute Besserung, gloss: get well soon }
+    - { text: Besserung, gloss: 'die Besserung: improvement (Gute Besserung: get well soon)' }
+
+    # Lesson better
+    - { text: fühlen, gloss: to feel (sich fühlen) }
+    - { text: fühle, gloss: (ich) feel, lemma: fühlen }
+    - { text: fühlst, gloss: (du) feel, lemma: fühlen }
+    - { text: fühlt, gloss: '(er, sie, es) feels', lemma: fühlen }
+    - { text: sich, gloss: 'oneself; himself; herself; themselves; yourself (with Sie)' }
+    - { text: reinkommen, gloss: to come in }
+    - { text: gar nicht, gloss: not at all }
+    - { text: gar, gloss: at all (in gar nicht) }
+    - { text: stark, gloss: strong; strongly; badly }
+    - { text: erst, gloss: only; not until; first }
+    - { text: Doktor, gloss: 'der Doktor: doctor (as a title: Frau Doktor, Herr Doktor)' }
+    - { text: besser, gloss: better }
+    - { text: gesund, gloss: healthy; well }
+    - { text: dürfen, gloss: 'may; to be allowed to; (wir, sie, Sie) may' }
+    - { text: darf, gloss: '(ich, er, sie, es) may; is allowed to', lemma: dürfen }
+    - { text: darfst, gloss: (du) may; are allowed to, lemma: dürfen }
+    - { text: rauchen, gloss: to smoke }
+    - { text: Alkohol, gloss: 'der Alkohol: alcohol' }
+
+lessons:
+    - id: body
+      title: The body
+      tip: >-
+          Body parts have genders to learn like any noun: der Kopf, der Bauch, das Bein, das
+          Auge, die Hand. Many plurals add -e or -en, some with an umlaut: die Hand, die Hände;
+          der Zahn, die Zähne.
+      words:
+          [
+              Körper,
+              Kopf,
+              Bauch,
+              Rücken,
+              Hals,
+              Arm,
+              Arme,
+              Bein,
+              Beine,
+              Hand,
+              Hände,
+              Auge,
+              Augen,
+              Ohr,
+              Ohren,
+              Zahn,
+              Zähne,
+              Mensch,
+              blaue,
+              kalte,
+          ]
+      exercises:
+          - id: body-01
+            type: match
+            pairs:
+                - [Kopf, head]
+                - [Bauch, stomach]
+                - [Rücken, back]
+                - [Hals, throat]
+                - [Hand, hand]
+
+          - id: body-02
+            type: match
+            pairs:
+                - [Bein, leg]
+                - [Arm, arm]
+                - [Auge, eye]
+                - [Ohr, ear]
+                - [Zahn, tooth]
+
+          - id: body-03
+            type: choose
+            from: en
+            prompt: the hands
+            choices: [die Hände, die Hand, der Hände]
+            answer: die Hände
+
+          - id: body-04
+            type: gap
+            text: ___ Auge ist rot.
+            translation: The eye is red.
+            choices: [Das, Der, Die]
+            answers: [Das]
+
+          - id: body-05
+            type: translate
+            from: de
+            prompt: Das Kind hat blaue Augen.
+            answers: ['The child has blue eyes.']
+
+          - id: body-06
+            type: build
+            from: en
+            prompt: My legs are very long.
+            answer: Meine Beine sind sehr lang.
+            distractors: [mein, ist]
+
+          - id: body-07
+            type: listen
+            mode: pick
+            text: Mein Kopf ist heiß.
+            translation: My head is hot.
+            choices: [Mein Kopf ist heiß., Mein Bauch ist heiß., Meine Hand ist heiß.]
+
+          - id: body-08
+            type: translate
+            from: en
+            prompt: My hands are small.
+            answers: [Meine Hände sind klein.]
+
+          - id: body-09
+            type: gap
+            text: Ein Mensch hat zwei Arme und zwei ___.
+            translation: A person has two arms and two legs.
+            answers: [Beine]
+
+          - id: body-10
+            type: choose
+            prompt: Ich habe kalte Hände.
+            choices: [My hands are cold., My feet are cold., I have a cold.]
+            answer: My hands are cold.
+
+          - id: body-11
+            type: translate
+            from: en
+            prompt: The ears are small.
+            answers: [Die Ohren sind klein.]
+
+          - id: body-12
+            type: speak
+            text: Ich habe zwei Augen, zwei Ohren und zwei Hände.
+            translation: I have two eyes, two ears and two hands.
+
+    - id: hurts
+      title: What hurts?
+      tip: >-
+          German says the body part hurts to you, in the dative: Mir tut der Kopf weh, my head
+          hurts. With a plural the verb is tun: Mir tun die Beine weh. Or use Schmerzen, which is
+          always plural: Ich habe Kopfschmerzen.
+      words:
+          [
+              wehtun,
+              tun,
+              tut,
+              tun weh,
+              tust,
+              weh,
+              ihm,
+              Schmerzen,
+              Kopfschmerzen,
+              Bauchschmerzen,
+              Halsschmerzen,
+              krank,
+              fehlen,
+              fehlt,
+          ]
+      exercises:
+          - id: hurts-01
+            type: choose
+            prompt: Mir tut der Kopf weh.
+            choices: [My head hurts., My back hurts., Your head hurts.]
+            answer: My head hurts.
+
+          - id: hurts-02
+            type: gap
+            text: Mir ___ der Rücken weh.
+            translation: My back hurts.
+            choices: [tut, tun]
+            answers: [tut]
+
+          - id: hurts-03
+            type: gap
+            text: Mir ___ die Beine weh.
+            translation: My legs hurt.
+            choices: [tun, tut]
+            answers: [tun]
+
+          - id: hurts-04
+            type: translate
+            from: de
+            prompt: Ich habe Halsschmerzen.
+            answers: ['I have a sore throat.', "I've got a sore throat.", 'My throat hurts.']
+
+          - id: hurts-05
+            type: match
+            pairs:
+                - [Kopfschmerzen, headache]
+                - [Bauchschmerzen, stomach ache]
+                - [Halsschmerzen, sore throat]
+                - [krank, ill]
+
+          - id: hurts-06
+            type: build
+            from: en
+            prompt: His stomach hurts.
+            answer: Ihm tut der Bauch weh.
+            distractors: [tun, mir]
+
+          - id: hurts-07
+            type: listen
+            mode: type
+            text: Was fehlt Ihnen?
+            translation: What's wrong? (polite)
+
+          - id: hurts-08
+            type: translate
+            from: en
+            prompt: I'm ill today.
+            answers: [Ich bin heute krank., Heute bin ich krank.]
+
+          - id: hurts-09
+            type: gap
+            text: Ich habe ___.
+            translation: I have a headache.
+            answers: [Kopfschmerzen]
+
+          - id: hurts-10
+            type: choose
+            from: en
+            prompt: Does your ear hurt? (to a friend)
+            choices: ['Tut dir das Ohr weh?', 'Tut dich das Ohr weh?', 'Tun dir das Ohr weh?']
+            answer: Tut dir das Ohr weh?
+
+          - id: hurts-11
+            type: translate
+            from: de
+            prompt: Mein Sohn ist krank. Ihm tut der Hals weh.
+            answers: ['My son is [ill|sick]. His throat hurts.', 'My son is [ill|sick]. He has a sore throat.']
+
+          - id: hurts-12
+            type: speak
+            text: Mir tut der Rücken weh.
+            translation: My back hurts.
+
+    - id: doctor
+      title: At the doctor's
+      tip: >-
+          Seit, since or for, takes the present tense, because the illness is still going on:
+          Ich habe seit gestern Fieber, I've had a fever since yesterday. Seit takes the dative:
+          seit zwei Tagen. Beim Arzt is at the doctor's.
+      words: [Praxis, Termin, Fieber, Husten, Schnupfen, Erkältung, erkältet, seit, gestern, Tagen, beim, geschlossen]
+      exercises:
+          - id: doctor-01
+            type: choose
+            prompt: Ich habe seit gestern Fieber.
+            choices:
+                ["I've had a fever since yesterday.", 'I had a fever yesterday.', "I've had a cough since yesterday."]
+            answer: I've had a fever since yesterday.
+
+          - id: doctor-02
+            type: match
+            pairs:
+                - [Fieber, fever]
+                - [Husten, cough]
+                - [Termin, appointment]
+                - [gestern, yesterday]
+                - [Erkältung, cold]
+
+          - id: doctor-03
+            type: gap
+            text: Ich habe seit drei ___ Husten.
+            translation: I've had a cough for three days.
+            choices: [Tagen, Tage]
+            answers: [Tagen]
+
+          - id: doctor-04
+            type: translate
+            from: en
+            prompt: I'd like an appointment, please.
+            answers:
+                [
+                    'Ich möchte einen Termin, bitte.',
+                    'Ich hätte gern einen Termin, bitte.',
+                    'Ich brauche einen Termin, bitte.',
+                ]
+
+          - id: doctor-05
+            type: build
+            from: en
+            prompt: I've got a cold.
+            answer: Ich bin erkältet.
+            distractors: [habe, Erkältung]
+
+          - id: doctor-06
+            type: listen
+            mode: pick
+            text: Haben Sie heute noch einen Termin frei?
+            translation: Do you still have an appointment free today?
+            choices:
+                [
+                    'Haben Sie heute noch einen Termin frei?',
+                    'Haben Sie morgen noch einen Termin frei?',
+                    'Haben Sie heute Fieber?',
+                ]
+
+          - id: doctor-07
+            type: translate
+            from: de
+            prompt: Mein Mann ist beim Arzt.
+            answers:
+                [
+                    "My husband is at the doctor's.",
+                    'My husband is at the doctor.',
+                    "My husband is at the doctor's surgery.",
+                ]
+
+          - id: doctor-08
+            type: gap
+            text: Die ___ ist am Montag geschlossen.
+            translation: The surgery is closed on Monday.
+            answers: [Praxis]
+
+          - id: doctor-09
+            type: choose
+            from: en
+            prompt: I've had a runny nose for two days.
+            choices:
+                [
+                    Ich habe seit zwei Tagen Schnupfen.,
+                    Ich habe für zwei Tage Schnupfen.,
+                    Ich habe seit zwei Tag Schnupfen.,
+                ]
+            answer: Ich habe seit zwei Tagen Schnupfen.
+
+          - id: doctor-10
+            type: translate
+            from: en
+            prompt: Do you have a fever? (polite)
+            answers: ['Haben Sie Fieber?']
+
+          - id: doctor-11
+            type: translate
+            from: de
+            prompt: Seit gestern habe ich Husten und Schnupfen.
+            answers:
+                - "I've had a cough and a runny nose since yesterday."
+                - "Since yesterday I've had a cough and a runny nose."
+                - "I've had a cough and a cold since yesterday."
+
+          - id: doctor-12
+            type: speak
+            text: Guten Tag, ich brauche einen Termin. Ich bin erkältet.
+            translation: Hello, I need an appointment. I've got a cold.
+
+    - id: advice
+      title: What should I do?
+      tip: >-
+          Sollen says what you're supposed to do, often because someone told you: Der Arzt sagt,
+          ich soll im Bett bleiben. It works like müssen: ich soll, du sollst, er soll. Doctors
+          give advice with the Sie imperative: Nehmen Sie die Tabletten! To a friend: Bleib im
+          Bett! And wish them Gute Besserung!
+      words:
+          [
+              sollen,
+              soll,
+              sollst,
+              sagen,
+              sagt,
+              Tablette,
+              Tabletten,
+              Medikament,
+              Rezept,
+              bleib,
+              trink,
+              bekommen,
+              dreimal,
+              Gute Besserung,
+              Besserung,
+          ]
+      exercises:
+          - id: advice-01
+            type: choose
+            prompt: Gute Besserung!
+            choices: ['Get well soon!', 'Enjoy your meal!', 'Have a good trip!']
+            answer: Get well soon!
+
+          - id: advice-02
+            type: gap
+            text: Der Arzt sagt, ich ___ im Bett bleiben.
+            translation: The doctor says I should stay in bed.
+            choices: [soll, sollst, sollen]
+            answers: [soll]
+
+          - id: advice-03
+            type: translate
+            from: de
+            prompt: Nehmen Sie die Tabletten dreimal am Tag.
+            answers: ['Take the [tablets|pills] three times a day.']
+
+          - id: advice-04
+            type: match
+            pairs:
+                - [Tablette, tablet]
+                - [Medikament, medicine]
+                - [Rezept, prescription]
+                - [sagen, to say]
+                - [sollen, should]
+
+          - id: advice-05
+            type: build
+            from: en
+            prompt: Drink a lot of water! (polite)
+            answer: Trinken Sie viel Wasser!
+            distractors: [Trink, du]
+
+          - id: advice-06
+            type: listen
+            mode: type
+            text: Bleib heute im Bett!
+            translation: Stay in bed today!
+
+          - id: advice-07
+            type: translate
+            from: en
+            prompt: The doctor says you should sleep a lot. (to a friend)
+            answers: ['Der Arzt sagt, du sollst viel schlafen.', 'Die Ärztin sagt, du sollst viel schlafen.']
+
+          - id: advice-08
+            type: gap
+            text: Hier ist das Rezept. Sie bekommen das ___ in der Apotheke.
+            translation: Here's the prescription. You'll get the medicine at the pharmacy.
+            answers: [Medikament]
+
+          - id: advice-09
+            type: choose
+            from: en
+            prompt: Take a tablet! (polite)
+            choices: ['Nehmen Sie eine Tablette!', 'Nimm Sie eine Tablette!', 'Sie nehmen eine Tablette!']
+            answer: Nehmen Sie eine Tablette!
+
+          - id: advice-10
+            type: translate
+            from: en
+            prompt: What does the doctor say?
+            answers: ['Was sagt der Arzt?', 'Was sagt die Ärztin?']
+
+          - id: advice-11
+            type: translate
+            from: de
+            prompt: Du bist krank. Bleib zu Hause!
+            answers: ["You're [ill|sick]. Stay at home!", "You're [ill|sick]. Stay home!"]
+
+          - id: advice-12
+            type: speak
+            text: Trinken Sie viel Tee und schlafen Sie viel. Gute Besserung!
+            translation: Drink lots of tea and get plenty of sleep. Get well soon!
+
+    - id: better
+      title: Feeling better
+      tip: >-
+          Feeling uses fühlen with mich or dich: Ich fühle mich besser. Wie fühlst du dich?
+          Dürfen is may or to be allowed to, and works like können: Sie dürfen nicht rauchen,
+          you mustn't smoke.
+      words:
+          [
+              fühlen,
+              fühle,
+              fühlst,
+              fühlt,
+              sich,
+              reinkommen,
+              gar nicht,
+              gar,
+              stark,
+              erst,
+              Doktor,
+              besser,
+              gesund,
+              dürfen,
+              darf,
+              darfst,
+              rauchen,
+              Alkohol,
+          ]
+      exercises:
+          - id: better-01
+            type: choose
+            prompt: Wie fühlst du dich?
+            choices: ['How are you feeling?', 'What hurts?', 'Are you ill?']
+            answer: How are you feeling?
+
+          - id: better-02
+            type: gap
+            text: Danke, ich fühle mich schon ___.
+            translation: Thanks, I'm already feeling better.
+            choices: [besser, gesund]
+            answers: [besser]
+
+          - id: better-03
+            type: translate
+            from: de
+            prompt: Sie dürfen keinen Alkohol trinken.
+            answers: ["You [mustn't|must not|cannot|are not allowed to] drink [alcohol|any alcohol]."]
+
+          - id: better-04
+            type: match
+            pairs:
+                - [besser, better]
+                - [gesund, healthy]
+                - [rauchen, to smoke]
+                - [dürfen, may]
+                - [fühlen, to feel]
+
+          - id: better-05
+            type: build
+            from: en
+            prompt: I'm not feeling well.
+            answer: Ich fühle mich nicht gut.
+            distractors: [dich, fühlst]
+
+          - id: better-06
+            type: listen
+            mode: pick
+            text: Darf ich hier rauchen?
+            translation: May I smoke here?
+            choices: ['Darf ich hier rauchen?', 'Darf ich hier essen?', 'Kann ich hier rauchen?']
+
+          - id: better-07
+            type: translate
+            from: en
+            prompt: I'm healthy again.
+            answers: [Ich bin wieder gesund.]
+
+          - id: better-08
+            type: gap
+            text: Du ___ heute nicht Fußball spielen.
+            translation: You're not allowed to play football today.
+            answers: [darfst]
+
+          - id: better-09
+            type: choose
+            from: en
+            prompt: She's feeling better.
+            choices: [Sie fühlt sich besser., Sie fühlt mich besser., Sie fühle sich besser.]
+            answer: Sie fühlt sich besser.
+
+          - id: better-10
+            type: translate
+            from: en
+            prompt: Can I go to work tomorrow?
+            answers:
+                [
+                    'Kann ich morgen zur Arbeit gehen?',
+                    'Darf ich morgen zur Arbeit gehen?',
+                    'Kann ich morgen arbeiten?',
+                    'Darf ich morgen arbeiten?',
+                ]
+
+          - id: better-11
+            type: translate
+            from: de
+            prompt: Rauchen ist nicht gesund.
+            answers: ['Smoking is not healthy.', 'Smoking is bad for you.', 'Smoking is unhealthy.']
+
+          - id: better-12
+            type: speak
+            text: Mir geht es schon viel besser, danke.
+            translation: I'm already feeling much better, thanks.
+
+reading:
+    title: Beim Arzt
+    text: |
+        Ärztin: Guten Tag, Herr Fischer. Was fehlt Ihnen?
+        Herr Fischer: Guten Tag. Ich fühle mich gar nicht gut. Mir tut der Kopf weh, und ich habe Halsschmerzen.
+        Ärztin: Seit wann haben Sie die Schmerzen?
+        Herr Fischer: Seit drei Tagen. Und seit gestern habe ich auch Fieber und Husten.
+        Ärztin: Haben Sie auch Schnupfen?
+        Herr Fischer: Ja, ein bisschen.
+        Ärztin: Sie sind stark erkältet. Sie müssen zu Hause bleiben und viel schlafen. Trinken Sie viel Tee und Wasser. Hier ist ein Rezept für Tabletten. Nehmen Sie eine Tablette am Morgen und eine am Abend.
+        Herr Fischer: Darf ich morgen zur Arbeit gehen?
+        Ärztin: Nein, das dürfen Sie nicht. Bleiben Sie bis Freitag im Bett.
+        Herr Fischer: Und darf ich Sport machen?
+        Ärztin: Nein, erst wenn Sie wieder gesund sind. Gute Besserung!
+        Herr Fischer: Danke, Frau Doktor. Auf Wiedersehen!
+
+test:
+    - id: health-test-01
+      type: gap
+      text: Mir ___ der Bauch weh.
+      translation: My stomach hurts.
+      choices: [tut, tun, tust]
+      answers: [tut]
+
+    - id: health-test-02
+      type: translate
+      from: en
+      prompt: I have a headache.
+      answers: [Ich habe Kopfschmerzen., Mir tut der Kopf weh.]
+
+    - id: health-test-03
+      type: choose
+      prompt: Ich bin seit Montag krank.
+      choices: ["I've been ill since Monday.", 'I was ill on Monday.', "I'll be ill on Monday."]
+      answer: I've been ill since Monday.
+
+    - id: health-test-04
+      type: build
+      from: en
+      prompt: The doctor says you should stay at home. (polite)
+      answer: Der Arzt sagt, Sie sollen zu Hause bleiben.
+      distractors: [soll, bleib]
+
+    - id: health-test-05
+      type: translate
+      from: de
+      prompt: Wie fühlen Sie sich heute?
+      answers: ['How are you feeling today?', 'How do you feel today?']
+
+    - id: health-test-06
+      type: gap
+      text: Ich habe seit zwei ___ Fieber.
+      translation: I've had a fever for two days.
+      choices: [Tagen, Tage, Tag]
+      answers: [Tagen]
+
+    - id: health-test-07
+      type: listen
+      mode: type
+      text: Ich brauche einen Termin beim Arzt.
+      translation: I need an appointment with the doctor.
+
+    - id: health-test-08
+      type: translate
+      from: en
+      prompt: Get well soon!
+      answers: ['Gute Besserung!']
+
+    - id: health-test-09
+      type: choose
+      from: en
+      prompt: May I come in?
+      choices: ['Darf ich reinkommen?', 'Darfst ich reinkommen?', 'Darf ich reinkommen ich?']
+      answer: Darf ich reinkommen?
+
+    - id: health-test-10
+      type: gap
+      text: Ihm tun die ___ weh.
+      translation: His teeth hurt.
+      answers: [Zähne]
