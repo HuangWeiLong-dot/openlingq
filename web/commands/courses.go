@@ -56,7 +56,7 @@ func (v *ValidateCourses) Run(ctx context.Context, c *console.Console) error {
 		}
 	}
 	if errors > 0 {
-		c.Errorf("%d errors and %d warnings.", errors, len(problems)-errors)
+		c.Errorf("%s and %s.", plural(errors, "error"), plural(len(problems)-errors, "warning"))
 		return console.Exit(1)
 	}
 
@@ -64,7 +64,12 @@ func (v *ValidateCourses) Run(ctx context.Context, c *console.Console) error {
 	if err != nil {
 		return err
 	}
-	c.Successf("%d courses are valid (%d warnings).", count(courses, c.Args), len(problems))
+	valid := count(courses, c.Args)
+	verb := "are"
+	if valid == 1 {
+		verb = "is"
+	}
+	c.Successf("%s %s valid (%s).", plural(valid, "course"), verb, plural(len(problems), "warning"))
 
 	return nil
 }
@@ -97,7 +102,7 @@ func (i *ImportCourses) Run(ctx context.Context, c *console.Console) error {
 		}
 	}
 	if errors > 0 {
-		c.Errorf("Nothing was imported: fix the %d errors first (laravel courses:validate).", errors)
+		c.Errorf("Nothing was imported: fix the %s first (see courses:validate).", plural(errors, "error"))
 		return console.Exit(1)
 	}
 
@@ -118,6 +123,15 @@ func (i *ImportCourses) Run(ctx context.Context, c *console.Console) error {
 	}
 
 	return nil
+}
+
+// plural is "1 course" or "2 courses".
+func plural(n int, noun string) string {
+	if n == 1 {
+		return fmt.Sprintf("1 %s", noun)
+	}
+
+	return fmt.Sprintf("%d %ss", n, noun)
 }
 
 func coursesFS(dir string) fs.FS {

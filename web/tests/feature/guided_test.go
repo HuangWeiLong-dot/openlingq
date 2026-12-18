@@ -149,7 +149,7 @@ func TestGuestsCannotOpenGuidedCourses(t *testing.T) {
 func TestTheCommandsValidateAndImportTheCourses(t *testing.T) {
 	client := tests.New(t)
 
-	client.Command("courses:validate").AssertSuccessful().AssertErrorOutputContains("courses are valid")
+	client.Command("courses:validate").AssertSuccessful().AssertErrorOutputContains("1 course is valid (0 warnings).")
 	client.Command("courses:import").AssertSuccessful().AssertErrorOutputContains("es-en:")
 	client.AssertDatabaseHas("guided_courses", db.Values{"slug": "es-en", "language": "es", "source_language": "en"})
 	client.AssertDatabaseHas("guided_lessons", db.Values{"slug": "hello", "position": 1})
