@@ -1,0 +1,717 @@
+id: the-past
+title: Yesterday and last summer
+description: 'Say where you were and what you did: the past tense of the most common verbs, holidays and free time.'
+cefr: A2
+
+words:
+    # Lesson was-had
+    - { text: ήμουν, gloss: I was, lemma: είμαι }
+    - { text: ήσουν, gloss: you were (to a friend), lemma: είμαι }
+    - { text: ήταν, gloss: he was; she was; it was; they were, lemma: είμαι }
+    - { text: ήμασταν, gloss: we were, lemma: είμαι }
+    - { text: ήσασταν, gloss: 'you were (polite, or to several people)', lemma: είμαι }
+    - { text: είχα, gloss: I had, lemma: έχω }
+    - { text: είχες, gloss: you had (to a friend), lemma: έχω }
+    - { text: είχε, gloss: he had; she had; there was; there were, lemma: έχω }
+    - { text: είχαμε, gloss: we had, lemma: έχω }
+    - { text: χτες, gloss: yesterday }
+    - { text: χθες, gloss: yesterday (another spelling of χτες) }
+    - { text: κλειστή, gloss: closed; shut (with feminine words) }
+    - { text: κόσμος, gloss: people; crowd; world }
+    - { text: κόσμο, gloss: people; crowd; world (after a verb or a preposition), lemma: κόσμος }
+
+    # Lesson went-came
+    - { text: πήγα, gloss: I went, lemma: πάω }
+    - { text: πήγες, gloss: you went (to a friend), lemma: πάω }
+    - { text: πήγε, gloss: he went; she went, lemma: πάω }
+    - { text: πήγαμε, gloss: we went, lemma: πάω }
+    - { text: πήγατε, gloss: 'you went (polite, or to several people)', lemma: πάω }
+    - { text: πήγαν, gloss: they went, lemma: πάω }
+    - { text: ήρθα, gloss: I came, lemma: έρχομαι }
+    - { text: ήρθες, gloss: you came (to a friend), lemma: έρχομαι }
+    - { text: ήρθε, gloss: he came; she came, lemma: έρχομαι }
+    - { text: ήρθαμε, gloss: we came, lemma: έρχομαι }
+    - { text: ήρθατε, gloss: 'you came (polite, or to several people)', lemma: έρχομαι }
+    - { text: ήρθαν, gloss: they came, lemma: έρχομαι }
+    - { text: αγορά, gloss: market; shopping }
+    - { text: διακοπές, gloss: holidays; vacation }
+    - { text: πέρσι, gloss: last year }
+
+    # Lesson regular-past
+    - { text: αγόρασα, gloss: I bought, lemma: αγοράζω }
+    - { text: αγόρασε, gloss: he bought; she bought, lemma: αγοράζω }
+    - { text: αγοράσαμε, gloss: we bought, lemma: αγοράζω }
+    - { text: δούλεψα, gloss: I worked, lemma: δουλεύω }
+    - { text: δούλεψε, gloss: he worked; she worked, lemma: δουλεύω }
+    - { text: μίλησα, gloss: I spoke; I talked, lemma: μιλάω }
+    - { text: μιλήσαμε, gloss: we spoke; we talked, lemma: μιλάω }
+    - { text: ξύπνησα, gloss: I woke up, lemma: ξυπνάω }
+    - { text: διάβασα, gloss: I read (in the past), lemma: διαβάζω }
+    - { text: διάβασε, gloss: he read; she read, lemma: διαβάζω }
+    - { text: μαγείρεψε, gloss: he cooked; she cooked, lemma: μαγειρεύω }
+    - { text: έμεινα, gloss: I stayed; I lived (somewhere), lemma: μένω }
+    - { text: έμειναν, gloss: they stayed; they lived, lemma: μένω }
+    - { text: μείναμε, gloss: we stayed; we lived, lemma: μένω }
+    - { text: εβδομάδες, gloss: weeks, lemma: εβδομάδα }
+    - { text: μέρες, gloss: days, lemma: μέρα }
+
+    # Lesson ate-saw
+    - { text: έφαγα, gloss: I ate, lemma: τρώω }
+    - { text: έφαγες, gloss: you ate (to a friend), lemma: τρώω }
+    - { text: έφαγε, gloss: he ate; she ate, lemma: τρώω }
+    - { text: φάγαμε, gloss: we ate, lemma: τρώω }
+    - { text: ήπια, gloss: I drank, lemma: πίνω }
+    - { text: ήπιε, gloss: he drank; she drank, lemma: πίνω }
+    - { text: ήπιαμε, gloss: we drank, lemma: πίνω }
+    - { text: βλέπω, gloss: I see; I watch; to see }
+    - { text: είδα, gloss: I saw, lemma: βλέπω }
+    - { text: είδες, gloss: you saw (to a friend), lemma: βλέπω }
+    - { text: είδαμε, gloss: we saw, lemma: βλέπω }
+    - { text: έκανα, gloss: I did; I made, lemma: κάνω }
+    - { text: έκανες, gloss: you did; you made (to a friend), lemma: κάνω }
+    - { text: κάναμε, gloss: we did; we made, lemma: κάνω }
+    - { text: κάνατε, gloss: 'you did; you made (polite, or to several people)', lemma: κάνω }
+    - { text: καφέδες, gloss: coffees, lemma: καφές }
+    - { text: όλο, gloss: all; the whole (with neuter words) }
+    - { text: πράγματα, gloss: things }
+    - { text: μουσακάς, gloss: moussaka (baked aubergine and minced meat) }
+    - { text: μουσακά, gloss: moussaka (after a verb or a preposition), lemma: μουσακάς }
+
+    # Lesson free-time
+    - { text: παίζω, gloss: I play; to play }
+    - { text: έπαιξα, gloss: I played, lemma: παίζω }
+    - { text: έπαιξαν, gloss: they played, lemma: παίζω }
+    - { text: έπαιξε, gloss: he played; she played, lemma: παίζω }
+    - { text: παίζεις, gloss: you play (to a friend), lemma: παίζω }
+    - { text: παίζει, gloss: he plays; she plays, lemma: παίζω }
+    - { text: παραλία, gloss: beach }
+    - { text: ποδόσφαιρο, gloss: football; soccer }
+    - { text: κιθάρα, gloss: guitar }
+    - { text: κολυμπάω, gloss: I swim; to swim }
+    - { text: κολύμπησα, gloss: I swam, lemma: κολυμπάω }
+    - { text: κολυμπήσαμε, gloss: we swam, lemma: κολυμπάω }
+    - { text: ταινία, gloss: film; movie }
+    - { text: σινεμά, gloss: cinema; movies }
+    - { text: φωτογραφίες, gloss: photos; photographs, lemma: φωτογραφία }
+    - { text: φωτογραφία, gloss: photo; photograph }
+    - { text: πριν, gloss: ago; before }
+    - { text: περασμένη, gloss: last; past (with feminine words) }
+
+lessons:
+    - id: was-had
+      title: 'I was, I had'
+      tip: >-
+          Είμαι and έχω have one past each: ήμουν, ήσουν, ήταν, ήμασταν, ήσασταν,
+          ήταν, "I was…", and είχα, είχες, είχε, είχαμε, είχατε, είχαν, "I had…". Ήταν
+          is both "he was" and "they were". Χτες, "yesterday", is also spelt χθες.
+      words: [ήμουν, ήσουν, ήταν, ήμασταν, ήσασταν, είχα, είχες, είχε, είχαμε, χτες, χθες, κλειστή, κόσμος, κόσμο]
+      exercises:
+          - id: was-had-01
+            type: match
+            pairs:
+                - [ήμουν, I was]
+                - [ήσουν, you were]
+                - [ήταν, she was]
+                - [ήμασταν, we were]
+                - [είχα, I had]
+
+          - id: was-had-02
+            type: gap
+            text: Χτες ___ στο σπίτι.
+            translation: Yesterday I was at home.
+            choices: [ήμουν, είμαι, ήταν]
+            answers: [ήμουν]
+
+          - id: was-had-03
+            type: gap
+            text: Πού ___ χτες;
+            translation: 'Where were you yesterday? (to a friend)'
+            choices: [ήσουν, ήμουν, ήσασταν]
+            answers: [ήσουν]
+
+          - id: was-had-04
+            type: choose
+            prompt: Η ταβέρνα ήταν κλειστή.
+            choices: [The taverna was closed., The taverna is closed., The taverna was open.]
+            answer: The taverna was closed.
+
+          - id: was-had-05
+            type: translate
+            prompt: Είχαμε ένα σπίτι στην Κρήτη.
+            answers: [We had a house in Crete., We used to have a house in Crete.]
+
+          - id: was-had-06
+            type: translate
+            from: en
+            prompt: It was a very beautiful day.
+            answers: [Ήταν μια πολύ ωραία μέρα.]
+
+          - id: was-had-07
+            type: listen
+            mode: pick
+            text: 'Ήταν πολύ ωραία!'
+            translation: 'It was very nice!'
+            choices: ['Ήταν πολύ ωραία!', 'Είναι πολύ ωραία!', 'Ήμουν πολύ καλά!']
+
+          - id: was-had-08
+            type: build
+            from: en
+            prompt: Yesterday we were in Athens.
+            answer: Χτες ήμασταν στην Αθήνα.
+            answers: [Ήμασταν στην Αθήνα χτες.]
+            distractors: [ήταν, είμαστε]
+
+          - id: was-had-09
+            type: listen
+            mode: type
+            text: Είχε πολύ κόσμο.
+            translation: There were a lot of people.
+
+          - id: was-had-10
+            type: translate
+            from: en
+            prompt: I had an appointment yesterday.
+            answers: [Χτες είχα ραντεβού., Είχα ραντεβού χτες., Χθες είχα ραντεβού., Είχα ραντεβού χθες.]
+
+          - id: was-had-11
+            type: choose
+            from: en
+            prompt: They were friends.
+            choices: [Ήταν φίλοι., Είναι φίλοι., Ήμασταν φίλοι.]
+            answer: Ήταν φίλοι.
+
+          - id: was-had-12
+            type: translate
+            prompt: Ήσασταν στο μουσείο;
+            answers: ['Were you at the museum?', 'Were you in the museum?']
+
+          - id: was-had-13
+            type: speak
+            text: Χτες ήμουν στη θάλασσα.
+            translation: Yesterday I was at the sea.
+
+    - id: went-came
+      title: 'I went, I came'
+      tip: >-
+          Πάω and έρχομαι have irregular pasts: πήγα, πήγες, πήγε, πήγαμε, πήγατε,
+          πήγαν, "I went…", and ήρθα, ήρθες, ήρθε, ήρθαμε, ήρθατε, ήρθαν, "I came…".
+          Past endings are the same for almost every verb: -α, -ες, -ε, -αμε, -ατε,
+          -αν.
+      words:
+          [πήγα, πήγες, πήγε, πήγαμε, πήγατε, πήγαν, ήρθα, ήρθες, ήρθε, ήρθαμε, ήρθατε, ήρθαν, αγορά, διακοπές, πέρσι]
+      exercises:
+          - id: went-came-01
+            type: match
+            pairs:
+                - [πήγα, I went]
+                - [πήγε, she went]
+                - [ήρθα, I came]
+                - [διακοπές, holidays]
+                - [πέρσι, last year]
+
+          - id: went-came-02
+            type: gap
+            text: Πέρσι ___ στη Νάξο.
+            translation: Last year we went to Naxos.
+            choices: [πήγαμε, πάμε, πήγαν]
+            answers: [πήγαμε]
+
+          - id: went-came-03
+            type: gap
+            text: Πότε ___ στην Ελλάδα;
+            translation: 'When did you come to Greece? (to a friend)'
+            choices: [ήρθες, ήρθε, έρχεσαι]
+            answers: [ήρθες]
+
+          - id: went-came-04
+            type: choose
+            prompt: Πού πήγατε για διακοπές;
+            choices: ['Where did you go on holiday?', 'Where are you going on holiday?', 'Where were you on holiday?']
+            answer: 'Where did you go on holiday?'
+
+          - id: went-came-05
+            type: translate
+            prompt: Ο φίλος μου ήρθε χτες από το Λονδίνο.
+            answers:
+                [
+                    My friend came from London yesterday.,
+                    Yesterday my friend came from London.,
+                    My friend arrived from London yesterday.,
+                ]
+
+          - id: went-came-06
+            type: translate
+            from: en
+            prompt: I went to the market.
+            answers: [Πήγα στη λαϊκή., Πήγα στην αγορά.]
+
+          - id: went-came-07
+            type: listen
+            mode: pick
+            text: Ήρθαμε με το πλοίο.
+            translation: We came by ferry.
+            choices: [Ήρθαμε με το πλοίο., Πήγαμε με το πλοίο., Ήρθαμε με το λεωφορείο.]
+
+          - id: went-came-08
+            type: build
+            from: en
+            prompt: They went to the museum on Sunday.
+            answer: Την Κυριακή πήγαν στο μουσείο.
+            answers: [Πήγαν στο μουσείο την Κυριακή.]
+            distractors: [πήγε, πάνε]
+
+          - id: went-came-09
+            type: listen
+            mode: type
+            text: Πήγες στο γραφείο σήμερα;
+            translation: 'Did you go to the office today?'
+
+          - id: went-came-10
+            type: translate
+            from: en
+            prompt: She came at eight.
+            answers: [Ήρθε στις οχτώ., Ήρθε στις οκτώ.]
+
+          - id: went-came-11
+            type: translate
+            prompt: Πήγαμε διακοπές στην Κρήτη.
+            answers: [We went on holiday to Crete., We went on vacation to Crete., We had a holiday in Crete.]
+
+          - id: went-came-12
+            type: choose
+            from: en
+            prompt: 'Did you come by taxi? (polite)'
+            choices: [Ήρθατε με ταξί;, Ήρθαμε με ταξί;, Έρχεστε με ταξί;]
+            answer: Ήρθατε με ταξί;
+
+          - id: went-came-13
+            type: speak
+            text: Πέρσι πήγα διακοπές στη Νάξο.
+            translation: Last year I went on holiday to Naxos.
+
+    - id: regular-past
+      title: 'Bought, worked, spoke'
+      tip: >-
+          Most verbs make their past with a σ, ψ or ξ before the ending, and the
+          stress moves back to the third syllable from the end: αγοράζω, αγόρασα;
+          δουλεύω, δούλεψα; μιλάω, μίλησα; παίζω, έπαιξα. When the verb is too short
+          for that, it gains an ε-: έπαιξα. With -αμε and -ατε the word is long
+          enough, so the stress moves forward again: αγοράσαμε, μιλήσαμε.
+      words:
+          [
+              αγόρασα,
+              αγόρασε,
+              αγοράσαμε,
+              δούλεψα,
+              δούλεψε,
+              μίλησα,
+              μιλήσαμε,
+              ξύπνησα,
+              διάβασα,
+              διάβασε,
+              μαγείρεψε,
+              έμεινα,
+              έμειναν,
+              μείναμε,
+              εβδομάδες,
+              μέρες,
+          ]
+      exercises:
+          - id: regular-past-01
+            type: match
+            pairs:
+                - [αγόρασα, I bought]
+                - [δούλεψα, I worked]
+                - [μίλησα, I spoke]
+                - [ξύπνησα, I woke up]
+                - [διάβασα, I read]
+
+          - id: regular-past-02
+            type: gap
+            text: Χτες ___ ένα βιβλίο.
+            translation: Yesterday I bought a book.
+            choices: [αγόρασα, αγοράζω, αγόρασε]
+            answers: [αγόρασα]
+
+          - id: regular-past-03
+            type: gap
+            text: Η μαμά ___ ψάρι.
+            translation: Mum cooked fish.
+            choices: [μαγείρεψε, μαγειρεύει]
+            answers: [μαγείρεψε]
+
+          - id: regular-past-04
+            type: choose
+            prompt: Μιλήσαμε ελληνικά.
+            choices: [We spoke Greek., We speak Greek., They spoke Greek.]
+            answer: We spoke Greek.
+
+          - id: regular-past-05
+            type: translate
+            prompt: Ξύπνησα πολύ αργά σήμερα.
+            answers: [I woke up very late today., Today I woke up very late., I got up very late today.]
+
+          - id: regular-past-06
+            type: translate
+            from: en
+            prompt: I worked on Saturday.
+            answers: [Δούλεψα το Σάββατο., Το Σάββατο δούλεψα.]
+
+          - id: regular-past-07
+            type: listen
+            mode: pick
+            text: Έμεινα δύο εβδομάδες στη Νάξο.
+            translation: I stayed in Naxos for two weeks.
+            choices: [Έμεινα δύο εβδομάδες στη Νάξο., Έμειναν δύο εβδομάδες στη Νάξο., Έμεινα δύο μέρες στη Νάξο.]
+
+          - id: regular-past-08
+            type: build
+            from: en
+            prompt: She bought a red dress.
+            answer: Αγόρασε ένα κόκκινο φόρεμα.
+            distractors: [αγόρασα, κόκκινη]
+
+          - id: regular-past-09
+            type: listen
+            mode: type
+            text: Δούλεψε πολύ χτες.
+            translation: He worked a lot yesterday.
+
+          - id: regular-past-10
+            type: translate
+            prompt: Έμειναν σε ένα ξενοδοχείο κοντά στη θάλασσα.
+            answers:
+                [
+                    They stayed in a hotel near the sea.,
+                    They stayed at a hotel near the sea.,
+                    They stayed in a hotel close to the sea.,
+                ]
+
+          - id: regular-past-11
+            type: translate
+            from: en
+            prompt: We bought bread and cheese.
+            answers: [Αγοράσαμε ψωμί και τυρί.]
+
+          - id: regular-past-12
+            type: choose
+            from: en
+            prompt: I read the newspaper. (yesterday)
+            choices: [Διάβασα την εφημερίδα., Διαβάζω την εφημερίδα., Διάβασε την εφημερίδα.]
+            answer: Διάβασα την εφημερίδα.
+
+          - id: regular-past-13
+            type: speak
+            text: Χτες μίλησα με τη γιαγιά μου.
+            translation: Yesterday I talked to my grandma.
+
+    - id: ate-saw
+      title: 'Ate, drank, saw'
+      tip: >-
+          A few common verbs change more: τρώω, έφαγα, "I ate"; πίνω, ήπια, "I drank";
+          βλέπω, είδα, "I saw"; κάνω, έκανα, "I did". They take the same endings:
+          έφαγες, έφαγε, φάγαμε; είδες, είδε, είδαμε. The ε- at the start only stays
+          while it carries the stress: έφαγα, but φάγαμε; έκανα, but κάναμε.
+      words:
+          [
+              έφαγα,
+              έφαγες,
+              έφαγε,
+              φάγαμε,
+              ήπια,
+              ήπιε,
+              ήπιαμε,
+              βλέπω,
+              είδα,
+              είδες,
+              είδαμε,
+              έκανα,
+              έκανες,
+              κάναμε,
+              κάνατε,
+              καφέδες,
+              όλο,
+              πράγματα,
+              μουσακάς,
+              μουσακά,
+          ]
+      exercises:
+          - id: ate-saw-01
+            type: match
+            pairs:
+                - [έφαγα, I ate]
+                - [ήπια, I drank]
+                - [είδα, I saw]
+                - [έκανα, I did]
+                - [βλέπω, I see]
+
+          - id: ate-saw-02
+            type: gap
+            text: Χτες ___ ψάρι στην ταβέρνα.
+            translation: Yesterday we ate fish at the taverna.
+            choices: [φάγαμε, τρώμε, έφαγε]
+            answers: [φάγαμε]
+
+          - id: ate-saw-03
+            type: gap
+            text: Τι ___ το Σαββατοκύριακο;
+            translation: 'What did you do at the weekend? (to a friend)'
+            choices: [έκανες, έκανα, κάνεις]
+            answers: [έκανες]
+
+          - id: ate-saw-04
+            type: choose
+            prompt: Είδαμε την Ακρόπολη.
+            choices: [We saw the Acropolis., We see the Acropolis., I saw the Acropolis.]
+            answer: We saw the Acropolis.
+
+          - id: ate-saw-05
+            type: translate
+            prompt: Ήπια δύο καφέδες σήμερα.
+            answers:
+                [
+                    I drank two coffees today.,
+                    I had two coffees today.,
+                    Today I drank two coffees.,
+                    Today I had two coffees.,
+                ]
+
+          - id: ate-saw-06
+            type: translate
+            from: en
+            prompt: 'What did you see? (to a friend)'
+            answers: [Τι είδες;]
+
+          - id: ate-saw-07
+            type: listen
+            mode: pick
+            text: 'Έφαγε όλο το γλυκό!'
+            translation: 'She ate the whole dessert!'
+            choices: ['Έφαγε όλο το γλυκό!', 'Έφαγα όλο το γλυκό!', 'Έφαγε όλο το ψωμί!']
+
+          - id: ate-saw-08
+            type: build
+            from: en
+            prompt: We drank wine and ate a salad.
+            answer: Ήπιαμε κρασί και φάγαμε μια σαλάτα.
+            distractors: [ήπια, έφαγα]
+
+          - id: ate-saw-09
+            type: listen
+            mode: type
+            text: Δεν είδα τον Νίκο.
+            translation: "I didn't see Nikos."
+
+          - id: ate-saw-10
+            type: translate
+            prompt: Κάναμε πολλά πράγματα.
+            answers: ['We did [a lot of|lots of|many] things.']
+
+          - id: ate-saw-11
+            type: translate
+            from: en
+            prompt: I saw a big ship.
+            answers: [Είδα ένα μεγάλο πλοίο.]
+
+          - id: ate-saw-12
+            type: choose
+            from: en
+            prompt: 'Did you eat? (to a friend)'
+            choices: [Έφαγες;, Έφαγε;, Τρως;]
+            answer: Έφαγες;
+
+          - id: ate-saw-13
+            type: speak
+            text: Χτες έφαγα μουσακά.
+            translation: Yesterday I ate moussaka.
+
+    - id: free-time
+      title: Holidays and free time
+      tip: >-
+          Παίζω is "I play", a game or an instrument: παίζω ποδόσφαιρο, παίζω κιθάρα.
+          Κολυμπάω, "I swim", goes like μιλάω; its past is κολύμπησα. Πριν is "ago":
+          πριν δύο χρόνια, "two years ago". "Last week" is την περασμένη εβδομάδα.
+      words:
+          [
+              παίζω,
+              έπαιξα,
+              έπαιξαν,
+              έπαιξε,
+              παίζεις,
+              παίζει,
+              παραλία,
+              ποδόσφαιρο,
+              κιθάρα,
+              κολυμπάω,
+              κολύμπησα,
+              κολυμπήσαμε,
+              ταινία,
+              σινεμά,
+              φωτογραφίες,
+              φωτογραφία,
+              πριν,
+              περασμένη,
+          ]
+      exercises:
+          - id: free-time-01
+            type: match
+            pairs:
+                - [παίζω, I play]
+                - [ποδόσφαιρο, football]
+                - [κιθάρα, guitar]
+                - [κολυμπάω, I swim]
+                - [ταινία, film]
+
+          - id: free-time-02
+            type: gap
+            text: Ο γιος μου ___ ποδόσφαιρο κάθε Σάββατο.
+            translation: My son plays football every Saturday.
+            choices: [παίζει, παίζω]
+            answers: [παίζει]
+
+          - id: free-time-03
+            type: choose
+            prompt: Πήγαμε σινεμά.
+            choices: [We went to the cinema., We went to the museum., We saw a photo.]
+            answer: We went to the cinema.
+
+          - id: free-time-04
+            type: translate
+            prompt: Κολυμπήσαμε στη θάλασσα.
+            answers: [We swam in the sea., We went swimming in the sea.]
+
+          - id: free-time-05
+            type: translate
+            from: en
+            prompt: I came to Greece two years ago.
+            answers:
+                [
+                    Ήρθα στην Ελλάδα πριν δύο χρόνια.,
+                    Πριν δύο χρόνια ήρθα στην Ελλάδα.,
+                    Ήρθα στην Ελλάδα πριν από δύο χρόνια.,
+                ]
+
+          - id: free-time-06
+            type: listen
+            mode: pick
+            text: Είδαμε μια ωραία ταινία.
+            translation: We saw a good film.
+            choices: [Είδαμε μια ωραία ταινία., Είδαμε μια ωραία φωτογραφία., Είδα μια ωραία ταινία.]
+
+          - id: free-time-07
+            type: build
+            from: en
+            prompt: The children played on the beach.
+            answer: Τα παιδιά έπαιξαν στην παραλία.
+            distractors: [έπαιξα, στη]
+
+          - id: free-time-08
+            type: listen
+            mode: type
+            text: Παίζεις κιθάρα;
+            translation: 'Do you play the guitar?'
+
+          - id: free-time-09
+            type: translate
+            prompt: Την περασμένη εβδομάδα ήμουν στην Κρήτη.
+            answers: [Last week I was in Crete., I was in Crete last week.]
+
+          - id: free-time-10
+            type: translate
+            from: en
+            prompt: I swam a lot.
+            answers: [Κολύμπησα πολύ.]
+
+          - id: free-time-11
+            type: choose
+            from: en
+            prompt: 'Do you have photos? (to a friend)'
+            choices: [Έχεις φωτογραφίες;, Έχεις φωτογραφία;, Έχει φωτογραφίες;]
+            answer: Έχεις φωτογραφίες;
+
+          - id: free-time-12
+            type: speak
+            text: Πριν δύο χρόνια πήγα διακοπές στην Κρήτη.
+            translation: Two years ago I went on holiday to Crete.
+
+# The unit's graded reading: only words the course has taught so far.
+reading:
+    title: Διακοπές στη Νάξο
+    text: |
+        Γεια σου, Ελένη!
+        Τι κάνεις; Εγώ είμαι πολύ καλά. Την περασμένη εβδομάδα ήμουν στη Νάξο με τον Νίκο!
+        Πήγαμε με το πλοίο από τον Πειραιά. Το πλοίο είχε πολύ κόσμο. Μείναμε σε ένα μικρό ξενοδοχείο κοντά στην παραλία.
+        Τη Δευτέρα κολυμπήσαμε στη θάλασσα και φάγαμε ψάρι σε μια ταβέρνα. Ήταν πολύ νόστιμο!
+        Την Τρίτη είδαμε την πόλη, και ο Νίκος αγόρασε ένα ωραίο πουκάμισο.
+        Την Τετάρτη ήρθε η Σοφία από την Αθήνα. Ήπιαμε κρασί και μιλήσαμε πολύ. Το βράδυ ο Νίκος έπαιξε κιθάρα.
+        Ήταν πολύ ωραία! Έχω φωτογραφίες!
+        Εσύ τι έκανες; Πού πήγες;
+        Τα λέμε,
+        Σάρα
+
+# The unit test: new sentences from the whole unit.
+test:
+    - id: the-past-test-01
+      type: choose
+      prompt: Πού ήσασταν;
+      choices: ['Where were you?', 'Where are you?', 'Where did you go?']
+      answer: 'Where were you?'
+
+    - id: the-past-test-02
+      type: choose
+      from: en
+      prompt: I saw a film.
+      choices: [Είδα μια ταινία., Βλέπω μια ταινία., Είδαμε μια ταινία.]
+      answer: Είδα μια ταινία.
+
+    - id: the-past-test-03
+      type: gap
+      text: Χτες ___ κρασί.
+      translation: Yesterday I drank wine.
+      choices: [ήπια, πίνω, ήπιε]
+      answers: [ήπια]
+
+    - id: the-past-test-04
+      type: listen
+      mode: pick
+      text: Ήρθαν πριν δύο μέρες.
+      translation: They came two days ago.
+      choices: [Ήρθαν πριν δύο μέρες., Πήγαν πριν δύο μέρες., Ήρθαν πριν δύο εβδομάδες.]
+
+    - id: the-past-test-05
+      type: listen
+      mode: type
+      text: Η Μαρία δούλεψε το Σάββατο.
+      translation: Maria worked on Saturday.
+
+    - id: the-past-test-06
+      type: translate
+      prompt: Τι κάνατε χτες;
+      answers: ['What did you do yesterday?']
+
+    - id: the-past-test-07
+      type: translate
+      from: en
+      prompt: We went to the beach.
+      answers: [Πήγαμε στην παραλία.]
+
+    - id: the-past-test-08
+      type: build
+      from: en
+      prompt: Last year we had a dog.
+      answer: Πέρσι είχαμε έναν σκύλο.
+      answers: [Είχαμε έναν σκύλο πέρσι.]
+      distractors: [έχουμε, ένας]
+
+    - id: the-past-test-09
+      type: translate
+      from: en
+      prompt: I bought a ticket.
+      answers: [Αγόρασα ένα εισιτήριο.]
+
+    - id: the-past-test-10
+      type: gap
+      text: Πέρσι ___ στην Αθήνα.
+      translation: Last year I lived in Athens.
+      choices: [έμεινα, μένω]
+      answers: [έμεινα]
