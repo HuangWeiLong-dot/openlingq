@@ -1,0 +1,667 @@
+id: work
+title: Work and study
+description: Say what you do and where, talk about languages and plans, and give reasons with weil and dass.
+cefr: A2
+
+words:
+    # Lesson jobs
+    - { text: Beruf, gloss: 'der Beruf: job; profession (von Beruf: by profession)' }
+    - { text: Lehrer, gloss: 'der Lehrer: teacher (a man)' }
+    - { text: Lehrerin, gloss: 'die Lehrerin: teacher (a woman)' }
+    - { text: Arzt, gloss: 'der Arzt: doctor (a man)' }
+    - { text: Ärztin, gloss: 'die Ärztin: doctor (a woman)' }
+    - { text: Ingenieur, gloss: 'der Ingenieur: engineer (a man)' }
+    - { text: Ingenieurin, gloss: 'die Ingenieurin: engineer (a woman)' }
+    - { text: Student, gloss: 'der Student: student (a man)' }
+    - { text: Studentin, gloss: 'die Studentin: student (a woman)' }
+    - { text: Koch, gloss: 'der Koch: cook; chef (a man)' }
+    - { text: Köchin, gloss: 'die Köchin: cook; chef (a woman)' }
+    - { text: Krankenpfleger, gloss: 'der Krankenpfleger: nurse (a man)' }
+    - { text: Krankenpflegerin, gloss: 'die Krankenpflegerin: nurse (a woman)' }
+
+    # Lesson workplace
+    - { text: als, gloss: as; than }
+    - { text: Firma, gloss: 'die Firma: company; firm' }
+    - { text: Büro, gloss: 'das Büro: office' }
+    - { text: Krankenhaus, gloss: 'das Krankenhaus: hospital' }
+    - { text: Universität, gloss: 'die Universität: university' }
+    - { text: Kollege, gloss: 'der Kollege: colleague (a man)' }
+    - { text: Kollegin, gloss: 'die Kollegin: colleague (a woman)' }
+    - { text: Kollegen, gloss: colleagues, lemma: Kollege }
+    - { text: Chef, gloss: 'der Chef: boss (a man)' }
+    - { text: Chefin, gloss: 'die Chefin: boss (a woman)' }
+
+    # Lesson languages
+    - { text: sprechen, gloss: 'to speak; (wir, sie, Sie) speak' }
+    - { text: spreche, gloss: (ich) speak, lemma: sprechen }
+    - { text: sprichst, gloss: (du) speak, lemma: sprechen }
+    - { text: spricht, gloss: '(er, sie, es) speaks', lemma: sprechen }
+    - { text: Sprache, gloss: 'die Sprache: language' }
+    - { text: Sprachen, gloss: languages, lemma: Sprache }
+    - { text: Deutsch, gloss: German (the language) }
+    - { text: Englisch, gloss: English (the language) }
+    - { text: Französisch, gloss: French (the language) }
+    - { text: Spanisch, gloss: Spanish (the language) }
+    - { text: lernen, gloss: 'to learn; to study; (wir, sie, Sie) learn' }
+    - { text: lerne, gloss: (ich) learn, lemma: lernen }
+    - { text: lernst, gloss: (du) learn, lemma: lernen }
+    - { text: lernt, gloss: '(er, sie, es) learns', lemma: lernen }
+    - { text: studieren, gloss: 'to study (at university); (wir, sie, Sie) study' }
+    - { text: studiere, gloss: (ich) study, lemma: studieren }
+    - { text: studierst, gloss: (du) study, lemma: studieren }
+    - { text: studiert, gloss: '(er, sie, es) studies', lemma: studieren }
+    - { text: verstehen, gloss: 'to understand; (wir, sie, Sie) understand' }
+    - { text: verstehe, gloss: (ich) understand, lemma: verstehen }
+    - { text: ein bisschen, gloss: a bit; a little }
+    - { text: bisschen, gloss: bit (in ein bisschen) }
+    - { text: Medizin, gloss: 'die Medizin: medicine' }
+    - { text: wie viele, gloss: how many }
+    - { text: viele, gloss: many, lemma: viel }
+
+    # Lesson plans
+    - { text: wollen, gloss: 'to want; (wir, sie, Sie) want' }
+    - { text: will, gloss: '(ich, er, sie, es) want; wants', lemma: wollen }
+    - { text: willst, gloss: (du) want, lemma: wollen }
+    - { text: werden, gloss: to become; will (with another verb) }
+    - { text: suchen, gloss: 'to look for; (wir, sie, Sie) look for' }
+    - { text: suche, gloss: (ich) look for, lemma: suchen }
+    - { text: suchst, gloss: (du) look for, lemma: suchen }
+    - { text: sucht, gloss: '(er, sie, es) looks for', lemma: suchen }
+    - { text: Job, gloss: 'der Job: job' }
+    - { text: Prüfung, gloss: 'die Prüfung: exam; test' }
+    - { text: Praktikum, gloss: 'das Praktikum: internship; work placement' }
+    - { text: später, gloss: later }
+
+    # Lesson because
+    - { text: weil, gloss: because (sends the verb to the end) }
+    - { text: dass, gloss: that (sends the verb to the end) }
+    - { text: warum, gloss: why }
+    - { text: glauben, gloss: to believe; to think }
+    - { text: glaube, gloss: (ich) believe; think, lemma: glauben }
+    - { text: interessant, gloss: interesting }
+    - { text: langweilig, gloss: boring }
+    - { text: schwer, gloss: difficult; hard; heavy }
+    - { text: leicht, gloss: easy; light }
+    - { text: Spaß, gloss: 'der Spaß: fun (Spaß machen: to be fun)' }
+
+lessons:
+    - id: jobs
+      title: What do you do?
+      tip: >-
+          Most jobs add -in for a woman: Lehrer, Lehrerin; Arzt, Ärztin. After sein, a job takes
+          no article: Ich bin Ärztin, I'm a doctor. Ask Was sind Sie von Beruf? or, to a friend,
+          Was bist du von Beruf?
+      words:
+          [
+              Beruf,
+              Lehrer,
+              Lehrerin,
+              Arzt,
+              Ärztin,
+              Ingenieur,
+              Ingenieurin,
+              Student,
+              Studentin,
+              Koch,
+              Köchin,
+              Krankenpfleger,
+              Krankenpflegerin,
+          ]
+      exercises:
+          - id: jobs-01
+            type: choose
+            prompt: Was sind Sie von Beruf?
+            choices: ['What do you do for a living?', 'Where do you work?', 'Are you a doctor?']
+            answer: What do you do for a living?
+
+          - id: jobs-02
+            type: match
+            pairs:
+                - [Lehrer, teacher]
+                - [Arzt, doctor]
+                - [Ingenieur, engineer]
+                - [Koch, cook]
+                - [Krankenpfleger, nurse]
+
+          - id: jobs-03
+            type: gap
+            text: Anna ist ___.
+            translation: Anna is a doctor.
+            choices: [Ärztin, Arzt, eine Ärztin]
+            answers: [Ärztin]
+
+          - id: jobs-04
+            type: translate
+            from: de
+            prompt: Ich bin Lehrerin.
+            answers: ["I'm a teacher."]
+
+          - id: jobs-05
+            type: build
+            from: en
+            prompt: My father is an engineer.
+            answer: Mein Vater ist Ingenieur.
+            distractors: [ein, Ingenieurin]
+
+          - id: jobs-06
+            type: listen
+            mode: pick
+            text: Mein Bruder ist Koch.
+            translation: My brother is a cook.
+            choices: [Mein Bruder ist Koch., Mein Bruder ist Arzt., Meine Schwester ist Köchin.]
+
+          - id: jobs-07
+            type: translate
+            from: en
+            prompt: What do you do? (to a friend)
+            answers: ['Was bist du von Beruf?', 'Was machst du?']
+
+          - id: jobs-08
+            type: gap
+            text: Sophie ist ___. Sie arbeitet in Wien.
+            translation: Sophie is a nurse. She works in Vienna.
+            answers: [Krankenpflegerin]
+
+          - id: jobs-09
+            type: choose
+            from: en
+            prompt: I'm a student. (a man speaking)
+            choices: [Ich bin Student., Ich bin Studentin., Ich bin ein Student von Beruf.]
+            answer: Ich bin Student.
+
+          - id: jobs-10
+            type: translate
+            from: en
+            prompt: She's a cook.
+            answers: [Sie ist Köchin.]
+
+          - id: jobs-11
+            type: translate
+            from: de
+            prompt: Sind Sie Arzt, Herr Wagner?
+            answers: ['Are you a doctor, Mr Wagner?']
+
+          - id: jobs-12
+            type: speak
+            text: Ich bin Ingenieurin von Beruf.
+            translation: I'm an engineer by profession.
+
+    - id: workplace
+      title: Where do you work?
+      tip: >-
+          Als means as: Ich arbeite als Koch. The place you work takes in or bei with the dative:
+          in einem Büro, in einer Firma, im Krankenhaus, bei Siemens. A man is Kollege, a woman
+          Kollegin, and several are Kollegen.
+      words: [als, Firma, Büro, Krankenhaus, Universität, Kollege, Kollegin, Kollegen, Chef, Chefin]
+      exercises:
+          - id: workplace-01
+            type: choose
+            prompt: Ich arbeite als Koch in einem Restaurant.
+            choices: [I work as a cook in a restaurant., I work as a waiter in a restaurant., I eat in a restaurant.]
+            answer: I work as a cook in a restaurant.
+
+          - id: workplace-02
+            type: match
+            pairs:
+                - [Firma, company]
+                - [Büro, office]
+                - [Krankenhaus, hospital]
+                - [Kollegin, colleague]
+                - [Chef, boss]
+
+          - id: workplace-03
+            type: gap
+            text: Sie arbeitet in ___ Krankenhaus.
+            translation: She works in a hospital.
+            choices: [einem, einer, ein]
+            answers: [einem]
+
+          - id: workplace-04
+            type: translate
+            from: de
+            prompt: Meine Kollegen sind sehr nett.
+            answers: ['My colleagues are [very|really] nice.']
+
+          - id: workplace-05
+            type: build
+            from: en
+            prompt: I work in an office.
+            answer: Ich arbeite in einem Büro.
+            distractors: [einer, im]
+
+          - id: workplace-06
+            type: listen
+            mode: type
+            text: Meine Chefin ist heute nicht im Büro.
+            translation: My boss isn't in the office today.
+
+          - id: workplace-07
+            type: translate
+            from: en
+            prompt: He works as a teacher.
+            answers: [Er arbeitet als Lehrer.]
+
+          - id: workplace-08
+            type: gap
+            text: Ich arbeite bei einer ___ in Hamburg.
+            translation: I work for a company in Hamburg.
+            answers: [Firma]
+
+          - id: workplace-09
+            type: choose
+            from: en
+            prompt: She works at the university.
+            choices:
+                [Sie arbeitet an der Universität., Sie arbeitet an dem Universität., Sie arbeitet an die Universität.]
+            answer: Sie arbeitet an der Universität.
+
+          - id: workplace-10
+            type: translate
+            from: en
+            prompt: My boss is from Austria.
+            answers:
+                [
+                    Mein Chef kommt aus Österreich.,
+                    Meine Chefin kommt aus Österreich.,
+                    Mein Chef ist aus Österreich.,
+                    Meine Chefin ist aus Österreich.,
+                ]
+
+          - id: workplace-11
+            type: translate
+            from: de
+            prompt: Wo arbeitest du?
+            answers: ['Where do you work?', 'Where are you working?']
+
+          - id: workplace-12
+            type: speak
+            text: Ich arbeite als Krankenpfleger im Krankenhaus.
+            translation: I work as a nurse in the hospital.
+
+    - id: languages
+      title: Do you speak German?
+      tip: >-
+          Sprechen changes e to i after du and er: du sprichst, er spricht. Languages take no
+          article and end in -isch, except Deutsch. Lernen is to learn, at school or alone;
+          studieren is only for university.
+      words:
+          [
+              sprechen,
+              spreche,
+              sprichst,
+              spricht,
+              Sprache,
+              Sprachen,
+              Deutsch,
+              Englisch,
+              Französisch,
+              Spanisch,
+              lernen,
+              lerne,
+              lernst,
+              lernt,
+              studieren,
+              studiere,
+              studierst,
+              studiert,
+              verstehen,
+              verstehe,
+              ein bisschen,
+              bisschen,
+              Medizin,
+              wie viele,
+              viele,
+          ]
+      exercises:
+          - id: languages-01
+            type: choose
+            prompt: Sprechen Sie Deutsch?
+            choices: ['Do you speak German?', 'Do you understand German?', 'Are you learning German?']
+            answer: Do you speak German?
+
+          - id: languages-02
+            type: match
+            pairs:
+                - [Deutsch, German]
+                - [Englisch, English]
+                - [Französisch, French]
+                - [Spanisch, Spanish]
+                - [Sprache, language]
+
+          - id: languages-03
+            type: gap
+            text: Er ___ sehr gut Englisch.
+            translation: He speaks English very well.
+            choices: [spricht, spreche, sprichst]
+            answers: [spricht]
+
+          - id: languages-04
+            type: translate
+            from: de
+            prompt: Ich spreche ein bisschen Deutsch.
+            answers: ['I speak [a bit of|a little|a bit|some] German.']
+
+          - id: languages-05
+            type: build
+            from: en
+            prompt: I'm learning German.
+            answer: Ich lerne Deutsch.
+            distractors: [lernt, studiere]
+
+          - id: languages-06
+            type: listen
+            mode: pick
+            text: Entschuldigung, ich verstehe nicht.
+            translation: Sorry, I don't understand.
+            choices:
+                [
+                    'Entschuldigung, ich verstehe nicht.',
+                    'Entschuldigung, ich spreche nicht Deutsch.',
+                    'Entschuldigung, ich lerne Deutsch.',
+                ]
+
+          - id: languages-07
+            type: translate
+            from: en
+            prompt: My sister is studying in Vienna.
+            answers: [Meine Schwester studiert in Wien.]
+
+          - id: languages-08
+            type: gap
+            text: Was ___ du? – Ich studiere Medizin.
+            translation: What are you studying? – I'm studying medicine.
+            answers: [studierst]
+
+          - id: languages-09
+            type: choose
+            from: en
+            prompt: How many languages do you speak? (to a friend)
+            choices:
+                ['Wie viele Sprachen sprichst du?', 'Wie viele Sprache sprichst du?', 'Wie viele Sprachen spricht du?']
+            answer: Wie viele Sprachen sprichst du?
+
+          - id: languages-10
+            type: translate
+            from: en
+            prompt: Do you speak English? (polite)
+            answers: ['Sprechen Sie Englisch?']
+
+          - id: languages-11
+            type: translate
+            from: de
+            prompt: Lernst du Spanisch oder Französisch?
+            answers: ['[Are you learning|Do you learn|Are you studying] Spanish or French?']
+
+          - id: languages-12
+            type: speak
+            text: Ich spreche Englisch und ein bisschen Deutsch.
+            translation: I speak English and a bit of German.
+
+    - id: plans
+      title: Wants and plans
+      tip: >-
+          Wollen, to want, works like können: ich will, du willst, er will, and the other verb
+          goes to the end: Ich will in Berlin arbeiten. Careful: ich will means I want, not I
+          will. Werden means to become: Er will Arzt werden.
+      words: [wollen, will, willst, werden, suchen, suche, suchst, sucht, Job, Prüfung, Praktikum, später]
+      exercises:
+          - id: plans-01
+            type: choose
+            prompt: Ich will in Deutschland arbeiten.
+            choices: [I want to work in Germany., I will work in Germany., I work in Germany.]
+            answer: I want to work in Germany.
+
+          - id: plans-02
+            type: match
+            pairs:
+                - [wollen, to want]
+                - [werden, to become]
+                - [suchen, to look for]
+                - [Prüfung, exam]
+                - [später, later]
+
+          - id: plans-03
+            type: gap
+            text: Was ___ du später machen?
+            translation: What do you want to do later?
+            choices: [willst, will, wollen]
+            answers: [willst]
+
+          - id: plans-04
+            type: translate
+            from: de
+            prompt: Mein Sohn will Arzt werden.
+            answers: ['My son wants to [be|become] a doctor.']
+
+          - id: plans-05
+            type: build
+            from: en
+            prompt: I'm looking for a job.
+            answer: Ich suche einen Job.
+            distractors: [ein, sucht]
+
+          - id: plans-06
+            type: listen
+            mode: type
+            text: Morgen habe ich eine Prüfung.
+            translation: I have an exam tomorrow.
+
+          - id: plans-07
+            type: translate
+            from: en
+            prompt: She wants to study in Berlin.
+            answers: [Sie will in Berlin studieren., Sie möchte in Berlin studieren.]
+
+          - id: plans-08
+            type: gap
+            text: Wir ___ ein Praktikum machen.
+            translation: We want to do an internship.
+            answers: [wollen]
+
+          - id: plans-09
+            type: choose
+            from: en
+            prompt: He's looking for a flat.
+            choices: [Er sucht eine Wohnung., Er sucht einen Wohnung., Er sucht ein Wohnung.]
+            answer: Er sucht eine Wohnung.
+
+          - id: plans-10
+            type: translate
+            from: en
+            prompt: What do you want to be? (to a friend)
+            answers: ['Was willst du werden?']
+
+          - id: plans-11
+            type: translate
+            from: de
+            prompt: Ich suche ein Praktikum in einer Firma.
+            answers: ['I am looking for [an internship|a work placement|a placement] [in|at|with] a [company|firm].']
+
+          - id: plans-12
+            type: speak
+            text: Ich will später Lehrerin werden.
+            translation: I want to become a teacher later.
+
+    - id: because
+      title: Because…
+      tip: >-
+          Weil, because, and dass, that, send the verb to the end of their part of the
+          sentence: Ich lerne Deutsch, weil ich in Berlin arbeite. Ich glaube, dass der Kurs gut
+          ist. A comma always comes before them.
+      words: [weil, dass, warum, glauben, glaube, interessant, langweilig, schwer, leicht, Spaß]
+      exercises:
+          - id: because-01
+            type: choose
+            prompt: Warum lernst du Deutsch?
+            choices: ['Why are you learning German?', 'Where are you learning German?', 'When are you learning German?']
+            answer: Why are you learning German?
+
+          - id: because-02
+            type: gap
+            text: Ich lerne Deutsch, weil ich in Wien ___.
+            translation: I'm learning German because I live in Vienna.
+            choices: [wohne, wohnst]
+            answers: [wohne]
+
+          - id: because-03
+            type: choose
+            from: en
+            prompt: I'm tired because I work a lot.
+            choices:
+                [
+                    'Ich bin müde, weil ich viel arbeite.',
+                    'Ich bin müde, weil ich arbeite viel.',
+                    'Ich bin müde, weil arbeite ich viel.',
+                ]
+            answer: Ich bin müde, weil ich viel arbeite.
+
+          - id: because-04
+            type: match
+            pairs:
+                - [interessant, interesting]
+                - [langweilig, boring]
+                - [schwer, difficult]
+                - [leicht, easy]
+                - [warum, why]
+
+          - id: because-05
+            type: build
+            from: en
+            prompt: I think that German is easy.
+            answer: Ich glaube, dass Deutsch leicht ist.
+            distractors: [weil, sind]
+
+          - id: because-06
+            type: translate
+            from: de
+            prompt: Die Arbeit macht viel Spaß.
+            answers:
+                [
+                    'The work is [a lot of|great|lots of] fun.',
+                    'I [really |]enjoy the work.',
+                    'Work is [a lot of|great|lots of] fun.',
+                ]
+
+          - id: because-07
+            type: listen
+            mode: pick
+            text: Ich glaube, dass er heute kommt.
+            translation: I think he's coming today.
+            choices:
+                [
+                    'Ich glaube, dass er heute kommt.',
+                    'Ich glaube, dass er heute kommen.',
+                    'Ich glaube, weil er heute kommt.',
+                ]
+
+          - id: because-08
+            type: translate
+            from: en
+            prompt: I'm not coming because I have to work.
+            answers: ['Ich komme nicht, weil ich arbeiten muss.']
+
+          - id: because-09
+            type: gap
+            text: Ich finde den Film langweilig, ___ er zu lang ist.
+            translation: I find the film boring, because it's too long.
+            answers: [weil]
+
+          - id: because-10
+            type: translate
+            from: de
+            prompt: Ich finde Deutsch schwer, aber interessant.
+            answers:
+                [
+                    'I find German [difficult|hard], but interesting.',
+                    'I think German is [difficult|hard], but interesting.',
+                ]
+
+          - id: because-11
+            type: translate
+            from: en
+            prompt: I think that the course is good.
+            answers: ['Ich glaube, dass der Kurs gut ist.', 'Ich finde, dass der Kurs gut ist.']
+
+          - id: because-12
+            type: speak
+            text: Ich lerne Deutsch, weil ich in Deutschland arbeiten will.
+            translation: I'm learning German because I want to work in Germany.
+
+reading:
+    title: Im Büro
+    text: |
+        Ich heiße Sara und ich bin Ingenieurin von Beruf. Ich komme aus Kanada, aber jetzt wohne und arbeite ich in München. Ich arbeite bei einer Firma im Zentrum.
+        Ich spreche Englisch und Französisch. Jetzt lerne ich Deutsch, weil ich hier arbeite. Deutsch ist schwer, aber es macht Spaß. Ich verstehe schon viel.
+        Meine Kollegen sind sehr nett. Mein Kollege Paul spricht ein bisschen Englisch. Meine Chefin heißt Frau Becker. Sie ist auch Ingenieurin.
+        Ich glaube, dass die Arbeit hier sehr interessant ist. Sie ist nie langweilig!
+        Mein Bruder ist Student. Er studiert in Kanada und will Arzt werden. Im Juli will er ein Praktikum in einem Krankenhaus in München machen.
+
+test:
+    - id: work-test-01
+      type: gap
+      text: Meine Mutter ist ___.
+      translation: My mother is a teacher.
+      choices: [Lehrerin, Lehrer, eine Lehrer]
+      answers: [Lehrerin]
+
+    - id: work-test-02
+      type: translate
+      from: en
+      prompt: I work in a hospital.
+      answers: [Ich arbeite in einem Krankenhaus., Ich arbeite im Krankenhaus.]
+
+    - id: work-test-03
+      type: choose
+      prompt: Ich lerne Deutsch, weil ich in Wien studiere.
+      choices:
+          [
+              I'm learning German because I study in Vienna.,
+              I'm learning German but I study in Vienna.,
+              I'm studying German in Vienna.,
+          ]
+      answer: I'm learning German because I study in Vienna.
+
+    - id: work-test-04
+      type: build
+      from: en
+      prompt: Do you speak French? (to a friend)
+      answer: Sprichst du Französisch?
+      distractors: [spricht, Deutsch]
+
+    - id: work-test-05
+      type: translate
+      from: de
+      prompt: Was willst du später werden?
+      answers: ['What do you want to [be|become] later?', 'What do you want to [be|become] [one day|in the future]?']
+
+    - id: work-test-06
+      type: gap
+      text: Ich glaube, dass sie heute nicht ___.
+      translation: I think that she isn't working today.
+      choices: [arbeitet, arbeite, arbeiten]
+      answers: [arbeitet]
+
+    - id: work-test-07
+      type: listen
+      mode: type
+      text: Er spricht sehr gut Deutsch.
+      translation: He speaks German very well.
+
+    - id: work-test-08
+      type: translate
+      from: en
+      prompt: The exam is difficult.
+      answers: [Die Prüfung ist schwer.]
+
+    - id: work-test-09
+      type: choose
+      from: en
+      prompt: My colleague (a woman) is very nice.
+      choices: [Meine Kollegin ist sehr nett., Mein Kollegin ist sehr nett., Meine Kollege ist sehr nett.]
+      answer: Meine Kollegin ist sehr nett.
+
+    - id: work-test-10
+      type: gap
+      text: Warum ___ du einen Job?
+      translation: Why are you looking for a job?
+      answers: [suchst]
