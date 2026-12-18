@@ -91,6 +91,7 @@
     <string name="guided_skipped">Passé</string>
     <string name="guided_note_accent">Attention aux accents :</string>
     <string name="guided_note_typo">Il y a une faute de frappe :</string>
+    <string name="guided_note_spelling">Attention à l’orthographe :</string>
     <string name="guided_note_speech">C’est assez proche. La phrase est :</string>
     <string name="guided_note_match">Tout est associé.</string>
     <string name="guided_right_answer">Bonne réponse :</string>

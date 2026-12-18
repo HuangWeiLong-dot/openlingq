@@ -674,7 +674,8 @@ private fun Feedback(result: AnswerResult) {
         result.verdict == Verdict.Wrong -> MaterialTheme.colorScheme.error
         else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
-    val showExpected = result.expected.isNotBlank() && (result.verdict != Verdict.Correct || result.note.isNotEmpty())
+    val note = noteOf(result.note)
+    val showExpected = result.expected.isNotBlank() && (result.verdict != Verdict.Correct || note != Note.None)
     Surface(
         shape = MaterialTheme.shapes.medium,
         color = tint.copy(alpha = 0.10f),
@@ -702,17 +703,18 @@ private fun Feedback(result: AnswerResult) {
                     ),
                     style = MaterialTheme.typography.titleMedium,
                 )
-                val note = when (result.note) {
-                    "accent" -> R.string.guided_note_accent
-                    "typo" -> R.string.guided_note_typo
-                    "speech" -> R.string.guided_note_speech
-                    "match" -> R.string.guided_note_match
-                    else -> null
+                val noteText = when (note) {
+                    Note.Accent -> R.string.guided_note_accent
+                    Note.Typo -> R.string.guided_note_typo
+                    Note.Spelling -> R.string.guided_note_spelling
+                    Note.Speech -> R.string.guided_note_speech
+                    Note.Match -> R.string.guided_note_match
+                    Note.None -> null
                 }
-                if (note != null) Text(stringResource(note), style = MaterialTheme.typography.bodyMedium)
+                if (noteText != null) Text(stringResource(noteText), style = MaterialTheme.typography.bodyMedium)
                 if (showExpected) {
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        if (result.note.isEmpty()) {
+                        if (note == Note.None) {
                             Text(stringResource(R.string.guided_right_answer), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Text(result.expected, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)

@@ -91,6 +91,7 @@
     <string name="guided_skipped">Saltado</string>
     <string name="guided_note_accent">Cuidado con las tildes:</string>
     <string name="guided_note_typo">Tienes una errata:</string>
+    <string name="guided_note_spelling">Cuidado con la ortografía:</string>
     <string name="guided_note_speech">Casi. La frase es:</string>
     <string name="guided_note_match">Todo emparejado.</string>
     <string name="guided_right_answer">Respuesta correcta:</string>

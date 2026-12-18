@@ -229,7 +229,7 @@ data class AnswerResult(
     val verdict: Verdict,
     /** The answer as the course writes it; empty for match. */
     val expected: String = "",
-    /** typo, accent, speech or match; empty without a note. */
+    /** typo, accent, spelling, speech or match; empty without a note. New ones may come: see [com.openlingq.app.ui.guided.noteOf]. */
     val note: String = "",
     /** Wrong on the first try in a lesson: it comes back at the end. */
     val retry: Boolean = false,

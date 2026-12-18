@@ -58,3 +58,16 @@ fun splitGap(text: String): Pair<String, String> {
     val at = text.indexOf("___")
     return if (at < 0) text to "" else text.substring(0, at) to text.substring(at + 3)
 }
+
+/** Why a near miss passed, as the answer's `note` says. */
+enum class Note { None, Typo, Accent, Spelling, Speech, Match }
+
+/** Reads an answer's note; one this app doesn't know yet is shown as no note, with the answer as written. */
+fun noteOf(note: String): Note = when (note) {
+    "typo" -> Note.Typo
+    "accent" -> Note.Accent
+    "spelling" -> Note.Spelling
+    "speech" -> Note.Speech
+    "match" -> Note.Match
+    else -> Note.None
+}

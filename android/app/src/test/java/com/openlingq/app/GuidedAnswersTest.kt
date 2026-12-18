@@ -1,8 +1,10 @@
 package com.openlingq.app
 
 import com.openlingq.app.ui.guided.MatchBoard
+import com.openlingq.app.ui.guided.Note
 import com.openlingq.app.ui.guided.Side
 import com.openlingq.app.ui.guided.WordBank
+import com.openlingq.app.ui.guided.noteOf
 import com.openlingq.app.ui.guided.splitGap
 import com.openlingq.app.ui.guided.stableShuffle
 import org.junit.Assert.assertEquals
@@ -89,5 +91,17 @@ class GuidedAnswersTest {
         assertEquals("Me " to " Lucía.", splitGap("Me ___ Lucía."))
         assertEquals("" to " es mi amiga.", splitGap("___ es mi amiga."))
         assertEquals("Sin hueco" to "", splitGap("Sin hueco"))
+    }
+
+    @Test
+    fun notesTheAppKnowsAndOnesItDoesnt() {
+        assertEquals(Note.Spelling, noteOf("spelling"))
+        assertEquals(Note.Accent, noteOf("accent"))
+        assertEquals(Note.Typo, noteOf("typo"))
+        assertEquals(Note.Speech, noteOf("speech"))
+        assertEquals(Note.Match, noteOf("match"))
+        assertEquals(Note.None, noteOf(""))
+        // A note added on the server later reads as no note, so the answer shows as the right answer.
+        assertEquals(Note.None, noteOf("word_order"))
     }
 }

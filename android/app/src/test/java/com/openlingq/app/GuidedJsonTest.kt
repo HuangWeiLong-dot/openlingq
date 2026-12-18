@@ -81,6 +81,16 @@ class GuidedJsonTest {
     }
 
     @Test
+    fun aSpellingNote() {
+        val result = ApiJson.decodeFromString(
+            AnswerResult.serializer(),
+            """{"verdict":"near_miss","expected":"un po'","note":"spelling","retry":false}""",
+        )
+        assertEquals(Verdict.NearMiss, result.verdict)
+        assertEquals("spelling", result.note)
+    }
+
+    @Test
     fun completion() {
         val result = ApiJson.decodeFromString(AttemptResult.serializer(), fixture("guided-completion.json"))
         assertEquals(AttemptKind.Lesson, result.kind)

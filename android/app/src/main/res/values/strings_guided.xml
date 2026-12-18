@@ -91,6 +91,7 @@
     <string name="guided_skipped">Skipped</string>
     <string name="guided_note_accent">Watch the accents:</string>
     <string name="guided_note_typo">You have a typo:</string>
+    <string name="guided_note_spelling">Watch the spelling:</string>
     <string name="guided_note_speech">Close enough. It reads:</string>
     <string name="guided_note_match">All matched.</string>
     <string name="guided_right_answer">Right answer:</string>
