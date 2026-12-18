@@ -30,6 +30,7 @@ El servidor sigue la estructura estándar de una aplicación Laravel for Go, má
 | `importers/` | Convierte fuentes externas en lecciones: artículos de la web, libros EPUB, vídeos de YouTube (con yt-dlp) y grabaciones (con transcripción). |
 | `dictionary/` | Busca palabras en el Wikcionario. |
 | `srs/` | Programa los repasos con SM-2, el algoritmo en el que se basa el programador clásico de Anki. |
+| `guided/` | Los cursos guiados: su formato de archivo, el validador y la corrección de respuestas. Mira [Cómo funcionan los cursos guiados](/docs/contributing/course-design). |
 | `mcpserver/` | El protocolo del servidor MCP y sus [herramientas](/docs/mcp/tools). |
 | `billing/` | Facturación con Stripe para una instalación alojada. No se usa si Stripe no está configurado. |
 | `i18n/` | Elige el idioma de la interfaz para cada petición y contiene los mensajes que escribe el propio servidor, como los errores de validación. |
@@ -43,6 +44,7 @@ El servidor sigue la estructura estándar de una aplicación Laravel for Go, má
 | `resources/js/components/` | Componentes React, entre ellos el lector en `reader/` y los componentes shadcn en `ui/`. |
 | `resources/js/lib/` | Utilidades del frontend: división en palabras (`tokenize.ts`), el cliente de la API que funciona sin conexión (`api.ts`) y las traducciones (`i18n/`). |
 | `resources/docs/` | Esta documentación, en MDX. |
+| `resources/courses/` | Los cursos guiados, en YAML. Mira [Escribir un curso](/docs/contributing/writing-courses). |
 | `public/` | Archivos estáticos, entre ellos el service worker (`sw.js`) para la lectura sin conexión. |
 | `tests/feature/` | Tests de funcionalidad, creados con `tests.New(t)`. |
 

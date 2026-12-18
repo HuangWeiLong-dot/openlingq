@@ -1,0 +1,263 @@
+---
+title: Writing a course
+description: The files of a guided course, every field and exercise type, and the commands that check and import them.
+---
+
+A guided course is a folder of YAML files in `web/resources/courses/`. This page describes them in full. Why they are built this way is in [How guided courses work](/docs/contributing/course-design).
+
+## Layout
+
+```text
+web/resources/courses/
+└── es-en/                  the course id: language taught, then the language it is taught from
+    ├── course.yaml         the course, and the order of its units
+    └── units/
+        ├── 01-first-words.yaml
+        ├── 02-family.yaml
+        └── …
+```
+
+The folder name is the course's id, and must equal its `id` field. Unit files can have any name; prefixing them with their position keeps the folder in path order, but the order that counts is the `units` list of `course.yaml`.
+
+## course.yaml
+
+```yaml
+id: es-en
+language: es          # the language taught: a code from web/support/languages
+from: en              # the language it is taught from: en for now
+title: Spanish        # in the source language
+description: From your first hola to everyday conversations. For complete beginners, up to A2.
+cefr: A1–A2
+
+# People and places: the validator doesn't ask for their gloss, and they don't
+# go into the learner's vocabulary.
+names: [Ana, Pablo, Lucía, Madrid, España]
+
+# The unit files in units/, without .yaml, in the order of the path.
+units:
+  - 01-first-words
+  - 02-family
+```
+
+## A unit
+
+```yaml
+id: first-words
+title: First words
+description: Say hello and goodbye, give your name and say where you're from.
+cefr: A1
+
+words:
+  - { text: hola, gloss: hello; hi }
+  - { text: buenos días, gloss: good morning }
+  - { text: soy, gloss: I am, lemma: ser }
+  - { text: ser, gloss: to be (who or what someone is) }
+  # …
+
+lessons:
+  - id: hello
+    title: Hello and goodbye
+    tip: >-
+      Questions and exclamations in Spanish open with an upside-down mark: ¿…? and ¡…!.
+    words: [hola, buenos días]
+    exercises:
+      - id: hello-01
+        type: choose
+        prompt: Hola
+        choices: [Hello, Thank you, Goodbye]
+        answer: Hello
+      # …
+
+reading:
+  title: ¡Hola, Lucía!
+  text: |
+    Pablo: ¡Hola! Buenos días.
+    Lucía: Hola, buenos días. ¿Cómo te llamas?
+
+# Optional: the unit test. Leave it out to draw 12 exercises from the lessons.
+test: []
+```
+
+| Field | What it is |
+| --- | --- |
+| `id` | Lowercase, no spaces or slashes, unique in the course. Progress is kept by id: don't rename one, and don't reuse an old id for new content. |
+| `title`, `description` | Shown on the path, in the source language. |
+| `cefr` | `A1`, `A2`… |
+| `words` | The unit's glossary: every word and phrase the unit uses for the first time. |
+| `lessons` | Three to six lessons, in teaching order. |
+| `reading` | A text of 60 to 250 words using only words taught so far. Each line becomes a paragraph in the reader. |
+| `test` | Optional exercises for the unit test, at least 8. |
+
+### The glossary
+
+Each entry has `text` (a word or a phrase, in lower case unless it is always written with a capital), `gloss` (its meaning in the source language: separate meanings with `;`, add usage in brackets) and optionally `lemma`.
+
+- **Every word on screen needs an entry**, in this unit or an earlier one. The validator splits every sentence of the target language (prompts, choices, answers, texts, the reading) into words and checks each one, except the course's `names`.
+- **One entry per word per course.** A word that has two meanings gets one entry whose gloss gives both.
+- **`lemma` links a form to its dictionary form**: *soy* to *ser*, *llamo* to *llamar*. The lemma needs its own entry. The learner's vocabulary links the two, as the reader does.
+- **A phrase** (*buenos días*, *me llamo*) is learnt as one term. Give its words their own entries too, since they appear on screen.
+- Write Russian and Ukrainian words with their **stress marks** (*молоко́*, *ру́чка*) where a learner needs them. Matching ignores them, and the vocabulary stores the word without them, so *молоко́* and *молоко* are the same term.
+
+### Lessons
+
+| Field | What it is |
+| --- | --- |
+| `id`, `title` | As for units. |
+| `tip` | Optional: two or three sentences on the lesson's grammar or usage, shown before it starts. |
+| `words` | The glossary entries this lesson teaches. Each entry of the unit is taught by exactly one lesson. |
+| `exercises` | 7 to 20 exercises (about 10 is five minutes), of at least 3 types. |
+
+An exercise may only use words taught by its own lesson or an earlier one. Order lessons so that each builds on the last.
+
+## Exercises
+
+Every exercise has an `id` (unique in the course; `lesson-01`, `lesson-02`… is a good habit) and a `type`. The other fields depend on the type; a field the type doesn't use is an error.
+
+`from` says which language a prompt is in: the course's language (the default) or the source language. It applies to `choose`, `translate` and `build`. The learner answers in the other one.
+
+### Accepted answers
+
+Give **every** right answer: the learner is marked wrong for any you leave out. Write the most natural one first: it is the one shown after a mistake. Two shortcuts keep lists short:
+
+- `[a|b]` is a choice: `"I [am|'m] [called|named] Ana"` stands for four answers.
+- `[a |]` is optional: `"[the |]house"` stands for *the house* and *house*.
+
+Case, punctuation, extra spaces, stress marks and English contractions are already tolerated, so `I'm Ana.` and `i am ana` need no entry of their own.
+
+### choose
+
+Pick the translation among 2 to 6 choices.
+
+```yaml
+- id: hello-06
+  type: choose
+  from: en
+  prompt: Good night
+  choices: [Buenas noches, Buenos días, Hasta luego]
+  answer: Buenas noches
+```
+
+`answer` must be one of the `choices`, and no other choice may also be right.
+
+### translate
+
+Type the translation of `prompt`.
+
+```yaml
+- id: names-07
+  type: translate
+  from: en
+  prompt: My name is Carlos.
+  answers: [Me llamo Carlos., Soy Carlos.]
+```
+
+### build
+
+Put tiles in order. The tiles are the words of `answer` plus the `distractors`, shuffled. `answers` may list other orders of the same tiles.
+
+```yaml
+- id: hello-08
+  type: build
+  from: en
+  prompt: Hello, good morning.
+  answer: Hola, buenos días.
+  distractors: [buenas, adiós]
+```
+
+Distractors are single words, and should be plausible: the wrong gender, the wrong person.
+
+### match
+
+Match 3 to 6 pairs: the word in the course's language, then its meaning.
+
+```yaml
+- id: hello-03
+  type: match
+  pairs:
+    - [hola, hello]
+    - [adiós, goodbye]
+    - [gracias, thank you]
+```
+
+### gap
+
+Fill the `___` in `text`, a sentence in the course's language. With `choices` the learner picks, without them they type. `translation` shows the meaning of the whole sentence.
+
+```yaml
+- id: hello-07
+  type: gap
+  text: Buenas ___.
+  translation: Good afternoon.
+  choices: [tardes, noches]
+  answers: [tardes]
+```
+
+### listen
+
+The device reads `text` aloud. With `mode: pick` the learner chooses it among `choices`; with `mode: type` they write it, and `answers` may add other right spellings. `translation` is shown when the device has no voice for the language.
+
+```yaml
+- id: hello-04
+  type: listen
+  mode: pick
+  text: Buenos días.
+  translation: Good morning.
+  choices: [Buenos días., Buenas noches., Buenas tardes.]
+```
+
+### speak
+
+The learner reads `text` aloud. `answers` may add other right sentences.
+
+```yaml
+- id: hello-10
+  type: speak
+  text: Hola, buenas tardes.
+  translation: Hello, good afternoon.
+```
+
+## YAML pitfalls
+
+- In a flow list or map (`[...]`, `{...}`), quote any item with a **comma**, a **question mark** or a **colon followed by a space**: `answers: ["¡Gracias, hasta luego!", "¿Qué tal?"]`.
+- Quote text that starts with `[`, `{`, `*`, `&`, `!`, `%`, `@`, `` ` `` or a quote: `answers: ["[Hi|Hello], Marta!"]`.
+- For tips and readings, use `>-` (lines joined into one paragraph) or `|` (each line kept).
+- Indent with spaces, never tabs. `npm run check:fix` (from `web/`) formats the files as the repository does, with 4-space indents and long lists split over lines; `npm run check` must pass before a pull request.
+
+## Check a course
+
+From `web/`:
+
+```bash
+go run . courses:validate          # every course
+go run . courses:validate es-en    # one course
+go run . courses:validate --dir ~/my-courses   # courses in another folder
+```
+
+It prints each problem with its file and place (`es-en/units/01-first-words.yaml: lessons[1] (names).exercises[3] (names-04).answers: …`) and exits with status 1 when there is an error. Warnings point at likely mistakes without blocking: a short lesson, a missing distractor, two answers that are the same once normalised.
+
+Besides the structure, it checks that:
+
+- every id is unique, every lesson word is in the glossary, and every glossary word is taught by one lesson;
+- every word on screen has a gloss and is taught before it is used;
+- every exercise has a right answer, and the engine accepts all of its own answers;
+- a choice exercise accepts exactly one of its choices, and `[a|b]` patterns are well formed.
+
+The test suite runs it on the shipped courses (`go test ./guided/`), so a broken course fails CI.
+
+## Import a course
+
+```bash
+go run . courses:import            # in development
+./openlingq courses:import         # with the built binary
+```
+
+It validates first and imports nothing if there is an error. Courses whose files haven't changed are skipped; `--force` imports them anyway. Docker images run it after `migrate` on every start. Learners' progress is kept, matched by id.
+
+## Quality checklist
+
+- The language is correct and natural: what a native speaker would say, in the register the lesson teaches. Have a native speaker read it.
+- Every translation exercise lists every right answer, including word orders, contractions and synonyms the course has taught.
+- Each lesson mixes at least three exercise types, and new words appear in several exercises.
+- The reading is a real little text (a dialogue, a note, a story) that reuses the unit's words.
+- Glosses are short, and say which meaning applies (*te: you, to a friend*).
+- No borrowed material: write your own sentences, characters and examples.

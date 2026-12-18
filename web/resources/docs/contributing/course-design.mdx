@@ -1,0 +1,98 @@
+---
+title: How guided courses work
+description: The design of guided courses, and why: the path, the exercises, the answer checking, XP and streaks.
+---
+
+Guided courses teach a language to people who can't read it yet, so they can reach the [reader](/docs/reading) with a few hundred words. This page records how they are built and why. To write a course, see [Writing a course](/docs/contributing/writing-courses). For what learners see, see [Guided courses](/docs/courses).
+
+## Scope
+
+- **Levels.** From complete beginner to about A2. Past A2 the reader, with real texts, teaches better than exercises do.
+- **Taught from English.** Every course has a source language (`from`); English is the only one for now. The format and the engine are not tied to it.
+- **Every word is a vocabulary word.** A word a lesson teaches becomes a term in the learner's vocabulary, with the course's gloss as its meaning, and goes into the [spaced repetition reviews](/docs/review). The course and the reader share one vocabulary.
+- **Every unit ends with a reading.** A short graded text, which opens as an ordinary lesson in the library. The validator makes sure it only uses words the course has taught.
+
+## The path
+
+A course is a list of **units**. A unit has a theme, a glossary, three to six **lessons** and a **reading**. A lesson is about five minutes: a short tip, the new words, then 7 to 20 exercises (10 is typical).
+
+- **Lessons open in order.** The first lesson not done is open; those after it are locked. The order is the course author's teaching order, and the validator checks that no exercise uses a word before its lesson teaches it, so playing out of order would mean seeing words never taught.
+- **Done lessons stay open** to practise again.
+- **A unit test skips ahead.** It is open at any time for a unit not yet complete. It draws 12 exercises from the unit's lessons (or uses the unit's own `test:` list), without matching and speaking. 80% right on the first try completes the unit and every lesson before it, and marks their words Known, since the learner has shown they know them.
+- **Mistakes come back once.** In a lesson, an exercise answered wrong on the first try comes back at the end. The score counts first answers only. The words of missed exercises are due for review straight away.
+
+## Exercise types
+
+| Type | The learner | Why |
+| --- | --- | --- |
+| `choose` | picks the translation of a word or sentence, either way | Recognition, the easiest start for a new word. |
+| `translate` | types a translation, either way | Recall, the strongest practice. |
+| `build` | puts word tiles in order, with a few distractors | Word order and grammar, without spelling yet. |
+| `match` | matches 3 to 6 words with their meanings | A quick round over a lesson's words. |
+| `gap` | fills one gap in a sentence, typed or chosen | Grammar in context: endings, articles, agreement. |
+| `listen` | hears a sentence, then picks it or types it | Listening, tied to the written form. |
+| `speak` | says a sentence aloud | Pronunciation and speaking. |
+
+**Listening** uses the device's speech synthesis: `speechSynthesis` in the browser, `AVSpeechSynthesizer` on iOS and `TextToSpeech` on Android, the same voices as the reader. A course doesn't ship audio files. Where there is no voice for the language, the player shows the sentence's meaning and asks for the sentence, so the exercise still teaches.
+
+**Speaking** uses on-device transcription with Voz, which the web app already runs in the browser for audio imports, and the iOS and Android apps run natively. The transcript is checked on the server like a typed answer, with a looser match (a transcript is never exact). Where Voz can't run, or the server turns the on-device models off, the exercise can be skipped. So can a listening exercise, for a learner who can't listen now. Skipped exercises don't count, either way.
+
+## Checking answers
+
+Answers are checked on the **server**, by one engine (`web/guided`), for the web and both apps. The apps don't reimplement the rules, and a course update needs no app update. The player gets exercises without their answers. Two exercises give away what they must: `match` sends its pairs (the player has to know when a pair is right), and `listen` sends its sentence (the device has to speak it).
+
+An answer is compared with every accepted answer of the exercise after normalising both:
+
+- Letters are compared in lower case, and punctuation and extra spaces are ignored.
+- **English** contractions count as their long form: *I'm* is *I am*, *don't* is *do not*.
+- **Russian and Ukrainian** stress marks (U+0301) are ignored, and the apostrophes Ukrainian writes inside words like *м'ясо* match whether they are straight (') or curly (’ or ʼ). In Russian, *е* matches *ё*.
+- **German** *ä*, *ö*, *ü* and *ß* match *ae*, *oe*, *ue* and *ss*, as people type them on keyboards without them. Plain *a*, *o*, *u* pass with an accent note.
+- In every language, straight and curly apostrophes are the same (*l'acqua* is *l’acqua*), and a hyphen counts as a space.
+
+Then, if no answer matched exactly:
+
+- **Accents.** If the answer matches once accents are stripped (*dias* for *días*), it is right, with a note showing the accents.
+- **Typos.** One word may be off by one letter (two letters in words of 8 letters or more, two words in sentences of 6 words or more): a wrong, missing, extra or swapped letter, or a missing or extra space. Words under 4 letters must be exact. A slip that makes another word of the course's glossary is a real mistake: *buenos* for *buenas* is about grammar, not typing.
+- **Building** accepts no typos, since the learner doesn't type. **Choices** accept nothing but the choice.
+- **Speaking** passes when at least 75% of the expected words are heard in order.
+
+A pass with a note is a *near miss*: it counts as right, and the player shows the answer as written so the learner can see the slip.
+
+## XP, daily goal and streak
+
+XP rewards studying, in courses or anywhere else in OpenLingQ:
+
+| Activity | XP |
+| --- | --- |
+| A lesson | 10, plus 5 with every first answer right |
+| A unit test | 20 when passed, 5 otherwise |
+| A flashcard review | 1 |
+| A reading in the library, finished for the first time | 10 |
+
+- **Daily goal.** 10, 20, 30 or 50 XP a day (20 by default). It only sets the progress bar and the "goal reached" mark: the streak doesn't depend on it, so a short day never breaks a streak.
+- **Streak.** The days in a row with any XP, in the learner's time zone (sent by the player). Today counts as soon as there is XP; until the day ends without any, yesterday's streak is still alive.
+- **Streak freezes.** Each learner starts with one. Every 7 days of streak earns one more, up to 2. When a learner earns XP after missing days, freezes cover the missed days, one each, and the streak carries on. Without enough freezes the streak starts again.
+
+### No lives
+
+Many apps of this kind take a life for each mistake and stop the lesson when they run out. Guided courses don't, and won't: a mistake is how one learns, and nothing in OpenLingQ may stop someone from learning or ask them to pay to carry on. Mistakes come back at the end of the lesson instead, and their words come back in the reviews.
+
+## Why YAML files in the repository
+
+Courses are files in `web/resources/courses/`, one folder per course, built into the binary. They are imported into the database with `courses:import`, which runs after `migrate` on every deploy.
+
+- **Reviewed like code.** A course change is a pull request: readable diffs, comments, and the validator in the test suite (`TestTheShippedCoursesAreValid`).
+- **YAML over JSON** because authors write comments, long text (tips and readings) reads well as block text, and the files have less punctuation to get wrong. Unknown fields are refused, so a misspelt field is an error, not a silent omission.
+- **Not authored in the database**, so a course is the same on every server, self-hosted ones included, and translations of the interface don't depend on anyone's database.
+- **Import keeps progress.** Units, lessons and exercises are matched by their ids, so editing a course keeps everyone's progress. A course whose files haven't changed is skipped. A lesson removed from the files is removed from the database with its progress, so ids should not be reused for different content.
+
+## Where the code is
+
+| Path | What |
+| --- | --- |
+| `web/guided/` | The format (`content.go`), the validator (`validate.go`), normalisation and answer checking (`normalize.go`, `check.go`), and what the player is sent (`views.go`). |
+| `web/actions/guided.go` | Import, the path, attempts, completing a lesson or a test, the reading. |
+| `web/actions/study.go` | XP, the daily goal, streaks and freezes. |
+| `web/handlers/guided*/`, `web/handlers/dailygoals/` | The routes, shared by the web and `/api/v1` (described in `web/api/openapi.yaml`). |
+| `web/resources/js/pages/Guided/` | The picker, the path and the player. |
+| `web/resources/courses/` | The courses. |

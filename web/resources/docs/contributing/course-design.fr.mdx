@@ -1,0 +1,98 @@
+---
+title: Fonctionnement des cours guidés
+description: La conception des cours guidés, et ses raisons : le parcours, les exercices, la vérification des réponses, les XP et les séries.
+---
+
+Les cours guidés apprennent une langue à qui ne sait pas encore la lire, pour arriver au [lecteur](/docs/reading) avec quelques centaines de mots. Cette page explique comment ils sont construits, et pourquoi. Pour écrire un cours, voir [Écrire un cours](/docs/contributing/writing-courses). Pour ce que voient les apprenants, voir [Cours guidés](/docs/courses).
+
+## Périmètre
+
+- **Niveaux.** Du grand débutant au niveau A2 environ. Au-delà, le lecteur et ses vrais textes enseignent mieux que des exercices.
+- **Enseigné depuis l’anglais.** Chaque cours a une langue source (`from`) ; l’anglais est la seule pour l’instant. Le format et le moteur n’en dépendent pas.
+- **Chaque mot est un mot de vocabulaire.** Un mot qu’une leçon enseigne devient un terme du vocabulaire de l’apprenant, avec la glose du cours comme sens, et entre dans les [révisions espacées](/docs/review). Le cours et le lecteur partagent un seul vocabulaire.
+- **Chaque unité se termine par une lecture.** Un court texte gradué, qui s’ouvre comme une leçon ordinaire de la bibliothèque. Le validateur vérifie qu’il n’utilise que des mots déjà enseignés.
+
+## Le parcours
+
+Un cours est une liste d’**unités**. Une unité a un thème, un glossaire, trois à six **leçons** et une **lecture**. Une leçon dure environ cinq minutes : une courte astuce, les nouveaux mots, puis 7 à 20 exercices (10 en général).
+
+- **Les leçons s’ouvrent dans l’ordre.** La première leçon non terminée est ouverte ; les suivantes sont verrouillées. L’ordre est celui de l’auteur, et le validateur vérifie qu’aucun exercice n’utilise un mot avant que sa leçon ne l’enseigne : jouer dans le désordre ferait voir des mots jamais enseignés.
+- **Les leçons terminées restent ouvertes** pour s’entraîner à nouveau.
+- **Le test d’unité permet d’avancer.** Il est ouvert à tout moment pour une unité pas encore terminée. Il tire 12 exercices des leçons de l’unité (ou utilise sa propre liste `test:`), sans associations ni prononciation. 80 % de bonnes réponses du premier coup terminent l’unité et toutes les leçons précédentes, et marquent leurs mots comme Connus, puisque l’apprenant a montré qu’il les connaît.
+- **Les erreurs reviennent une fois.** Dans une leçon, un exercice raté au premier essai revient à la fin. Le score ne compte que les premières réponses. Les mots des exercices ratés sont à réviser tout de suite.
+
+## Types d’exercices
+
+| Type | L’apprenant | Pourquoi |
+| --- | --- | --- |
+| `choose` | choisit la traduction d’un mot ou d’une phrase, dans un sens ou dans l’autre | La reconnaissance, le début le plus facile pour un mot nouveau. |
+| `translate` | tape une traduction, dans un sens ou dans l’autre | Le rappel, l’entraînement le plus efficace. |
+| `build` | met des tuiles de mots dans l’ordre, avec quelques intrus | L’ordre des mots et la grammaire, sans l’orthographe. |
+| `match` | associe 3 à 6 mots à leur sens | Un tour rapide des mots d’une leçon. |
+| `gap` | remplit un trou dans une phrase, en tapant ou en choisissant | La grammaire en contexte : terminaisons, articles, accords. |
+| `listen` | entend une phrase, puis la choisit ou l’écrit | L’écoute, reliée à l’écrit. |
+| `speak` | dit une phrase à voix haute | La prononciation et l’expression orale. |
+
+**L’écoute** utilise la synthèse vocale de l’appareil : `speechSynthesis` dans le navigateur, `AVSpeechSynthesizer` sur iOS et `TextToSpeech` sur Android, les mêmes voix que le lecteur. Un cours ne contient pas de fichiers audio. Sans voix pour la langue, le lecteur d’exercices affiche le sens de la phrase et demande la phrase : l’exercice enseigne quand même.
+
+**La prononciation** utilise la transcription sur l’appareil avec Voz, que l’application web fait déjà tourner dans le navigateur pour les imports audio, et que les applications iOS et Android font tourner nativement. La transcription est vérifiée sur le serveur comme une réponse tapée, avec une correspondance plus souple (une transcription n’est jamais exacte). Si Voz ne peut pas tourner, ou si le serveur désactive les modèles sur l’appareil, l’exercice peut être passé. Un exercice d’écoute aussi, pour qui ne peut pas écouter maintenant. Les exercices passés ne comptent ni pour ni contre.
+
+## Vérifier les réponses
+
+Les réponses sont vérifiées sur le **serveur**, par un seul moteur (`web/guided`), pour le web et les deux applications. Les applications ne réimplémentent pas les règles, et une mise à jour de cours ne demande pas de mise à jour d’application. Le lecteur d’exercices reçoit les exercices sans leurs réponses. Deux exercices dévoilent ce qu’ils doivent : `match` envoie ses paires (il faut savoir quand une paire est juste), et `listen` envoie sa phrase (l’appareil doit la prononcer).
+
+Une réponse est comparée à chaque réponse acceptée de l’exercice, après avoir normalisé les deux :
+
+- Les lettres sont comparées en minuscules, et la ponctuation et les espaces en trop sont ignorés.
+- En **anglais**, les contractions valent leur forme longue : *I'm* vaut *I am*, *don't* vaut *do not*.
+- En **russe et ukrainien**, les accents toniques (U+0301) sont ignorés, et les apostrophes que l’ukrainien écrit dans des mots comme *м'ясо* correspondent, droites (') ou courbes (’ ou ʼ). En russe, *е* correspond à *ё*.
+- En **allemand**, *ä*, *ö*, *ü* et *ß* correspondent à *ae*, *oe*, *ue* et *ss*, comme on les tape sur un clavier qui ne les a pas. *a*, *o*, *u* tout courts passent avec une remarque sur les accents.
+- Dans toutes les langues, les apostrophes droites et courbes sont les mêmes (*l'acqua* vaut *l’acqua*), et un trait d’union compte comme une espace.
+
+Puis, si aucune réponse ne correspond exactement :
+
+- **Accents.** Si la réponse correspond une fois les accents retirés (*dias* pour *días*), elle est juste, avec une remarque qui montre les accents.
+- **Fautes de frappe.** Un mot peut différer d’une lettre (deux lettres dans les mots de 8 lettres ou plus, deux mots dans les phrases de 6 mots ou plus) : une lettre fausse, manquante, en trop ou inversée, ou une espace manquante ou en trop. Les mots de moins de 4 lettres doivent être exacts. Une erreur qui donne un autre mot du glossaire du cours est une vraie faute : *buenos* pour *buenas* est une question de grammaire, pas de frappe.
+- **Construire une phrase** n’accepte aucune faute de frappe, puisque l’apprenant ne tape pas. **Les choix** n’acceptent que le choix.
+- **La prononciation** passe quand au moins 75 % des mots attendus sont entendus dans l’ordre.
+
+Une réponse acceptée avec une remarque est un *presque juste* : elle compte comme juste, et le lecteur d’exercices montre la réponse telle qu’écrite pour que l’apprenant voie son erreur.
+
+## XP, objectif quotidien et série
+
+Les XP récompensent l’étude, dans les cours comme ailleurs dans OpenLingQ :
+
+| Activité | XP |
+| --- | --- |
+| Une leçon | 10, plus 5 si toutes les premières réponses sont justes |
+| Un test d’unité | 20 s’il est réussi, 5 sinon |
+| Une révision de carte | 1 |
+| Une lecture de la bibliothèque, terminée pour la première fois | 10 |
+
+- **Objectif quotidien.** 10, 20, 30 ou 50 XP par jour (20 par défaut). Il ne règle que la barre de progression et la mention « objectif atteint » : la série n’en dépend pas, donc une petite journée ne casse jamais une série.
+- **Série.** Les jours d’affilée avec des XP, dans le fuseau horaire de l’apprenant (envoyé par le lecteur d’exercices). Aujourd’hui compte dès le premier XP ; tant que la journée n’est pas finie sans XP, la série d’hier reste vivante.
+- **Gels de série.** Chaque apprenant en a un au départ. Chaque semaine de série en ajoute un, jusqu’à 2. Quand un apprenant gagne des XP après des jours manqués, les gels couvrent ces jours, un chacun, et la série continue. Sans assez de gels, la série repart de zéro.
+
+### Pas de vies
+
+Beaucoup d’applications de ce genre retirent une vie à chaque erreur et arrêtent la leçon quand il n’en reste plus. Les cours guidés ne le font pas, et ne le feront pas : on apprend en se trompant, et rien dans OpenLingQ ne doit empêcher quelqu’un d’apprendre ou lui demander de payer pour continuer. Les erreurs reviennent à la fin de la leçon, et leurs mots reviennent dans les révisions.
+
+## Pourquoi des fichiers YAML dans le dépôt
+
+Les cours sont des fichiers dans `web/resources/courses/`, un dossier par cours, intégrés à l’exécutable. Ils sont importés dans la base avec `courses:import`, qui tourne après `migrate` à chaque déploiement.
+
+- **Relus comme du code.** Un changement de cours est une pull request : des diffs lisibles, des commentaires, et le validateur dans la suite de tests (`TestTheShippedCoursesAreValid`).
+- **YAML plutôt que JSON**, car les auteurs écrivent des commentaires, les longs textes (astuces et lectures) se lisent bien en bloc, et il y a moins de ponctuation où se tromper. Les champs inconnus sont refusés : un champ mal orthographié est une erreur, pas un oubli silencieux.
+- **Pas rédigés dans la base**, pour qu’un cours soit le même sur chaque serveur, y compris auto-hébergé.
+- **L’import garde la progression.** Les unités, leçons et exercices sont retrouvés par leurs identifiants : modifier un cours garde la progression de chacun. Un cours dont les fichiers n’ont pas changé est ignoré. Une leçon retirée des fichiers est retirée de la base avec sa progression : ne réutilisez donc pas un identifiant pour un autre contenu.
+
+## Où est le code
+
+| Chemin | Contenu |
+| --- | --- |
+| `web/guided/` | Le format (`content.go`), le validateur (`validate.go`), la normalisation et la vérification des réponses (`normalize.go`, `check.go`), et ce que reçoit le lecteur d’exercices (`views.go`). |
+| `web/actions/guided.go` | L’import, le parcours, les tentatives, la fin d’une leçon ou d’un test, la lecture. |
+| `web/actions/study.go` | Les XP, l’objectif quotidien, les séries et les gels. |
+| `web/handlers/guided*/`, `web/handlers/dailygoals/` | Les routes, communes au web et à `/api/v1` (décrites dans `web/api/openapi.yaml`). |
+| `web/resources/js/pages/Guided/` | Le choix du cours, le parcours et le lecteur d’exercices. |
+| `web/resources/courses/` | Les cours. |

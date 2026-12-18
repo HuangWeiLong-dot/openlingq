@@ -3,6 +3,8 @@
     "icon": "code",
     "pages": [
         "index",
-        "project-layout"
+        "project-layout",
+        "course-design",
+        "writing-courses"
     ]
 }

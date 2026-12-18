@@ -30,6 +30,7 @@ The server follows the standard Laravel for Go application layout, plus a few pa
 | `importers/` | Reads outside sources into lessons: web articles, EPUB books, YouTube videos (through yt-dlp) and recordings (through transcription). |
 | `dictionary/` | Looks words up in Wiktionary. |
 | `srs/` | Schedules reviews with SM-2, the algorithm Anki's classic scheduler is based on. |
+| `guided/` | Guided courses: their file format, the validator and the answer checker. See [How guided courses work](/docs/contributing/course-design). |
 | `mcpserver/` | The MCP server's protocol and its [tools](/docs/mcp/tools). |
 | `billing/` | Stripe billing for a hosted install. Unused when Stripe isn't configured. |
 | `i18n/` | Picks the interface language for each request, and holds the messages the server writes itself, like validation errors. |
@@ -43,6 +44,7 @@ The server follows the standard Laravel for Go application layout, plus a few pa
 | `resources/js/components/` | React components, including the reader in `reader/` and the shadcn components in `ui/`. |
 | `resources/js/lib/` | Frontend helpers: word splitting (`tokenize.ts`), the offline-aware API client (`api.ts`), translations (`i18n/`). |
 | `resources/docs/` | These docs, as MDX. |
+| `resources/courses/` | The guided courses, as YAML. See [Writing a course](/docs/contributing/writing-courses). |
 | `public/` | Static files, including the service worker (`sw.js`) for offline reading. |
 | `tests/feature/` | Feature tests, built with `tests.New(t)`. |
 

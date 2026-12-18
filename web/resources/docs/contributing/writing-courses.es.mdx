@@ -1,0 +1,265 @@
+---
+title: Escribir un curso
+description: Los archivos de un curso guiado, cada campo y tipo de ejercicio, y los comandos que los comprueban y los importan.
+---
+
+Un curso guiado es una carpeta de archivos YAML en `web/resources/courses/`. Esta página los describe por completo. Por qué están hechos así se explica en [Cómo funcionan los cursos guiados](/docs/contributing/course-design).
+
+## Estructura
+
+```text
+web/resources/courses/
+└── es-en/                  the course id: language taught, then the language it is taught from
+    ├── course.yaml         the course, and the order of its units
+    └── units/
+        ├── 01-first-words.yaml
+        ├── 02-family.yaml
+        └── …
+```
+
+El nombre de la carpeta es el id del curso (el idioma que enseña y después el idioma desde el que lo enseña), y debe ser igual a su campo `id`. Los archivos de unidad pueden llamarse como quieras; empezarlos por su posición mantiene la carpeta en el orden del camino, pero el orden que cuenta es la lista `units` de `course.yaml`.
+
+## course.yaml
+
+```yaml
+id: es-en
+language: es          # the language taught: a code from web/support/languages
+from: en              # the language it is taught from: en for now
+title: Spanish        # in the source language
+description: From your first hola to everyday conversations. For complete beginners, up to A2.
+cefr: A1–A2
+
+# People and places: the validator doesn't ask for their gloss, and they don't
+# go into the learner's vocabulary.
+names: [Ana, Pablo, Lucía, Madrid, España]
+
+# The unit files in units/, without .yaml, in the order of the path.
+units:
+  - 01-first-words
+  - 02-family
+```
+
+`language` es un código de `web/support/languages`, `from` es `en` por ahora, y `title` y `description` están en el idioma de partida. `names` lista personas y lugares: el validador no les pide glosa y no entran en el vocabulario de quien aprende. `units` lista los archivos de `units/`, sin `.yaml`, en el orden del camino.
+
+## Una unidad
+
+```yaml
+id: first-words
+title: First words
+description: Say hello and goodbye, give your name and say where you're from.
+cefr: A1
+
+words:
+  - { text: hola, gloss: hello; hi }
+  - { text: buenos días, gloss: good morning }
+  - { text: soy, gloss: I am, lemma: ser }
+  - { text: ser, gloss: to be (who or what someone is) }
+  # …
+
+lessons:
+  - id: hello
+    title: Hello and goodbye
+    tip: >-
+      Questions and exclamations in Spanish open with an upside-down mark: ¿…? and ¡…!.
+    words: [hola, buenos días]
+    exercises:
+      - id: hello-01
+        type: choose
+        prompt: Hola
+        choices: [Hello, Thank you, Goodbye]
+        answer: Hello
+      # …
+
+reading:
+  title: ¡Hola, Lucía!
+  text: |
+    Pablo: ¡Hola! Buenos días.
+    Lucía: Hola, buenos días. ¿Cómo te llamas?
+
+# Optional: the unit test. Leave it out to draw 12 exercises from the lessons.
+test: []
+```
+
+| Campo | Qué es |
+| --- | --- |
+| `id` | En minúsculas, sin espacios ni barras, único en el curso. El progreso se guarda por id: no los cambies, y no reutilices un id antiguo para contenido nuevo. |
+| `title`, `description` | Se muestran en el camino, en el idioma de partida. |
+| `cefr` | `A1`, `A2`… |
+| `words` | El glosario de la unidad: cada palabra y expresión que la unidad usa por primera vez. |
+| `lessons` | De tres a seis lecciones, en el orden de enseñanza. |
+| `reading` | Un texto de 60 a 250 palabras que solo usa palabras ya enseñadas. Cada línea se convierte en un párrafo en el lector. |
+| `test` | Opcional: los ejercicios del test de unidad, al menos 8. Sin él, el test saca 12 ejercicios de las lecciones. |
+
+### El glosario
+
+Cada entrada tiene `text` (una palabra o una expresión, en minúscula salvo que siempre se escriba con mayúscula), `gloss` (su significado en el idioma de partida: separa los significados con `;` y añade el uso entre paréntesis) y, si hace falta, `lemma`.
+
+- **Cada palabra que aparece en pantalla necesita una entrada**, en esta unidad o en una anterior. El validador divide en palabras cada frase del idioma que se aprende (enunciados, opciones, respuestas, textos, la lectura) y las comprueba una a una, salvo los `names` del curso.
+- **Una entrada por palabra y por curso.** Una palabra con dos significados tiene una sola entrada cuya glosa da los dos.
+- **`lemma` une una forma con su forma de diccionario**: *soy* con *ser*, *llamo* con *llamar*. El lema necesita su propia entrada. El vocabulario de quien aprende une las dos, como hace el lector.
+- **Una expresión** (*buenos días*, *me llamo*) se aprende como un solo término. Da también una entrada a sus palabras, porque aparecen en pantalla.
+- Escribe las palabras rusas y ucranianas con sus **marcas de acento** (*молоко́*, *ру́чка*) donde haga falta. La corrección las ignora, y el vocabulario guarda la palabra sin ellas: *молоко́* y *молоко* son el mismo término.
+
+### Las lecciones
+
+| Campo | Qué es |
+| --- | --- |
+| `id`, `title` | Como en las unidades. |
+| `tip` | Opcional: dos o tres frases sobre la gramática o el uso de la lección, que se muestran antes de empezar. |
+| `words` | Las entradas del glosario que enseña esta lección. Cada entrada de la unidad la enseña exactamente una lección. |
+| `exercises` | De 7 a 20 ejercicios (unos 10 son cinco minutos), de al menos 3 tipos. |
+
+Un ejercicio solo puede usar palabras enseñadas por su lección o por una anterior. Ordena las lecciones para que cada una se apoye en la anterior.
+
+## Los ejercicios
+
+Cada ejercicio tiene un `id` (único en el curso; `leccion-01`, `leccion-02`… es una buena costumbre) y un `type`. Los demás campos dependen del tipo; un campo que el tipo no usa es un error.
+
+`from` indica el idioma del enunciado: el del curso (por defecto) o el de partida. Se aplica a `choose`, `translate` y `build`. Quien aprende responde en el otro.
+
+### Respuestas aceptadas
+
+Da **todas** las respuestas correctas: cualquiera que olvides se marcará como error. Escribe primero la más natural: es la que se muestra después de un error. Dos atajos mantienen las listas cortas:
+
+- `[a|b]` es una alternativa: `"I [am|'m] [called|named] Ana"` vale por cuatro respuestas.
+- `[a |]` es opcional: `"[the |]house"` vale por *the house* y *house*.
+
+Las mayúsculas, la puntuación, los espacios de más, las marcas de acento y las contracciones inglesas ya se toleran: `I'm Ana.` e `i am ana` no necesitan entrada propia.
+
+### choose
+
+Elegir la traducción entre 2 y 6 opciones.
+
+```yaml
+- id: hello-06
+  type: choose
+  from: en
+  prompt: Good night
+  choices: [Buenas noches, Buenos días, Hasta luego]
+  answer: Buenas noches
+```
+
+`answer` debe ser una de las `choices`, y ninguna otra opción puede ser correcta también.
+
+### translate
+
+Escribir la traducción de `prompt`.
+
+```yaml
+- id: names-07
+  type: translate
+  from: en
+  prompt: My name is Carlos.
+  answers: [Me llamo Carlos., Soy Carlos.]
+```
+
+### build
+
+Ordenar fichas. Las fichas son las palabras de `answer` más los `distractors`, mezcladas. `answers` puede listar otros órdenes de las mismas fichas.
+
+```yaml
+- id: hello-08
+  type: build
+  from: en
+  prompt: Hello, good morning.
+  answer: Hola, buenos días.
+  distractors: [buenas, adiós]
+```
+
+Las fichas de sobra son palabras sueltas, y deben ser verosímiles: el género equivocado, la persona equivocada.
+
+### match
+
+Emparejar de 3 a 6 parejas: la palabra en el idioma del curso y después su significado.
+
+```yaml
+- id: hello-03
+  type: match
+  pairs:
+    - [hola, hello]
+    - [adiós, goodbye]
+    - [gracias, thank you]
+```
+
+### gap
+
+Rellenar el `___` de `text`, una frase en el idioma del curso. Con `choices` se elige; sin ellas se escribe. `translation` da el significado de la frase entera.
+
+```yaml
+- id: hello-07
+  type: gap
+  text: Buenas ___.
+  translation: Good afternoon.
+  choices: [tardes, noches]
+  answers: [tardes]
+```
+
+### listen
+
+El dispositivo lee `text` en voz alta. Con `mode: pick` se elige entre las `choices`; con `mode: type` se escribe, y `answers` puede añadir otras grafías correctas. `translation` se muestra cuando el dispositivo no tiene voz para el idioma.
+
+```yaml
+- id: hello-04
+  type: listen
+  mode: pick
+  text: Buenos días.
+  translation: Good morning.
+  choices: [Buenos días., Buenas noches., Buenas tardes.]
+```
+
+### speak
+
+Quien aprende lee `text` en voz alta. `answers` puede añadir otras frases correctas.
+
+```yaml
+- id: hello-10
+  type: speak
+  text: Hola, buenas tardes.
+  translation: Hello, good afternoon.
+```
+
+## Trampas del YAML
+
+- En una lista o un mapa en línea (`[...]`, `{...}`), pon entre comillas cualquier elemento con una **coma**, un **signo de interrogación** o **dos puntos seguidos de un espacio**: `answers: ["¡Gracias, hasta luego!", "¿Qué tal?"]`.
+- Pon entre comillas un texto que empiece por `[`, `{`, `*`, `&`, `!`, `%`, `@`, `` ` `` o una comilla: `answers: ["[Hi|Hello], Marta!"]`.
+- Para consejos y lecturas, usa `>-` (las líneas se unen en un párrafo) o `|` (se conserva cada línea).
+- Sangra con espacios, nunca con tabuladores. `npm run check:fix` (desde `web/`) da formato a los archivos como el repositorio, con sangrías de 4 espacios y las listas largas repartidas en varias líneas; `npm run check` debe pasar antes de una pull request.
+
+## Comprobar un curso
+
+Desde `web/`:
+
+```bash
+go run . courses:validate          # every course
+go run . courses:validate es-en    # one course
+go run . courses:validate --dir ~/my-courses   # courses in another folder
+```
+
+El comando muestra cada problema con su archivo y su sitio (`es-en/units/01-first-words.yaml: lessons[1] (names).exercises[3] (names-04).answers: …`) y termina con el código 1 si hay algún error. Los avisos señalan errores probables sin bloquear: una lección corta, una ficha de sobra que falta, dos respuestas iguales una vez normalizadas.
+
+Además de la estructura, comprueba que:
+
+- cada id es único, cada palabra de una lección está en el glosario y cada palabra del glosario la enseña una lección;
+- cada palabra en pantalla tiene glosa y se enseña antes de usarse;
+- cada ejercicio tiene una respuesta correcta, y el motor acepta todas sus propias respuestas;
+- un ejercicio de opciones acepta exactamente una de ellas, y los patrones `[a|b]` están bien formados.
+
+La batería de tests lo ejecuta sobre los cursos incluidos (`go test ./guided/`), así que un curso roto hace fallar la CI.
+
+## Importar un curso
+
+```bash
+go run . courses:import            # in development
+./openlingq courses:import         # with the built binary
+```
+
+Primero valida, y no importa nada si hay un error. Los cursos cuyos archivos no han cambiado se saltan; `--force` los importa igualmente. Las imágenes de Docker lo ejecutan después de `migrate` en cada arranque. El progreso de cada persona se conserva, identificado por id.
+
+## Lista de comprobación
+
+- El idioma es correcto y natural: lo que diría una persona nativa, en el registro que enseña la lección. Pide a una persona nativa que lo revise.
+- Cada ejercicio de traducción lista todas las respuestas correctas, incluidos los órdenes de palabras, las contracciones y los sinónimos que el curso ha enseñado.
+- Cada lección mezcla al menos tres tipos de ejercicio, y las palabras nuevas aparecen en varios ejercicios.
+- La lectura es un texto de verdad (un diálogo, una nota, una historia) que reutiliza las palabras de la unidad.
+- Las glosas son cortas y dicen qué significado se aplica (*te: you, to a friend*).
+- Nada prestado: escribe tus propias frases, personajes y ejemplos.

@@ -1,0 +1,98 @@
+---
+title: Cómo funcionan los cursos guiados
+description: El diseño de los cursos guiados, y por qué: el camino, los ejercicios, la corrección de respuestas, los XP y las rachas.
+---
+
+Los cursos guiados enseñan un idioma a quien todavía no sabe leerlo, para que llegue al [lector](/docs/reading) con unos cientos de palabras. Esta página explica cómo están hechos y por qué. Para escribir un curso, mira [Escribir un curso](/docs/contributing/writing-courses). Para lo que ven quienes aprenden, mira [Cursos guiados](/docs/courses).
+
+## Alcance
+
+- **Niveles.** De principiante absoluto a un A2, más o menos. Más allá, el lector y sus textos reales enseñan mejor que los ejercicios.
+- **Desde el inglés.** Cada curso tiene un idioma de partida (`from`); por ahora solo el inglés. Ni el formato ni el motor dependen de ello.
+- **Cada palabra es una palabra del vocabulario.** Una palabra que enseña una lección se convierte en un término del vocabulario de quien aprende, con la glosa del curso como significado, y entra en los [repasos espaciados](/docs/review). El curso y el lector comparten un solo vocabulario.
+- **Cada unidad termina con una lectura.** Un texto graduado corto, que se abre como una lección normal de la biblioteca. El validador comprueba que solo usa palabras ya enseñadas.
+
+## El camino
+
+Un curso es una lista de **unidades**. Una unidad tiene un tema, un glosario, de tres a seis **lecciones** y una **lectura**. Una lección dura unos cinco minutos: un consejo breve, las palabras nuevas y después de 7 a 20 ejercicios (10 lo normal).
+
+- **Las lecciones se abren en orden.** La primera lección sin hacer está abierta; las siguientes, bloqueadas. El orden es el de quien escribe el curso, y el validador comprueba que ningún ejercicio usa una palabra antes de que su lección la enseñe: jugar desordenado haría ver palabras nunca enseñadas.
+- **Las lecciones hechas siguen abiertas** para practicar otra vez.
+- **El test de unidad permite saltar adelante.** Está abierto en cualquier momento para una unidad sin completar. Saca 12 ejercicios de las lecciones de la unidad (o usa su propia lista `test:`), sin emparejar ni hablar. Un 80 % de aciertos a la primera completa la unidad y todas las lecciones anteriores, y marca sus palabras como Conocidas, porque quien aprende ha demostrado que las sabe.
+- **Los errores vuelven una vez.** En una lección, un ejercicio fallado al primer intento vuelve al final. La puntuación solo cuenta las primeras respuestas. Las palabras de los ejercicios fallados quedan para repasar enseguida.
+
+## Tipos de ejercicio
+
+| Tipo | Quien aprende | Por qué |
+| --- | --- | --- |
+| `choose` | elige la traducción de una palabra o una frase, en un sentido u otro | El reconocimiento, el comienzo más fácil para una palabra nueva. |
+| `translate` | escribe una traducción, en un sentido u otro | El recuerdo activo, la práctica más eficaz. |
+| `build` | ordena fichas de palabras, con algunas de sobra | El orden de las palabras y la gramática, sin la ortografía. |
+| `match` | empareja de 3 a 6 palabras con su significado | Un repaso rápido de las palabras de una lección. |
+| `gap` | rellena un hueco de una frase, escribiendo o eligiendo | La gramática en contexto: terminaciones, artículos, concordancia. |
+| `listen` | oye una frase y después la elige o la escribe | La comprensión oral, unida a la escritura. |
+| `speak` | dice una frase en voz alta | La pronunciación y la expresión oral. |
+
+**La escucha** usa la síntesis de voz del dispositivo: `speechSynthesis` en el navegador, `AVSpeechSynthesizer` en iOS y `TextToSpeech` en Android, las mismas voces que el lector. Un curso no incluye archivos de audio. Si no hay voz para el idioma, el reproductor muestra el significado de la frase y pide la frase, así que el ejercicio sigue enseñando.
+
+**El habla** usa la transcripción en el dispositivo con Voz, que la aplicación web ya ejecuta en el navegador para importar audio, y que las aplicaciones de iOS y Android ejecutan de forma nativa. La transcripción se comprueba en el servidor como una respuesta escrita, con una coincidencia más flexible (una transcripción nunca es exacta). Si Voz no puede ejecutarse, o el servidor desactiva los modelos en el dispositivo, el ejercicio se puede saltar. Uno de escucha también, para quien ahora no puede escuchar. Los ejercicios saltados no cuentan ni a favor ni en contra.
+
+## Comprobar las respuestas
+
+Las respuestas se comprueban en el **servidor**, con un solo motor (`web/guided`), para la web y las dos aplicaciones. Las aplicaciones no reimplementan las reglas, y actualizar un curso no exige actualizar ninguna aplicación. El reproductor recibe los ejercicios sin sus respuestas. Dos ejercicios desvelan lo imprescindible: `match` envía sus parejas (hay que saber cuándo una pareja es correcta) y `listen` envía su frase (el dispositivo tiene que decirla).
+
+Una respuesta se compara con cada respuesta aceptada del ejercicio, después de normalizar ambas:
+
+- Las letras se comparan en minúscula, y se ignoran la puntuación y los espacios de más.
+- En **inglés**, las contracciones valen por su forma larga: *I'm* es *I am*, *don't* es *do not*.
+- En **ruso y ucraniano**, se ignoran las marcas de acento (U+0301), y los apóstrofos que el ucraniano escribe dentro de palabras como *м'ясо* coinciden, rectos (') o curvos (’ o ʼ). En ruso, *е* coincide con *ё*.
+- En **alemán**, *ä*, *ö*, *ü* y *ß* coinciden con *ae*, *oe*, *ue* y *ss*, como se escriben en teclados que no las tienen. *a*, *o*, *u* sin más valen con una nota sobre los acentos.
+- En todos los idiomas, los apóstrofos rectos y curvos son iguales (*l'acqua* es *l’acqua*), y un guion cuenta como un espacio.
+
+Después, si ninguna respuesta coincide exactamente:
+
+- **Tildes.** Si la respuesta coincide al quitar las tildes (*dias* por *días*), es correcta, con una nota que muestra las tildes.
+- **Erratas.** Una palabra puede diferir en una letra (dos letras en palabras de 8 letras o más, dos palabras en frases de 6 palabras o más): una letra equivocada, que falta, que sobra o cambiada de sitio, o un espacio que falta o sobra. Las palabras de menos de 4 letras deben ser exactas. Un despiste que forma otra palabra del glosario del curso es un error de verdad: *buenos* por *buenas* es cuestión de gramática, no de teclado.
+- **Formar una frase** no acepta erratas, porque no se escribe. **Las opciones** solo aceptan la opción.
+- **El habla** vale cuando se oye al menos el 75 % de las palabras esperadas, en orden.
+
+Una respuesta aceptada con nota es un *casi*: cuenta como correcta, y el reproductor muestra la respuesta tal como está escrita para que se vea el despiste.
+
+## XP, objetivo diario y racha
+
+Los XP premian el estudio, en los cursos o en cualquier otra parte de OpenLingQ:
+
+| Actividad | XP |
+| --- | --- |
+| Una lección | 10, más 5 si todas las primeras respuestas son correctas |
+| Un test de unidad | 20 si se aprueba, 5 si no |
+| Un repaso de tarjeta | 1 |
+| Una lectura de la biblioteca, terminada por primera vez | 10 |
+
+- **Objetivo diario.** 10, 20, 30 o 50 XP al día (20 por defecto). Solo regula la barra de progreso y la marca de «objetivo cumplido»: la racha no depende de él, así que un día flojo nunca rompe una racha.
+- **Racha.** Los días seguidos con algún XP, en la zona horaria de quien aprende (que envía el reproductor). Hoy cuenta en cuanto hay XP; mientras el día no termine sin ninguno, la racha de ayer sigue viva.
+- **Protectores de racha.** Cada persona empieza con uno. Cada semana de racha da otro, hasta 2. Cuando alguien gana XP después de días sin estudiar, los protectores cubren esos días, uno cada uno, y la racha sigue. Sin protectores suficientes, la racha vuelve a empezar.
+
+### Sin vidas
+
+Muchas aplicaciones de este tipo quitan una vida por cada error y paran la lección cuando se acaban. Los cursos guiados no lo hacen, ni lo harán: equivocarse es como se aprende, y nada en OpenLingQ debe impedir a nadie aprender ni pedirle que pague para seguir. En su lugar, los errores vuelven al final de la lección, y sus palabras vuelven en los repasos.
+
+## Por qué archivos YAML en el repositorio
+
+Los cursos son archivos en `web/resources/courses/`, una carpeta por curso, incluidos en el binario. Se importan en la base de datos con `courses:import`, que se ejecuta después de `migrate` en cada despliegue.
+
+- **Revisados como el código.** Un cambio de curso es una pull request: diffs legibles, comentarios y el validador en la batería de tests (`TestTheShippedCoursesAreValid`).
+- **YAML mejor que JSON**, porque quien escribe deja comentarios, los textos largos (consejos y lecturas) se leen bien en bloque y hay menos puntuación en la que equivocarse. Los campos desconocidos se rechazan: un campo mal escrito es un error, no un olvido silencioso.
+- **No se escriben en la base de datos**, para que un curso sea igual en todos los servidores, también en los autoalojados.
+- **Importar conserva el progreso.** Las unidades, lecciones y ejercicios se identifican por su id, así que editar un curso conserva el progreso de todos. Un curso cuyos archivos no han cambiado se salta. Una lección quitada de los archivos se quita de la base de datos con su progreso: no reutilices un id para otro contenido.
+
+## Dónde está el código
+
+| Ruta | Qué contiene |
+| --- | --- |
+| `web/guided/` | El formato (`content.go`), el validador (`validate.go`), la normalización y la corrección (`normalize.go`, `check.go`), y lo que recibe el reproductor (`views.go`). |
+| `web/actions/guided.go` | La importación, el camino, los intentos, terminar una lección o un test, la lectura. |
+| `web/actions/study.go` | Los XP, el objetivo diario, las rachas y los protectores. |
+| `web/handlers/guided*/`, `web/handlers/dailygoals/` | Las rutas, comunes a la web y a `/api/v1` (descritas en `web/api/openapi.yaml`). |
+| `web/resources/js/pages/Guided/` | La lista de cursos, el camino y el reproductor. |
+| `web/resources/courses/` | Los cursos. |
