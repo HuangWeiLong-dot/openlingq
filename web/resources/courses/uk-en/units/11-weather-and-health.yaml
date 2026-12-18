@@ -1,0 +1,670 @@
+id: weather-and-health
+title: Weather, seasons and health
+description: Talk about the weather and the seasons, say how you feel, and say what you did yesterday.
+cefr: A2
+
+words:
+    # Lesson weather
+    - { text: пого́да, gloss: weather }
+    - { text: яка́, gloss: what; which; what kind of (with a feminine word), lemma: яки́й }
+    - { text: хо́лодно, gloss: "it's cold; cold" }
+    - { text: те́пло, gloss: "it's warm; warm" }
+    - { text: жа́рко, gloss: "it's hot; hot" }
+    - { text: со́нячно, gloss: "it's sunny" }
+    - { text: хма́рно, gloss: "it's cloudy" }
+    - { text: ві́тряно, gloss: "it's windy" }
+    - { text: дощ, gloss: rain }
+    - { text: сніг, gloss: snow }
+    - { text: гра́дусів, gloss: degrees (after 5 and more), lemma: гра́дус }
+    - { text: гра́дус, gloss: degree }
+    - { text: мі́нус, gloss: minus (below zero) }
+    - { text: плюс, gloss: plus (above zero) }
+
+    # Lesson seasons
+    - { text: зима́, gloss: winter }
+    - { text: весна́, gloss: spring }
+    - { text: лі́то, gloss: summer }
+    - { text: о́сінь, gloss: autumn; fall }
+    - { text: взи́мку, gloss: in winter }
+    - { text: навесні́, gloss: in spring }
+    - { text: влі́тку, gloss: in summer }
+    - { text: восени́, gloss: in autumn; in the fall }
+    - { text: пора́ ро́ку, gloss: season (of the year) }
+    - { text: пора́, gloss: time; season (in пора́ ро́ку) }
+    - { text: ро́ку, gloss: year (genitive), lemma: рік }
+    - { text: улю́блена, gloss: favourite (with a feminine word), lemma: улю́блений }
+    - { text: улю́блений, gloss: favourite }
+
+    # Lesson was
+    - { text: бу́ти, gloss: to be }
+    - { text: був, gloss: was (of a man or a masculine word), lemma: бу́ти }
+    - { text: була́, gloss: was (of a woman or a feminine word), lemma: бу́ти }
+    - { text: було́, gloss: was (of a neuter word; it was), lemma: бу́ти }
+    - { text: були́, gloss: were, lemma: бу́ти }
+    - { text: вчо́ра, gloss: yesterday }
+    - { text: чита́в, gloss: read; was reading (a man), lemma: чита́ти }
+    - { text: чита́ла, gloss: read; was reading (a woman), lemma: чита́ти }
+    - { text: працюва́в, gloss: worked; was working (a man), lemma: працюва́ти }
+    - { text: працюва́ла, gloss: worked; was working (a woman), lemma: працюва́ти }
+    - { text: гуля́ли, gloss: walked; went for a walk (several people), lemma: гуля́ти }
+    - { text: диви́лися, gloss: watched (several people), lemma: диви́тися }
+    - { text: йшов, gloss: went; was going (a man); was falling (of rain or snow), lemma: іти́ }
+
+    # Lesson feeling-ill
+    - { text: себе́, gloss: oneself; myself; yourself }
+    - { text: почува́тися, gloss: to feel (well or ill) }
+    - { text: почува́юся, gloss: I feel, lemma: почува́тися }
+    - { text: почува́єшся, gloss: you feel (to a friend), lemma: почува́тися }
+    - { text: почува́єте, gloss: you feel (formal; in як ви себе́ почува́єте), lemma: почува́тися }
+    - { text: боли́ть, gloss: hurts; aches, lemma: болі́ти }
+    - { text: боля́ть, gloss: hurt; ache (of several things), lemma: болі́ти }
+    - { text: болі́ти, gloss: to hurt; to ache }
+    - { text: голова́, gloss: head }
+    - { text: го́рло, gloss: throat }
+    - { text: зуб, gloss: tooth }
+    - { text: живі́т, gloss: stomach; tummy }
+    - { text: спи́на, gloss: back (of the body) }
+    - { text: но́ги, gloss: legs; feet, lemma: нога́ }
+    - { text: нога́, gloss: leg; foot }
+    - { text: температу́ра, gloss: temperature; a fever }
+    - { text: лі́ки, gloss: medicine }
+    - { text: хво́рий, gloss: ill; sick }
+    - { text: хво́ра, gloss: ill; sick (of a woman), lemma: хво́рий }
+    - { text: відпочи́ти, gloss: to rest; to have a rest (once) }
+    - { text: оду́жуйте, gloss: get well soon (formal or to several) }
+
+    # Lesson what-did-you-do
+    - { text: роби́ти, gloss: to do; to make }
+    - { text: роби́в, gloss: did; was doing (a man), lemma: роби́ти }
+    - { text: роби́ла, gloss: did; was doing (a woman), lemma: роби́ти }
+    - { text: роби́ли, gloss: did; were doing (several people), lemma: роби́ти }
+    - { text: ходи́в, gloss: 'went (on foot, and came back; a man)', lemma: ходи́ти }
+    - { text: ходи́ла, gloss: 'went (on foot, and came back; a woman)', lemma: ходи́ти }
+    - { text: ходи́ли, gloss: 'went (on foot, and came back; several people)', lemma: ходи́ти }
+    - { text: ї́здили, gloss: 'went (by vehicle, and came back; several people)', lemma: ї́здити }
+    - { text: спав, gloss: slept (a man), lemma: спа́ти }
+    - { text: спа́ла, gloss: slept (a woman), lemma: спа́ти }
+    - { text: лі́каря, gloss: doctor (after до), lemma: лі́кар }
+    - { text: ра́зом, gloss: together }
+    - { text: боли́ло, gloss: hurt; ached (in the past), lemma: болі́ти }
+    - { text: лежа́ла, gloss: lay; was lying (a woman), lemma: лежа́ти }
+    - { text: пила́, gloss: drank; was drinking (a woman), lemma: пи́ти }
+    - { text: пив, gloss: drank; was drinking (a man), lemma: пи́ти }
+    - { text: лист, gloss: letter }
+    - { text: апте́ку, gloss: 'pharmacy (where to, after у, в)', lemma: апте́ка }
+    - { text: здоро́ва, gloss: healthy; well (of a woman), lemma: здоро́вий }
+    - { text: здоро́вий, gloss: healthy; well }
+    - { text: ма́буть, gloss: probably; I suppose }
+
+lessons:
+    - id: weather
+      title: "What's the weather like?"
+      tip: >-
+          Weather is said with words in -о and no "it is": Сього́дні хо́лодно, "It's cold today". Rain and snow "go":
+          Іде́ дощ, "It's raining". From five on, temperatures take гра́дусів: два́дцять гра́дусів, мі́нус пʼять гра́дусів.
+      words: [пого́да, яка́, хо́лодно, те́пло, жа́рко, со́нячно, хма́рно, ві́тряно, дощ, сніг, гра́дусів, гра́дус, мі́нус, плюс]
+      exercises:
+          - id: weather-01
+            type: choose
+            prompt: Яка́ сього́дні пого́да?
+            choices: ["What's the weather like today?", 'What day is it today?', 'Is it cold today?']
+            answer: What's the weather like today?
+
+          - id: weather-02
+            type: match
+            pairs:
+                - [хо́лодно, cold]
+                - [те́пло, warm]
+                - [жа́рко, hot]
+                - [со́нячно, sunny]
+                - [ві́тряно, windy]
+
+          - id: weather-03
+            type: gap
+            text: Іде́ ___.
+            translation: "It's raining."
+            choices: [дощ, хма́рно]
+            answers: [дощ]
+
+          - id: weather-04
+            type: translate
+            from: uk
+            prompt: Сього́дні хма́рно і ві́тряно.
+            answers: ["It's cloudy and windy today.", "Today it's cloudy and windy.", 'Today is cloudy and windy.']
+
+          - id: weather-05
+            type: listen
+            mode: pick
+            text: Зара́з мі́нус де́сять гра́дусів.
+            translation: "It's minus ten degrees now."
+            choices: [Зара́з мі́нус де́сять гра́дусів., Зара́з плюс де́сять гра́дусів., Зара́з мі́нус два́дцять гра́дусів.]
+
+          - id: weather-06
+            type: build
+            from: en
+            prompt: "It's snowing, and it's very cold."
+            answer: Іде́ сніг, і ду́же хо́лодно.
+            distractors: [дощ, те́пло]
+
+          - id: weather-07
+            type: translate
+            from: en
+            prompt: "It's hot today."
+            answers: [Сього́дні жа́рко., Жа́рко сього́дні., Сього́дні ду́же жа́рко.]
+
+          - id: weather-08
+            type: gap
+            text: Сього́дні со́нячно, плюс два́дцять ___.
+            translation: "It's sunny today, twenty degrees."
+            choices: [гра́дусів, гра́дус]
+            answers: [гра́дусів]
+
+          - id: weather-09
+            type: choose
+            from: en
+            prompt: "It's raining."
+            choices: [Іде́ дощ., Іде́ сніг., Со́нячно.]
+            answer: Іде́ дощ.
+
+          - id: weather-10
+            type: listen
+            mode: type
+            text: У Ки́єві сього́дні те́пло.
+            translation: "It's warm in Kyiv today."
+            answers: [В Ки́єві сього́дні те́пло.]
+
+          - id: weather-11
+            type: speak
+            text: Яка́ сього́дні пого́да? Хо́лодно і йде сніг.
+            translation: "What's the weather like today? It's cold and snowing."
+
+    - id: seasons
+      title: The seasons
+      tip: >-
+          Each season has a word for "in": зима́, взи́мку; весна́, навесні́; лі́то, влі́тку; о́сінь, восени́. Пора́ ро́ку is a
+          season of the year.
+      words: [зима́, весна́, лі́то, о́сінь, взи́мку, навесні́, влі́тку, восени́, пора́ ро́ку, пора́, ро́ку, улю́блена, улю́блений]
+      exercises:
+          - id: seasons-01
+            type: choose
+            prompt: Взи́мку тут ду́же хо́лодно.
+            choices: ["It's very cold here in winter.", "It's very hot here in summer.", "It's cold here in autumn."]
+            answer: It's very cold here in winter.
+
+          - id: seasons-02
+            type: match
+            pairs:
+                - [зима́, winter]
+                - [весна́, spring]
+                - [лі́то, summer]
+                - [о́сінь, autumn]
+
+          - id: seasons-03
+            type: gap
+            text: ___ ми ї́демо на мо́ре.
+            translation: In summer we go to the seaside.
+            choices: [Влі́тку, Лі́то]
+            answers: [Влі́тку]
+
+          - id: seasons-04
+            type: translate
+            from: uk
+            prompt: Яка́ твоя́ улю́блена пора́ ро́ку?
+            answers:
+                [
+                    "What's your favourite season?",
+                    "What's your favorite season?",
+                    'Which is your favourite season?',
+                    'Which is your favorite season?',
+                ]
+
+          - id: seasons-05
+            type: listen
+            mode: pick
+            text: Я люблю́ о́сінь.
+            translation: I love autumn.
+            choices: [Я люблю́ о́сінь., Я люблю́ лі́то., Я люблю́ дощ.]
+
+          - id: seasons-06
+            type: build
+            from: en
+            prompt: In spring it's warm and sunny.
+            answer: Навесні́ те́пло і со́нячно.
+            answers: [Навесні́ со́нячно і те́пло.]
+            distractors: [весна́, хо́лодно]
+
+          - id: seasons-07
+            type: translate
+            from: en
+            prompt: My favourite season is summer.
+            answers: ['Моя́ улю́блена пора́ ро́ку — лі́то.', 'Лі́то — моя́ улю́блена пора́ ро́ку.']
+
+          - id: seasons-08
+            type: gap
+            text: ___ ча́сто йде дощ.
+            translation: It often rains in autumn.
+            choices: [Восени́, О́сінь]
+            answers: [Восени́]
+
+          - id: seasons-09
+            type: choose
+            from: en
+            prompt: in winter
+            choices: [взи́мку, зима́, влі́тку]
+            answer: взи́мку
+
+          - id: seasons-10
+            type: listen
+            mode: type
+            text: Влі́тку тут жа́рко.
+            translation: "It's hot here in summer."
+
+          - id: seasons-11
+            type: speak
+            text: Моя́ улю́блена пора́ ро́ку — весна́.
+            translation: My favourite season is spring.
+
+    - id: was
+      title: Yesterday it was cold
+      tip: >-
+          The past tense agrees with gender, not with person: я був (said by a man), я була́ (by a woman), було́ хо́лодно,
+          ми були́. Most verbs swap -ти for -в, -ла, -ло, -ли: чита́ти, чита́в, чита́ла, чита́ли. "It rained" is йшов дощ.
+      words: [бу́ти, був, була́, було́, були́, вчо́ра, чита́в, чита́ла, працюва́в, працюва́ла, гуля́ли, диви́лися, йшов]
+      exercises:
+          - id: was-01
+            type: choose
+            prompt: Вчо́ра було́ ду́же хо́лодно.
+            choices: [It was very cold yesterday., It is very cold today., It will be cold tomorrow.]
+            answer: It was very cold yesterday.
+
+          - id: was-02
+            type: gap
+            text: Де ти ___ вчо́ра, Оле́но?
+            translation: Where were you yesterday, Olena?
+            choices: [була́, був, були́]
+            answers: [була́]
+
+          - id: was-03
+            type: gap
+            text: Вчо́ра я ___ кни́жку.
+            translation: Yesterday I was reading a book. (Taras speaking)
+            choices: [чита́в, чита́ла, чита́ю]
+            answers: [чита́в]
+
+          - id: was-04
+            type: match
+            pairs:
+                - [був, was (he)]
+                - [була́, was (she)]
+                - [були́, were]
+                - [вчо́ра, yesterday]
+                - [йшов дощ, it rained]
+
+          - id: was-05
+            type: translate
+            from: uk
+            prompt: Вчо́ра ми гуля́ли в па́рку.
+            answers:
+                [
+                    'Yesterday we [went for a walk|walked|took a walk|had a walk] in the park.',
+                    'We [went for a walk|walked|took a walk|had a walk] in the park yesterday.',
+                ]
+
+          - id: was-06
+            type: listen
+            mode: pick
+            text: Вчо́ра йшов дощ.
+            translation: It rained yesterday.
+            choices: [Вчо́ра йшов дощ., Сього́дні йде дощ., Вчо́ра йшов сніг.]
+
+          - id: was-07
+            type: build
+            from: en
+            prompt: She worked at the bank. (yesterday)
+            answer: Вчо́ра вона́ працюва́ла в ба́нку.
+            answers: [Вона́ вчо́ра працюва́ла в ба́нку., Вона́ працюва́ла в ба́нку вчо́ра.]
+            distractors: [працюва́в, працю́є]
+
+          - id: was-08
+            type: translate
+            from: en
+            prompt: We were at home.
+            answers: ['Ми були́ вдо́ма.']
+
+          - id: was-09
+            type: translate
+            from: uk
+            prompt: Вве́чері вони́ диви́лися телеві́зор.
+            answers:
+                [
+                    'In the evening they watched [TV|television].',
+                    'They watched [TV|television] in the evening.',
+                    'In the evening they were watching [TV|television].',
+                ]
+
+          - id: was-10
+            type: choose
+            from: en
+            prompt: 'The weather was nice.'
+            choices: [Пого́да була́ га́рна., Пого́да був га́рний., Пого́да було́ га́рна.]
+            answer: Пого́да була́ га́рна.
+
+          - id: was-11
+            type: speak
+            text: Вчо́ра я був на робо́ті, а ти?
+            answers: ['Вчо́ра я була́ на робо́ті', 'а ти?']
+            translation: Yesterday I was at work, and you?
+
+    - id: feeling-ill
+      title: How do you feel?
+      tip: >-
+          Pain is "at me hurts": У ме́не боли́ть голова́, "I have a headache"; for several things, боля́ть: У ме́не боля́ть
+          но́ги. Почува́тися is "to feel": Я почува́юся до́бре. Wish someone Оду́жуйте!, "Get well soon!".
+      words:
+          [
+              себе́,
+              почува́тися,
+              почува́юся,
+              почува́єшся,
+              почува́єте,
+              боли́ть,
+              боля́ть,
+              болі́ти,
+              голова́,
+              го́рло,
+              зуб,
+              живі́т,
+              спи́на,
+              но́ги,
+              нога́,
+              температу́ра,
+              лі́ки,
+              хво́рий,
+              хво́ра,
+              відпочи́ти,
+              оду́жуйте,
+          ]
+      exercises:
+          - id: feeling-ill-01
+            type: choose
+            prompt: Як ви себе́ почува́єте?
+            choices: ['How do you feel?', 'What hurts?', 'Are you ill?']
+            answer: How do you feel?
+
+          - id: feeling-ill-02
+            type: match
+            pairs:
+                - [голова́, head]
+                - [го́рло, throat]
+                - [зуб, tooth]
+                - [живі́т, stomach]
+                - [спи́на, back]
+
+          - id: feeling-ill-03
+            type: gap
+            text: У ме́не ___ голова́.
+            translation: I have a headache.
+            choices: [боли́ть, боля́ть]
+            answers: [боли́ть]
+
+          - id: feeling-ill-04
+            type: gap
+            text: У ньо́го ___ но́ги.
+            translation: His legs hurt.
+            choices: [боля́ть, боли́ть]
+            answers: [боля́ть]
+
+          - id: feeling-ill-05
+            type: translate
+            from: uk
+            prompt: У не́ї температу́ра, вона́ хво́ра.
+            answers: ['She has a [temperature|fever], she is [ill|sick].']
+
+          - id: feeling-ill-06
+            type: listen
+            mode: pick
+            text: Я почува́юся пога́но.
+            translation: I feel bad.
+            choices: ['Я почува́юся пога́но.', 'Я почува́юся до́бре.', 'Ти почува́єшся пога́но?']
+
+          - id: feeling-ill-07
+            type: build
+            from: en
+            prompt: You need to rest. (formal)
+            answer: Вам тре́ба відпочи́ти.
+            distractors: [тобі́, відпочива́ю]
+
+          - id: feeling-ill-08
+            type: translate
+            from: en
+            prompt: I have a sore throat.
+            answers: ['У ме́не боли́ть го́рло.', 'Мені́ боли́ть го́рло.']
+
+          - id: feeling-ill-09
+            type: translate
+            from: uk
+            prompt: Оду́жуйте!
+            answers: ['Get well soon!', 'Get well!', 'Feel better!', 'Get better soon!']
+
+          - id: feeling-ill-10
+            type: choose
+            from: en
+            prompt: Where is the medicine?
+            choices: ['Де лі́ки?', 'Де лі́кар?', 'Де апте́ка?']
+            answer: Де лі́ки?
+
+          - id: feeling-ill-11
+            type: listen
+            mode: type
+            text: У ме́не боли́ть зуб.
+            translation: I have a toothache.
+
+          - id: feeling-ill-12
+            type: speak
+            text: Ду́же пога́но, у ме́не боли́ть спи́на.
+            translation: Very bad, my back hurts.
+
+    - id: what-did-you-do
+      title: What did you do?
+      tip: >-
+          To say you went somewhere and came back, use ходи́ти or ї́здити in the past: Вчо́ра я ходи́ла до лі́каря,
+          "Yesterday I went to the doctor's". Reflexive verbs end in -вся or -лася in the past: він диви́вся, вона́
+          диви́лася.
+      words:
+          [
+              роби́ти,
+              роби́в,
+              роби́ла,
+              роби́ли,
+              ходи́в,
+              ходи́ла,
+              ходи́ли,
+              ї́здили,
+              спав,
+              спа́ла,
+              лі́каря,
+              ра́зом,
+              боли́ло,
+              лежа́ла,
+              пила́,
+              пив,
+              лист,
+              апте́ку,
+              здоро́ва,
+              здоро́вий,
+              ма́буть,
+          ]
+      exercises:
+          - id: what-did-you-do-01
+            type: choose
+            prompt: Що ти роби́в вчо́ра?
+            choices: ['What did you do yesterday?', 'What are you doing today?', 'Where were you yesterday?']
+            answer: What did you do yesterday?
+
+          - id: what-did-you-do-02
+            type: gap
+            text: Вчо́ра Оле́на ___ до лі́каря.
+            translation: Yesterday Olena went to the doctor's.
+            choices: [ходи́ла, ходи́в, ходи́ли]
+            answers: [ходи́ла]
+
+          - id: what-did-you-do-03
+            type: gap
+            text: У субо́ту ми ___ до Оде́си.
+            translation: On Saturday we went to Odesa.
+            choices: [ї́здили, ходи́ли]
+            answers: [ї́здили]
+
+          - id: what-did-you-do-04
+            type: match
+            pairs:
+                - [роби́ла, did (she)]
+                - [спав, slept (he)]
+                - [ходи́ли, we went (on foot)]
+                - [ра́зом, together]
+                - [ма́буть, probably]
+
+          - id: what-did-you-do-05
+            type: translate
+            from: uk
+            prompt: Вчо́ра в ме́не боли́ло го́рло, і я лежа́ла вдо́ма.
+            answers:
+                [
+                    'Yesterday I had a sore throat, and I [stayed|lay|was lying] [at home|in bed].',
+                    'I had a sore throat yesterday, and I [stayed|lay|was lying] [at home|in bed].',
+                ]
+
+          - id: what-did-you-do-06
+            type: listen
+            mode: pick
+            text: Ми ходи́ли в музе́й ра́зом.
+            translation: We went to the museum together.
+            choices: [Ми ходи́ли в музе́й ра́зом., Ми ходи́ли в парк ра́зом., Ви ходи́ли в музе́й ра́зом.]
+
+          - id: what-did-you-do-07
+            type: build
+            from: en
+            prompt: Yesterday he slept, and she read.
+            answer: Вчо́ра він спав, а вона́ чита́ла.
+            answers: ['Він вчо́ра спав, а вона́ чита́ла.']
+            distractors: [спа́ла, чита́в]
+
+          - id: what-did-you-do-08
+            type: translate
+            from: en
+            prompt: What did you do on Saturday? (to a woman friend)
+            answers: ['Що ти роби́ла [у|в] субо́ту?', '[У|В] субо́ту що ти роби́ла?']
+
+          - id: what-did-you-do-09
+            type: translate
+            from: uk
+            prompt: Зара́з вона́ вже здоро́ва.
+            answers:
+                [
+                    'Now she is already well.',
+                    'She is well now.',
+                    'Now she is [healthy|well] again.',
+                    'She is already well now.',
+                    "She's better now.",
+                ]
+
+          - id: what-did-you-do-10
+            type: choose
+            from: en
+            prompt: She was drinking tea.
+            choices: [Вона́ пила́ чай., Вона́ пʼє чай., Вона́ пив чай.]
+            answer: Вона́ пила́ чай.
+
+          - id: what-did-you-do-11
+            type: speak
+            text: Вчо́ра ми ра́зом ходи́ли в кафе́.
+            translation: Yesterday we went to a café together.
+
+reading:
+    title: Лист з Ки́єва
+    text: |
+        Приві́т, Е́ммо! Як ти? У Ки́єві зара́з о́сінь.
+        Вчо́ра йшов дощ і було́ ду́же хо́лодно, а сього́дні со́нячно і те́пло, плюс пʼятна́дцять гра́дусів.
+        У вівто́рок я була́ хво́ра: у ме́не боли́ло го́рло і була́ температу́ра. Я не працюва́ла, а лежа́ла вдо́ма і пила́ чай. Тара́с ходи́в в апте́ку.
+        Зара́з я вже здоро́ва. У субо́ту ми з Тара́сом гуля́ли в па́рку. Восени́ там ду́же га́рно!
+        Взи́мку в Ки́єві хо́лодно і ча́сто йде сніг, а влі́тку жа́рко. Моя́ улю́блена пора́ ро́ку — весна́.
+        А яка́ пого́да в Ло́ндоні? Там, ма́буть, іде́ дощ?
+        Бува́й! Оле́на
+
+test:
+    - id: weather-and-health-test-01
+      type: choose
+      prompt: Сього́дні ві́тряно і хма́рно.
+      choices: ["It's windy and cloudy today.", "It's sunny and warm today.", 'It was windy yesterday.']
+      answer: It's windy and cloudy today.
+
+    - id: weather-and-health-test-02
+      type: gap
+      text: Вчо́ра ми ___ вдо́ма.
+      translation: Yesterday we were at home.
+      choices: [були́, було́, був]
+      answers: [були́]
+
+    - id: weather-and-health-test-03
+      type: translate
+      from: uk
+      prompt: У ме́не боли́ть живі́т.
+      answers:
+          [
+              'I have a stomach ache.',
+              'I have a stomachache.',
+              'My stomach hurts.',
+              'I have a tummy ache.',
+              'My tummy hurts.',
+          ]
+
+    - id: weather-and-health-test-04
+      type: build
+      from: en
+      prompt: In winter it often snows.
+      answer: Взи́мку ча́сто йде сніг.
+      answers: [Взи́мку йде ча́сто сніг.]
+      distractors: [зима́, дощ]
+
+    - id: weather-and-health-test-05
+      type: listen
+      mode: pick
+      text: Вона́ була́ хво́ра.
+      translation: She was ill.
+      choices: [Вона́ була́ хво́ра., Вона́ була́ вдо́ма., Він був хво́рий.]
+
+    - id: weather-and-health-test-06
+      type: gap
+      text: Що ви ___ вчо́ра?
+      translation: What did you do yesterday? (formal)
+      choices: [роби́ли, роби́в, роби́ти]
+      answers: [роби́ли]
+
+    - id: weather-and-health-test-07
+      type: translate
+      from: en
+      prompt: It was hot yesterday.
+      answers: ['Вчо́ра було́ жа́рко.', 'Було́ жа́рко вчо́ра.', 'Вчо́ра було́ ду́же жа́рко.']
+
+    - id: weather-and-health-test-08
+      type: choose
+      from: en
+      prompt: in spring
+      choices: [навесні́, весна́, восени́]
+      answer: навесні́
+
+    - id: weather-and-health-test-09
+      type: listen
+      mode: type
+      text: Як ти себе́ почува́єшся?
+      translation: How do you feel?
+
+    - id: weather-and-health-test-10
+      type: translate
+      from: uk
+      prompt: Вчо́ра я ходи́в до лі́каря.
+      answers:
+          - "Yesterday I went to the doctor['s|]."
+          - "I went to the doctor['s|] yesterday."
+          - 'Yesterday I [saw|visited] [the|a|my] doctor.'
+          - 'I [saw|visited] [the|a|my] doctor yesterday.'
