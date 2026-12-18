@@ -12,6 +12,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Textarea } from '@/components/ui/textarea';
 import { getJSON } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
+import { stripStress } from '@/lib/tokenize';
 import { cn } from '@/lib/utils';
 import type { TermStatus } from '@/types/inertia';
 
@@ -84,17 +85,24 @@ const statuses: { status: WordStatus; key: string }[] = [
 ];
 
 function dictionaries(language: string, text: string) {
-    const q = encodeURIComponent(text);
+    // Dictionaries title their pages without stress marks and macrons.
+    const q = encodeURIComponent(stripStress(text));
     const links = [
         { name: 'Wiktionary', href: `https://en.wiktionary.org/wiki/${q}` },
         { name: 'Google Translate', href: `https://translate.google.com/?sl=${language}&tl=en&text=${q}` },
-        { name: 'DeepL', href: `https://www.deepl.com/translator#${language}/en/${q}` },
     ];
+    // DeepL has no Latin.
+    if (language !== 'la') {
+        links.push({ name: 'DeepL', href: `https://www.deepl.com/translator#${language}/en/${q}` });
+    }
     if (language === 'ja') {
         links.unshift({ name: 'Jisho', href: `https://jisho.org/search/${q}` });
     }
     if (language === 'zh') {
         links.unshift({ name: 'MDBG', href: `https://www.mdbg.net/chinese/dictionary?wdqb=${q}` });
+    }
+    if (language === 'la') {
+        links.unshift({ name: 'Logeion', href: `https://logeion.uchicago.edu/${q}` });
     }
 
     return links;
