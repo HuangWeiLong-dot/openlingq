@@ -150,7 +150,7 @@ paths:
                         application/json:
                             schema:
                                 type: object
-                                required: [stats, recent]
+                                required: [stats, recent, study, guided]
                                 properties:
                                     stats:
                                         oneOf:
@@ -159,6 +159,12 @@ paths:
                                     recent:
                                         type: array
                                         items: { $ref: '#/components/schemas/Lesson' }
+                                    study: { $ref: '#/components/schemas/StudyStats' }
+                                    guided:
+                                        description: The guided course played last in the study language, if any.
+                                        oneOf:
+                                            - $ref: '#/components/schemas/CourseProgress'
+                                            - type: 'null'
 
     /lessons:
         get:
@@ -427,7 +433,13 @@ paths:
             parameters:
                 - { name: language, in: query, required: true, schema: { type: string } }
                 - { name: word, in: query, required: true, schema: { type: string } }
-                - { name: lemma, in: query, required: false, description: 'The root form the user gave the word; defaults to the one the dictionary names', schema: { type: string } }
+                - {
+                      name: lemma,
+                      in: query,
+                      required: false,
+                      description: 'The root form the user gave the word; defaults to the one the dictionary names',
+                      schema: { type: string },
+                  }
             responses:
                 '200':
                     description: The entry; definitions is empty when nothing was found. lemma_definitions define the root form, for an inflected word
@@ -535,6 +547,218 @@ paths:
             responses:
                 '204': { description: Removed }
 
+    /guided:
+        get:
+            summary: The guided courses, with the streak and the daily goals to choose from
+            description: The study language's courses come first.
+            responses:
+                '200':
+                    description: The catalogue
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required: [courses, stats, goals]
+                                properties:
+                                    courses:
+                                        type: array
+                                        items: { $ref: '#/components/schemas/CourseSummary' }
+                                    stats: { $ref: '#/components/schemas/StudyStats' }
+                                    goals:
+                                        description: The daily goals one can choose, in XP.
+                                        type: array
+                                        items: { type: integer }
+                                        examples: [[10, 20, 30, 50]]
+
+    /guided/courses/{course}:
+        get:
+            summary: A course's path of units and lessons, with what is open
+            description: |
+                Lessons open one after the other: the first lesson not done is
+                `available`, those after it `locked`. A unit is `completed` once all
+                its lessons are, by playing them or by passing the unit test.
+            parameters:
+                - {
+                      name: course,
+                      in: path,
+                      required: true,
+                      description: The course's slug,
+                      such as es-en,
+                      schema: { type: string },
+                  }
+            responses:
+                '200':
+                    description: The path
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: '#/components/schemas/Path'
+                                    - type: object
+                                      required: [stats]
+                                      properties:
+                                          stats: { $ref: '#/components/schemas/StudyStats' }
+                '404': { description: No such course }
+
+    /guided/attempts:
+        post:
+            summary: Start a lesson, or a unit's test
+            description: |
+                Send `lesson_id` to play a lesson (403 while it is locked; a completed
+                lesson can be played again), or `unit_id` to take the unit test, open
+                at any time. The attempt lists its exercises, without their answers.
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                lesson_id: { type: integer }
+                                unit_id: { type: integer }
+            responses:
+                '201':
+                    description: The attempt
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/Attempt' }
+                '403': { description: The lesson is locked }
+                '404': { description: No such lesson or unit }
+                '422': { $ref: '#/components/responses/Invalid' }
+
+    /guided/attempts/{attempt}:
+        get:
+            summary: An attempt, with the answers given so far, to carry on after a restart
+            parameters:
+                - { name: attempt, in: path, required: true, schema: { type: integer } }
+            responses:
+                '200':
+                    description: The attempt
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required: [attempt, answers, finished]
+                                properties:
+                                    attempt: { $ref: '#/components/schemas/Attempt' }
+                                    answers:
+                                        type: array
+                                        items: { $ref: '#/components/schemas/GivenAnswer' }
+                                    finished: { type: boolean }
+                '404': { description: No such attempt, or someone else's }
+
+    /guided/attempts/{attempt}/answers:
+        post:
+            summary: Answer one exercise, checked on the server
+            description: |
+                Send `answer` (the text typed, the choice picked, the tiles joined by
+                spaces, or what speech recognition heard), or for `match` the `pairs`
+                as matched and the number of wrong `mistakes` on the way. `skipped` is
+                only for `listen` and `speak`, when the learner can't listen or speak
+                now; it isn't counted. In a lesson, a wrong first answer has `retry`:
+                play the exercise once more at the end, and answer it again.
+            parameters:
+                - { name: attempt, in: path, required: true, schema: { type: integer } }
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required: [exercise_id]
+                            properties:
+                                exercise_id: { type: integer }
+                                answer: { type: string }
+                                pairs:
+                                    type: array
+                                    items: { type: array, items: { type: string }, minItems: 2, maxItems: 2 }
+                                mistakes: { type: integer, minimum: 0 }
+                                skipped: { type: boolean }
+            responses:
+                '200':
+                    description: The verdict
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/AnswerResult' }
+                '404': { description: No such attempt, or someone else's }
+                '409': { description: The attempt is finished }
+                '422': { $ref: '#/components/responses/Invalid' }
+
+    /guided/attempts/{attempt}/completion:
+        post:
+            summary: Finish an attempt, once every exercise is answered
+            description: |
+                Awards XP, adds the words to the vocabulary and the reviews, and
+                opens the next lesson. Safe to send again: a finished attempt answers
+                with the same result. `time_zone` (IANA, such as Europe/Madrid) sets
+                the learner's day for the streak.
+            parameters:
+                - { name: attempt, in: path, required: true, schema: { type: integer } }
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                time_zone: { type: string }
+            responses:
+                '200':
+                    description: The result
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/Completion' }
+                '404': { description: No such attempt, or someone else's }
+                '422': { $ref: '#/components/responses/Invalid' }
+
+    /guided/units/{unit}/reading:
+        post:
+            summary: Open a completed unit's reading as a lesson in the library
+            description: |
+                The reading becomes an ordinary lesson in a book named after the
+                course, opened with GET /lessons/{lesson} like any other. Sending it
+                again answers with the same lesson.
+            parameters:
+                - { name: unit, in: path, required: true, schema: { type: integer } }
+            responses:
+                '201':
+                    description: The lesson
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/Lesson' }
+                '403': { description: The unit isn't completed yet }
+                '404': { description: No such unit }
+
+    /guided/stats:
+        get:
+            summary: The streak, today's XP and the daily goal
+            responses:
+                '200':
+                    description: The stats
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/StudyStats' }
+
+    /guided/goal:
+        put:
+            summary: Choose the daily goal
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required: [daily_goal]
+                            properties:
+                                daily_goal: { type: integer, enum: [10, 20, 30, 50] }
+                                time_zone: { type: string, description: IANA; an unknown zone is ignored }
+            responses:
+                '200':
+                    description: The stats with the new goal
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/StudyStats' }
+                '422': { $ref: '#/components/responses/Invalid' }
+
 components:
     securitySchemes:
         token:
@@ -574,7 +798,11 @@ components:
                     type: object
                     required: [google]
                     properties:
-                        google: { type: boolean, description: 'Whether the apps can offer Sign in with Google (POST /sessions/social).' }
+                        google:
+                            {
+                                type: boolean,
+                                description: 'Whether the apps can offer Sign in with Google (POST /sessions/social).',
+                            }
                 languages: { type: array, items: { $ref: '#/components/schemas/Language' } }
                 desertant:
                     type: object
@@ -582,7 +810,11 @@ components:
                     description: "Desert Ant Labs' on-device models (desertant.com): Voz transcribes recordings before upload, Tongue detects a pasted text's language. On by default."
                     properties:
                         enabled: { type: boolean, description: 'Whether the apps should run them.' }
-                        api_key: { type: string, description: 'The key to pass to DesertAnt.configure before the first model loads; empty in development.' }
+                        api_key:
+                            {
+                                type: string,
+                                description: 'The key to pass to DesertAnt.configure before the first model loads; empty in development.',
+                            }
 
         Language:
             type: object
@@ -729,3 +961,255 @@ components:
                 phrase: { type: string, description: 'The words to hide, exactly as the sentence writes them' }
                 translation: { type: [string, 'null'] }
                 own: { type: boolean, description: 'Written by the learner rather than mined from a lesson' }
+
+        StudyStats:
+            description: |
+                XP comes from guided lessons (10, 15 when perfect), unit tests (20 when
+                passed, 5 otherwise), flashcard reviews (1 each) and finished readings
+                (10). A day counts for the streak with any XP. A streak freeze covers
+                a missed day; each 7 days of streak earns one, up to 2.
+            type: object
+            required: [streak, longest, freezes, studied_today, today_xp, daily_goal, goal_met, total_xp, week]
+            properties:
+                streak: { type: integer, description: Still alive today until the day ends without study. }
+                longest: { type: integer }
+                freezes: { type: integer }
+                studied_today: { type: boolean }
+                today_xp: { type: integer }
+                daily_goal: { type: integer }
+                goal_met: { type: boolean }
+                total_xp: { type: integer }
+                week:
+                    description: The last seven days, oldest first, ending today.
+                    type: array
+                    items:
+                        type: object
+                        required: [day, xp, frozen, goal_met]
+                        properties:
+                            day: { type: string, format: date }
+                            xp: { type: integer }
+                            frozen: { type: boolean }
+                            goal_met: { type: boolean }
+        GuidedCourse:
+            type: object
+            required: [id, slug, language, source_language, title, description, cefr]
+            properties:
+                id: { type: integer }
+                slug: { type: string, examples: [es-en] }
+                language: { type: string, description: The language taught. }
+                source_language: { type: string, description: The language it is taught from. }
+                title: { type: string }
+                description: { type: string }
+                cefr: { type: string, examples: [A1–A2] }
+        CourseSummary:
+            allOf:
+                - $ref: '#/components/schemas/GuidedCourse'
+                - type: object
+                  required: [units_count, lessons_count, completed_count, enrolled]
+                  properties:
+                      units_count: { type: integer }
+                      lessons_count: { type: integer }
+                      completed_count: { type: integer }
+                      enrolled: { type: boolean }
+        CourseProgress:
+            type: object
+            required: [slug, title, language, lessons_count, completed_count, next]
+            properties:
+                slug: { type: string }
+                title: { type: string }
+                language: { type: string }
+                lessons_count: { type: integer }
+                completed_count: { type: integer }
+                next:
+                    oneOf:
+                        - $ref: '#/components/schemas/PathLesson'
+                        - type: 'null'
+        PathLesson:
+            type: object
+            required: [id, slug, title, position, state, tested_out, times, exercises_count]
+            properties:
+                id: { type: integer }
+                slug: { type: string }
+                title: { type: string }
+                position: { type: integer }
+                state: { type: string, enum: [locked, available, completed] }
+                tested_out: { type: boolean, description: Completed by passing the unit test. }
+                times: { type: integer, description: How many times it was finished. }
+                exercises_count: { type: integer }
+        PathUnit:
+            type: object
+            required:
+                [
+                    id,
+                    slug,
+                    position,
+                    title,
+                    description,
+                    cefr,
+                    state,
+                    words_count,
+                    lessons,
+                    reading_title,
+                    reading_lesson_id,
+                ]
+            properties:
+                id: { type: integer }
+                slug: { type: string }
+                position: { type: integer }
+                title: { type: string }
+                description: { type: string }
+                cefr: { type: string }
+                state: { type: string, enum: [locked, available, completed] }
+                words_count: { type: integer }
+                lessons:
+                    type: array
+                    items: { $ref: '#/components/schemas/PathLesson' }
+                reading_title: { type: string }
+                reading_lesson_id:
+                    description: The library lesson of the reading, once opened.
+                    type: [integer, 'null']
+        Path:
+            type: object
+            required: [course, units, next, enrolled]
+            properties:
+                course: { $ref: '#/components/schemas/GuidedCourse' }
+                units:
+                    type: array
+                    items: { $ref: '#/components/schemas/PathUnit' }
+                next:
+                    description: The lesson to play next; null once all are done.
+                    oneOf:
+                        - $ref: '#/components/schemas/PathLesson'
+                        - type: 'null'
+                enrolled: { type: boolean }
+        Gloss:
+            type: object
+            required: [text, gloss, new]
+            properties:
+                text: { type: string }
+                gloss: { type: string, description: Its meaning in the source language. }
+                new: { type: boolean, description: First taught in this lesson. }
+        Exercise:
+            description: |
+                An exercise as the player shows it, never with its answer. By type:
+                `choose`: `prompt`, pick one of `choices`. `translate`: write `prompt`
+                in `answer_language`. `build`: put `tiles` in order to translate
+                `prompt` (some tiles are distractors). `match`: the `pairs`, to shuffle
+                and match (target word, meaning). `gap`: `text` has one `___`, typed or
+                picked from `choices`, with an optional `translation`. `listen`: read
+                `text` aloud in `prompt_language` (device TTS); `mode` pick: choose it
+                from `choices`, type: write it. Without a voice, show `translation`
+                instead. `speak`: the learner says `text`; send the transcript.
+                `words` glosses the target-language words on screen.
+            type: object
+            required: [id, key, type, prompt_language, answer_language, words]
+            properties:
+                id: { type: integer }
+                key: { type: string, description: The exercise's id in the course files. }
+                type: { type: string, enum: [choose, translate, build, match, gap, listen, speak] }
+                prompt: { type: string }
+                prompt_language: { type: string }
+                answer_language: { type: string }
+                choices: { type: array, items: { type: string } }
+                tiles: { type: array, items: { type: string } }
+                pairs:
+                    type: array
+                    items: { type: array, items: { type: string }, minItems: 2, maxItems: 2 }
+                text: { type: string }
+                translation: { type: string }
+                mode: { type: string, enum: [pick, type] }
+                words:
+                    type: [array, 'null']
+                    items: { $ref: '#/components/schemas/Gloss' }
+        Attempt:
+            type: object
+            required: [id, kind, course, unit, lesson, new_words, exercises, pass_mark]
+            properties:
+                id: { type: integer }
+                kind: { type: string, enum: [lesson, test] }
+                course: { $ref: '#/components/schemas/GuidedCourse' }
+                unit:
+                    type: object
+                    properties:
+                        id: { type: integer }
+                        title: { type: string }
+                lesson:
+                    description: Null for a unit test.
+                    oneOf:
+                        - type: object
+                          properties:
+                              id: { type: integer }
+                              title: { type: string }
+                              tip: { type: [string, 'null'], description: A short grammar or usage note to show first. }
+                        - type: 'null'
+                new_words:
+                    description: The words the lesson teaches, to show before it starts.
+                    type: [array, 'null']
+                    items: { $ref: '#/components/schemas/Gloss' }
+                exercises:
+                    type: array
+                    items: { $ref: '#/components/schemas/Exercise' }
+                pass_mark: { type: number, description: The share of first answers a unit test needs, 0.8. }
+        GivenAnswer:
+            type: object
+            properties:
+                id: { type: integer }
+                exercise_id: { type: integer }
+                given: { type: string }
+                verdict: { type: string, enum: [correct, near_miss, wrong, skipped] }
+                retry: { type: boolean }
+        AnswerResult:
+            type: object
+            required: [verdict, expected, note, retry]
+            properties:
+                verdict:
+                    description: near_miss counts as right, with a note to show.
+                    type: string
+                    enum: [correct, near_miss, wrong, skipped]
+                expected: { type: string, description: The answer as written in the course (empty for match). }
+                note: { type: string, enum: ['', typo, accent, speech, match] }
+                retry: { type: boolean }
+        Completion:
+            type: object
+            required:
+                [
+                    attempt_id,
+                    unit_id,
+                    kind,
+                    score,
+                    total,
+                    passed,
+                    xp,
+                    words_added,
+                    mistakes,
+                    unit_completed,
+                    next,
+                    course_slug,
+                    stats,
+                ]
+            properties:
+                attempt_id: { type: integer }
+                unit_id: { type: integer }
+                kind: { type: string, enum: [lesson, test] }
+                score: { type: integer, description: Right on the first try. }
+                total: { type: integer, description: Exercises counted (skipped ones aren't). }
+                passed: { type: boolean }
+                xp: { type: integer }
+                words_added: { type: integer, description: New words in the vocabulary. }
+                mistakes:
+                    type: [array, 'null']
+                    items:
+                        type: object
+                        properties:
+                            exercise_id: { type: integer }
+                            type: { type: string }
+                            prompt: { type: string }
+                            given: { type: string }
+                            expected: { type: string }
+                unit_completed: { type: boolean }
+                next:
+                    oneOf:
+                        - $ref: '#/components/schemas/PathLesson'
+                        - type: 'null'
+                course_slug: { type: string }
+                stats: { $ref: '#/components/schemas/StudyStats' }
