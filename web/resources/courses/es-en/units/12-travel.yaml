@@ -1,0 +1,703 @@
+id: travel
+title: Travel and the past
+description: Talk about trips and holidays, and tell what you did yesterday, last week and years ago.
+cefr: A2
+
+words:
+    # Lesson holidays
+    - { text: viaje, gloss: trip; journey }
+    - { text: viajar, gloss: to travel }
+    - { text: viajo, gloss: I travel, lemma: viajar }
+    - { text: viajas, gloss: you travel (to a friend), lemma: viajar }
+    - { text: vacaciones, gloss: holidays; vacation }
+    - { text: de vacaciones, gloss: on holiday; on vacation }
+    - { text: hotel, gloss: hotel }
+    - { text: maleta, gloss: suitcase }
+    - { text: pasaporte, gloss: passport }
+    - { text: aeropuerto, gloss: airport }
+    - { text: país, gloss: country }
+    - { text: visitar, gloss: to visit }
+    - { text: montaña, gloss: mountain; the mountains }
+
+    # Lesson past-ar
+    - { text: ayer, gloss: yesterday }
+    - { text: anoche, gloss: last night }
+    - { text: pasado, gloss: last (el año pasado is last year); past }
+    - { text: pasada, gloss: last (la semana pasada is last week), lemma: pasado }
+    - { text: hablé, gloss: I spoke; I talked, lemma: hablar }
+    - { text: hablaste, gloss: you spoke (to a friend), lemma: hablar }
+    - { text: habló, gloss: he spoke; she spoke; you spoke (formal), lemma: hablar }
+    - { text: hablaron, gloss: they spoke; you spoke (plural), lemma: hablar }
+    - { text: trabajé, gloss: I worked, lemma: trabajar }
+    - { text: trabajó, gloss: he worked; she worked; you worked (formal), lemma: trabajar }
+    - { text: viajé, gloss: I travelled, lemma: viajar }
+    - { text: viajamos, gloss: we travel; we travelled, lemma: viajar }
+    - { text: visité, gloss: I visited, lemma: visitar }
+    - { text: visitaste, gloss: you visited (to a friend), lemma: visitar }
+    - { text: visitó, gloss: he visited; she visited; you visited (formal), lemma: visitar }
+    - { text: visitamos, gloss: we visit; we visited, lemma: visitar }
+    - { text: compré, gloss: I bought, lemma: comprar }
+    - { text: compramos, gloss: we buy; we bought, lemma: comprar }
+    - { text: llegué, gloss: I arrived, lemma: llegar }
+    - { text: llegó, gloss: he arrived; she arrived; you arrived (formal), lemma: llegar }
+    - { text: llegamos, gloss: we arrive; we arrived, lemma: llegar }
+    - { text: llegaron, gloss: they arrived; you arrived (plural), lemma: llegar }
+
+    # Lesson past-er-ir
+    - { text: comí, gloss: I ate; I had lunch, lemma: comer }
+    - { text: comiste, gloss: you ate (to a friend), lemma: comer }
+    - { text: comió, gloss: he ate; she ate; you ate (formal), lemma: comer }
+    - { text: comimos, gloss: we ate, lemma: comer }
+    - { text: comieron, gloss: they ate; you ate (plural), lemma: comer }
+    - { text: bebí, gloss: I drank, lemma: beber }
+    - { text: viví, gloss: I lived, lemma: vivir }
+    - { text: vivió, gloss: he lived; she lived; you lived (formal), lemma: vivir }
+    - { text: vivieron, gloss: they lived; you lived (plural), lemma: vivir }
+    - { text: salí, gloss: I went out; I left, lemma: salir }
+    - { text: salimos, gloss: we go out; we went out, lemma: salir }
+    - { text: volví, gloss: I came back; I went back, lemma: volver }
+    - { text: volvió, gloss: he came back; she came back; you came back (formal), lemma: volver }
+    - { text: volvimos, gloss: we came back, lemma: volver }
+    - { text: aprendí, gloss: I learned, lemma: aprender }
+
+    # Lesson went
+    - { text: fui, gloss: I went; I was, lemma: ir }
+    - { text: fuiste, gloss: you went; you were (to a friend), lemma: ir }
+    - { text: fue, gloss: he went; she went; it was; you went (formal), lemma: ir }
+    - { text: fuimos, gloss: we went; we were, lemma: ir }
+    - { text: fueron, gloss: they went; they were; you went (plural), lemma: ir }
+    - { text: hice, gloss: I did; I made, lemma: hacer }
+    - { text: hiciste, gloss: you did; you made (to a friend), lemma: hacer }
+    - { text: hizo, gloss: he did; she made; it was (of the weather), lemma: hacer }
+    - { text: hicimos, gloss: we did; we made, lemma: hacer }
+    - { text: tuve, gloss: I had, lemma: tener }
+    - { text: tuvo, gloss: he had; she had; you had (formal), lemma: tener }
+    - { text: estuve, gloss: I was (somewhere or in some state), lemma: estar }
+    - { text: estuvo, gloss: he was; she was; it was, lemma: estar }
+    - { text: estuvimos, gloss: we were, lemma: estar }
+    - { text: estuvieron, gloss: they were; you were (plural), lemma: estar }
+
+    # Lesson ago
+    - { text: qué tal el viaje, gloss: 'how was the trip?' }
+    - { text: genial, gloss: great; brilliant }
+    - { text: aburrido, gloss: boring; bored }
+    - { text: aburrida, gloss: boring; bored (of a woman or feminine word), lemma: aburrido }
+    - { text: interesante, gloss: interesting }
+    - { text: divertido, gloss: fun; funny }
+    - { text: divertida, gloss: fun; funny (with feminine words), lemma: divertido }
+    - { text: gente, gloss: 'people (singular in Spanish: la gente es...)' }
+    - { text: conocer, gloss: to know (a person or place); to meet }
+    - { text: conocí, gloss: I met; I got to know (conocí a Ana), lemma: conocer }
+    - { text: conociste, gloss: you met (to a friend), lemma: conocer }
+    - { text: allí, gloss: there }
+    - { text: semanas, gloss: weeks, lemma: semana }
+    - { text: encantó, gloss: delighted (me encantó is I loved it), lemma: encantar }
+
+lessons:
+    - id: holidays
+      title: On holiday
+      tip: >-
+          Vacaciones is always plural: las vacaciones. Estar de vacaciones is "to be on holiday", and ir de
+          vacaciones "to go on holiday". Visitar takes the place directly: visitar Colombia.
+      words:
+          [
+              viaje,
+              viajar,
+              viajo,
+              viajas,
+              vacaciones,
+              de vacaciones,
+              hotel,
+              maleta,
+              pasaporte,
+              aeropuerto,
+              país,
+              visitar,
+              montaña,
+          ]
+      exercises:
+          - id: holidays-01
+            type: choose
+            prompt: Estoy de vacaciones.
+            choices: [I'm on holiday., I'm travelling., I'm at the hotel.]
+            answer: I'm on holiday.
+
+          - id: holidays-02
+            type: match
+            pairs:
+                - [viaje, trip]
+                - [maleta, suitcase]
+                - [pasaporte, passport]
+                - [aeropuerto, airport]
+                - [país, country]
+
+          - id: holidays-03
+            type: gap
+            text: Me gusta ___ en tren.
+            translation: I like travelling by train.
+            choices: [viajar, viaje, viajo]
+            answers: [viajar]
+
+          - id: holidays-04
+            type: translate
+            from: es
+            prompt: ¿Dónde está mi pasaporte?
+            answers: ['Where is my passport?']
+
+          - id: holidays-05
+            type: build
+            from: en
+            prompt: We're going to visit Colombia.
+            answer: Vamos a visitar Colombia.
+            distractors: [van, viajar]
+
+          - id: holidays-06
+            type: listen
+            mode: type
+            text: El hotel está cerca del aeropuerto.
+            translation: The hotel is near the airport.
+
+          - id: holidays-07
+            type: translate
+            from: en
+            prompt: I travel a lot.
+            answers: ['[Yo |]viajo mucho.']
+
+          - id: holidays-08
+            type: choose
+            from: en
+            prompt: a big country
+            choices: [un país grande, una país grande, un grande país]
+            answer: un país grande
+
+          - id: holidays-09
+            type: translate
+            from: en
+            prompt: Where are you going on holiday? (to a friend)
+            answers: ['¿[Adónde|A dónde] vas[ tú|] de vacaciones?']
+
+          - id: holidays-10
+            type: gap
+            text: Mi ___ es muy grande.
+            translation: My suitcase is very big.
+            answers: [maleta]
+
+          - id: holidays-11
+            type: translate
+            from: es
+            prompt: ¿Viajas en avión o en tren?
+            answers: ['[Do you travel|Are you travelling|Are you traveling] by plane or [by |]train?']
+
+          - id: holidays-12
+            type: speak
+            text: Me encanta viajar. Este verano voy a la montaña.
+            translation: I love travelling. This summer I'm going to the mountains.
+
+    - id: past-ar
+      title: Yesterday I spoke to Ana
+      tip: >-
+          The preterite tells what happened and is over: ayer hablé con Ana. Regular -ar verbs end in -é, -aste,
+          -ó, -amos, -aron: hablé, hablaste, habló, hablamos, hablaron. Mind the accent: hablo is "I speak",
+          habló "he spoke".
+      words:
+          [
+              ayer,
+              anoche,
+              pasado,
+              pasada,
+              hablé,
+              hablaste,
+              habló,
+              hablaron,
+              trabajé,
+              trabajó,
+              viajé,
+              viajamos,
+              visité,
+              visitaste,
+              visitó,
+              visitamos,
+              compré,
+              compramos,
+              llegué,
+              llegó,
+              llegamos,
+              llegaron,
+          ]
+      exercises:
+          - id: past-ar-01
+            type: choose
+            prompt: Ayer hablé con mi madre.
+            choices:
+                [Yesterday I talked to my mother., Today I'm talking to my mother., Tomorrow I'll talk to my mother.]
+            answer: Yesterday I talked to my mother.
+
+          - id: past-ar-02
+            type: match
+            pairs:
+                - [ayer, yesterday]
+                - [anoche, last night]
+                - [hablé, I spoke]
+                - [compré, I bought]
+                - [llegué, I arrived]
+
+          - id: past-ar-03
+            type: gap
+            text: El año ___ viajé a Perú.
+            translation: Last year I travelled to Peru.
+            choices: [pasado, pasada]
+            answers: [pasado]
+
+          - id: past-ar-04
+            type: gap
+            text: La semana pasada Ana ___ mucho.
+            translation: Last week Ana worked a lot.
+            choices: [trabajó, trabajo, trabajé]
+            answers: [trabajó]
+
+          - id: past-ar-05
+            type: translate
+            from: es
+            prompt: Ayer compramos una maleta nueva.
+            answers: ['Yesterday we bought a new suitcase.', 'We bought a new suitcase yesterday.']
+
+          - id: past-ar-06
+            type: build
+            from: en
+            prompt: I arrived at the hotel last night.
+            answer: Anoche llegué al hotel.
+            answers: [Llegué al hotel anoche.]
+            distractors: [llegó, el]
+
+          - id: past-ar-07
+            type: listen
+            mode: pick
+            text: ¿Visitaste el museo?
+            translation: Did you visit the museum?
+            choices: ['¿Visitaste el museo?', '¿Visitamos el museo?', '¿Visitó el museo?']
+
+          - id: past-ar-08
+            type: translate
+            from: en
+            prompt: Yesterday I bought a jacket.
+            answers: ['Ayer [yo |]compré una chaqueta.', 'Compré una chaqueta ayer.']
+
+          - id: past-ar-09
+            type: choose
+            from: en
+            prompt: He spoke Spanish.
+            choices: [Habló español., Hablo español., Hablé español.]
+            answer: Habló español.
+
+          - id: past-ar-10
+            type: translate
+            from: en
+            prompt: Did you talk to your father? (to a friend)
+            answers: ['¿[Tú |]hablaste con tu padre?']
+
+          - id: past-ar-11
+            type: translate
+            from: es
+            prompt: Mis amigos llegaron ayer.
+            answers: ['My friends [arrived|came|got here] yesterday.', 'Yesterday my friends [arrived|came|got here].']
+
+          - id: past-ar-12
+            type: speak
+            text: Ayer trabajé mucho y anoche llegué tarde a casa.
+            translation: Yesterday I worked a lot and last night I got home late.
+
+    - id: past-er-ir
+      title: We ate and went out
+      tip: >-
+          Regular -er and -ir verbs share their preterite endings: -í, -iste, -ió, -imos, -ieron. Comí, comiste,
+          comió, comimos, comieron; viví, vivió, vivieron. With nosotros, -ir verbs look like the present: salimos
+          is "we go out" and "we went out".
+      words:
+          [
+              comí,
+              comiste,
+              comió,
+              comimos,
+              comieron,
+              bebí,
+              viví,
+              vivió,
+              vivieron,
+              salí,
+              salimos,
+              volví,
+              volvió,
+              volvimos,
+              aprendí,
+          ]
+      exercises:
+          - id: past-er-ir-01
+            type: choose
+            prompt: Anoche comí pescado.
+            choices: [Last night I ate fish., Tonight I'm eating fish., I eat fish every night.]
+            answer: Last night I ate fish.
+
+          - id: past-er-ir-02
+            type: match
+            pairs:
+                - [comí, I ate]
+                - [bebí, I drank]
+                - [viví, I lived]
+                - [salí, I went out]
+                - [volví, I came back]
+
+          - id: past-er-ir-03
+            type: gap
+            text: ¿Qué ___ ayer?
+            translation: What did you eat yesterday? (to a friend)
+            choices: [comiste, comí, comió]
+            answers: [comiste]
+
+          - id: past-er-ir-04
+            type: translate
+            from: es
+            prompt: Mis abuelos vivieron en México.
+            answers: [My grandparents lived in Mexico.]
+
+          - id: past-er-ir-05
+            type: build
+            from: en
+            prompt: Last night we went out with Ana.
+            answer: Anoche salimos con Ana.
+            answers: [Salimos con Ana anoche.]
+            distractors: [salí, sale]
+
+          - id: past-er-ir-06
+            type: listen
+            mode: type
+            text: Volví a casa a las once.
+            translation: I came back home at eleven.
+
+          - id: past-er-ir-07
+            type: translate
+            from: en
+            prompt: She lived in Lima.
+            answers: ['[Ella |]vivió en Lima.']
+
+          - id: past-er-ir-08
+            type: choose
+            from: en
+            prompt: They ate at a restaurant.
+            choices: [Comieron en un restaurante., Comimos en un restaurante., Comen en un restaurante.]
+            answer: Comieron en un restaurante.
+
+          - id: past-er-ir-09
+            type: translate
+            from: en
+            prompt: Yesterday I came back from my trip.
+            answers: ['Ayer [yo |]volví de mi viaje.', 'Volví de mi viaje ayer.']
+
+          - id: past-er-ir-10
+            type: gap
+            text: En el viaje ___ mucho español.
+            translation: On the trip I learned a lot of Spanish.
+            answers: [aprendí]
+
+          - id: past-er-ir-11
+            type: translate
+            from: es
+            prompt: ¿A qué hora volvió tu hermano?
+            answers: ['What time did your brother [come back|get back|return|get home|come home]?']
+
+          - id: past-er-ir-12
+            type: speak
+            text: Comimos en un restaurante y volvimos a casa.
+            translation: We ate at a restaurant and came back home.
+
+    - id: went
+      title: I went, I did, I had
+      tip: >-
+          Ir and ser share one preterite: fui, fuiste, fue, fuimos, fueron. Fui a Lima is "I went to Lima", and
+          fue genial "it was great". Hacer (hice, hizo), tener (tuve) and estar (estuve) are irregular too, and
+          take no accent.
+      words:
+          [
+              fui,
+              fuiste,
+              fue,
+              fuimos,
+              fueron,
+              hice,
+              hiciste,
+              hizo,
+              hicimos,
+              tuve,
+              tuvo,
+              estuve,
+              estuvo,
+              estuvimos,
+              estuvieron,
+          ]
+      exercises:
+          - id: went-01
+            type: choose
+            prompt: Fui a Barcelona en julio.
+            choices: [I went to Barcelona in July., I'm going to Barcelona in July., I was in Barcelona in June.]
+            answer: I went to Barcelona in July.
+
+          - id: went-02
+            type: match
+            pairs:
+                - [fui, I went]
+                - [hice, I did]
+                - [tuve, I had]
+                - [estuve, I was]
+                - [fuimos, we went]
+
+          - id: went-03
+            type: gap
+            text: ¿Qué ___ el fin de semana?
+            translation: What did you do at the weekend? (to a friend)
+            choices: [hiciste, hice, hizo]
+            answers: [hiciste]
+
+          - id: went-04
+            type: gap
+            text: Ayer ___ a la playa con mis padres.
+            translation: Yesterday I went to the beach with my parents.
+            choices: [fui, fue, voy]
+            answers: [fui]
+
+          - id: went-05
+            type: translate
+            from: es
+            prompt: Estuve en Lima una semana.
+            answers: ['I [was|stayed] in Lima for [a|one] week.', 'I spent [a|one] week in Lima.']
+
+          - id: went-06
+            type: build
+            from: en
+            prompt: We went to the museum by bus.
+            answer: Fuimos al museo en autobús.
+            distractors: [fueron, el]
+
+          - id: went-07
+            type: listen
+            mode: pick
+            text: El viaje fue muy bonito.
+            translation: The trip was very nice.
+            choices: [El viaje fue muy bonito., El viaje es muy bonito., El viaje fue muy largo.]
+
+          - id: went-08
+            type: translate
+            from: en
+            prompt: Last week I had the flu.
+            answers: ['La semana pasada [yo |]tuve [la |]gripe.', 'Tuve [la |]gripe la semana pasada.']
+
+          - id: went-09
+            type: choose
+            from: en
+            prompt: Where did they go?
+            choices: ['¿Adónde fueron?', '¿Adónde fuimos?', '¿Adónde van?']
+            answer: ¿Adónde fueron?
+
+          - id: went-10
+            type: translate
+            from: en
+            prompt: It was a very good trip.
+            answers: ['Fue un [muy buen viaje|viaje muy bueno].']
+
+          - id: went-11
+            type: translate
+            from: es
+            prompt: Mi hermana hizo una ensalada.
+            answers: [My sister made a salad.]
+
+          - id: went-12
+            type: gap
+            text: Ayer ___ mucho calor.
+            translation: It was very hot yesterday.
+            answers: [hizo]
+
+          - id: went-13
+            type: speak
+            text: El año pasado fui a México con mi familia.
+            translation: Last year I went to Mexico with my family.
+
+    - id: ago
+      title: Two years ago
+      tip: >-
+          Hace with a length of time means "ago", and comes before it: fui a México hace dos años. ¿Qué tal el
+          viaje? asks how a trip was; answer with fue: fue genial. A person you meet takes a: conocí a Ana.
+      words:
+          [
+              qué tal el viaje,
+              genial,
+              aburrido,
+              aburrida,
+              interesante,
+              divertido,
+              divertida,
+              gente,
+              conocer,
+              conocí,
+              conociste,
+              allí,
+              semanas,
+              encantó,
+          ]
+      exercises:
+          - id: ago-01
+            type: choose
+            prompt: Fui a Perú hace dos años.
+            choices: [I went to Peru two years ago., I've lived in Peru for two years., I'm going to Peru in two years.]
+            answer: I went to Peru two years ago.
+
+          - id: ago-02
+            type: match
+            pairs:
+                - [genial, great]
+                - [aburrido, boring]
+                - [interesante, interesting]
+                - [divertido, fun]
+                - [gente, people]
+
+          - id: ago-03
+            type: gap
+            text: Llegué ___ tres días.
+            translation: I arrived three days ago.
+            choices: [hace, hay, en]
+            answers: [hace]
+
+          - id: ago-04
+            type: translate
+            from: es
+            prompt: ¿Qué tal el viaje?
+            answers: ['How was [the|your] trip?']
+
+          - id: ago-05
+            type: build
+            from: en
+            prompt: The museum was very interesting.
+            answer: El museo fue muy interesante.
+            distractors: [es, aburrido]
+
+          - id: ago-06
+            type: listen
+            mode: type
+            text: Allí conocí a mucha gente.
+            translation: I met a lot of people there.
+
+          - id: ago-07
+            type: translate
+            from: en
+            prompt: I met Ana two years ago.
+            answers: ['[Yo |]conocí a Ana hace dos años.', 'Hace dos años conocí a Ana.']
+
+          - id: ago-08
+            type: choose
+            from: en
+            prompt: The trip was fun.
+            choices: [El viaje fue divertido., El viaje fue divertida., El viaje es divertido.]
+            answer: El viaje fue divertido.
+
+          - id: ago-09
+            type: translate
+            from: en
+            prompt: We went to the beach a week ago.
+            answers: ['[Nosotros |Nosotras |]fuimos a la playa hace una semana.', 'Hace una semana fuimos a la playa.']
+
+          - id: ago-10
+            type: gap
+            text: La ciudad es muy ___.
+            translation: The city is very interesting.
+            answers: [interesante]
+
+          - id: ago-11
+            type: translate
+            from: es
+            prompt: Fue genial, pero estoy muy cansada.
+            answers: ['It was [great|brilliant|amazing|awesome], but I am very tired.']
+
+          - id: ago-12
+            type: translate
+            from: en
+            prompt: Where did you meet your friend? (to a friend)
+            answers: ['¿Dónde conociste a tu [amigo|amiga]?']
+
+          - id: ago-13
+            type: speak
+            text: ¿Qué tal el viaje? ¡Fue genial!
+            translation: How was the trip? It was great!
+
+reading:
+    title: Mis vacaciones en México
+    text: |
+        El verano pasado fui de vacaciones a México con mi amiga Isabel. Llegamos a la Ciudad de México en avión el dos de agosto.
+        El lunes visitamos el centro y comimos en un restaurante muy bonito. Después fuimos a Monterrey en autobús.
+        Allí conocí a la familia de Pablo, mi amigo mexicano. Su madre hizo pollo con arroz. ¡Me encantó!
+        Hizo mucho calor: treinta y cinco grados. Un día fuimos a la montaña con Pablo y sus hermanos. Fue muy divertido.
+        Volvimos a España hace una semana. El viaje fue genial, pero ahora estoy muy cansada y tengo que trabajar.
+        ¿Y tú? ¿Qué hiciste en tus vacaciones?
+
+test:
+    - id: travel-test-01
+      type: choose
+      prompt: Ayer fuimos al cine.
+      choices:
+          [Yesterday we went to the cinema., Tomorrow we're going to the cinema., Yesterday they went to the cinema.]
+      answer: Yesterday we went to the cinema.
+
+    - id: travel-test-02
+      type: gap
+      text: La semana pasada ___ con mi abuela.
+      translation: Last week I spoke to my grandmother.
+      choices: [hablé, habló, hablo]
+      answers: [hablé]
+
+    - id: travel-test-03
+      type: translate
+      from: en
+      prompt: Last year I travelled to Spain.
+      answers: ['El año pasado [yo |]viajé a España.', '[Yo |]viajé a España el año pasado.']
+
+    - id: travel-test-04
+      type: translate
+      from: es
+      prompt: ¿Qué hiciste el fin de semana?
+      answers: ['What did you do [at the|on the|over the|this|last] weekend?']
+
+    - id: travel-test-05
+      type: build
+      from: en
+      prompt: She came back from Mexico two weeks ago.
+      answer: Volvió de México hace dos semanas.
+      answers: [Hace dos semanas volvió de México.]
+      distractors: [volví, hay]
+
+    - id: travel-test-06
+      type: listen
+      mode: type
+      text: Anoche comimos en un restaurante.
+      translation: Last night we ate at a restaurant.
+
+    - id: travel-test-07
+      type: choose
+      from: en
+      prompt: The trip was boring.
+      choices: [El viaje fue aburrido., El viaje fue aburrida., El viaje estuvo aburrida.]
+      answer: El viaje fue aburrido.
+
+    - id: travel-test-08
+      type: gap
+      text: Ayer ___ que trabajar mucho.
+      translation: Yesterday I had to work a lot.
+      choices: [tuve, tengo, tuvo]
+      answers: [tuve]
+
+    - id: travel-test-09
+      type: translate
+      from: en
+      prompt: I arrived at the airport at six.
+      answers: ['[Yo |]llegué al aeropuerto a las seis.']
+
+    - id: travel-test-10
+      type: translate
+      from: es
+      prompt: Mis padres estuvieron en Sevilla en mayo.
+      answers: ['My parents were in Seville in May.']
