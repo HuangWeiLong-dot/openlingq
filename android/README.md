@@ -5,6 +5,7 @@ A native Kotlin + Jetpack Compose client for an OpenLingQ server. It talks to th
 - Package `com.openlingq.app`, Android 9 (API 28) and up, phones and tablets.
 - Reading with tap-to-look-up, word statuses, phrases, lesson audio synced to sentences, YouTube lessons.
 - Vocabulary, spaced-repetition review, imports (text, article, YouTube), library management.
+- Guided courses: the course picker, the path of units and lessons, the lesson player with every exercise type, unit tests, the unit readings in the reader, and the streak, XP and daily goal (see below).
 - Works offline: everything you opened is cached, and changes made offline are queued and replayed in order when the server is reachable again.
 - English, French and Spanish, following the system language (or the per-app language in Android settings).
 
@@ -23,7 +24,7 @@ sdkmanager "platforms;android-37.2" "build-tools;36.0.0" "platform-tools"
 
 ```sh
 ./gradlew assembleDebug              # app/build/outputs/apk/debug/app-debug.apk
-./gradlew testDebugUnitTest          # JVM tests (tokenizer, JSON payloads, outbox, server addresses)
+./gradlew testDebugUnitTest          # JVM tests (tokenizer, JSON payloads, outbox, server addresses, the lesson player)
 ./gradlew connectedDebugAndroidTest  # on a running emulator or connected device
 ./gradlew lint
 ```
@@ -54,6 +55,30 @@ On the first screen enter `localhost:8000`. Debug builds also accept the server 
 adb shell am start -n com.openlingq.app/.MainActivity \
   --es server localhost:8000 --es email you@example.com --es password ...
 ```
+
+## Guided courses
+
+The courses the server imports (`go run . courses:import` in `../web`) are under **Courses** on Home (and the school icon of the Library), the same ones as the web's `/guided`. The app follows `web/api/openapi.yaml` (`/guided…`) and the design in `web/resources/docs/contributing/course-design.mdx`.
+
+- **Answers are checked on the server**, by the same engine as the web, so a course update needs no app update. The player sends what was typed, picked, built or heard, and shows the verdict, the note (accents, typo, speech) and the answer as written.
+- **Exercises**: choose, translate, build with tiles, match, fill the gap (typed or chosen), listen (pick or type), speak. A first wrong answer comes back once at the end (the retry round); the results list the score, XP, streak, new words and what to look at again. A unit test is open at any time for a unit not complete; a passed test completes the unit. A completed unit's reading opens in the app's reader as an ordinary lesson.
+- **Listening** uses Gradium's [Phonon](https://gradium.ai/phonon) on the device for the languages the server offers in `speech.phonon` of `GET /instance` (English out of the box; Spanish, Italian, German and the other CC BY-NC checkpoints only on a non-commercial server that enables them). The model files are never in the APK: the app downloads them once from the addresses the server gives, into its own storage, on an unmetered network only. Other languages, and any language before its model is downloaded, use Android's TextToSpeech; where neither has a voice (Latin, or Russian and Ukrainian without system voice data), the exercise shows the sentence's meaning and asks for the sentence, as the web does. The listen buttons of the reader's word sheet and of reviews use the same voices, and are hidden for a language nothing can speak: TextToSpeech is asked `isLanguageAvailable` first, so a language is never read with another one's voice.
+- **Speaking** records the microphone (16 kHz, nothing written to disk) and transcribes it on the device with Desert Ant's Voz, in the 25 languages it knows; the transcript is checked on the server. The first time, Voz downloads its model (about 400 MB). Where Voz can't run or the server turns it off, the exercise says so; listening and speaking can always be skipped ("Can't listen now", "Can't speak now") and skipped ones don't count.
+- **Streak, XP and daily goal** are on Home, on Courses (with the goal picker, 10 to 50 XP) and in Settings > Guided courses > Daily goal.
+- **Offline**: the catalogue, paths and stats are cached in Room like the rest of the app. Playing needs the server, since it checks the answers; a lesson finished while the server can't be reached is queued in the outbox and counts once it is back (completion is safe to send twice), as is a new daily goal. An attempt left in the middle carries on where it was, after a process restart too.
+- **Accessibility**: every control has a TalkBack label (tiles say "Add" or "Remove", matched words say so, verdicts and mistakes are read as they appear); right and wrong are told by an icon and words, not colour alone; layouts follow the font size; with animations turned off (Settings > Accessibility > Remove animations) the player doesn't animate. A hardware keyboard picks choices with 1 to 6 and checks with Enter.
+
+### Phonon's native library
+
+Phonon's Rust runtime isn't published as a Maven package, so `scripts/phonon.sh` builds `libptts_ffi.so` from source, pinned to the commit `app/src/main/java/com/openlingq/app/speech/PhononTTS.kt` comes from, into `app/src/main/jniLibs/` (git-ignored, about 9 MB for arm64-v8a). It needs Rust, `cargo-ndk` and the NDK:
+
+```sh
+sdkmanager "ndk;30.0.16248370"
+brew install rustup && rustup default stable && cargo install cargo-ndk
+ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370 scripts/phonon.sh
+```
+
+A build without it works and speaks with TextToSpeech only.
 
 ## Install on a phone
 
@@ -95,7 +120,10 @@ app/src/main/java/com/openlingq/app/
   data/               API models and Retrofit interface, session storage, Room cache and outbox, repositories
   reading/            tokenizer (ICU, mirrors resources/js/lib/tokenize.ts) and lesson text model
   playback/           Media3 playback service and controller for lesson audio
-  ui/                 Compose screens: signin, home, library, reader, vocabulary, review, settings
+  ondevice/           Desert Ant's Voz and Tongue, the audio decoder and the microphone recorder
+  speech/             the voices guided courses listen with: Phonon (PhononTTS.kt, from xn-ptts) and TextToSpeech
+  ui/                 Compose screens: signin, home, library, reader, vocabulary, review, settings, guided (courses, path, player)
 app/src/test/         JVM tests, with JSON fixtures recorded from a real server
-app/src/androidTest/  instrumented tests (tokenizer on device, Compose smoke tests, audio streaming)
+app/src/androidTest/  instrumented tests (tokenizer on device, Compose smoke tests, a whole lesson played, audio streaming)
+scripts/phonon.sh     builds Phonon's native library
 ```
