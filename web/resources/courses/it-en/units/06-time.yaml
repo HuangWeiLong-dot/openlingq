@@ -1,0 +1,671 @@
+id: time
+title: Time and dates
+description: Tell the time, say when things open and close, name the days and months, and give a date.
+cefr: A1
+
+words:
+    # Lesson clock
+    - { text: che ore sono, gloss: 'what time is it?' }
+    - { text: ora, gloss: hour; time (of day); now }
+    - { text: ore, gloss: hours; o'clock, lemma: ora }
+    - { text: mezzogiorno, gloss: midday; noon }
+    - { text: mezzanotte, gloss: midnight }
+    - { text: mezza, gloss: half (in e mezza; half past) }
+    - { text: quarto, gloss: quarter }
+    - { text: meno, gloss: less; minus; to (the hour) }
+    - { text: minuto, gloss: minute }
+    - { text: minuti, gloss: minutes, lemma: minuto }
+    - { text: quarantacinque, gloss: forty-five }
+
+    # Lesson when
+    - { text: a che ora, gloss: 'at what time?' }
+    - { text: alle, gloss: at; to (a + le; alle tre is at three) }
+    - { text: all', gloss: "at; to (a + l'; all'una is at one)" }
+    - { text: dalle, gloss: from (da + le; dalle nove is from nine) }
+    - { text: aprire, gloss: to open }
+    - { text: apre, gloss: it opens; he opens; she opens, lemma: aprire }
+    - { text: aprono, gloss: they open, lemma: aprire }
+    - { text: chiudere, gloss: to close; to shut }
+    - { text: chiude, gloss: it closes; he closes; she closes, lemma: chiudere }
+    - { text: chiudono, gloss: they close, lemma: chiudere }
+    - { text: mattina, gloss: morning }
+    - { text: pomeriggio, gloss: afternoon }
+    - { text: sera, gloss: evening }
+    - { text: notte, gloss: night }
+    - { text: negozi, gloss: shops, lemma: negozio }
+    - { text: aperto, gloss: open }
+    - { text: aperta, gloss: open (feminine), lemma: aperto }
+
+    # Lesson days
+    - { text: lunedì, gloss: Monday; on Monday }
+    - { text: martedì, gloss: Tuesday; on Tuesday }
+    - { text: mercoledì, gloss: Wednesday; on Wednesday }
+    - { text: giovedì, gloss: Thursday; on Thursday }
+    - { text: venerdì, gloss: Friday; on Friday }
+    - { text: sabato, gloss: Saturday; on Saturday }
+    - { text: domenica, gloss: Sunday; on Sunday }
+    - { text: oggi, gloss: today }
+    - { text: domani, gloss: tomorrow }
+    - { text: giorno, gloss: day }
+    - { text: giorni, gloss: days, lemma: giorno }
+    - { text: settimana, gloss: week }
+    - { text: fine settimana, gloss: weekend }
+    - { text: fine, gloss: end }
+
+    # Lesson dates
+    - { text: gennaio, gloss: January }
+    - { text: febbraio, gloss: February }
+    - { text: marzo, gloss: March }
+    - { text: aprile, gloss: April }
+    - { text: maggio, gloss: May }
+    - { text: giugno, gloss: June }
+    - { text: luglio, gloss: July }
+    - { text: agosto, gloss: August }
+    - { text: settembre, gloss: September }
+    - { text: ottobre, gloss: October }
+    - { text: novembre, gloss: November }
+    - { text: dicembre, gloss: December }
+    - { text: mese, gloss: month }
+    - { text: quando, gloss: when }
+    - { text: compleanno, gloss: birthday }
+
+    # Lesson leave
+    - { text: partire, gloss: to leave; to set off }
+    - { text: parto, gloss: I leave, lemma: partire }
+    - { text: parti, gloss: you leave (to a friend), lemma: partire }
+    - { text: parte, gloss: he leaves; she leaves; it leaves; you leave (formal); part, lemma: partire }
+    - { text: partiamo, gloss: we leave, lemma: partire }
+    - { text: partono, gloss: they leave, lemma: partire }
+    - { text: dormire, gloss: to sleep }
+    - { text: dormo, gloss: I sleep, lemma: dormire }
+    - { text: dormi, gloss: you sleep (to a friend), lemma: dormire }
+    - { text: dorme, gloss: he sleeps; she sleeps; you sleep (formal), lemma: dormire }
+    - { text: finire, gloss: to finish; to end }
+    - { text: finisco, gloss: I finish, lemma: finire }
+    - { text: finisci, gloss: you finish (to a friend), lemma: finire }
+    - { text: finisce, gloss: he finishes; she finishes; it ends; you finish (formal), lemma: finire }
+    - { text: finiamo, gloss: we finish, lemma: finire }
+    - { text: finiscono, gloss: they finish; they end, lemma: finire }
+    - { text: treno, gloss: train }
+    - { text: lezione, gloss: lesson; class }
+    - { text: lezioni, gloss: lessons; classes, lemma: lezione }
+    - { text: tardi, gloss: late }
+    - { text: treni, gloss: trains, lemma: treno }
+    - { text: arrivare, gloss: to arrive; to get (somewhere) }
+    - { text: arriva, gloss: he arrives; she arrives; it arrives; you arrive (formal), lemma: arrivare }
+    - { text: tutta, gloss: all; the whole (feminine), lemma: tutto }
+
+lessons:
+    - id: clock
+      title: What time is it?
+      tip: >-
+          Che ore sono? Answer with sono le and the hour: sono le tre, because
+          ore is plural. One o'clock, midday and midnight take è: è l'una, è
+          mezzogiorno, è mezzanotte. Add minutes with e and take them away with
+          meno: le sei e mezza, le otto meno un quarto.
+      words: [che ore sono, ora, ore, mezzogiorno, mezzanotte, mezza, quarto, meno, minuto, minuti, quarantacinque]
+      exercises:
+          - {
+                id: clock-01,
+                type: choose,
+                prompt: Sono le tre.,
+                choices: ["It's three o'clock.", "It's one o'clock.", "It's half past three."],
+                answer: "It's three o'clock.",
+            }
+          - {
+                id: clock-02,
+                type: match,
+                pairs: [[mezzogiorno, midday], [mezzanotte, midnight], [quarto, quarter], [minuti, minutes]],
+            }
+          - {
+                id: clock-03,
+                type: gap,
+                text: ___ l'una.,
+                translation: "It's one o'clock.",
+                choices: [È, Sono],
+                answers: [È],
+            }
+          - id: clock-04
+            type: translate
+            from: it
+            prompt: Sono le sei e mezza.
+            answers: ['It is half past six.', 'It is six thirty.', 'It is half six.']
+          - {
+                id: clock-05,
+                type: build,
+                from: en,
+                prompt: "It's a quarter past ten.",
+                answer: Sono le dieci e un quarto.,
+                distractors: [meno, è],
+            }
+          - id: clock-06
+            type: listen
+            mode: pick
+            text: Sono le otto meno dieci.
+            translation: "It's ten to eight."
+            choices: [Sono le otto meno dieci., Sono le otto e dieci., Sono le dieci meno otto.]
+          - id: clock-07
+            type: translate
+            from: en
+            prompt: 'Excuse me, what time is it? (formal)'
+            answers: ['Scusi, che ore sono?', 'Scusi, che ora è?']
+          - {
+                id: clock-08,
+                type: choose,
+                from: en,
+                prompt: "It's midday.",
+                choices: [È mezzogiorno., Sono mezzogiorno., È mezzanotte.],
+                answer: È mezzogiorno.,
+            }
+          - {
+                id: clock-09,
+                type: gap,
+                text: 'Sono le nove e venti ___.',
+                translation: "It's twenty past nine.",
+                choices: [minuti, ore],
+                answers: [minuti],
+            }
+          - {
+                id: clock-10,
+                type: translate,
+                from: en,
+                prompt: "It's a quarter to five.",
+                answers: ['Sono le cinque meno un quarto.', 'Sono le quattro e quarantacinque.'],
+            }
+          - {
+                id: clock-11,
+                type: speak,
+                text: 'Che ore sono? Sono le due e mezza.',
+                translation: "What time is it? It's half past two.",
+            }
+
+    - id: when
+      title: At what time?
+      tip: >-
+          A che ora? is "at what time?". "At" an hour is alle, a joined to le:
+          alle nove; but all'una and a mezzogiorno. "From… to…" is dalle… alle…:
+          dalle nove alle cinque. Say di mattina, del pomeriggio, di sera, di
+          notte: alle otto di sera.
+      words:
+          [
+              a che ora,
+              alle,
+              all',
+              dalle,
+              aprire,
+              apre,
+              aprono,
+              chiudere,
+              chiude,
+              chiudono,
+              mattina,
+              pomeriggio,
+              sera,
+              notte,
+              negozi,
+              aperto,
+              aperta,
+          ]
+      exercises:
+          - {
+                id: when-01,
+                type: choose,
+                prompt: 'A che ora apre la banca?',
+                choices: ['What time does the bank open?', 'What time does the bank close?', 'Where is the bank?'],
+                answer: 'What time does the bank open?',
+            }
+          - {
+                id: when-02,
+                type: match,
+                pairs: [[mattina, morning], [pomeriggio, afternoon], [sera, evening], [notte, night]],
+            }
+          - {
+                id: when-03,
+                type: gap,
+                text: Il negozio apre ___ nove.,
+                translation: The shop opens at nine.,
+                choices: [alle, a, le],
+                answers: [alle],
+            }
+          - {
+                id: when-04,
+                type: gap,
+                text: 'La scuola chiude ___.',
+                translation: 'The school closes at one.',
+                answers: ["all'una"],
+            }
+          - id: when-05
+            type: translate
+            from: it
+            prompt: La banca è aperta dalle otto alle due.
+            answers: ['The bank is open from eight [to|till|until] two.']
+          - {
+                id: when-06,
+                type: build,
+                from: en,
+                prompt: The shops close at seven in the evening.,
+                answer: I negozi chiudono alle sette di sera.,
+                distractors: [chiude, del],
+            }
+          - id: when-07
+            type: listen
+            mode: type
+            text: Il negozio apre alle quattro del pomeriggio.
+            translation: The shop opens at four in the afternoon.
+          - id: when-08
+            type: translate
+            from: en
+            prompt: What time does the school open?
+            answers: ['A che ora apre la scuola?', 'La scuola a che ora apre?']
+          - id: when-09
+            type: choose
+            from: en
+            prompt: at midday
+            choices: [a mezzogiorno, alle mezzogiorno, all'mezzogiorno]
+            answer: a mezzogiorno
+          - {
+                id: when-10,
+                type: translate,
+                from: it,
+                prompt: Lavoro dalle nove alle cinque.,
+                answers: ['I work from nine [to|till|until] five.'],
+            }
+          - {
+                id: when-11,
+                type: speak,
+                text: Il negozio apre alle dieci di mattina.,
+                translation: The shop opens at ten in the morning.,
+            }
+
+    - id: days
+      title: Days of the week
+      tip: >-
+          Days are masculine, except domenica, and are written with a small
+          letter. Lunedì alone means "on Monday", this week; il lunedì means "on
+          Mondays", every week. The days in -dì are stressed on the end and stay
+          the same in the plural.
+      words:
+          [
+              lunedì,
+              martedì,
+              mercoledì,
+              giovedì,
+              venerdì,
+              sabato,
+              domenica,
+              oggi,
+              domani,
+              giorno,
+              giorni,
+              settimana,
+              fine settimana,
+              fine,
+          ]
+      exercises:
+          - {
+                id: days-01,
+                type: choose,
+                prompt: Oggi è lunedì.,
+                choices: [Today is Monday., Tomorrow is Monday., Today is Sunday.],
+                answer: Today is Monday.,
+            }
+          - {
+                id: days-02,
+                type: match,
+                pairs: [[martedì, Tuesday], [giovedì, Thursday], [sabato, Saturday], [domenica, Sunday]],
+            }
+          - {
+                id: days-03,
+                type: gap,
+                text: 'Oggi è venerdì, e domani è ___.',
+                translation: 'Today is Friday, and tomorrow is Saturday.',
+                choices: [sabato, giovedì, domenica],
+                answers: [sabato],
+            }
+          - id: days-04
+            type: translate
+            from: it
+            prompt: Il sabato non lavoro.
+            answers: ['I do not work on Saturdays.', 'On Saturdays I do not work.']
+          - {
+                id: days-05,
+                type: build,
+                from: en,
+                prompt: Tomorrow is Wednesday.,
+                answer: Domani è mercoledì.,
+                distractors: [oggi, martedì],
+            }
+          - id: days-06
+            type: listen
+            mode: pick
+            text: Il fine settimana non lavoro.
+            translation: "At the weekend I don't work."
+            choices: [Il fine settimana non lavoro., Il fine settimana lavoro molto., La settimana non lavoro.]
+          - id: days-07
+            type: translate
+            from: en
+            prompt: What day is it today?
+            answers: ['Che giorno è oggi?', 'Oggi che giorno è?']
+          - {
+                id: days-08,
+                type: choose,
+                from: en,
+                prompt: on Sundays,
+                choices: [la domenica, il domenica, le domenica],
+                answer: la domenica,
+            }
+          - {
+                id: days-09,
+                type: gap,
+                text: Una settimana ha sette ___.,
+                translation: A week has seven days.,
+                answers: [giorni],
+            }
+          - {
+                id: days-10,
+                type: translate,
+                from: en,
+                prompt: The school opens on Monday.,
+                answers: ['La scuola apre lunedì.'],
+            }
+          - {
+                id: days-11,
+                type: speak,
+                text: 'Lunedì, martedì, mercoledì, giovedì, venerdì.',
+                translation: 'Monday, Tuesday, Wednesday, Thursday, Friday.',
+            }
+
+    - id: dates
+      title: Months and dates
+      tip: >-
+          Dates use il and the plain number: il tre maggio, il venti luglio. The
+          first of the month is il primo: il primo gennaio. Months take a small
+          letter, and "in May" is a maggio or in maggio. Quando? is "when?".
+      words:
+          [
+              gennaio,
+              febbraio,
+              marzo,
+              aprile,
+              maggio,
+              giugno,
+              luglio,
+              agosto,
+              settembre,
+              ottobre,
+              novembre,
+              dicembre,
+              mese,
+              quando,
+              compleanno,
+          ]
+      exercises:
+          - {
+                id: dates-01,
+                type: choose,
+                prompt: 'Il mio compleanno è il tre maggio.',
+                choices:
+                    [
+                        'My birthday is the third of May.',
+                        'My birthday is the third of March.',
+                        'My birthday is in May.',
+                    ],
+                answer: 'My birthday is the third of May.',
+            }
+          - {
+                id: dates-02,
+                type: match,
+                pairs: [[gennaio, January], [aprile, April], [luglio, July], [ottobre, October]],
+            }
+          - {
+                id: dates-03,
+                type: gap,
+                text: Oggi è il ___ settembre.,
+                translation: Today is the first of September.,
+                choices: [primo, uno],
+                answers: [primo],
+            }
+          - id: dates-04
+            type: translate
+            from: en
+            prompt: When is your birthday? (to a friend)
+            answers: ['Quando è il tuo compleanno?', 'Il tuo compleanno quando è?']
+          - {
+                id: dates-05,
+                type: build,
+                from: en,
+                prompt: My birthday is in June.,
+                answer: Il mio compleanno è a giugno.,
+                answers: [A giugno è il mio compleanno.],
+                distractors: [luglio, mia],
+            }
+          - id: dates-06
+            type: listen
+            mode: type
+            text: Oggi è il venti novembre.
+            translation: 'Today is the twentieth of November.'
+          - id: dates-07
+            type: translate
+            from: it
+            prompt: Agosto è un mese molto caldo.
+            answers: [August is a very hot month.]
+          - {
+                id: dates-08,
+                type: choose,
+                from: en,
+                prompt: the fifth of December,
+                choices: [il cinque dicembre, la cinque dicembre, i cinque dicembre],
+                answer: il cinque dicembre,
+            }
+          - {
+                id: dates-09,
+                type: gap,
+                text: 'Gennaio, ___, marzo, aprile.',
+                translation: 'January, February, March, April.',
+                answers: [febbraio],
+            }
+          - {
+                id: dates-10,
+                type: translate,
+                from: en,
+                prompt: Today is the second of June.,
+                answers: ['Oggi è il due giugno.'],
+            }
+          - {
+                id: dates-11,
+                type: speak,
+                text: 'Il mio compleanno è il primo agosto.',
+                translation: My birthday is the first of August.,
+            }
+
+    - id: leave
+      title: The train leaves at eight
+      tip: >-
+          Verbs in -ire end -o, -i, -e, -iamo, -ite, -ono: parto, parti, parte,
+          partiamo, partite, partono. Many, like finire, add -isc- to all but the
+          noi and voi forms: finisco, finisci, finisce, finiamo, finite,
+          finiscono. Partire per is "to leave for": parto per Roma.
+      words:
+          [
+              partire,
+              parto,
+              parti,
+              parte,
+              partiamo,
+              partono,
+              dormire,
+              dormo,
+              dormi,
+              dorme,
+              finire,
+              finisco,
+              finisci,
+              finisce,
+              finiamo,
+              finiscono,
+              treno,
+              treni,
+              lezione,
+              lezioni,
+              tardi,
+              arrivare,
+              arriva,
+              tutta,
+          ]
+      exercises:
+          - {
+                id: leave-01,
+                type: choose,
+                prompt: Il treno parte alle otto.,
+                choices: [The train leaves at eight., The train arrives at eight., The train leaves at eleven.],
+                answer: The train leaves at eight.,
+            }
+          - {
+                id: leave-02,
+                type: match,
+                pairs: [[partire, to leave], [dormire, to sleep], [finire, to finish], [tardi, late]],
+            }
+          - {
+                id: leave-03,
+                type: gap,
+                text: La lezione ___ alle cinque.,
+                translation: The lesson ends at five.,
+                choices: [finisce, finisco, finiscono],
+                answers: [finisce],
+            }
+          - id: leave-04
+            type: translate
+            from: it
+            prompt: Domani parto per Roma.
+            answers: ['Tomorrow I [leave|am leaving] for Rome.', 'I [leave|am leaving] for Rome tomorrow.']
+          - {
+                id: leave-05,
+                type: build,
+                from: en,
+                prompt: 'How many hours do you sleep? (to a friend)',
+                answer: 'Quante ore dormi?',
+                distractors: [quanti, dorme],
+            }
+          - id: leave-06
+            type: listen
+            mode: pick
+            text: Le lezioni finiscono tardi.
+            translation: The lessons end late.
+            choices: [Le lezioni finiscono tardi., La lezione finisce tardi., Le lezioni finiscono presto.]
+          - id: leave-07
+            type: translate
+            from: en
+            prompt: I finish work at six.
+            answers: [Finisco di lavorare alle sei., Finisco il lavoro alle sei., Io finisco di lavorare alle sei.]
+          - {
+                id: leave-08,
+                type: gap,
+                text: Noi ___ lunedì mattina.,
+                translation: We leave on Monday morning.,
+                answers: [partiamo],
+            }
+          - id: leave-09
+            type: choose
+            from: en
+            prompt: My grandfather sleeps a lot.
+            choices: [Mio nonno dorme molto., Mio nonno dormo molto., Mio nonno dormi molto.]
+            answer: Mio nonno dorme molto.
+          - id: leave-10
+            type: translate
+            from: en
+            prompt: What time do the trains leave?
+            answers: ['A che ora partono i treni?', 'I treni a che ora partono?']
+          - {
+                id: leave-11,
+                type: speak,
+                text: Il treno per Milano parte alle nove e un quarto.,
+                translation: The train to Milan leaves at a quarter past nine.,
+            }
+
+reading:
+    title: La settimana di Elena
+    text: |
+        Elena è insegnante a Torino. Lavora da lunedì a venerdì.
+        La scuola apre alle sette e mezza e chiude alle quattro del pomeriggio. Le lezioni di Elena sono dalle otto all'una.
+        Il lunedì e il giovedì Elena finisce tardi: ha una lezione di inglese alle sei di sera.
+        Il sabato non lavora e dorme molto.
+        Oggi è venerdì, il ventidue marzo. Domani Elena parte per Milano. Il treno parte alle nove e un quarto.
+        A Milano abita sua sorella Anna. Sabato è il compleanno di Anna!
+        Domenica sera Elena parte da Milano alle otto. Il treno arriva a Torino tardi, a mezzanotte.
+        E lunedì? Lunedì mattina Elena è a scuola alle otto, come tutta la settimana.
+
+test:
+    - {
+          id: time-test-01,
+          type: choose,
+          prompt: È mezzanotte.,
+          choices: ["It's midnight.", "It's midday.", "It's late."],
+          answer: "It's midnight.",
+      }
+    - {
+          id: time-test-02,
+          type: gap,
+          text: Sono le cinque e ___.,
+          translation: "It's half past five.",
+          choices: [mezza, meno],
+          answers: [mezza],
+      }
+    - {
+          id: time-test-03,
+          type: translate,
+          from: en,
+          prompt: 'What time does the train leave?',
+          answers: ['A che ora parte il treno?', 'Il treno a che ora parte?'],
+      }
+    - {
+          id: time-test-04,
+          type: build,
+          from: en,
+          prompt: The bank closes at one.,
+          answer: "La banca chiude all'una.",
+          distractors: [alle, apre],
+      }
+    - {
+          id: time-test-05,
+          type: translate,
+          from: it,
+          prompt: Il venerdì finisco presto.,
+          answers: ['On Fridays I finish early.', 'I finish early on Fridays.'],
+      }
+    - {
+          id: time-test-06,
+          type: listen,
+          mode: pick,
+          text: Il primo maggio.,
+          translation: The first of May.,
+          choices: [Il primo maggio., Il primo marzo., Il due maggio.],
+      }
+    - {
+          id: time-test-07,
+          type: gap,
+          text: Oggi è domenica e domani è ___.,
+          translation: 'Today is Sunday and tomorrow is Monday.',
+          answers: [lunedì],
+      }
+    - {
+          id: time-test-08,
+          type: choose,
+          from: en,
+          prompt: I finish at four.,
+          choices: [Finisco alle quattro., Finisce alle quattro., Finisco a quattro.],
+          answer: Finisco alle quattro.,
+      }
+    - {
+          id: time-test-09,
+          type: translate,
+          from: en,
+          prompt: My birthday is the first of January.,
+          answers: [Il mio compleanno è il primo gennaio.],
+      }
+    - {
+          id: time-test-10,
+          type: listen,
+          mode: type,
+          text: 'Domani parto alle sette di mattina.',
+          translation: "Tomorrow I'm leaving at seven in the morning.",
+      }
