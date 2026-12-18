@@ -14,6 +14,20 @@ Ouvrez **Cours** dans la barre latérale. Chaque cours affiche son niveau, ses u
 
 Le [Tableau de bord](/dashboard) affiche le dernier cours suivi dans votre langue d’étude, avec sa prochaine leçon.
 
+Sept cours sont fournis avec OpenLingQ, tous enseignés depuis l’anglais, du grand débutant au niveau A2 environ :
+
+| Cours | Unités | Leçons | Remarques |
+| --- | --- | --- | --- |
+| Espagnol | 12 | 60 | |
+| Italien | 12 | 60 | |
+| Allemand | 12 | 61 | |
+| Russe | 12 | 60 | Commence par l’alphabet cyrillique. Les accents toniques sont indiqués sur les nouveaux mots. |
+| Ukrainien | 12 | 60 | Commence par l’alphabet ukrainien. Les accents toniques sont indiqués sur les nouveaux mots. |
+| Grec | 11 | 55 | Grec moderne. Commence par l’alphabet grec. |
+| Latin | 11 | 55 | Latin classique, avec les macrons sur les voyelles longues. Pas d’exercices de prononciation, et pas de voix : les exercices d’écoute affichent le sens à la place. |
+
+Les mêmes cours sont dans les applications iPhone et Android, et votre progression est partagée entre elles.
+
 ## Le parcours
 
 Un cours est un parcours d’unités. Une unité regroupe quelques leçons sur un thème (salutations, famille, nourriture…), puis une lecture graduée.
@@ -70,14 +84,16 @@ Vos réponses sont vérifiées sur le serveur, de la même façon sur le web et 
 
 Les petites erreurs passent quand même, avec une remarque pour vous corriger :
 
-- **Accents.** *dias* pour *días* passe, avec « Attention aux accents ». Les accents toniques du russe et de l’ukrainien ne sont jamais demandés, et en russe *е* pour *ё* convient.
-- **Fautes de frappe.** Une lettre fausse, manquante ou inversée dans un mot assez long passe, avec « Il y a une faute de frappe ». Pas si l’erreur donne un autre mot du cours : *buenos* pour *buenas* est faux.
+- **Accents.** *dias* pour *días* passe, avec « Attention aux accents ». Les accents toniques du russe et de l’ukrainien ne sont jamais demandés, et en russe *е* pour *ё* convient. En grec, les réponses passent sans le tonos, et en latin sans les macrons. Quand l’accent fait un autre mot, comme l’italien *è* (est) et *e* (et), l’exercice le demande.
+- **Orthographe.** Une erreur qui n’est pas un accent, comme un *σ* grec en fin de mot à la place de *ς*, passe avec « Attention à l’orthographe ». Les graphies acceptées d’un même mot, comme le grec *μια* et *μία*, sont simplement justes.
+- **Fautes de frappe.** Une lettre fausse, manquante ou inversée dans un mot assez long passe, avec « Il y a une faute de frappe ». Pas si l’erreur donne un autre mot du cours, *buenos* pour *buenas*, ni une forme fausse que l’exercice liste.
+- **Nombres.** Les nombres peuvent s’écrire en chiffres : *3* pour *drei*.
 
 ### Écouter et parler
 
-Les exercices d’écoute utilisent les voix de votre appareil, comme le bouton **Écouter** du lecteur. Sans voix pour la langue, l’exercice affiche le sens à la place et vous demande la phrase.
+Les exercices d’écoute parlent sur votre appareil. Quand le serveur propose une [voix Phonon](/docs/self-hosting/configuration#voix) pour la langue, une voix naturelle lit la phrase : votre navigateur la télécharge une fois, la première fois. Les autres langues utilisent les voix de votre appareil, comme le bouton **Écouter** du lecteur. Sans aucune voix pour la langue, comme pour le latin, l’exercice affiche le sens à la place et vous demande la phrase.
 
-Les exercices de prononciation transcrivent votre voix sur votre appareil avec Voz : l’enregistrement ne le quitte jamais. La première fois, le navigateur télécharge le modèle de reconnaissance vocale (environ 400 Mo). Si votre navigateur ne peut pas le faire tourner, ou si le serveur a désactivé les modèles sur l’appareil, vous ne pouvez pas parler.
+Les exercices de prononciation transcrivent votre voix sur votre appareil avec Voz : l’enregistrement ne le quitte jamais. Voz connaît toutes les langues des cours sauf le latin, dont le cours n’a pas d’exercices de prononciation. La première fois, le navigateur télécharge le modèle de reconnaissance vocale (environ 400 Mo). Si votre navigateur ne peut pas le faire tourner, ou si le serveur a désactivé les modèles sur l’appareil, vous ne pouvez pas parler.
 
 Quand vous ne pouvez pas écouter ou parler maintenant, cliquez sur **Impossible d’écouter maintenant** ou **Impossible de parler maintenant**. L’exercice est passé et ne compte pas contre vous.
 

@@ -14,6 +14,20 @@ Abre **Cursos** en la barra lateral. Cada curso muestra su nivel, sus unidades y
 
 El [Panel](/dashboard) muestra el último curso que hiciste en tu idioma de estudio, con su siguiente lección.
 
+OpenLingQ trae siete cursos, todos enseñados desde el inglés, desde principiante absoluto hasta un nivel A2 aproximado:
+
+| Curso | Unidades | Lecciones | Notas |
+| --- | --- | --- | --- |
+| Español | 12 | 60 | |
+| Italiano | 12 | 60 | |
+| Alemán | 12 | 61 | |
+| Ruso | 12 | 60 | Empieza por el alfabeto cirílico. Las palabras nuevas llevan marcado el acento. |
+| Ucraniano | 12 | 60 | Empieza por el alfabeto ucraniano. Las palabras nuevas llevan marcado el acento. |
+| Griego | 11 | 55 | Griego moderno. Empieza por el alfabeto griego. |
+| Latín | 11 | 55 | Latín clásico, con macrones en las vocales largas. Sin ejercicios de pronunciación, y sin voz: los ejercicios de escucha muestran el significado. |
+
+Los mismos cursos están en las aplicaciones de iPhone y Android, con tu progreso compartido entre ellas.
+
 ## El camino
 
 Un curso es un camino de unidades. Una unidad tiene unas pocas lecciones sobre un tema (saludos, familia, comida…) y después una lectura graduada.
@@ -70,14 +84,16 @@ Tus respuestas se comprueban en el servidor, igual en la web que en las aplicaci
 
 Los pequeños despistes cuentan como correctos, con una nota para que los corrijas:
 
-- **Tildes.** *dias* por *días* vale, con «Cuidado con las tildes». Las marcas de acento del ruso y del ucraniano nunca hacen falta, y en ruso *е* por *ё* vale.
-- **Erratas.** Una letra equivocada, que falta o cambiada de sitio en una palabra larga vale, con «Tienes una errata». No vale si el despiste forma otra palabra del curso: *buenos* por *buenas* es un error.
+- **Tildes.** *dias* por *días* vale, con «Cuidado con las tildes». Las marcas de acento del ruso y del ucraniano nunca hacen falta, y en ruso *е* por *ё* vale. En griego, las respuestas valen sin el tonos, y en latín sin los macrones. Cuando la tilde forma otra palabra, como el italiano *è* (es) y *e* (y), el ejercicio la pide.
+- **Ortografía.** Un despiste que no es una tilde, como una *σ* griega al final de palabra en lugar de *ς*, vale con «Cuidado con la ortografía». Las grafías aceptadas de una misma palabra, como el griego *μια* y *μία*, son simplemente correctas.
+- **Erratas.** Una letra equivocada, que falta o cambiada de sitio en una palabra larga vale, con «Tienes una errata». No vale si el despiste forma otra palabra del curso, *buenos* por *buenas*, ni una forma incorrecta que el ejercicio enumera.
+- **Números.** Los números se pueden escribir en cifras: *3* por *drei*.
 
 ### Escuchar y hablar
 
-Los ejercicios de escucha usan las voces de tu dispositivo, como el botón **Escuchar** del lector. Si no hay voz para el idioma, el ejercicio muestra el significado y te pide la frase.
+Los ejercicios de escucha hablan en tu dispositivo. Cuando el servidor ofrece una [voz Phonon](/docs/self-hosting/configuration#voz) para el idioma, una voz natural lee la frase: tu navegador la descarga una sola vez, la primera. Los demás idiomas usan las voces de tu dispositivo, como el botón **Escuchar** del lector. Si no hay ninguna voz para el idioma, como en latín, el ejercicio muestra el significado y te pide la frase.
 
-Los ejercicios de pronunciación transcriben tu voz en tu dispositivo con Voz, así que la grabación nunca sale de él. La primera vez, el navegador descarga el modelo de reconocimiento de voz (unos 400 MB). Si tu navegador no puede ejecutarlo, o el servidor ha desactivado los modelos en el dispositivo, no puedes hablar.
+Los ejercicios de pronunciación transcriben tu voz en tu dispositivo con Voz, así que la grabación nunca sale de él. Voz conoce todos los idiomas de los cursos salvo el latín, cuyo curso no tiene ejercicios de pronunciación. La primera vez, el navegador descarga el modelo de reconocimiento de voz (unos 400 MB). Si tu navegador no puede ejecutarlo, o el servidor ha desactivado los modelos en el dispositivo, no puedes hablar.
 
 Cuando ahora no puedes escuchar o hablar, haz clic en **Ahora no puedo escuchar** o **Ahora no puedo hablar**. El ejercicio se salta y no cuenta en tu contra.
 

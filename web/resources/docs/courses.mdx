@@ -14,6 +14,20 @@ Open **Courses** in the sidebar. Each course shows its level, its units and less
 
 The [Dashboard](/dashboard) shows the course you played last in your study language, with its next lesson.
 
+Seven courses ship with OpenLingQ, all taught from English, for complete beginners up to about A2:
+
+| Course | Units | Lessons | Notes |
+| --- | --- | --- | --- |
+| Spanish | 12 | 60 | |
+| Italian | 12 | 60 | |
+| German | 12 | 61 | |
+| Russian | 12 | 60 | Starts with the Cyrillic alphabet. Stress marks are shown on new words. |
+| Ukrainian | 12 | 60 | Starts with the Ukrainian alphabet. Stress marks are shown on new words. |
+| Greek | 11 | 55 | Modern Greek. Starts with the Greek alphabet. |
+| Latin | 11 | 55 | Classical Latin, with macrons on long vowels. No speaking exercises, and no voice: listening exercises show the meaning instead. |
+
+The same courses are in the iPhone and Android apps, with your progress shared between them.
+
 ## The path
 
 A course is a path of units. A unit has a handful of lessons on one theme (greetings, family, food…), then a graded reading.
@@ -70,14 +84,16 @@ Your answers are checked on the server, the same way on the web and in the apps.
 
 Small slips still count as right, with a note so you can fix them:
 
-- **Accents.** *dias* for *días* passes, with "Watch the accents". Russian and Ukrainian stress marks are never needed, and in Russian *е* for *ё* is fine.
-- **Typos.** One wrong, missing or swapped letter in a longer word passes, with "You have a typo". It doesn't if the slip makes another word of the course: *buenos* for *buenas* is wrong.
+- **Accents.** *dias* for *días* passes, with "Watch the accents". Russian and Ukrainian stress marks are never needed, and in Russian *е* for *ё* is fine. Greek answers pass without the tonos, and Latin answers without macrons. Where the accent makes another word, as Italian *è* (is) and *e* (and), the exercise asks for it.
+- **Spelling.** A slip that isn't an accent, such as a Greek *σ* at the end of a word for *ς*, passes with "Watch the spelling". Accepted spellings of the same word, such as Greek *μια* and *μία*, are simply right.
+- **Typos.** One wrong, missing or swapped letter in a longer word passes, with "You have a typo". It doesn't if the slip makes another word of the course, *buenos* for *buenas*, or a wrong form the exercise lists.
+- **Numbers.** Numbers may be typed in figures: *3* for *drei*.
 
 ### Listening and speaking
 
-Listening exercises use your device's voices, like the reader's **Listen** button. Without a voice for the language, the exercise shows the meaning instead and asks you for the sentence.
+Listening exercises speak on your device. Where the server offers a [Phonon voice](/docs/self-hosting/configuration#speech) for the language, a natural voice reads the sentence: your browser downloads it once, the first time. The other languages use your device's own voices, like the reader's **Listen** button. Without any voice for the language, as for Latin, the exercise shows the meaning instead and asks you for the sentence.
 
-Speaking exercises transcribe your voice on your device with Voz, so the recording never leaves it. The first time, the browser downloads the speech model (about 400 MB). Where your browser can't run it, or the server has turned the on-device models off, you can't speak.
+Speaking exercises transcribe your voice on your device with Voz, so the recording never leaves it. Voz knows every course language but Latin, whose course has no speaking exercises. The first time, the browser downloads the speech model (about 400 MB). Where your browser can't run it, or the server has turned the on-device models off, you can't speak.
 
 When you can't listen or speak right now, click **Can't listen now** or **Can't speak now**. The exercise is skipped and doesn't count against you.
 
