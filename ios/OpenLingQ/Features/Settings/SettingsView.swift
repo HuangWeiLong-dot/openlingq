@@ -7,6 +7,8 @@ struct SettingsView: View {
     @State private var confirmingSignOut = false
     @AppStorage(OnDevice.transcribeKey) private var transcribeOnDevice = true
     @AppStorage(OnDevice.detectLanguageKey) private var detectLanguage = true
+    @AppStorage(Speaker.naturalVoicesKey) private var naturalVoices = true
+    @State private var study: StudyStats?
 
     private static let sourceCode = URL(string: "https://github.com/alexisbcz/openlingq")!
 
@@ -24,6 +26,14 @@ struct SettingsView: View {
                     } label: {
                         LabeledContent("I'm learning", value: session.language?.localizedName ?? "–")
                     }
+                }
+
+                Section {
+                    DailyGoalPicker(goal: study?.dailyGoal ?? 20) { stats in
+                        if let stats { study = stats }
+                    }
+                } header: {
+                    Text("Guided courses")
                 }
 
                 Section {
@@ -56,6 +66,15 @@ struct SettingsView: View {
                     }
                 }
 
+                if !session.instance.phononModels.isEmpty {
+                    Section {
+                        Toggle("Natural voices in guided courses", isOn: $naturalVoices)
+                            .accessibilityIdentifier("natural-voices")
+                    } footer: {
+                        Text("Gradium's Phonon reads courses aloud on your iPhone. Each language's voice is downloaded the first time a course needs it; until then, the system's voices read aloud.")
+                    }
+                }
+
                 Section("About") {
                     Button {
                         web = IdentifiedURL(url: session.server.appending(path: "docs"))
@@ -74,6 +93,7 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Settings")
+            .task { await loadStudy() }
             .sheet(item: $web) { SafariView(url: $0.url).ignoresSafeArea() }
             .confirmationDialog("Sign out of this server?", isPresented: $confirmingSignOut, titleVisibility: .visible) {
                 Button("Sign out", role: .destructive) { Task { await app.signOut() } }
@@ -83,6 +103,11 @@ struct SettingsView: View {
                 }
             }
         }
+    }
+
+    private func loadStudy() async {
+        if study == nil { study = session.cache.load("guided-stats") }
+        if let fresh: StudyStats = try? await session.fetch(.get("guided/stats"), cacheKey: "guided-stats") { study = fresh }
     }
 
     private static var version: String {

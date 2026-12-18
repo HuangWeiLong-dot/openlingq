@@ -7,11 +7,12 @@ struct HomeView: View {
     @State private var error: String?
     @State private var path = NavigationPath()
     @State private var loadedRevision = -1
+    @State private var playing: PlayRequest?
 
     var body: some View {
         NavigationStack(path: $path) {
             List {
-                if let stats = dashboard?.stats {
+                if let dashboard, let stats = dashboard.stats {
                     Section {
                         StatsGrid(stats: stats)
                             .listRowInsets(EdgeInsets())
@@ -38,6 +39,7 @@ struct HomeView: View {
                             Text("Spaced repetition: each word returns just before you'd forget it.")
                         }
                     }
+                    GuidedSection(dashboard: dashboard) { playing = .lesson($0) }
                     Section {
                         HistoryChart(history: stats.history)
                             .frame(height: 160)
@@ -101,11 +103,20 @@ struct HomeView: View {
                 if dashboard != nil, loadedRevision != session.vocabularyRevision { Task { await load() } }
             }
             .readingDestinations()
+            .guidedDestinations()
+            .fullScreenCover(item: $playing, onDismiss: { Task { await load() } }) { request in
+                PlayerView(request: request, backend: session)
+                    .environment(session)
+            }
         }
         .onAppear {
             #if DEBUG
             if session.selectedTab == .home, let lesson = DebugLaunch.lesson, path.isEmpty {
                 path.append(LessonRoute(id: lesson))
+            }
+            if session.selectedTab == .home, path.isEmpty, let screen = DebugLaunch.guided {
+                path.append(GuidedRoute.courses)
+                if screen != "courses" { path.append(GuidedRoute.path(screen)) }
             }
             #endif
         }
@@ -194,6 +205,89 @@ private struct HistoryChart: View {
         }
         .chartYAxis {
             AxisMarks(position: .leading)
+        }
+    }
+}
+
+/// The streak and daily goal, and the guided course played last with its next lesson.
+private struct GuidedSection: View {
+    let dashboard: Dashboard
+    let onPlay: (Int) -> Void
+
+    var body: some View {
+        if let study = dashboard.study {
+            Section {
+                StudyStatsCard(stats: study)
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+            }
+        }
+        Section {
+            if let guided = dashboard.guided {
+                NavigationLink(value: GuidedRoute.path(guided.slug)) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(guided.title)
+                            .font(.headline)
+                        HStack(spacing: 10) {
+                            ProgressView(value: Double(guided.completedCount), total: Double(max(1, guided.lessonsCount)))
+                                .frame(maxWidth: 120)
+                                .tint(Color.knownSwatch)
+                                .accessibilityHidden(true)
+                            Text("\(guided.completedCount) of \(guided.lessonsCount) lessons done")
+                                .font(.footnote)
+                                .monospacedDigit()
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .padding(.vertical, 2)
+                    .accessibilityElement(children: .combine)
+                }
+                .accessibilityIdentifier("home-guided-course")
+                if let next = guided.next {
+                    Button {
+                        onPlay(next.id)
+                    } label: {
+                        Label {
+                            Text("Next: \(next.title)")
+                                .fontWeight(.semibold)
+                                .lineLimit(2)
+                        } icon: {
+                            Image(systemName: "play.fill")
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
+                    }
+                    .brandProminent()
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                    .accessibilityIdentifier("home-guided-next")
+                }
+            } else {
+                NavigationLink(value: GuidedRoute.courses) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Start a guided course")
+                            .font(.headline)
+                        Text("Five-minute lessons from your first words, with every word joining your reviews.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.vertical, 2)
+                }
+                .accessibilityIdentifier("home-guided-start")
+            }
+        } header: {
+            HStack {
+                Text("Guided courses")
+                Spacer()
+                if dashboard.guided != nil {
+                    NavigationLink(value: GuidedRoute.courses) {
+                        Text("Browse courses")
+                            .font(.footnote.weight(.medium))
+                            .textCase(nil)
+                    }
+                    .accessibilityIdentifier("home-guided-browse")
+                }
+            }
         }
     }
 }
