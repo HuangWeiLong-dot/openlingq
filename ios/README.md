@@ -1,12 +1,17 @@
 # OpenLingQ for iOS
 
 The native iPhone and iPad app: read lessons with tappable, colour-coded words,
-look words up, review them with flashcards, and keep working offline. SwiftUI,
-iOS 18+, Swift 6. Its one dependency is Desert Ant Labs'
-[on-device models](https://github.com/Desert-Ant-Labs/desert-ant-core): Voz
-transcribes a recording before it's uploaded (the 337 MB model downloads on
-first use), Tongue suggests a pasted text's language. Both can be turned off in
-Settings, or for every user with the server's `desertant.enabled`. It talks to any OpenLingQ
+look words up, review them with flashcards, learn a language from scratch with
+guided courses, and keep working offline. SwiftUI, iOS 18+, Swift 6. Its
+dependencies are on-device models. Desert Ant Labs'
+[Voz and Tongue](https://github.com/Desert-Ant-Labs/desert-ant-core): Voz
+transcribes a recording before it's uploaded, and what a learner says in a
+guided course's speaking exercise (the 337 MB model downloads on first use);
+Tongue suggests a pasted text's language. Both can be turned off in Settings,
+or for every user with the server's `desertant.enabled`. Gradium's
+[Phonon](https://github.com/gradium-ai/xn-ptts) reads guided courses aloud
+where the server offers a model for the language (see
+[Listening](#listening-in-guided-courses)). It talks to any OpenLingQ
 server, cloud or self-hosted, through the API described in
 [`web/api/openapi.yaml`](../web/api/openapi.yaml).
 
@@ -20,11 +25,12 @@ ios/
 │   ├── API/                 API client, JSON coding, server address normalization
 │   ├── Models/              the API's types
 │   ├── Store/               session, Keychain, disk cache, offline write queue, connectivity
-│   ├── Features/            Onboarding, Home, Library, Reader, Vocabulary, Review, Settings
-│   ├── Support/             tokenizer, theme colours, shared views
+│   ├── Features/            Onboarding, Home, Library, Reader, Vocabulary, Review, Guided, Settings
+│   ├── Support/             tokenizer, theme colours, shared views, speech (Phonon and system voices)
 │   └── Resources/           asset catalog and Localizable.xcstrings (en, fr, es)
-├── OpenLingQTests/          unit tests (tokenizer, decoding real payloads, offline queue, addresses)
-└── OpenLingQUITests/        UI tests (launch smoke test, optional end-to-end sign-in)
+├── OpenLingQTests/          unit tests (tokenizer, decoding real payloads, offline queue, addresses,
+│                            the guided player's answer flow and exercises)
+└── OpenLingQUITests/        UI tests (launch smoke test, optional end-to-end sign-in, playing a guided lesson)
 ```
 
 ## Build
@@ -62,8 +68,11 @@ xcodebuild test -project OpenLingQ.xcodeproj -scheme OpenLingQ \
   -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath build
 ```
 
-The end-to-end UI test signs in through the screens and saves a word. It is
-skipped unless you point it at a server with the seeded account:
+The end-to-end UI tests sign in through the screens and save a word, and
+play a guided course's next lesson to the end (`GuidedTests`, with
+`TEST_RUNNER_OLQ_GUIDED_COURSE`, default `es-en`, after `go run .
+courses:import` on the server). They are skipped unless you point them at a
+server with the seeded account:
 
 ```sh
 TEST_RUNNER_OLQ_E2E_SERVER=localhost:8000 \
@@ -90,6 +99,12 @@ xcodebuild test … -only-testing:OpenLingQUITests/ScreenshotTests
 pngquant --quality=70-90 --force --ext .png /tmp/olq-shots/*.png
 ```
 
+The guided course screenshots (`test10Guided`, `test11GuidedDark`,
+`test12GuidedFrench`, and `testIPadGuided` on the iPad Air 11-inch) play the
+next lesson of `TEST_RUNNER_OLQ_GUIDED_COURSE` (default `es-en`), so run them
+on an account part way through the course's first unit (the reading shot needs
+the unit complete), against a copy of the database you can throw away.
+
 The offline screenshot is taken by hand: sign in through a proxy, then stop it.
 As the account changes, set `TEST_RUNNER_OLQ_NEW_WORD` to a word of lesson 10
 that is still new (default `tren`) and `TEST_RUNNER_OLQ_FINISH_LESSON` to a
@@ -112,6 +127,9 @@ Arguments) to sign in and jump to a screen, which is handy for screenshots:
 | `-OLQWord zorro` | tap that word once the lesson opens |
 | `-OLQReveal YES` | show the first review card's meaning |
 | `-OLQSheet import` | open the import sheet in the Library |
+| `-OLQGuided courses\|es-en` | open the guided courses, or a course's path, from Home |
+| `-OLQGuidedLesson 2` / `-OLQGuidedTest 1` | play that lesson, or that unit's test, once the path opens |
+| `-OLQNoVoice YES` | act as if no voice could read the course's language |
 
 They are compiled out of release builds.
 
@@ -160,10 +178,61 @@ LAN address or hostname instead, and allow local network access when asked.
 A self-hosted server only answers requests for the host in its `APP_URL`, so use
 the same address the web app uses.
 
+## Guided courses
+
+Home shows the streak, today's XP against the daily goal and the last seven
+days, then the guided course played last with its next lesson. **Browse
+courses** opens the catalogue (the study language's courses first), and a
+course opens its path: units of lessons that open in order, the unit test
+(80% right on the first try completes the unit) and the unit's reading,
+which opens in the reader once the unit is complete. The daily goal is set on
+the catalogue and in Settings.
+
+A lesson plays full screen: its tip and new words, then its exercises
+(choose, translate, build with tiles, match, fill the gap, listen, speak).
+Answers are checked on the server, as on the web, so the app never holds the
+answers. An exercise missed on the first try comes back once at the end, then
+the results show the score, the XP, the streak, the words added and what to
+look at again. The attempt in progress is remembered, so a lesson left half
+way carries on where it was. With a hardware keyboard, the number keys pick a
+choice and Return checks and goes on. VoiceOver reads each verdict, matching
+says which pair was wrong, and no state is shown by colour alone.
+
+### Listening in guided courses
+
+Listening exercises and the speaker buttons read aloud on the device,
+behind one interface (`Support/Speech.swift`):
+
+1. **Phonon**, Gradium's on-device text to speech, for a language the
+   server lists in `instance.speech.phonon`. Its checkpoints are under a
+   non-commercial licence, so none ships in the app: each is downloaded the
+   first time a course in that language opens, into Application Support, and
+   checked against its manifest. It can be turned off in Settings.
+2. **The system's voices** (`AVSpeechSynthesizer`) otherwise, for instance
+   for Russian and Ukrainian, which have no Phonon checkpoint, and while a
+   Phonon model downloads.
+3. **The meaning**, where neither has a voice: the exercise shows the
+   sentence's translation and asks for the sentence.
+
+On iOS, Phonon runs its models through Core ML, so it needs an exported Core
+ML bundle (a folder with `bundle.json`, from Phonon's `export_coreml`), not
+the raw checkpoint files (`config`, `tokenizer`, `weights_q8`) the API lists
+for the CPU runtime. The app reads an optional `files.coreml` URL for that
+bundle; until the server sends it, it reads with the system's voices.
+
+Speaking exercises record the learner (the app asks for the microphone
+once), transcribe it on the device with Voz and send only the text. Where
+Voz can't run, or the server turns the on-device models off, and for a
+learner who can't listen or speak now, **Can't listen now** and **Can't
+speak now** skip the exercise without counting it.
+
 ## Offline
 
 Every lesson you open, the library, the vocabulary's first pages, the review
-cards and the dashboard are cached as JSON in Application Support. Offline, the
-app shows them with an "Offline" banner. Saving words, answering cards and
-finishing lessons go into a queue on disk, replayed in order when the network
-comes back or the app returns to the foreground.
+cards, the dashboard, the guided courses and their paths are cached as JSON in
+Application Support. Offline, the app shows them with an "Offline" banner.
+Saving words, answering cards, finishing lessons, finishing a guided lesson
+and changing the daily goal go into a queue on disk, replayed in order when the
+network comes back or the app returns to the foreground. Guided answers are
+checked on the server, so a lesson's exercises need the network; one finished
+just as the network went away is kept and sent later.
