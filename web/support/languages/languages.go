@@ -29,6 +29,7 @@ var All = []Language{
 	{Code: "it", Name: "Italian"},
 	{Code: "ja", Name: "Japanese", Spaceless: true},
 	{Code: "ko", Name: "Korean"},
+	{Code: "la", Name: "Latin"},
 	{Code: "no", Name: "Norwegian"},
 	{Code: "pl", Name: "Polish"},
 	{Code: "pt", Name: "Portuguese"},

@@ -24,6 +24,7 @@ export const SAMPLE_SENTENCES: Record<string, string> = {
     he: 'אני קורא קצת כל יום, ובכל יום אני מבין קצת יותר.',
     hi: 'मैं हर दिन थोड़ा पढ़ता हूँ, और हर दिन थोड़ा ज़्यादा समझता हूँ।',
     id: 'Saya membaca sedikit setiap hari, dan setiap hari saya mengerti sedikit lebih banyak.',
+    la: 'Cotīdiē paulum legō, et cotīdiē paulō plūs intellegō.',
     no: 'Jeg leser litt hver dag, og hver dag forstår jeg litt mer.',
     ro: 'Citesc puțin în fiecare zi și în fiecare zi înțeleg puțin mai mult.',
     th: 'ฉันอ่านหนังสือทุกวันวันละนิด และทุกวันก็เข้าใจมากขึ้นอีกนิด',

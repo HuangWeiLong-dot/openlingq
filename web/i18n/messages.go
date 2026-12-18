@@ -138,7 +138,7 @@ var en = Messages{
 	SEOLearnTitle:           "Learn :language by reading",
 	SEOLearnDescription:     "Learn :language with texts, articles, YouTube videos and books you choose. Tap a word for its meaning, save it, and review it with spaced repetition. Free and open source.",
 	SEOLanguages:            "languages",
-	SEOLanguagesDescription: "Learn any of 27 languages, from Spanish and French to Japanese, Arabic and Thai, by reading and listening to real content. Free and open source.",
+	SEOLanguagesDescription: "Learn any of 28 languages, from Spanish and French to Japanese, Arabic and Thai, by reading and listening to real content. Free and open source.",
 }
 
 var fr = Messages{
@@ -204,7 +204,7 @@ var fr = Messages{
 	SEOLearnTitle:           "Apprendre :language en lisant",
 	SEOLearnDescription:     "Apprenez :language avec les textes, articles, vidéos YouTube et livres de votre choix. Touchez un mot pour son sens, gardez-le et révisez-le en répétition espacée. Gratuit et open source.",
 	SEOLanguages:            "les langues",
-	SEOLanguagesDescription: "Apprenez l’une des 27 langues, de l’espagnol et de l’anglais au japonais, à l’arabe et au thaï, en lisant et en écoutant de vrais contenus. Gratuit et open source.",
+	SEOLanguagesDescription: "Apprenez l’une des 28 langues, de l’espagnol et de l’anglais au japonais, à l’arabe et au thaï, en lisant et en écoutant de vrais contenus. Gratuit et open source.",
 }
 
 var es = Messages{
@@ -270,5 +270,5 @@ var es = Messages{
 	SEOLearnTitle:           "Aprender :language leyendo",
 	SEOLearnDescription:     "Aprende :language con los textos, artículos, vídeos de YouTube y libros que elijas. Toca una palabra para ver su significado, guárdala y repásala con repetición espaciada. Gratis y de código abierto.",
 	SEOLanguages:            "idiomas",
-	SEOLanguagesDescription: "Aprende cualquiera de los 27 idiomas, del inglés y el francés al japonés, el árabe y el tailandés, leyendo y escuchando contenido real. Gratis y de código abierto.",
+	SEOLanguagesDescription: "Aprende cualquiera de los 28 idiomas, del inglés y el francés al japonés, el árabe y el tailandés, leyendo y escuchando contenido real. Gratis y de código abierto.",
 }
