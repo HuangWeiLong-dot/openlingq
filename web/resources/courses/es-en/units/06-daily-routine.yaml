@@ -81,7 +81,7 @@ words:
     - { text: hacer, gloss: to do; to make }
     - { text: hago, gloss: I do; I make, lemma: hacer }
     - { text: haces, gloss: you do; you make (to a friend), lemma: hacer }
-    - { text: hace, gloss: he does; she makes; you do (formal), lemma: hacer }
+    - { text: hace, gloss: 'he does; she makes; you do (formal); it is (of the weather: hace frío)', lemma: hacer }
     - { text: salir, gloss: to go out; to leave }
     - { text: salgo, gloss: I go out; I leave, lemma: salir }
     - { text: sales, gloss: you go out; you leave (to a friend), lemma: salir }

@@ -1,0 +1,626 @@
+id: free-time
+title: Weather and free time
+description: Talk about the weather and the seasons, your hobbies and what you love, and make plans with friends.
+cefr: A2
+
+words:
+    # Lesson weather
+    - { text: tiempo, gloss: weather; time }
+    - { text: qué tiempo hace, gloss: "what's the weather like?" }
+    - { text: calor, gloss: heat (hace calor is it's hot) }
+    - { text: frío, gloss: cold }
+    - { text: sol, gloss: sun }
+    - { text: viento, gloss: wind }
+    - { text: buen, gloss: good (before a masculine word) }
+    - { text: buen tiempo, gloss: good weather }
+    - { text: mal tiempo, gloss: bad weather }
+    - { text: llover, gloss: to rain }
+    - { text: llueve, gloss: it rains; it's raining, lemma: llover }
+    - { text: nevar, gloss: to snow }
+    - { text: nieva, gloss: it snows; it's snowing, lemma: nevar }
+    - { text: nublado, gloss: cloudy }
+
+    # Lesson seasons
+    - { text: primavera, gloss: spring }
+    - { text: verano, gloss: summer }
+    - { text: otoño, gloss: autumn; fall }
+    - { text: invierno, gloss: winter }
+    - { text: grado, gloss: degree }
+    - { text: grados, gloss: degrees, lemma: grado }
+
+    # Lesson hobbies
+    - { text: jugar, gloss: to play (a game or sport) }
+    - { text: juego, gloss: I play; game, lemma: jugar }
+    - { text: juegas, gloss: you play (to a friend), lemma: jugar }
+    - { text: juega, gloss: he plays; she plays; you play (formal), lemma: jugar }
+    - { text: jugamos, gloss: we play, lemma: jugar }
+    - { text: fútbol, gloss: football; soccer }
+    - { text: tenis, gloss: tennis }
+    - { text: nadar, gloss: to swim }
+    - { text: correr, gloss: to run }
+    - { text: bailar, gloss: to dance }
+    - { text: cantar, gloss: to sing }
+    - { text: canta, gloss: he sings; she sings; you sing (formal), lemma: cantar }
+    - { text: tocar, gloss: to play (an instrument); to touch }
+    - { text: toco, gloss: I play (an instrument), lemma: tocar }
+    - { text: toca, gloss: he plays; she plays (an instrument), lemma: tocar }
+    - { text: guitarra, gloss: guitar }
+    - { text: música, gloss: music }
+    - { text: deporte, gloss: sport; sports }
+    - { text: tiempo libre, gloss: free time; spare time }
+    - { text: libre, gloss: free (not busy) }
+
+    # Lesson love-it
+    - { text: encantar, gloss: to delight (me encanta is I love it) }
+    - { text: encanta, gloss: delights (me encanta is I love it), lemma: encantar }
+    - { text: encantan, gloss: delight (with plural things), lemma: encantar }
+    - { text: me encanta, gloss: I love (a thing or doing something) }
+    - { text: nos, gloss: us; to us; ourselves }
+    - { text: les, gloss: to them; to you (plural) }
+    - { text: os, gloss: 'you; to you (vosotros, in Spain)' }
+    - { text: ti, gloss: 'you (after a, para, de; to a friend)' }
+    - { text: tampoco, gloss: neither; not either }
+    - { text: a mí también, gloss: me too }
+    - { text: a mí tampoco, gloss: me neither }
+
+    # Lesson plans
+    - { text: próximo, gloss: next }
+    - { text: próxima, gloss: next (with feminine words), lemma: próximo }
+    - { text: esta noche, gloss: tonight; this evening }
+    - { text: venir, gloss: to come }
+    - { text: vengo, gloss: I come; I'm coming, lemma: venir }
+    - { text: vienes, gloss: you come (to a friend), lemma: venir }
+    - { text: viene, gloss: he comes; she comes; you come (formal), lemma: venir }
+    - { text: conmigo, gloss: with me }
+    - { text: contigo, gloss: with you (to a friend) }
+    - { text: porque, gloss: because }
+    - { text: por qué, gloss: why }
+    - { text: puedes, gloss: you can (to a friend), lemma: poder }
+    - { text: amigas, gloss: friends (women), lemma: amiga }
+
+lessons:
+    - id: weather
+      title: What's the weather like?
+      tip: >-
+          Most weather uses hacer: hace frío, hace calor, hace sol, hace buen tiempo. Rain and snow have their own
+          verbs: llueve, nieva. Ask ¿Qué tiempo hace?
+      words:
+          [
+              tiempo,
+              qué tiempo hace,
+              calor,
+              frío,
+              sol,
+              viento,
+              buen,
+              buen tiempo,
+              mal tiempo,
+              llover,
+              llueve,
+              nevar,
+              nieva,
+              nublado,
+          ]
+      exercises:
+          - id: weather-01
+            type: choose
+            prompt: Hace frío.
+            choices: [It's cold., It's hot., It's windy.]
+            answer: It's cold.
+
+          - id: weather-02
+            type: match
+            pairs:
+                - [calor, heat]
+                - [frío, cold]
+                - [sol, sun]
+                - [viento, wind]
+                - [nublado, cloudy]
+
+          - id: weather-03
+            type: gap
+            text: Hoy ___ mucho viento.
+            translation: It's very windy today.
+            choices: [hace, está, es]
+            answers: [hace]
+
+          - id: weather-04
+            type: translate
+            from: es
+            prompt: ¿Qué tiempo hace en Madrid?
+            answers: ['[What is the weather like|How is the weather|What is the weather] in Madrid?']
+
+          - id: weather-05
+            type: build
+            from: en
+            prompt: It's raining and it's cold.
+            answer: Llueve y hace frío.
+            distractors: [nieva, es]
+
+          - id: weather-06
+            type: listen
+            mode: pick
+            text: Hace buen tiempo.
+            translation: The weather is good.
+            choices: [Hace buen tiempo., Hace mal tiempo., Hace mucho calor.]
+
+          - id: weather-07
+            type: translate
+            from: en
+            prompt: It's sunny today.
+            answers: [Hoy hace sol., Hace sol hoy.]
+
+          - id: weather-08
+            type: choose
+            from: en
+            prompt: It's snowing.
+            choices: [Nieva., Llueve., Hace sol.]
+            answer: Nieva.
+
+          - id: weather-09
+            type: translate
+            from: en
+            prompt: The weather is bad.
+            answers: [Hace mal tiempo.]
+
+          - id: weather-10
+            type: gap
+            text: En Sevilla hace mucho ___.
+            translation: It's very hot in Seville.
+            answers: [calor]
+
+          - id: weather-11
+            type: translate
+            from: es
+            prompt: Está nublado, pero no llueve.
+            answers: ['It is cloudy, but it [is not raining|does not rain].']
+
+          - id: weather-12
+            type: speak
+            text: Hoy hace sol y mucho calor.
+            translation: Today it's sunny and very hot.
+
+    - id: seasons
+      title: Summer and winter
+      tip: >-
+          Calor and frío are nouns, so "very" is mucho: hace mucho calor, never muy calor. In Argentina or Chile
+          the seasons are the other way round: verano is December to February.
+      words: [primavera, verano, otoño, invierno, grado, grados]
+      exercises:
+          - id: seasons-01
+            type: choose
+            prompt: En invierno hace mucho frío.
+            choices: [In winter it's very cold., In summer it's very hot., In winter it's very hot.]
+            answer: In winter it's very cold.
+
+          - id: seasons-02
+            type: match
+            pairs:
+                - [primavera, spring]
+                - [verano, summer]
+                - [otoño, autumn]
+                - [invierno, winter]
+
+          - id: seasons-03
+            type: gap
+            text: En verano hace ___ calor.
+            translation: In summer it's very hot.
+            choices: [mucho, muy]
+            answers: [mucho]
+
+          - id: seasons-04
+            type: translate
+            from: es
+            prompt: Hoy hace treinta grados.
+            answers: ['Today it is [thirty|30] degrees.', 'It is [thirty|30] degrees today.']
+
+          - id: seasons-05
+            type: build
+            from: en
+            prompt: I really like spring.
+            answer: Me gusta mucho la primavera.
+            distractors: [gustan, el]
+
+          - id: seasons-06
+            type: listen
+            mode: type
+            text: En otoño llueve mucho.
+            translation: In autumn it rains a lot.
+
+          - id: seasons-07
+            type: translate
+            from: en
+            prompt: It's very cold in winter.
+            answers: [En invierno hace mucho frío., Hace mucho frío en invierno.]
+
+          - id: seasons-08
+            type: choose
+            from: en
+            prompt: It's very hot.
+            choices: [Hace mucho calor., Hace muy calor., Es mucho calor.]
+            answer: Hace mucho calor.
+
+          - id: seasons-09
+            type: translate
+            from: en
+            prompt: In summer we go to the beach.
+            answers: ['En verano vamos a la playa.', '[Nosotros |Nosotras |]vamos a la playa en verano.']
+
+          - id: seasons-10
+            type: gap
+            text: ¿Qué ___ prefieres?
+            translation: Which season do you prefer?
+            answers: [estación]
+
+          - id: seasons-11
+            type: translate
+            from: es
+            prompt: En Buenos Aires, enero es verano.
+            answers: ['In Buenos Aires, January is summer.', 'January is summer in Buenos Aires.']
+
+          - id: seasons-12
+            type: speak
+            text: En primavera hace buen tiempo.
+            translation: In spring the weather is good.
+
+    - id: hobbies
+      title: Free time
+      tip: >-
+          Jugar changes u to ue (juego, juegas) and takes a before the game: juego al fútbol. Much of Latin
+          America drops the a (juego fútbol), and both are accepted. For music, "to play" is tocar: toco la
+          guitarra.
+      words:
+          [
+              jugar,
+              juego,
+              juegas,
+              juega,
+              jugamos,
+              fútbol,
+              tenis,
+              nadar,
+              correr,
+              bailar,
+              cantar,
+              canta,
+              tocar,
+              toco,
+              toca,
+              guitarra,
+              música,
+              deporte,
+              tiempo libre,
+              libre,
+          ]
+      exercises:
+          - id: hobbies-01
+            type: choose
+            prompt: Juego al fútbol los sábados.
+            choices: [I play football on Saturdays., I watch football on Saturdays., We play football on Saturdays.]
+            answer: I play football on Saturdays.
+
+          - id: hobbies-02
+            type: match
+            pairs:
+                - [nadar, to swim]
+                - [correr, to run]
+                - [bailar, to dance]
+                - [cantar, to sing]
+                - [tocar, to play (music)]
+
+          - id: hobbies-03
+            type: gap
+            text: Mi hermano ___ al tenis.
+            translation: My brother plays tennis.
+            choices: [juega, juego, jugamos]
+            answers: [juega]
+
+          - id: hobbies-04
+            type: translate
+            from: es
+            prompt: ¿Qué haces en tu tiempo libre?
+            answers: ['What do you do in your [free|spare] time?']
+
+          - id: hobbies-05
+            type: build
+            from: en
+            prompt: I play the guitar.
+            answer: Toco la guitarra.
+            distractors: [juego, el]
+
+          - id: hobbies-06
+            type: listen
+            mode: type
+            text: Los domingos jugamos al fútbol.
+            translation: On Sundays we play football.
+
+          - id: hobbies-07
+            type: translate
+            from: en
+            prompt: Do you play tennis? (to a friend)
+            answers: ['¿[Tú |]juegas [al |]tenis?']
+
+          - id: hobbies-08
+            type: choose
+            from: en
+            prompt: She plays the guitar.
+            choices: [Toca la guitarra., Juega la guitarra., Toco la guitarra.]
+            answer: Toca la guitarra.
+
+          - id: hobbies-09
+            type: gap
+            text: Me gusta la ___.
+            translation: I like music.
+            answers: [música]
+
+          - id: hobbies-10
+            type: translate
+            from: en
+            prompt: We play football on Fridays.
+            answers: ['[Nosotros |Nosotras |]jugamos [al |]fútbol los viernes.', 'Los viernes jugamos [al |]fútbol.']
+
+          - id: hobbies-11
+            type: translate
+            from: es
+            prompt: No me gusta el deporte.
+            answers: ['I do not like [sport|sports].']
+
+          - id: hobbies-12
+            type: speak
+            text: En mi tiempo libre toco la guitarra.
+            translation: In my free time I play the guitar.
+
+    - id: love-it
+      title: I love dancing
+      tip: >-
+          Gustar and encantar take an infinitive for activities: me gusta nadar, me encanta bailar. Encantar is a
+          strong "like": me encanta is "I love it". To agree, say a mí también, or a mí tampoco after a negative.
+      words: [encantar, encanta, encantan, me encanta, nos, les, os, ti, tampoco, a mí también, a mí tampoco]
+      exercises:
+          - id: love-it-01
+            type: choose
+            prompt: Me encanta bailar.
+            choices: [I love dancing., I like singing., I don't like dancing.]
+            answer: I love dancing.
+
+          - id: love-it-02
+            type: match
+            pairs:
+                - [me encanta, I love]
+                - [nos gusta, we like]
+                - [les gusta, they like]
+                - [tampoco, neither]
+
+          - id: love-it-03
+            type: gap
+            text: Me ___ los perros.
+            translation: I love dogs.
+            choices: [encantan, encanta]
+            answers: [encantan]
+
+          - id: love-it-04
+            type: translate
+            from: es
+            prompt: A mis padres les gusta mucho bailar.
+            answers:
+                [
+                    'My parents [really like dancing|like dancing a lot|really like to dance|like to dance a lot|love dancing].',
+                ]
+
+          - id: love-it-05
+            type: build
+            from: en
+            prompt: We like to swim.
+            answer: Nos gusta nadar.
+            distractors: [gustan, les]
+
+          - id: love-it-06
+            type: listen
+            mode: pick
+            text: A mí tampoco.
+            translation: Me neither.
+            choices: [A mí tampoco., A mí también., A ti tampoco.]
+
+          - id: love-it-07
+            type: translate
+            from: en
+            prompt: I don't like running. Me neither.
+            answers: [No me gusta correr. A mí tampoco.]
+
+          - id: love-it-08
+            type: translate
+            from: en
+            prompt: Do you like singing? (to a friend)
+            answers: ['¿[A ti |]te gusta cantar?']
+
+          - id: love-it-09
+            type: choose
+            from: en
+            prompt: They love football.
+            choices: [Les encanta el fútbol., Les encantan el fútbol., Nos encanta el fútbol.]
+            answer: Les encanta el fútbol.
+
+          - id: love-it-10
+            type: gap
+            text: Me gusta el cine. A mí ___.
+            translation: I like the cinema. Me too.
+            answers: [también]
+
+          - id: love-it-11
+            type: translate
+            from: en
+            prompt: Do you like to dance? (to several people)
+            answers: ['¿[A ustedes |]les gusta bailar?', '¿[A vosotros |A vosotras |]os gusta bailar?']
+
+          - id: love-it-12
+            type: speak
+            text: Me encanta la música. ¿Y a ti?
+            translation: I love music. And you?
+
+    - id: plans
+      title: What are you going to do?
+      tip: >-
+          Ir a and an infinitive talk about plans: voy a nadar, "I'm going to swim"; ¿qué vas a hacer? To invite
+          someone, ask ¿Quieres venir? and answer ¡Claro! or Lo siento, no puedo.
+      words:
+          [próximo, próxima, esta noche, venir, vengo, vienes, viene, conmigo, contigo, porque, por qué, puedes, amigas]
+      exercises:
+          - id: plans-01
+            type: choose
+            prompt: Voy a jugar al tenis.
+            choices: [I'm going to play tennis., I play tennis., I'm going to the tennis.]
+            answer: I'm going to play tennis.
+
+          - id: plans-02
+            type: match
+            pairs:
+                - [vengo, I come]
+                - [próximo, next]
+                - [conmigo, with me]
+                - [contigo, with you]
+                - [porque, because]
+
+          - id: plans-03
+            type: gap
+            text: Mañana ___ a nadar.
+            translation: Tomorrow we're going to swim.
+            choices: [vamos, voy, van]
+            answers: [vamos]
+
+          - id: plans-04
+            type: translate
+            from: es
+            prompt: ¿Qué vas a hacer este fin de semana?
+            answers: ['What [are you going to do|are you doing|will you do] this weekend?']
+
+          - id: plans-05
+            type: build
+            from: en
+            prompt: Do you want to come with me?
+            answer: ¿Quieres venir conmigo?
+            distractors: [contigo, vienes]
+
+          - id: plans-06
+            type: listen
+            mode: type
+            text: Esta noche voy a cenar con mis padres.
+            translation: Tonight I'm going to have dinner with my parents.
+
+          - id: plans-07
+            type: translate
+            from: en
+            prompt: I'm going to study tomorrow.
+            answers: ['Mañana [yo |]voy a estudiar.', '[Yo |]voy a estudiar mañana.']
+
+          - id: plans-08
+            type: choose
+            from: en
+            prompt: Next week they're going to Mexico.
+            choices: [La próxima semana van a México., La próxima semana va a México., El próximo semana van a México.]
+            answer: La próxima semana van a México.
+
+          - id: plans-09
+            type: translate
+            from: es
+            prompt: Lo siento, no puedo. Tengo que trabajar.
+            answers: ['[I am sorry|Sorry], I cannot. I [have to|have got to|must] work.']
+
+          - id: plans-10
+            type: gap
+            text: ¿Por qué no vienes? ___ estoy cansada.
+            translation: Why aren't you coming? Because I'm tired.
+            answers: [Porque]
+
+          - id: plans-11
+            type: translate
+            from: en
+            prompt: Are you coming to the beach? (to a friend)
+            answers: ['¿[Tú |]vienes a la playa?', '¿Vas a venir a la playa?']
+
+          - id: plans-12
+            type: translate
+            from: en
+            prompt: Sure, I'm coming with you.
+            answers: ['Claro, voy contigo.', 'Claro, [yo |]voy a ir contigo.']
+
+          - id: plans-13
+            type: speak
+            text: El próximo sábado vamos a bailar. ¿Quieres venir?
+            translation: Next Saturday we're going dancing. Do you want to come?
+
+reading:
+    title: ¡Hola, Diego!
+    text: |
+        ¡Hola, Diego! ¿Qué tal? Aquí en Valencia hace muy buen tiempo: hace sol y veinticinco grados. ¡Me encanta la primavera!
+        Este fin de semana voy a ir a la playa con mis amigas Laura e Isabel. El sábado vamos a nadar y a jugar al tenis. Por la noche vamos a bailar, porque a Laura le encanta la música.
+        ¿Y tú? ¿Qué vas a hacer? En Madrid hace frío y llueve, ¿no?
+        ¿Quieres venir a Valencia el próximo fin de semana? Mis padres tienen una casa grande y puedes dormir en el salón.
+        Mi padre toca la guitarra y mi madre canta muy bien. ¡Va a ser un fin de semana muy bonito!
+        ¡Hasta luego!
+        Sofía
+
+test:
+    - id: free-time-test-01
+      type: choose
+      prompt: ¿Qué tiempo hace hoy?
+      choices: ["What's the weather like today?", 'What time is it today?', 'What are you doing today?']
+      answer: What's the weather like today?
+
+    - id: free-time-test-02
+      type: gap
+      text: En invierno ___ mucho en Madrid.
+      translation: In winter it snows a lot in Madrid.
+      choices: [nieva, hace, llueve]
+      answers: [nieva]
+
+    - id: free-time-test-03
+      type: translate
+      from: en
+      prompt: I love swimming.
+      answers: ['[A mí |]me encanta nadar.']
+
+    - id: free-time-test-04
+      type: translate
+      from: es
+      prompt: Mi hermana toca la guitarra y canta.
+      answers: [My sister plays the guitar and sings.]
+
+    - id: free-time-test-05
+      type: build
+      from: en
+      prompt: We're going to play football.
+      answer: Vamos a jugar al fútbol.
+      distractors: [van, juego]
+
+    - id: free-time-test-06
+      type: listen
+      mode: type
+      text: Hace mucho calor en verano.
+      translation: It's very hot in summer.
+
+    - id: free-time-test-07
+      type: choose
+      from: en
+      prompt: I don't like tennis. Me neither.
+      choices:
+          [No me gusta el tenis. A mí tampoco., No me gusta el tenis. A mí también., No me gusta el tenis. Yo también.]
+      answer: No me gusta el tenis. A mí tampoco.
+
+    - id: free-time-test-08
+      type: gap
+      text: ¿Quieres venir ___?
+      translation: Do you want to come with me?
+      choices: [conmigo, contigo, con mí]
+      answers: [conmigo]
+
+    - id: free-time-test-09
+      type: translate
+      from: en
+      prompt: What are you going to do tonight? (to a friend)
+      answers: ['¿Qué vas a hacer[ tú|] esta noche?', 'Esta noche, ¿qué vas a hacer?']
+
+    - id: free-time-test-10
+      type: translate
+      from: es
+      prompt: Está nublado y hace viento.
+      answers: ['It is cloudy and [it is |]windy.']
