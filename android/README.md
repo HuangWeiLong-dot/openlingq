@@ -70,15 +70,24 @@ The courses the server imports (`go run . courses:import` in `../web`) are under
 
 ### Phonon's native library
 
-Phonon's Rust runtime isn't published as a Maven package, so `scripts/phonon.sh` builds `libptts_ffi.so` from source, pinned to the commit `app/src/main/java/com/openlingq/app/speech/PhononTTS.kt` comes from, into `app/src/main/jniLibs/` (git-ignored, about 9 MB for arm64-v8a). It needs Rust, `cargo-ndk` and the NDK:
+Phonon's Rust runtime isn't published as a Maven package, so `scripts/phonon.sh` builds `libptts_ffi.so` from Gradium's [xn-ptts](https://github.com/gradium-ai/xn-ptts) into `app/src/main/jniLibs/` (arm64-v8a for phones, x86_64 for the emulator; about 9 MB for arm64-v8a). The library is never committed: `jniLibs/` is git-ignored, and CI builds it.
+
+The versions are pinned in one file, `phonon.properties`: the xn-ptts commit (the one `app/src/main/java/com/openlingq/app/speech/PhononTTS.kt` was copied from, so change both together), the NDK, the Rust toolchain and cargo-ndk. `scripts/phonon.sh` builds with them, `app/build.gradle.kts` takes its `ndkVersion` from there, and CI installs them. To move to another version, change it there only.
+
+**In CI**, `.github/workflows/android.yml` runs on every push to `main` and every pull request that touches `android/`: it installs the pinned NDK and Rust toolchain, builds the library with `scripts/phonon.sh`, then runs `./gradlew assembleDebug testDebugUnitTest`, checks that the APK carries the library for both ABIs, and uploads the APK (`openlingq-debug-apk`) and the library (`libptts_ffi-<commit>`) as artifacts of the run. The NDK, cargo and the built library are cached; the library is rebuilt only when `phonon.properties` or `scripts/phonon.sh` changes.
+
+**Locally**, install the tools at the versions in `phonon.properties`, then run the script from this folder:
 
 ```sh
 sdkmanager "ndk;30.0.16248370"
-brew install rustup && rustup default stable && cargo install cargo-ndk
-ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370 scripts/phonon.sh
+brew install rustup                       # or rustup.rs
+cargo install cargo-ndk --version 4.1.2 --locked
+scripts/phonon.sh
 ```
 
-A build without it works and speaks with TextToSpeech only.
+The script installs the pinned Rust toolchain and the two Android targets with rustup, finds the NDK at `$ANDROID_NDK_HOME`, or else under the SDK of `$ANDROID_HOME` or `local.properties`, and checks xn-ptts out into `build/xn-ptts` (`PHONON_SRC` sets another place). The first build takes a few minutes. To use the library CI built instead, download the `libptts_ffi-<commit>` artifact of a run and unpack it into `app/src/main/jniLibs/`.
+
+A build without the library works and speaks with TextToSpeech only: the app checks for `libptts_ffi.so` before it loads Phonon, and Gradle only warns when the pinned NDK isn't installed to strip native libraries with.
 
 ## Install on a phone
 
@@ -125,5 +134,5 @@ app/src/main/java/com/openlingq/app/
   ui/                 Compose screens: signin, home, library, reader, vocabulary, review, settings, guided (courses, path, player)
 app/src/test/         JVM tests, with JSON fixtures recorded from a real server
 app/src/androidTest/  instrumented tests (tokenizer on device, Compose smoke tests, a whole lesson played, audio streaming)
-scripts/phonon.sh     builds Phonon's native library
+scripts/phonon.sh     builds Phonon's native library, at the versions in phonon.properties
 ```
