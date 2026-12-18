@@ -1,0 +1,659 @@
+id: home
+title: Home
+description: Describe your flat and its furniture, say where things are with the dative, and welcome a guest.
+cefr: A1
+
+words:
+    # Lesson rooms
+    - { text: Wohnung, gloss: 'die Wohnung: flat; apartment' }
+    - { text: Haus, gloss: 'das Haus: house' }
+    - { text: Küche, gloss: 'die Küche: kitchen' }
+    - { text: Bad, gloss: 'das Bad: bathroom' }
+    - { text: Schlafzimmer, gloss: 'das Schlafzimmer: bedroom' }
+    - { text: Wohnzimmer, gloss: 'das Wohnzimmer: living room' }
+    - { text: Balkon, gloss: 'der Balkon: balcony' }
+    - { text: Garten, gloss: 'der Garten: garden' }
+    - { text: es gibt, gloss: there is; there are }
+    - { text: gibt, gloss: '(er, sie, es) gives (es gibt: there is)', lemma: geben }
+    - { text: geben, gloss: to give }
+    - { text: hell, gloss: bright; light }
+    - { text: dunkel, gloss: dark }
+    - { text: neu, gloss: new }
+    - { text: gemütlich, gloss: cosy; comfortable }
+
+    # Lesson furniture
+    - { text: Möbel, gloss: 'die Möbel (plural): furniture' }
+    - { text: Tisch, gloss: 'der Tisch: table' }
+    - { text: Stuhl, gloss: 'der Stuhl: chair' }
+    - { text: Stühle, gloss: chairs, lemma: Stuhl }
+    - { text: Sofa, gloss: 'das Sofa: sofa' }
+    - { text: Schrank, gloss: 'der Schrank: wardrobe; cupboard' }
+    - { text: Lampe, gloss: 'die Lampe: lamp' }
+    - { text: Regal, gloss: 'das Regal: shelf; bookcase' }
+    - { text: Fenster, gloss: 'das Fenster: window; windows' }
+    - { text: Tür, gloss: 'die Tür: door' }
+    - { text: Bild, gloss: 'das Bild: picture' }
+
+    # Lesson where
+    - { text: dem, gloss: the (der and das words in the dative), lemma: der }
+    - { text: unter, gloss: under; below }
+    - { text: neben, gloss: next to; beside }
+    - { text: hinter, gloss: behind }
+    - { text: zwischen, gloss: between }
+    - { text: liegen, gloss: 'to lie; to be (lying flat); (sie) lie' }
+    - { text: liegt, gloss: '(er, sie, es) lies; is (lying)', lemma: liegen }
+    - { text: hängen, gloss: 'to hang; (sie) hang' }
+    - { text: hängt, gloss: '(er, sie, es) hangs', lemma: hängen }
+    - { text: Wand, gloss: 'die Wand: wall' }
+    - { text: Boden, gloss: 'der Boden: floor; ground' }
+    - { text: Schlüssel, gloss: 'der Schlüssel: key; keys' }
+    - { text: Handy, gloss: 'das Handy: mobile phone; cell phone' }
+
+    # Lesson where-you-live
+    - { text: einem, gloss: a; an (der and das words in the dative), lemma: ein }
+    - { text: einer, gloss: a; an (die words in the dative), lemma: ein }
+    - { text: meinem, gloss: my (der and das words in the dative), lemma: mein }
+    - { text: meiner, gloss: my (die words in the dative), lemma: mein }
+    - { text: bei, gloss: "at (someone's place); with; near" }
+    - { text: Stadt, gloss: 'die Stadt: town; city' }
+    - { text: Dorf, gloss: 'das Dorf: village' }
+    - { text: Land, gloss: 'das Land: country; countryside (auf dem Land: in the country)' }
+    - { text: Zentrum, gloss: 'das Zentrum: centre; center' }
+    - { text: Stock, gloss: 'der Stock: floor; storey' }
+    - { text: ruhig, gloss: quiet; calm }
+    - { text: laut, gloss: loud; noisy }
+    - { text: Nachbar, gloss: 'der Nachbar: neighbour (a man)' }
+    - { text: Nachbarin, gloss: 'die Nachbarin: neighbour (a woman)' }
+    - { text: Nachbarn, gloss: neighbours, lemma: Nachbar }
+
+    # Lesson visit
+    - { text: herzlich willkommen, gloss: welcome! (warmly) }
+    - { text: herzlich, gloss: warm; warmly }
+    - { text: willkommen, gloss: welcome }
+    - { text: komm, gloss: come! (to a friend), lemma: kommen }
+    - { text: rein, gloss: in (in komm rein) }
+    - { text: setz dich, gloss: sit down! (to a friend) }
+    - { text: setz, gloss: sit! put! (to a friend), lemma: setzen }
+    - { text: setzen, gloss: 'to put; sich setzen: to sit down' }
+    - { text: nimm, gloss: take! (to a friend), lemma: nehmen }
+    - { text: Platz, gloss: 'der Platz: seat; room; square (Platz nehmen: to sit down)' }
+    - { text: zeigen, gloss: to show }
+    - { text: zeige, gloss: (ich) show, lemma: zeigen }
+    - { text: schau, gloss: look! (to a friend), lemma: schauen }
+    - { text: schauen, gloss: to look }
+    - { text: mal, gloss: just (softens a request); times }
+    - { text: toll, gloss: great; fantastic }
+
+lessons:
+    - id: rooms
+      title: My flat
+      tip: >-
+          Es gibt means there is or there are, and what follows is in the accusative: Es gibt
+          einen Balkon. Ask Gibt es…? and answer with kein if there's none: Es gibt keinen
+          Garten.
+      words:
+          [
+              Wohnung,
+              Haus,
+              Küche,
+              Bad,
+              Schlafzimmer,
+              Wohnzimmer,
+              Balkon,
+              Garten,
+              es gibt,
+              gibt,
+              geben,
+              hell,
+              dunkel,
+              neu,
+              gemütlich,
+          ]
+      exercises:
+          - id: rooms-01
+            type: choose
+            prompt: Die Wohnung hat drei Zimmer.
+            choices: [The flat has three rooms., The house has three rooms., The flat has two rooms.]
+            answer: The flat has three rooms.
+
+          - id: rooms-02
+            type: match
+            pairs:
+                - [Küche, kitchen]
+                - [Bad, bathroom]
+                - [Schlafzimmer, bedroom]
+                - [Wohnzimmer, living room]
+                - [Garten, garden]
+
+          - id: rooms-03
+            type: gap
+            text: Es gibt ___ Balkon.
+            translation: There's a balcony.
+            choices: [einen, ein, eine]
+            answers: [einen]
+
+          - id: rooms-04
+            type: translate
+            from: de
+            prompt: Das Haus ist alt, aber sehr gemütlich.
+            answers: ['The house is old, but [it is |]very [cosy|cozy|comfortable].']
+
+          - id: rooms-05
+            type: build
+            from: en
+            prompt: The kitchen is small, but bright.
+            answer: Die Küche ist klein, aber hell.
+            distractors: [dunkel, der]
+
+          - id: rooms-06
+            type: listen
+            mode: pick
+            text: Gibt es einen Garten?
+            translation: Is there a garden?
+            choices: ['Gibt es einen Garten?', 'Gibt es einen Balkon?', 'Hat das Haus einen Garten?']
+
+          - id: rooms-07
+            type: translate
+            from: en
+            prompt: The flat is new.
+            answers: [Die Wohnung ist neu.]
+
+          - id: rooms-08
+            type: gap
+            text: Das Wohnzimmer ist nicht hell, es ist ___.
+            translation: The living room isn't bright, it's dark.
+            answers: [dunkel]
+
+          - id: rooms-09
+            type: choose
+            from: en
+            prompt: There's no bathroom.
+            choices: [Es gibt kein Bad., Es gibt keine Bad., Es gibt keinen Bad.]
+            answer: Es gibt kein Bad.
+
+          - id: rooms-10
+            type: translate
+            from: en
+            prompt: Is there a kitchen?
+            answers: ['Gibt es eine Küche?']
+
+          - id: rooms-11
+            type: translate
+            from: de
+            prompt: Wir haben ein Haus mit Garten.
+            answers: ['We [have|have got] a house with a garden.']
+
+          - id: rooms-12
+            type: speak
+            text: Die Wohnung hat zwei Zimmer, eine Küche und ein Bad.
+            translation: The flat has two rooms, a kitchen and a bathroom.
+
+    - id: furniture
+      title: Furniture
+      tip: >-
+          Furniture comes with articles to learn as well: der Tisch, der Stuhl, der Schrank, die
+          Lampe, die Tür, das Sofa, das Regal, das Fenster. Möbel, furniture, is plural in
+          German: Die Möbel sind neu.
+      words: [Möbel, Tisch, Stuhl, Stühle, Sofa, Schrank, Lampe, Regal, Fenster, Tür, Bild]
+      exercises:
+          - id: furniture-01
+            type: match
+            pairs:
+                - [Tisch, table]
+                - [Stuhl, chair]
+                - [Schrank, wardrobe]
+                - [Lampe, lamp]
+                - [Fenster, window]
+
+          - id: furniture-02
+            type: choose
+            from: en
+            prompt: the sofa
+            choices: [das Sofa, der Sofa, die Sofa]
+            answer: das Sofa
+
+          - id: furniture-03
+            type: gap
+            text: ___ Tür ist rot.
+            translation: The door is red.
+            choices: [Die, Der, Das]
+            answers: [Die]
+
+          - id: furniture-04
+            type: translate
+            from: de
+            prompt: Wir brauchen noch einen Tisch und vier Stühle.
+            answers: ['We [still need|also need|need] a table and [four|4] chairs.']
+
+          - id: furniture-05
+            type: build
+            from: en
+            prompt: The room has two windows.
+            answer: Das Zimmer hat zwei Fenster.
+            distractors: [Tür, haben]
+
+          - id: furniture-06
+            type: listen
+            mode: type
+            text: Das Regal ist neu.
+            translation: The bookcase is new.
+
+          - id: furniture-07
+            type: translate
+            from: en
+            prompt: The furniture is very old.
+            answers: [Die Möbel sind sehr alt.]
+
+          - id: furniture-08
+            type: gap
+            text: Ich kaufe ___ Schrank.
+            translation: I'm buying a wardrobe.
+            answers: [einen]
+
+          - id: furniture-09
+            type: choose
+            prompt: Das Bild ist schön.
+            choices: [The picture is beautiful., The window is beautiful., The lamp is beautiful.]
+            answer: The picture is beautiful.
+
+          - id: furniture-10
+            type: gap
+            text: Die Möbel ___ neu.
+            translation: The furniture is new.
+            choices: [sind, ist]
+            answers: [sind]
+
+          - id: furniture-11
+            type: translate
+            from: en
+            prompt: Do you need a lamp? (to a friend)
+            answers: ['Brauchst du eine Lampe?']
+
+          - id: furniture-12
+            type: speak
+            text: Das Sofa ist alt, aber sehr gemütlich.
+            translation: The sofa is old, but very comfortable.
+
+    - id: where
+      title: Where is it?
+      tip: >-
+          Where something is takes the dative after in, an, auf, unter, neben, hinter, vor and
+          zwischen. Der and das become dem, and die becomes der: auf dem Tisch, im Schrank (in
+          dem), an der Wand. German often says lies, stands or hangs where English says is: Das
+          Buch liegt auf dem Tisch.
+      words: [dem, unter, neben, hinter, zwischen, liegen, liegt, hängen, hängt, Wand, Boden, Schlüssel, Handy]
+      exercises:
+          - id: where-01
+            type: choose
+            prompt: Das Buch liegt auf dem Tisch.
+            choices: [The book is on the table., The book is under the table., The book is next to the table.]
+            answer: The book is on the table.
+
+          - id: where-02
+            type: gap
+            text: Die Lampe steht neben ___ Sofa.
+            translation: The lamp is next to the sofa.
+            choices: [dem, der, das]
+            answers: [dem]
+
+          - id: where-03
+            type: gap
+            text: Der Schlüssel liegt in ___ Küche.
+            translation: The key is in the kitchen.
+            choices: [der, dem, die]
+            answers: [der]
+
+          - id: where-04
+            type: match
+            pairs:
+                - [auf, 'on']
+                - [unter, under]
+                - [neben, next to]
+                - [hinter, behind]
+                - [zwischen, between]
+
+          - id: where-05
+            type: translate
+            from: de
+            prompt: Wo ist mein Handy? – Es liegt auf dem Sofa.
+            answers:
+                ['Where is my [phone|mobile|mobile phone|cell phone|cellphone]? It is [lying |]on the [sofa|couch].']
+
+          - id: where-06
+            type: build
+            from: en
+            prompt: The picture is hanging on the wall.
+            answer: Das Bild hängt an der Wand.
+            distractors: [dem, auf]
+
+          - id: where-07
+            type: listen
+            mode: pick
+            text: Der Stuhl steht hinter der Tür.
+            translation: The chair is behind the door.
+            choices: [Der Stuhl steht hinter der Tür., Der Stuhl steht vor der Tür., Der Stuhl steht neben der Tür.]
+
+          - id: where-08
+            type: translate
+            from: en
+            prompt: The keys are on the floor.
+            answers: [Die Schlüssel liegen auf dem Boden., Die Schlüssel sind auf dem Boden.]
+
+          - id: where-09
+            type: gap
+            text: Das Bad ist zwischen ___ Küche und dem Schlafzimmer.
+            translation: The bathroom is between the kitchen and the bedroom.
+            answers: [der]
+
+          - id: where-10
+            type: choose
+            from: en
+            prompt: The shoes are under the bed.
+            choices: [Die Schuhe sind unter dem Bett., Die Schuhe sind unter das Bett., Die Schuhe sind unter der Bett.]
+            answer: Die Schuhe sind unter dem Bett.
+
+          - id: where-11
+            type: translate
+            from: en
+            prompt: The phone is in the bedroom.
+            answers: [Das Handy ist im Schlafzimmer., Das Handy liegt im Schlafzimmer.]
+
+          - id: where-12
+            type: speak
+            text: Der Schlüssel liegt neben dem Handy.
+            translation: The key is next to the phone.
+
+    - id: neighbourhood
+      title: Town or country?
+      tip: >-
+          Ein and mein take dative endings too: in einem Haus, in einer Wohnung, bei meinem
+          Bruder, bei meiner Schwester. Bei means at someone's place. Auf dem Land is in the
+          country, and im Zentrum in the centre.
+      words:
+          [
+              einem,
+              einer,
+              meinem,
+              meiner,
+              bei,
+              Stadt,
+              Dorf,
+              Land,
+              Zentrum,
+              Stock,
+              ruhig,
+              laut,
+              Nachbar,
+              Nachbarin,
+              Nachbarn,
+          ]
+      exercises:
+          - id: neighbourhood-01
+            type: choose
+            prompt: Ich wohne in einem Dorf.
+            choices: [I live in a village., I live in a town., I live in the country.]
+            answer: I live in a village.
+
+          - id: neighbourhood-02
+            type: gap
+            text: Wir wohnen in ___ Wohnung im Zentrum.
+            translation: We live in a flat in the centre.
+            choices: [einer, einem, eine]
+            answers: [einer]
+
+          - id: neighbourhood-03
+            type: gap
+            text: Ich wohne jetzt bei ___ Schwester.
+            translation: I'm living at my sister's now.
+            choices: [meiner, meinem, meine]
+            answers: [meiner]
+
+          - id: neighbourhood-04
+            type: match
+            pairs:
+                - [Stadt, town]
+                - [Dorf, village]
+                - [Nachbar, neighbour]
+                - [ruhig, quiet]
+                - [laut, noisy]
+
+          - id: neighbourhood-05
+            type: translate
+            from: de
+            prompt: Die Wohnung ist im dritten Stock.
+            answers: ['The [flat|apartment] is on the third floor.']
+
+          - id: neighbourhood-06
+            type: build
+            from: en
+            prompt: My parents live in the country.
+            answer: Meine Eltern wohnen auf dem Land.
+            distractors: [im, der]
+
+          - id: neighbourhood-07
+            type: listen
+            mode: type
+            text: Es ist hier sehr ruhig.
+            translation: It's very quiet here.
+
+          - id: neighbourhood-08
+            type: translate
+            from: en
+            prompt: I live in a house.
+            answers: [Ich wohne in einem Haus.]
+
+          - id: neighbourhood-09
+            type: choose
+            from: en
+            prompt: at my brother's
+            choices: [bei meinem Bruder, bei meiner Bruder, bei mein Bruder]
+            answer: bei meinem Bruder
+
+          - id: neighbourhood-10
+            type: translate
+            from: en
+            prompt: The neighbours are very noisy.
+            answers: [Die Nachbarn sind sehr laut.]
+
+          - id: neighbourhood-11
+            type: gap
+            text: Ich wohne in ___ Stadt.
+            translation: I live in a town.
+            answers: [einer]
+
+          - id: neighbourhood-12
+            type: translate
+            from: de
+            prompt: Wohnst du in der Stadt oder auf dem Land?
+            answers: ['Do you live in [the town|the city|town] or in the [country|countryside]?']
+
+          - id: neighbourhood-13
+            type: speak
+            text: Wir wohnen in einem Haus auf dem Land.
+            translation: We live in a house in the country.
+
+    - id: visit
+      title: Come in!
+      tip: >-
+          To ask a friend to do something, take the du form without -st and put it first: du
+          kommst becomes Komm rein! Verbs that change e to i keep it: nimm, from nehmen. With
+          Sie, the verb comes first and Sie follows: Kommen Sie rein! Mal makes a request
+          friendlier: Schau mal!
+      words:
+          [
+              herzlich willkommen,
+              herzlich,
+              willkommen,
+              komm,
+              rein,
+              setz dich,
+              setz,
+              setzen,
+              nimm,
+              Platz,
+              zeigen,
+              zeige,
+              schau,
+              schauen,
+              mal,
+              toll,
+          ]
+      exercises:
+          - id: visit-01
+            type: choose
+            prompt: Komm rein!
+            choices: ['Come in!', 'Come along!', 'Come back!']
+            answer: Come in!
+
+          - id: visit-02
+            type: match
+            pairs:
+                - [willkommen, welcome]
+                - [toll, great]
+                - [Platz, seat]
+                - [zeigen, to show]
+                - [schauen, to look]
+
+          - id: visit-03
+            type: gap
+            text: ___ Platz, bitte!
+            translation: Take a seat, please!
+            choices: [Nimm, Nehme, Nimmst]
+            answers: [Nimm]
+
+          - id: visit-04
+            type: translate
+            from: de
+            prompt: Herzlich willkommen! Kommen Sie rein!
+            answers: ['[Welcome|A warm welcome]! [Come in|Please come in|Come on in]!']
+
+          - id: visit-05
+            type: build
+            from: en
+            prompt: I'll show you the flat. (to a friend)
+            answer: Ich zeige dir die Wohnung.
+            distractors: [dich, mir]
+
+          - id: visit-06
+            type: listen
+            mode: pick
+            text: Setz dich, bitte!
+            translation: Sit down, please!
+            choices: ['Setz dich, bitte!', 'Komm rein, bitte!', 'Nimm Platz, bitte!']
+
+          - id: visit-07
+            type: translate
+            from: en
+            prompt: Look, the balcony is great! (to a friend)
+            answers: ['Schau mal, der Balkon ist toll!', 'Schau, der Balkon ist toll!']
+
+          - id: visit-08
+            type: gap
+            text: ___ mal, das Bild!
+            translation: Look at the picture!
+            answers: [Schau]
+
+          - id: visit-09
+            type: choose
+            from: en
+            prompt: Come in! (polite)
+            choices: ['Kommen Sie rein!', 'Komm rein!', 'Kommst du rein!']
+            answer: Kommen Sie rein!
+
+          - id: visit-10
+            type: translate
+            from: en
+            prompt: Would you like something to drink? (to a friend)
+            answers: ['Möchtest du etwas trinken?']
+
+          - id: visit-11
+            type: translate
+            from: de
+            prompt: Die Wohnung ist toll! Das Wohnzimmer ist so hell.
+            answers: ['The [flat|apartment] is [great|fantastic|amazing]! The living room is so bright.']
+
+          - id: visit-12
+            type: speak
+            text: Herzlich willkommen! Komm rein und setz dich.
+            translation: Welcome! Come in and sit down.
+
+reading:
+    title: Bei Felix
+    text: |
+        Felix: Hallo, Mia! Herzlich willkommen! Komm rein!
+        Mia: Hallo, Felix! Die Wohnung ist toll!
+        Felix: Danke! Ich zeige dir die Wohnung. Hier ist das Wohnzimmer. Es ist sehr hell.
+        Mia: Und das Sofa ist so gemütlich. Ist es neu?
+        Felix: Nein, das Sofa ist alt. Aber der Tisch und die Stühle sind neu.
+        Mia: Wo ist die Küche?
+        Felix: Die Küche ist neben dem Bad. Sie ist klein, aber es gibt einen Balkon.
+        Mia: Schön! Und wie sind die Nachbarn?
+        Felix: Sehr nett, und es ist hier ruhig. Die Wohnung ist im dritten Stock, aber sie ist im Zentrum.
+        Mia: Und wo ist dein Schlafzimmer?
+        Felix: Hinter der Tür hier. Aber ich räume es morgen auf! Setz dich, bitte. Möchtest du etwas trinken?
+        Mia: Ja, gern. Ein Glas Wasser, bitte.
+
+test:
+    - id: home-test-01
+      type: gap
+      text: Das Handy liegt auf ___ Tisch.
+      translation: The phone is on the table.
+      choices: [dem, der, den]
+      answers: [dem]
+
+    - id: home-test-02
+      type: translate
+      from: en
+      prompt: There's a garden.
+      answers: [Es gibt einen Garten.]
+
+    - id: home-test-03
+      type: choose
+      prompt: Wir wohnen auf dem Land.
+      choices: [We live in the country., We live in the town., We live in a village.]
+      answer: We live in the country.
+
+    - id: home-test-04
+      type: build
+      from: en
+      prompt: The lamp is next to the door.
+      answer: Die Lampe steht neben der Tür.
+      distractors: [dem, hinter]
+
+    - id: home-test-05
+      type: translate
+      from: de
+      prompt: Das Bild hängt an der Wand.
+      answers: ['The picture is [hanging |]on the wall.', 'The picture hangs on the wall.']
+
+    - id: home-test-06
+      type: gap
+      text: Ich wohne in ___ Haus.
+      translation: I live in a house.
+      choices: [einem, einer, ein]
+      answers: [einem]
+
+    - id: home-test-07
+      type: listen
+      mode: type
+      text: Die Küche ist klein, aber hell.
+      translation: The kitchen is small, but bright.
+
+    - id: home-test-08
+      type: translate
+      from: en
+      prompt: Take a seat! (to a friend)
+      answers: ['Nimm Platz!', 'Setz dich!']
+
+    - id: home-test-09
+      type: choose
+      from: en
+      prompt: The furniture is new.
+      choices: [Die Möbel sind neu., Die Möbel ist neu., Das Möbel sind neu.]
+      answer: Die Möbel sind neu.
+
+    - id: home-test-10
+      type: gap
+      text: Der Schlüssel ist im ___.
+      translation: The key is in the wardrobe.
+      answers: [Schrank]

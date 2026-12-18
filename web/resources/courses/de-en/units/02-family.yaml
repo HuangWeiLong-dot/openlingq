@@ -21,7 +21,7 @@ words:
     - { text: wohnt, gloss: '(er, sie, es) lives; (ihr) live', lemma: wohnen }
 
     # Lesson articles
-    - { text: der, gloss: the (with der words) }
+    - { text: der, gloss: 'the (with der words; with die words in the dative)' }
     - { text: die, gloss: 'the (with die words, and with every plural)' }
     - { text: Mann, gloss: 'der Mann: man; husband' }
     - { text: Kind, gloss: 'das Kind: child' }
