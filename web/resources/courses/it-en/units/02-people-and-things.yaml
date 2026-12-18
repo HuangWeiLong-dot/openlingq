@@ -5,10 +5,8 @@ cefr: A1
 
 words:
     # Lesson a-and-an
-    - {
-          text: un,
-          gloss: "a; an (masculine: un libro; written un' before a feminine word starting with a vowel: un'amica)",
-      }
+    - { text: un, gloss: 'a; an (masculine: un libro)' }
+    - { text: "un'", gloss: "a; an (una before a vowel: un'amica)" }
     - { text: uno, gloss: 'a; an (masculine, before s + consonant or z: uno zaino); one' }
     - { text: una, gloss: a; an (feminine) }
     - { text: libro, gloss: book }
@@ -91,7 +89,8 @@ lessons:
           in -o and take un, or uno before s + consonant and z: un libro, uno
           zaino. Most feminine nouns end in -a and take una, written un' before a
           vowel: una penna, un'amica. Nouns in -e can be either: uno studente.
-      words: [un, uno, una, libro, penna, zaino, ragazzo, ragazza, amico, amica, studente, studentessa, ecco, cos'è]
+      words:
+          [un, "un'", uno, una, libro, penna, zaino, ragazzo, ragazza, amico, amica, studente, studentessa, ecco, cos'è]
       exercises:
           - { id: a-and-an-01, type: choose, prompt: un libro, choices: [a book, a pen, a backpack], answer: a book }
           - { id: a-and-an-02, type: match, pairs: [[libro, book], [penna, pen], [zaino, backpack], [ragazza, girl]] }
@@ -148,6 +147,12 @@ lessons:
                 answers: ['What is it? It is a pen.', "What's this? It is a pen.", 'What is that? It is a pen.'],
             }
           - { id: a-and-an-11, type: speak, text: "Cos'è? È uno zaino.", translation: "What is it? It's a backpack." }
+          - id: a-and-an-12
+            type: gap
+            text: Sara è ___amica.
+            translation: Sara is a friend.
+            choices: ["un'", una, un]
+            answers: ["un'"]
 
     - id: the
       title: The house, the water

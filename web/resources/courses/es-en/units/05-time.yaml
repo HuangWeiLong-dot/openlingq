@@ -5,19 +5,19 @@ cefr: A1
 
 words:
     # Lesson tens
-    - { text: veintiuno, gloss: twenty-one }
-    - { text: veintidós, gloss: twenty-two }
-    - { text: veintitrés, gloss: twenty-three }
-    - { text: veinticinco, gloss: twenty-five }
-    - { text: veintiocho, gloss: twenty-eight }
-    - { text: treinta, gloss: thirty }
-    - { text: cuarenta, gloss: forty }
-    - { text: cincuenta, gloss: fifty }
-    - { text: sesenta, gloss: sixty }
-    - { text: setenta, gloss: seventy }
-    - { text: ochenta, gloss: eighty }
-    - { text: noventa, gloss: ninety }
-    - { text: cien, gloss: a hundred; one hundred }
+    - { text: veintiuno, gloss: twenty-one, number: 21 }
+    - { text: veintidós, gloss: twenty-two, number: 22 }
+    - { text: veintitrés, gloss: twenty-three, number: 23 }
+    - { text: veinticinco, gloss: twenty-five, number: 25 }
+    - { text: veintiocho, gloss: twenty-eight, number: 28 }
+    - { text: treinta, gloss: thirty, number: 30 }
+    - { text: cuarenta, gloss: forty, number: 40 }
+    - { text: cincuenta, gloss: fifty, number: 50 }
+    - { text: sesenta, gloss: sixty, number: 60 }
+    - { text: setenta, gloss: seventy, number: 70 }
+    - { text: ochenta, gloss: eighty, number: 80 }
+    - { text: noventa, gloss: ninety, number: 90 }
+    - { text: cien, gloss: a hundred; one hundred, number: 100 }
     - { text: número, gloss: number }
     - { text: teléfono, gloss: telephone; phone }
     - { text: cuál, gloss: which; what (which one) }

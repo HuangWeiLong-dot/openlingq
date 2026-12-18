@@ -13,7 +13,9 @@ words:
     - { text: seid, gloss: (ihr) are, lemma: sein }
     - { text: er, gloss: he; it (for der words) }
     - { text: wir, gloss: we }
-    - { text: ihr, gloss: 'you (to two or more friends); her; Ihr: your (polite)' }
+    - { text: ihr, gloss: you (to two or more friends); her; their }
+    - { text: Ihr, gloss: your (polite), case_sensitive: true }
+    - { text: sie, gloss: she; they }
     - { text: das, gloss: the (with das words); that; this }
     - { text: wer, gloss: who }
     - { text: hier, gloss: here }
@@ -51,33 +53,33 @@ words:
     - { text: Ihre, gloss: 'your (polite; with die words and plurals); ihre: her; their' }
 
     # Lesson numbers
-    - { text: 'null', gloss: zero }
-    - { text: eins, gloss: one }
-    - { text: zwei, gloss: two }
-    - { text: drei, gloss: three }
-    - { text: vier, gloss: four }
-    - { text: fünf, gloss: five }
-    - { text: sechs, gloss: six }
-    - { text: sieben, gloss: seven }
-    - { text: acht, gloss: eight }
-    - { text: neun, gloss: nine }
-    - { text: zehn, gloss: ten }
-    - { text: elf, gloss: eleven }
-    - { text: zwölf, gloss: twelve }
+    - { text: 'null', gloss: zero, number: 0 }
+    - { text: eins, gloss: one, number: 1 }
+    - { text: zwei, gloss: two, number: 2 }
+    - { text: drei, gloss: three, number: 3 }
+    - { text: vier, gloss: four, number: 4 }
+    - { text: fünf, gloss: five, number: 5 }
+    - { text: sechs, gloss: six, number: 6 }
+    - { text: sieben, gloss: seven, number: 7 }
+    - { text: acht, gloss: eight, number: 8 }
+    - { text: neun, gloss: nine, number: 9 }
+    - { text: zehn, gloss: ten, number: 10 }
+    - { text: elf, gloss: eleven, number: 11 }
+    - { text: zwölf, gloss: twelve, number: 12 }
     - { text: alt, gloss: old }
     - { text: Jahr, gloss: 'das Jahr: year' }
     - { text: Jahre, gloss: years, lemma: Jahr }
     - { text: wie alt, gloss: how old }
 
     # Lesson siblings
-    - { text: dreizehn, gloss: thirteen }
-    - { text: vierzehn, gloss: fourteen }
-    - { text: fünfzehn, gloss: fifteen }
-    - { text: sechzehn, gloss: sixteen }
-    - { text: siebzehn, gloss: seventeen }
-    - { text: achtzehn, gloss: eighteen }
-    - { text: neunzehn, gloss: nineteen }
-    - { text: zwanzig, gloss: twenty }
+    - { text: dreizehn, gloss: thirteen, number: 13 }
+    - { text: vierzehn, gloss: fourteen, number: 14 }
+    - { text: fünfzehn, gloss: fifteen, number: 15 }
+    - { text: sechzehn, gloss: sixteen, number: 16 }
+    - { text: siebzehn, gloss: seventeen, number: 17 }
+    - { text: achtzehn, gloss: eighteen, number: 18 }
+    - { text: neunzehn, gloss: nineteen, number: 19 }
+    - { text: zwanzig, gloss: twenty, number: 20 }
     - { text: haben, gloss: 'to have; (wir, sie, Sie) have' }
     - { text: habe, gloss: (ich) have, lemma: haben }
     - { text: hast, gloss: (du) have, lemma: haben }
@@ -98,7 +100,7 @@ lessons:
           sie and Sie sind. Ihr is the du of several people. A question without a question
           word starts with the verb: Bist du aus Köln? Most other verbs end in -t after er, sie
           and es: er kommt, sie wohnt.
-      words: [sein, bin, bist, ist, sind, seid, er, wir, ihr, das, wer, hier, kommt, wohnt]
+      words: [sein, bin, bist, ist, sind, seid, er, sie, wir, ihr, das, wer, hier, kommt, wohnt]
       exercises:
           - id: be-01
             type: choose
@@ -279,7 +281,24 @@ lessons:
           your take the same endings: mein Vater, meine Mutter, mein Kind, and meine Eltern in
           the plural. The polite your is Ihr, Ihre, with a capital I.
       words:
-          [Familie, Vater, Mutter, Bruder, Schwester, Sohn, Tochter, Eltern, ein, eine, mein, meine, dein, deine, Ihre]
+          [
+              Familie,
+              Vater,
+              Mutter,
+              Bruder,
+              Schwester,
+              Sohn,
+              Tochter,
+              Eltern,
+              ein,
+              eine,
+              mein,
+              meine,
+              dein,
+              deine,
+              Ihr,
+              Ihre,
+          ]
       exercises:
           - id: family-01
             type: choose

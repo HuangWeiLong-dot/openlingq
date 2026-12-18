@@ -5,42 +5,42 @@ cefr: A1
 
 words:
     # Lesson zero-to-ten
-    - { text: нуль, gloss: zero }
-    - { text: оди́н, gloss: one (with a masculine word) }
-    - { text: одна́, gloss: one (with a feminine word), lemma: оди́н }
-    - { text: одне́, gloss: one (with a neuter word), lemma: оди́н }
-    - { text: два, gloss: two (with a masculine or neuter word) }
-    - { text: дві, gloss: two (with a feminine word), lemma: два }
-    - { text: три, gloss: three }
-    - { text: чоти́ри, gloss: four }
-    - { text: пʼять, gloss: five }
-    - { text: шість, gloss: six }
-    - { text: сім, gloss: seven }
-    - { text: ві́сім, gloss: eight }
-    - { text: де́вʼять, gloss: nine }
-    - { text: де́сять, gloss: ten }
+    - { text: нуль, gloss: zero, number: 0 }
+    - { text: оди́н, gloss: one (with a masculine word), number: 1 }
+    - { text: одна́, gloss: one (with a feminine word), lemma: оди́н, number: 1 }
+    - { text: одне́, gloss: one (with a neuter word), lemma: оди́н, number: 1 }
+    - { text: два, gloss: two (with a masculine or neuter word), number: 2 }
+    - { text: дві, gloss: two (with a feminine word), lemma: два, number: 2 }
+    - { text: три, gloss: three, number: 3 }
+    - { text: чоти́ри, gloss: four, number: 4 }
+    - { text: пʼять, gloss: five, number: 5 }
+    - { text: шість, gloss: six, number: 6 }
+    - { text: сім, gloss: seven, number: 7 }
+    - { text: ві́сім, gloss: eight, number: 8 }
+    - { text: де́вʼять, gloss: nine, number: 9 }
+    - { text: де́сять, gloss: ten, number: 10 }
 
     # Lesson teens
-    - { text: одина́дцять, gloss: eleven }
-    - { text: двана́дцять, gloss: twelve }
-    - { text: трина́дцять, gloss: thirteen }
-    - { text: чотирна́дцять, gloss: fourteen }
-    - { text: пʼятна́дцять, gloss: fifteen }
-    - { text: шістна́дцять, gloss: sixteen }
-    - { text: сімна́дцять, gloss: seventeen }
-    - { text: вісімна́дцять, gloss: eighteen }
-    - { text: девʼятна́дцять, gloss: nineteen }
-    - { text: два́дцять, gloss: twenty }
+    - { text: одина́дцять, gloss: eleven, number: 11 }
+    - { text: двана́дцять, gloss: twelve, number: 12 }
+    - { text: трина́дцять, gloss: thirteen, number: 13 }
+    - { text: чотирна́дцять, gloss: fourteen, number: 14 }
+    - { text: пʼятна́дцять, gloss: fifteen, number: 15 }
+    - { text: шістна́дцять, gloss: sixteen, number: 16 }
+    - { text: сімна́дцять, gloss: seventeen, number: 17 }
+    - { text: вісімна́дцять, gloss: eighteen, number: 18 }
+    - { text: девʼятна́дцять, gloss: nineteen, number: 19 }
+    - { text: два́дцять, gloss: twenty, number: 20 }
 
     # Lesson tens
-    - { text: три́дцять, gloss: thirty }
-    - { text: со́рок, gloss: forty }
-    - { text: пʼятдеся́т, gloss: fifty }
-    - { text: шістдеся́т, gloss: sixty }
-    - { text: сімдеся́т, gloss: seventy }
-    - { text: вісімдеся́т, gloss: eighty }
-    - { text: девʼяно́сто, gloss: ninety }
-    - { text: сто, gloss: a hundred }
+    - { text: три́дцять, gloss: thirty, number: 30 }
+    - { text: со́рок, gloss: forty, number: 40 }
+    - { text: пʼятдеся́т, gloss: fifty, number: 50 }
+    - { text: шістдеся́т, gloss: sixty, number: 60 }
+    - { text: сімдеся́т, gloss: seventy, number: 70 }
+    - { text: вісімдеся́т, gloss: eighty, number: 80 }
+    - { text: девʼяно́сто, gloss: ninety, number: 90 }
+    - { text: сто, gloss: a hundred, number: 100 }
     - { text: но́мер, gloss: 'number (of a phone, a room, a bus)' }
 
     # Lesson age

@@ -30,37 +30,37 @@ words:
     - { text: ко́шка, gloss: 'cat (a female cat, or any cat)' }
 
     # Lesson one-to-ten
-    - { text: оди́н, gloss: one (with a masculine word); alone }
-    - { text: одна́, gloss: one (with a feminine word), lemma: оди́н }
-    - { text: одно́, gloss: one (with a neuter word), lemma: оди́н }
-    - { text: два, gloss: two (with masculine and neuter words) }
-    - { text: две, gloss: two (with feminine words), lemma: два }
-    - { text: три, gloss: three }
-    - { text: четы́ре, gloss: four }
-    - { text: пять, gloss: five }
-    - { text: шесть, gloss: six }
-    - { text: семь, gloss: seven }
-    - { text: во́семь, gloss: eight }
-    - { text: де́вять, gloss: nine }
-    - { text: де́сять, gloss: ten }
+    - { text: оди́н, gloss: one (with a masculine word); alone, number: 1 }
+    - { text: одна́, gloss: one (with a feminine word), lemma: оди́н, number: 1 }
+    - { text: одно́, gloss: one (with a neuter word), lemma: оди́н, number: 1 }
+    - { text: два, gloss: two (with masculine and neuter words), number: 2 }
+    - { text: две, gloss: two (with feminine words), lemma: два, number: 2 }
+    - { text: три, gloss: three, number: 3 }
+    - { text: четы́ре, gloss: four, number: 4 }
+    - { text: пять, gloss: five, number: 5 }
+    - { text: шесть, gloss: six, number: 6 }
+    - { text: семь, gloss: seven, number: 7 }
+    - { text: во́семь, gloss: eight, number: 8 }
+    - { text: де́вять, gloss: nine, number: 9 }
+    - { text: де́сять, gloss: ten, number: 10 }
     - { text: ско́лько, gloss: how many; how much }
     - { text: бра́та, gloss: 'brother (after два, три, четы́ре; as the object: ви́жу бра́та; of a brother)', lemma: брат }
     - { text: сы́на, gloss: 'of a son (after два, три, четы́ре: sons)', lemma: сын }
     - { text: сестры́, gloss: 'of a sister (after две, три, четы́ре: sisters)', lemma: сестра́ }
 
     # Lesson eleven-to-forty
-    - { text: оди́ннадцать, gloss: eleven }
-    - { text: двена́дцать, gloss: twelve }
-    - { text: трина́дцать, gloss: thirteen }
-    - { text: четы́рнадцать, gloss: fourteen }
-    - { text: пятна́дцать, gloss: fifteen }
-    - { text: шестна́дцать, gloss: sixteen }
-    - { text: семна́дцать, gloss: seventeen }
-    - { text: восемна́дцать, gloss: eighteen }
-    - { text: девятна́дцать, gloss: nineteen }
-    - { text: два́дцать, gloss: twenty }
-    - { text: три́дцать, gloss: thirty }
-    - { text: со́рок, gloss: forty }
+    - { text: оди́ннадцать, gloss: eleven, number: 11 }
+    - { text: двена́дцать, gloss: twelve, number: 12 }
+    - { text: трина́дцать, gloss: thirteen, number: 13 }
+    - { text: четы́рнадцать, gloss: fourteen, number: 14 }
+    - { text: пятна́дцать, gloss: fifteen, number: 15 }
+    - { text: шестна́дцать, gloss: sixteen, number: 16 }
+    - { text: семна́дцать, gloss: seventeen, number: 17 }
+    - { text: восемна́дцать, gloss: eighteen, number: 18 }
+    - { text: девятна́дцать, gloss: nineteen, number: 19 }
+    - { text: два́дцать, gloss: twenty, number: 20 }
+    - { text: три́дцать, gloss: thirty, number: 30 }
+    - { text: со́рок, gloss: forty, number: 40 }
     - { text: но́мер, gloss: 'number (of a phone, a house, a room)' }
 
     # Lesson age
@@ -74,11 +74,11 @@ words:
     - { text: год, gloss: 'year (after 1, 21, 31…)' }
     - { text: го́да, gloss: 'years (after 2, 3, 4)', lemma: год }
     - { text: лет, gloss: 'years (after 5 and more, and after ско́лько)', lemma: год }
-    - { text: пятьдеся́т, gloss: fifty }
-    - { text: шестьдеся́т, gloss: sixty }
-    - { text: се́мьдесят, gloss: seventy }
-    - { text: во́семьдесят, gloss: eighty }
-    - { text: девяно́сто, gloss: ninety }
+    - { text: пятьдеся́т, gloss: fifty, number: 50 }
+    - { text: шестьдеся́т, gloss: sixty, number: 60 }
+    - { text: се́мьдесят, gloss: seventy, number: 70 }
+    - { text: во́семьдесят, gloss: eighty, number: 80 }
+    - { text: девяно́сто, gloss: ninety, number: 90 }
 
 lessons:
     - id: relatives

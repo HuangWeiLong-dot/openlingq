@@ -17,13 +17,13 @@ words:
     - { text: Bier, gloss: 'das Bier: beer' }
     - { text: Wein, gloss: 'der Wein: wine' }
     - { text: Zucker, gloss: 'der Zucker: sugar' }
-    - { text: gern, gloss: gladly; (after a verb) like to }
-    - { text: gerne, gloss: gladly; like to (the same as gern), lemma: gern }
+    - { text: gern, gloss: gladly; (after a verb) like to, also: [gerne] }
     - { text: mit, gloss: with }
     - { text: ohne, gloss: without }
 
     # Lesson eat
-    - { text: essen, gloss: 'to eat; (wir, sie, Sie) eat; das Essen: food, meal' }
+    - { text: essen, gloss: 'to eat; (wir, sie, Sie) eat', case_sensitive: true }
+    - { text: Essen, gloss: food; meal (das Essen), case_sensitive: true }
     - { text: esse, gloss: (ich) eat, lemma: essen }
     - { text: isst, gloss: '(du) eat; (er, sie, es) eats', lemma: essen }
     - { text: Brot, gloss: 'das Brot: bread' }
@@ -95,25 +95,7 @@ lessons:
           Gern after a verb says you like doing it: Ich trinke gern Kaffee, I like drinking
           coffee. Gerne is the same word. Nicht gern says you don't. Trinken is regular: ich trinke, du trinkst, er
           trinkt.
-      words:
-          [
-              trinken,
-              trinke,
-              trinkst,
-              trinkt,
-              Kaffee,
-              Tee,
-              Wasser,
-              Milch,
-              Saft,
-              Bier,
-              Wein,
-              Zucker,
-              gern,
-              gerne,
-              mit,
-              ohne,
-          ]
+      words: [trinken, trinke, trinkst, trinkt, Kaffee, Tee, Wasser, Milch, Saft, Bier, Wein, Zucker, gern, mit, ohne]
       exercises:
           - id: drinks-01
             type: choose
@@ -167,7 +149,7 @@ lessons:
             type: translate
             from: en
             prompt: We like drinking beer.
-            answers: ['Wir trinken [gern|gerne] Bier.']
+            answers: ['Wir trinken gern Bier.']
 
           - id: drinks-09
             type: choose
@@ -192,7 +174,8 @@ lessons:
       tip: >-
           Some verbs change their vowel after du and er: essen, du isst, er isst. Ask with was,
           what: Was isst du gern? Oder offers a choice: Fisch oder Fleisch?
-      words: [essen, esse, isst, Brot, Käse, Apfel, Äpfel, Fleisch, Fisch, Salat, Kuchen, Obst, Gemüse, was, oder]
+      words:
+          [essen, Essen, esse, isst, Brot, Käse, Apfel, Äpfel, Fleisch, Fisch, Salat, Kuchen, Obst, Gemüse, was, oder]
       exercises:
           - id: eat-01
             type: choose
@@ -427,7 +410,7 @@ lessons:
             type: translate
             from: en
             prompt: I don't like coffee.
-            answers: [Ich mag keinen Kaffee., Ich mag Kaffee nicht., 'Ich trinke nicht [gern|gerne] Kaffee.']
+            answers: [Ich mag keinen Kaffee., Ich mag Kaffee nicht., 'Ich trinke nicht gern Kaffee.']
 
           - id: none-09
             type: gap
@@ -641,7 +624,7 @@ test:
       type: translate
       from: en
       prompt: Do you like tea? (polite)
-      answers: ['Mögen Sie Tee?', 'Trinken Sie [gern|gerne] Tee?']
+      answers: ['Mögen Sie Tee?', 'Trinken Sie gern Tee?']
 
     - id: food-test-10
       type: choose

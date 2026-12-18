@@ -5,15 +5,15 @@ cefr: A1
 
 words:
     # Lesson count
-    - { text: zero, gloss: zero }
-    - { text: due, gloss: two }
-    - { text: tre, gloss: three }
-    - { text: quattro, gloss: four }
-    - { text: cinque, gloss: five }
-    - { text: sette, gloss: seven }
-    - { text: otto, gloss: eight }
-    - { text: nove, gloss: nine }
-    - { text: dieci, gloss: ten }
+    - { text: zero, gloss: zero, number: 0 }
+    - { text: due, gloss: two, number: 2 }
+    - { text: tre, gloss: three, number: 3 }
+    - { text: quattro, gloss: four, number: 4 }
+    - { text: cinque, gloss: five, number: 5 }
+    - { text: sette, gloss: seven, number: 7 }
+    - { text: otto, gloss: eight, number: 8 }
+    - { text: nove, gloss: nine, number: 9 }
+    - { text: dieci, gloss: ten, number: 10 }
     - { text: numero, gloss: number }
     - { text: quanti, gloss: how many (masculine) }
     - { text: quante, gloss: how many (feminine), lemma: quanti }
@@ -38,16 +38,16 @@ words:
     - { text: caldo, gloss: hot; warm; the heat (ho caldo is I'm hot) }
 
     # Lesson age
-    - { text: undici, gloss: eleven }
-    - { text: dodici, gloss: twelve }
-    - { text: tredici, gloss: thirteen }
-    - { text: quattordici, gloss: fourteen }
-    - { text: quindici, gloss: fifteen }
-    - { text: sedici, gloss: sixteen }
-    - { text: diciassette, gloss: seventeen }
-    - { text: diciotto, gloss: eighteen }
-    - { text: diciannove, gloss: nineteen }
-    - { text: venti, gloss: twenty }
+    - { text: undici, gloss: eleven, number: 11 }
+    - { text: dodici, gloss: twelve, number: 12 }
+    - { text: tredici, gloss: thirteen, number: 13 }
+    - { text: quattordici, gloss: fourteen, number: 14 }
+    - { text: quindici, gloss: fifteen, number: 15 }
+    - { text: sedici, gloss: sixteen, number: 16 }
+    - { text: diciassette, gloss: seventeen, number: 17 }
+    - { text: diciotto, gloss: eighteen, number: 18 }
+    - { text: diciannove, gloss: nineteen, number: 19 }
+    - { text: venti, gloss: twenty, number: 20 }
     - { text: anno, gloss: year }
     - { text: anni, gloss: years, lemma: anno }
     - { text: quanti anni hai, gloss: 'how old are you? (to a friend)' }
@@ -56,20 +56,20 @@ words:
     - { text: bambini, gloss: children; little boys, lemma: bambino }
 
     # Lesson tens
-    - { text: ventuno, gloss: twenty-one }
-    - { text: ventidue, gloss: twenty-two }
-    - { text: ventitré, gloss: twenty-three }
-    - { text: ventotto, gloss: twenty-eight }
-    - { text: trenta, gloss: thirty }
-    - { text: trentacinque, gloss: thirty-five }
-    - { text: quarantotto, gloss: forty-eight }
-    - { text: quaranta, gloss: forty }
-    - { text: cinquanta, gloss: fifty }
-    - { text: sessanta, gloss: sixty }
-    - { text: settanta, gloss: seventy }
-    - { text: ottanta, gloss: eighty }
-    - { text: novanta, gloss: ninety }
-    - { text: cento, gloss: a hundred; one hundred }
+    - { text: ventuno, gloss: twenty-one, number: 21 }
+    - { text: ventidue, gloss: twenty-two, number: 22 }
+    - { text: ventitré, gloss: twenty-three, number: 23 }
+    - { text: ventotto, gloss: twenty-eight, number: 28 }
+    - { text: trenta, gloss: thirty, number: 30 }
+    - { text: trentacinque, gloss: thirty-five, number: 35 }
+    - { text: quarantotto, gloss: forty-eight, number: 48 }
+    - { text: quaranta, gloss: forty, number: 40 }
+    - { text: cinquanta, gloss: fifty, number: 50 }
+    - { text: sessanta, gloss: sixty, number: 60 }
+    - { text: settanta, gloss: seventy, number: 70 }
+    - { text: ottanta, gloss: eighty, number: 80 }
+    - { text: novanta, gloss: ninety, number: 90 }
+    - { text: cento, gloss: a hundred; one hundred, number: 100 }
     - { text: qual è, gloss: 'what is?; which is?' }
     - { text: qual, gloss: which; what (qual è is written without an apostrophe) }
 

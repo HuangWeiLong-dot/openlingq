@@ -2,6 +2,7 @@ id: alphabet
 title: 'Reading Greek: the letters'
 description: 'Read and type all 24 letters of the Greek alphabet through real words, with the stress mark and the final ς.'
 cefr: A1
+letters: [Α, Κ, Μ, Τ, Ρ, Β, Η]
 
 words:
     # Lesson letters-familiar
@@ -28,7 +29,7 @@ words:
 
     # Lesson letters-new
     - { text: γάλα, gloss: milk }
-    - { text: δέκα, gloss: ten }
+    - { text: δέκα, gloss: ten, number: 10 }
     - { text: θάλασσα, gloss: sea }
     - { text: λεμόνι, gloss: lemon }
     - { text: σπίτι, gloss: house; home }
@@ -43,7 +44,7 @@ words:
     - { text: ψάρι, gloss: fish }
     - { text: ώρα, gloss: hour; time (of the day) }
     - { text: ζάχαρη, gloss: sugar }
-    - { text: έξι, gloss: six }
+    - { text: έξι, gloss: six, number: 6 }
     - { text: ξέρω, gloss: I know; to know }
     - { text: παρακαλώ, gloss: "please; you're welcome" }
     - { text: ορίστε, gloss: 'here you are; pardon?' }
@@ -156,6 +157,14 @@ lessons:
             text: 'Ναι, μαμά.'
             translation: 'Yes, Mum.'
 
+          - id: letters-familiar-14
+            type: match
+            pairs:
+                - [Α, a]
+                - [Κ, k]
+                - [Μ, m]
+                - [Τ, t]
+
     - id: letters-tricky
       title: Letters that trick you
       tip: >-
@@ -247,6 +256,13 @@ lessons:
             type: speak
             text: Ένα μικρό νερό.
             translation: A small bottle of water.
+
+          - id: letters-tricky-14
+            type: choose
+            from: en
+            prompt: 'Which letter sounds like r?'
+            choices: [Ρ, Β, Η]
+            answer: Ρ
 
     - id: letters-new
       title: New shapes

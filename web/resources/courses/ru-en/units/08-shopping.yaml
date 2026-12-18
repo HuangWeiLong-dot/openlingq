@@ -11,14 +11,14 @@ words:
     - { text: рубль, gloss: rouble }
     - { text: рубля́, gloss: 'roubles (after 2, 3, 4)', lemma: рубль }
     - { text: рубле́й, gloss: roubles (after 5 and more), lemma: рубль }
-    - { text: сто, gloss: a hundred }
-    - { text: две́сти, gloss: two hundred }
-    - { text: три́ста, gloss: three hundred }
-    - { text: четы́реста, gloss: four hundred }
-    - { text: пятьсо́т, gloss: five hundred }
-    - { text: ты́сяча, gloss: a thousand }
-    - { text: ты́сячи, gloss: 'thousand (after 2, 3, 4)', lemma: ты́сяча }
-    - { text: ты́сячу, gloss: 'a thousand (as the object: сто́ит ты́сячу)', lemma: ты́сяча }
+    - { text: сто, gloss: a hundred, number: 100 }
+    - { text: две́сти, gloss: two hundred, number: 200 }
+    - { text: три́ста, gloss: three hundred, number: 300 }
+    - { text: четы́реста, gloss: four hundred, number: 400 }
+    - { text: пятьсо́т, gloss: five hundred, number: 500 }
+    - { text: ты́сяча, gloss: a thousand, number: 1000 }
+    - { text: ты́сячи, gloss: 'thousand (after 2, 3, 4)', lemma: ты́сяча, number: 1000 }
+    - { text: ты́сячу, gloss: 'a thousand (as the object: сто́ит ты́сячу)', lemma: ты́сяча, number: 1000 }
     - { text: продаве́ц, gloss: shop assistant; seller }
     - { text: я́блоки, gloss: apples, lemma: я́блоко }
 

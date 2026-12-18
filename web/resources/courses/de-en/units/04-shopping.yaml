@@ -5,19 +5,19 @@ cefr: A1
 
 words:
     # Lesson prices
-    - { text: einundzwanzig, gloss: twenty-one }
-    - { text: zweiundzwanzig, gloss: twenty-two }
-    - { text: fünfundzwanzig, gloss: twenty-five }
-    - { text: dreißig, gloss: thirty }
-    - { text: vierzig, gloss: forty }
-    - { text: fünfundvierzig, gloss: forty-five }
-    - { text: fünfzig, gloss: fifty }
-    - { text: sechzig, gloss: sixty }
-    - { text: siebzig, gloss: seventy }
-    - { text: achtzig, gloss: eighty }
-    - { text: neunzig, gloss: ninety }
-    - { text: neunundneunzig, gloss: ninety-nine }
-    - { text: hundert, gloss: a hundred; one hundred }
+    - { text: einundzwanzig, gloss: twenty-one, number: 21 }
+    - { text: zweiundzwanzig, gloss: twenty-two, number: 22 }
+    - { text: fünfundzwanzig, gloss: twenty-five, number: 25 }
+    - { text: dreißig, gloss: thirty, number: 30 }
+    - { text: vierzig, gloss: forty, number: 40 }
+    - { text: fünfundvierzig, gloss: forty-five, number: 45 }
+    - { text: fünfzig, gloss: fifty, number: 50 }
+    - { text: sechzig, gloss: sixty, number: 60 }
+    - { text: siebzig, gloss: seventy, number: 70 }
+    - { text: achtzig, gloss: eighty, number: 80 }
+    - { text: neunzig, gloss: ninety, number: 90 }
+    - { text: neunundneunzig, gloss: ninety-nine, number: 99 }
+    - { text: hundert, gloss: a hundred; one hundred, number: 100 }
     - { text: Euro, gloss: 'der Euro: euro; euros (no plural after a number)' }
     - { text: Cent, gloss: 'der Cent: cent' }
     - { text: kosten, gloss: to cost; (sie) cost }
@@ -79,7 +79,7 @@ words:
     - { text: meinen, gloss: my (der words in the accusative), lemma: mein }
     - { text: deinen, gloss: your (to a friend; der words in the accusative), lemma: dein }
     - { text: für, gloss: for }
-    - { text: schön, gloss: beautiful; nice; pretty }
+    - { text: schön, gloss: beautiful; nice; pretty, strict_accents: true }
     - { text: zu, gloss: too (before an adjective); to }
     - { text: lang, gloss: long }
     - { text: kurz, gloss: short }

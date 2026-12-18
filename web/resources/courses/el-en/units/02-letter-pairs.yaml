@@ -24,13 +24,17 @@ words:
     - { text: καΐκι, gloss: caique (a small wooden boat) }
 
     # Lesson pairs-b-d-g
-    - { text: μια, gloss: 'a, an; one (with feminine words)' }
+    - {
+          text: μια,
+          gloss: "a, an; one (with feminine words; also written μία: είναι μία, it's one o'clock)",
+          also: [μία],
+      }
     - { text: μπύρα, gloss: beer }
     - { text: μπαμπάς, gloss: dad }
     - { text: μπλε, gloss: blue }
     - { text: γκρι, gloss: grey; gray }
     - { text: ντομάτα, gloss: tomato }
-    - { text: πέντε, gloss: five }
+    - { text: πέντε, gloss: five, number: 5 }
     - { text: εντάξει, gloss: OK; all right }
     - { text: Αγγλία, gloss: England }
     - { text: αγγλικά, gloss: English (the language); in English }
@@ -508,10 +512,9 @@ lessons:
 
           - id: pairs-signs-11
             type: choose
-            from: en
-            prompt: 'A sign reads ΤΑΜΕΙΟ. Which word is it?'
-            choices: [ταμείο, τουαλέτα, στάση]
-            answer: ταμείο
+            prompt: ΤΑΜΕΙΟ
+            choices: [Cash desk, Toilet, Bus stop]
+            answer: Cash desk
 
           - id: pairs-signs-12
             type: listen

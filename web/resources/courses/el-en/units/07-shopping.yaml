@@ -28,9 +28,9 @@ words:
     - { text: ακριβά, gloss: expensive (with neuter plural words), lemma: ακριβός }
     - { text: φτηνό, gloss: cheap (with neuter words), lemma: φτηνός }
     - { text: φτηνός, gloss: cheap }
-    - { text: διακόσια, gloss: two hundred (with neuter words) }
-    - { text: πεντακόσια, gloss: five hundred (with neuter words) }
-    - { text: χίλια, gloss: a thousand (with neuter words) }
+    - { text: διακόσια, gloss: two hundred (with neuter words), number: 200 }
+    - { text: πεντακόσια, gloss: five hundred (with neuter words), number: 500 }
+    - { text: χίλια, gloss: a thousand (with neuter words), number: 1000 }
     - { text: κάρτα, gloss: card; bank card }
     - { text: μετρητά, gloss: cash }
     - { text: λίγο, gloss: a little; a bit }

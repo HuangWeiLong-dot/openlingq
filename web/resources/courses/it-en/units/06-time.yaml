@@ -15,7 +15,7 @@ words:
     - { text: meno, gloss: less; minus; to (the hour) }
     - { text: minuto, gloss: minute }
     - { text: minuti, gloss: minutes, lemma: minuto }
-    - { text: quarantacinque, gloss: forty-five }
+    - { text: quarantacinque, gloss: forty-five, number: 45 }
 
     # Lesson when
     - { text: a che ora, gloss: 'at what time?' }

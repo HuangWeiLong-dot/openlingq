@@ -2,6 +2,7 @@ id: sounds-and-greetings
 title: Sounds and greetings
 description: Say hello and goodbye, give your name, and learn to read Latin aloud as the Romans of Cicero's time spoke it.
 cefr: A1
+letters: [c, g, s, v]
 
 words:
     # Lesson hello
@@ -154,6 +155,20 @@ lessons:
             translation: You are Sextus.
             choices: [es, sum, est]
             answers: [es]
+
+          - id: hello-12
+            type: choose
+            from: en
+            prompt: 'Which letter is always said like k?'
+            choices: [c, g, s]
+            answer: c
+
+          - id: hello-13
+            type: choose
+            from: en
+            prompt: 'Which letter sounds like the w of English?'
+            choices: [v, c, g]
+            answer: v
 
     - id: names
       title: What's your name?

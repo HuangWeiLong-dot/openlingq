@@ -239,6 +239,7 @@ lessons:
             from: en
             prompt: My husband is at work.
             answers: [Мой муж на рабо́те.]
+            reject: [рабо́ты]
 
           - id: at-work-08
             type: build
@@ -520,6 +521,7 @@ lessons:
             from: en
             prompt: They live in a small flat.
             answers: [Они́ живу́т в ма́ленькой кварти́ре.]
+            reject: [кварти́ру, кварти́ры]
 
           - id: on-the-table-08
             type: build

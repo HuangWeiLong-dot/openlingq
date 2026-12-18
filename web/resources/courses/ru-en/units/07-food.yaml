@@ -541,6 +541,7 @@ lessons:
             from: en
             prompt: 'Do you know Anna? (polite)'
             answers: ['Вы зна́ете А́нну?']
+            reject: [А́нна, А́нны]
 
           - id: people-object-09
             type: build
@@ -635,6 +636,7 @@ test:
       from: en
       prompt: I see a waitress.
       answers: [Я ви́жу официа́нтку.]
+      reject: [официа́нтки]
 
     - id: food-test-08
       type: listen

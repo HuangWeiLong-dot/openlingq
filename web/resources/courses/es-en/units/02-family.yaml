@@ -39,17 +39,17 @@ words:
     - { text: gato, gloss: cat }
 
     # Lesson count
-    - { text: cero, gloss: zero }
-    - { text: uno, gloss: one }
-    - { text: dos, gloss: two }
-    - { text: tres, gloss: three }
-    - { text: cuatro, gloss: four }
-    - { text: cinco, gloss: five }
-    - { text: seis, gloss: six }
-    - { text: siete, gloss: seven }
-    - { text: ocho, gloss: eight }
-    - { text: nueve, gloss: nine }
-    - { text: diez, gloss: ten }
+    - { text: cero, gloss: zero, number: 0 }
+    - { text: uno, gloss: one, number: 1 }
+    - { text: dos, gloss: two, number: 2 }
+    - { text: tres, gloss: three, number: 3 }
+    - { text: cuatro, gloss: four, number: 4 }
+    - { text: cinco, gloss: five, number: 5 }
+    - { text: seis, gloss: six, number: 6 }
+    - { text: siete, gloss: seven, number: 7 }
+    - { text: ocho, gloss: eight, number: 8 }
+    - { text: nueve, gloss: nine, number: 9 }
+    - { text: diez, gloss: ten, number: 10 }
     - { text: cuántos, gloss: how many (with masculine words) }
     - { text: cuántas, gloss: how many (with feminine words) }
     - { text: hermanas, gloss: sisters, lemma: hermana }
@@ -57,16 +57,16 @@ words:
     - { text: gatos, gloss: cats, lemma: gato }
 
     # Lesson age
-    - { text: once, gloss: eleven }
-    - { text: doce, gloss: twelve }
-    - { text: trece, gloss: thirteen }
-    - { text: catorce, gloss: fourteen }
-    - { text: quince, gloss: fifteen }
-    - { text: dieciséis, gloss: sixteen }
-    - { text: diecisiete, gloss: seventeen }
-    - { text: dieciocho, gloss: eighteen }
-    - { text: diecinueve, gloss: nineteen }
-    - { text: veinte, gloss: twenty }
+    - { text: once, gloss: eleven, number: 11 }
+    - { text: doce, gloss: twelve, number: 12 }
+    - { text: trece, gloss: thirteen, number: 13 }
+    - { text: catorce, gloss: fourteen, number: 14 }
+    - { text: quince, gloss: fifteen, number: 15 }
+    - { text: dieciséis, gloss: sixteen, number: 16 }
+    - { text: diecisiete, gloss: seventeen, number: 17 }
+    - { text: dieciocho, gloss: eighteen, number: 18 }
+    - { text: diecinueve, gloss: nineteen, number: 19 }
+    - { text: veinte, gloss: twenty, number: 20 }
     - { text: año, gloss: year }
     - { text: años, gloss: years, lemma: año }
     - { text: cuántos años tienes, gloss: 'how old are you? (to a friend)' }

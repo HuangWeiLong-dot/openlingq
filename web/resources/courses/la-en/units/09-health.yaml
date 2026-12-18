@@ -15,7 +15,7 @@ words:
     - { text: dentēs, gloss: teeth, lemma: dēns }
     - { text: venter, gloss: stomach; belly }
     - { text: bracchium, gloss: arm }
-    - { text: duōs, gloss: two (with masculine words; as object), lemma: duo }
+    - { text: duōs, gloss: two (with masculine words; as object), lemma: duo, number: 2 }
     - { text: oculōs, gloss: eyes (as object), lemma: oculus }
     - { text: magnōs, gloss: big (with masculine plurals; as object), lemma: magnus }
     - { text: multōs, gloss: many (with masculine words; as object), lemma: multus }

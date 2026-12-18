@@ -42,8 +42,8 @@ words:
     - { text: гри́вня, gloss: hryvnia (the Ukrainian currency) }
     - { text: гри́вні, gloss: 'hryvnias (after 2, 3, 4)', lemma: гри́вня }
     - { text: гри́вень, gloss: hryvnias (after 5 and more), lemma: гри́вня }
-    - { text: ти́сяча, gloss: a thousand }
-    - { text: ти́сячу, gloss: a thousand (as the object), lemma: ти́сяча }
+    - { text: ти́сяча, gloss: a thousand, number: 1000 }
+    - { text: ти́сячу, gloss: a thousand (as the object), lemma: ти́сяча, number: 1000 }
     - { text: до́рого, gloss: "it's expensive; expensively" }
     - { text: деше́во, gloss: "it's cheap; cheaply" }
 

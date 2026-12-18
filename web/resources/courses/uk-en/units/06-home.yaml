@@ -161,6 +161,7 @@ lessons:
             from: en
             prompt: She lives in Lviv.
             answers: ['Вона́ живе́ [у|в] Льво́ві.']
+            reject: [Льво́ва, Льво́ву]
 
           - id: live-10
             type: listen
@@ -168,6 +169,7 @@ lessons:
             text: Я живу́ в Украї́ні.
             translation: I live in Ukraine.
             answers: [Я живу́ у Украї́ні.]
+            reject: [Украї́на, Украї́ну, Украї́ни]
 
           - id: live-11
             type: speak
@@ -348,6 +350,7 @@ lessons:
             mode: type
             text: Фо́то лежи́ть на столі́.
             translation: The photo is on the table.
+            reject: [стола́]
 
           - id: furniture-11
             type: speak

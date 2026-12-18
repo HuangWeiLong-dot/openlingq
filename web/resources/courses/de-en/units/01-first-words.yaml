@@ -29,7 +29,7 @@ words:
     # Lesson names
     - { text: ich, gloss: I }
     - { text: du, gloss: 'you (to a friend, family, children)' }
-    - { text: Sie, gloss: 'you (polite, to one or more adults); sie: she, they' }
+    - { text: Sie, gloss: 'you (polite, to one or more adults)', case_sensitive: true }
     - { text: heißen, gloss: 'to be called; (wir, sie, Sie) are called' }
     - { text: heiße, gloss: (ich) am called, lemma: heißen }
     - { text: heißt, gloss: '(du) are called; (er, sie, es) is called', lemma: heißen }
@@ -63,7 +63,7 @@ words:
 
     # Lesson how
     - { text: wie geht's, gloss: "how are you?; how's it going? (informal)" }
-    - { text: geht's, gloss: "goes it (in wie geht's: how are you)" }
+    - { text: geht's, gloss: "goes it (in wie geht's: how are you)", also: [gehts] }
     - { text: wie geht es Ihnen, gloss: 'how are you? (polite)' }
     - { text: geht, gloss: goes, lemma: gehen }
     - { text: gehen, gloss: to go; to walk }

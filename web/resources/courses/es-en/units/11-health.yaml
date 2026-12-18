@@ -128,6 +128,7 @@ lessons:
             text: Mi hermana tiene el pelo ___.
             translation: My sister has long hair.
             answers: [largo]
+            reject: [larga]
 
           - id: body-05
             type: translate

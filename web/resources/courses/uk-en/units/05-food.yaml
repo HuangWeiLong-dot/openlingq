@@ -47,7 +47,7 @@ words:
     - { text: мо́жна, gloss: may I; can I have; you may }
     - { text: меню́, gloss: menu }
     - { text: раху́нок, gloss: bill; check; account }
-    - { text: одну́, gloss: 'one (feminine, as the object)', lemma: оди́н }
+    - { text: одну́, gloss: 'one (feminine, as the object)', lemma: оди́н, number: 1 }
     - { text: кафе́, gloss: café }
 
     # Lesson likes

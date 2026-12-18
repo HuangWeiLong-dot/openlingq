@@ -2,6 +2,7 @@ id: alphabet
 title: Reading Cyrillic
 description: 'Read the Russian alphabet through real words, letter group by letter group.'
 cefr: A1
+letters: [К, М, Т, Э, Р, В, Н]
 
 words:
     # Lesson letters-familiar
@@ -147,6 +148,14 @@ lessons:
             text: Э́то ма́ма.
             translation: This is Mum.
 
+          - id: letters-familiar-13
+            type: match
+            pairs:
+                - [К, k]
+                - [М, m]
+                - [Т, t]
+                - [Э, e]
+
     - id: letters-false-friends
       title: Letters that fool you
       tip: >-
@@ -232,6 +241,13 @@ lessons:
             type: speak
             text: Вот метро́.
             translation: "Here's the metro."
+
+          - id: letters-false-friends-13
+            type: choose
+            from: en
+            prompt: 'Which letter sounds like r?'
+            choices: [Р, В, Н]
+            answer: Р
 
     - id: letters-new-shapes
       title: New shapes

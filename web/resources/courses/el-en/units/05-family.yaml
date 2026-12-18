@@ -5,16 +5,16 @@ cefr: A1
 
 words:
     # Lesson one-to-ten
-    - { text: τρία, gloss: three (with neuter words) }
-    - { text: τρεις, gloss: three (with masculine and feminine words) }
-    - { text: τέσσερα, gloss: four (with neuter words) }
-    - { text: τέσσερις, gloss: four (with masculine and feminine words) }
-    - { text: εφτά, gloss: seven }
-    - { text: επτά, gloss: seven (more formal) }
-    - { text: οχτώ, gloss: eight }
-    - { text: οκτώ, gloss: eight (more formal) }
-    - { text: εννιά, gloss: nine }
-    - { text: εννέα, gloss: nine (more formal) }
+    - { text: τρία, gloss: three (with neuter words), number: 3 }
+    - { text: τρεις, gloss: three (with masculine and feminine words), number: 3 }
+    - { text: τέσσερα, gloss: four (with neuter words), number: 4 }
+    - { text: τέσσερις, gloss: four (with masculine and feminine words), number: 4 }
+    - { text: εφτά, gloss: seven, number: 7 }
+    - { text: επτά, gloss: seven (more formal), number: 7 }
+    - { text: οχτώ, gloss: eight, number: 8 }
+    - { text: οκτώ, gloss: eight (more formal), number: 8 }
+    - { text: εννιά, gloss: nine, number: 9 }
+    - { text: εννέα, gloss: nine (more formal), number: 9 }
     - { text: πόσα, gloss: how many (with neuter words) }
 
     # Lesson have
@@ -46,19 +46,19 @@ words:
     - { text: παππούς, gloss: grandfather; grandpa }
 
     # Lesson to-a-hundred
-    - { text: έντεκα, gloss: eleven }
-    - { text: δώδεκα, gloss: twelve }
-    - { text: δεκαπέντε, gloss: fifteen }
-    - { text: δεκαοχτώ, gloss: eighteen }
-    - { text: είκοσι, gloss: twenty }
-    - { text: τριάντα, gloss: thirty }
-    - { text: σαράντα, gloss: forty }
-    - { text: πενήντα, gloss: fifty }
-    - { text: εξήντα, gloss: sixty }
-    - { text: εβδομήντα, gloss: seventy }
-    - { text: ογδόντα, gloss: eighty }
-    - { text: ενενήντα, gloss: ninety }
-    - { text: εκατό, gloss: a hundred; one hundred }
+    - { text: έντεκα, gloss: eleven, number: 11 }
+    - { text: δώδεκα, gloss: twelve, number: 12 }
+    - { text: δεκαπέντε, gloss: fifteen, number: 15 }
+    - { text: δεκαοχτώ, gloss: eighteen, number: 18 }
+    - { text: είκοσι, gloss: twenty, number: 20 }
+    - { text: τριάντα, gloss: thirty, number: 30 }
+    - { text: σαράντα, gloss: forty, number: 40 }
+    - { text: πενήντα, gloss: fifty, number: 50 }
+    - { text: εξήντα, gloss: sixty, number: 60 }
+    - { text: εβδομήντα, gloss: seventy, number: 70 }
+    - { text: ογδόντα, gloss: eighty, number: 80 }
+    - { text: ενενήντα, gloss: ninety, number: 90 }
+    - { text: εκατό, gloss: a hundred; one hundred, number: 100 }
 
     # Lesson age
     - { text: πόσων χρονών, gloss: how old (literally of how many years) }

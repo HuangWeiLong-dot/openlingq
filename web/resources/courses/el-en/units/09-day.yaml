@@ -6,7 +6,6 @@ cefr: A1–A2
 words:
     # Lesson time
     - { text: τι ώρα είναι, gloss: 'what time is it?' }
-    - { text: μία, gloss: "one (o'clock); one (with feminine words)" }
     - { text: μισή, gloss: half (with feminine words); half past (in και μισή) }
     - { text: τέταρτο, gloss: quarter (of an hour) }
     - { text: παρά, gloss: 'to (in telling the time: παρά τέταρτο, quarter to)' }
@@ -85,7 +84,7 @@ lessons:
           τέσσερις. "Half past" is και μισή, "quarter past" και τέταρτο, and "quarter
           to" παρά τέταρτο: είναι τρεις παρά τέταρτο. "At" a time is στις: στις οχτώ,
           but στη μία.
-      words: [τι ώρα είναι, μία, μισή, τέταρτο, παρά, στις, μεσημέρι, ακριβώς, ραντεβού]
+      words: [τι ώρα είναι, μισή, τέταρτο, παρά, στις, μεσημέρι, ακριβώς, ραντεβού]
       exercises:
           - id: time-01
             type: choose

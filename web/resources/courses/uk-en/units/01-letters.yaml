@@ -2,6 +2,7 @@ id: letters
 title: Letters and first words
 description: Read the Ukrainian alphabet through real words, a few letters at a time.
 cefr: A1
+letters: [К, М, Т, О, Р, В, Н]
 
 words:
     # Lesson letters-familiar: А, К, М, О, Т, Е, І
@@ -151,6 +152,14 @@ lessons:
             text: Ма́ма і та́то.
             translation: Mum and Dad.
 
+          - id: letters-familiar-12
+            type: match
+            pairs:
+                - [К, k]
+                - [М, m]
+                - [Т, t]
+                - [О, o]
+
     - id: letters-false-friends
       title: Letters that trick you
       tip: >-
@@ -230,6 +239,13 @@ lessons:
             type: speak
             text: Хто там? Ма́ма і та́то.
             translation: Who's there? Mum and Dad.
+
+          - id: letters-false-friends-12
+            type: choose
+            from: en
+            prompt: 'Which letter sounds like r?'
+            choices: [Р, В, Н]
+            answer: Р
 
     - id: letters-new-shapes
       title: New shapes

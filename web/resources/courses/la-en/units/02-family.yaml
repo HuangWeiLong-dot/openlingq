@@ -60,18 +60,18 @@ words:
     - { text: parvae, gloss: small; little (with feminine plural words), lemma: parvus }
 
     # Lesson numbers
-    - { text: ūnus, gloss: one }
-    - { text: ūna, gloss: one (with feminine words), lemma: ūnus }
-    - { text: duo, gloss: two }
-    - { text: duae, gloss: two (with feminine words), lemma: duo }
-    - { text: trēs, gloss: three }
-    - { text: quattuor, gloss: four }
-    - { text: quīnque, gloss: five }
-    - { text: sex, gloss: six }
-    - { text: septem, gloss: seven }
-    - { text: octō, gloss: eight }
-    - { text: novem, gloss: nine }
-    - { text: decem, gloss: ten }
+    - { text: ūnus, gloss: one, number: 1 }
+    - { text: ūna, gloss: one (with feminine words), lemma: ūnus, number: 1 }
+    - { text: duo, gloss: two, number: 2 }
+    - { text: duae, gloss: two (with feminine words), lemma: duo, number: 2 }
+    - { text: trēs, gloss: three, number: 3 }
+    - { text: quattuor, gloss: four, number: 4 }
+    - { text: quīnque, gloss: five, number: 5 }
+    - { text: sex, gloss: six, number: 6 }
+    - { text: septem, gloss: seven, number: 7 }
+    - { text: octō, gloss: eight, number: 8 }
+    - { text: novem, gloss: nine, number: 9 }
+    - { text: decem, gloss: ten, number: 10 }
     - { text: quot, gloss: how many }
 
 lessons:

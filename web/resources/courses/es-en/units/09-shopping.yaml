@@ -60,10 +60,10 @@ words:
     - { text: baratos, gloss: cheap (with masculine plural words), lemma: barato }
     - { text: baratas, gloss: cheap (with feminine plural words), lemma: barato }
     - { text: demasiado, gloss: too; too much }
-    - { text: ciento, gloss: a hundred (in 101 to 199) }
-    - { text: doscientos, gloss: two hundred }
-    - { text: quinientos, gloss: five hundred }
-    - { text: mil, gloss: a thousand; one thousand }
+    - { text: ciento, gloss: a hundred (in 101 to 199), number: 100 }
+    - { text: doscientos, gloss: two hundred, number: 200 }
+    - { text: quinientos, gloss: five hundred, number: 500 }
+    - { text: mil, gloss: a thousand; one thousand, number: 1000 }
 
     # Lesson this-that
     - { text: estos, gloss: these (with masculine words), lemma: este }
@@ -184,12 +184,14 @@ lessons:
             from: en
             prompt: She's wearing a dress.
             answers: ['[Ella |]lleva un vestido.']
+            reject: [vestida]
 
           - id: clothes-10
             type: gap
             text: Me gusta tu ___.
             translation: I like your dress.
             answers: [vestido]
+            reject: [vestida]
 
           - id: clothes-11
             type: translate
@@ -287,6 +289,7 @@ lessons:
             from: en
             prompt: I like the green dress.
             answers: [Me gusta el vestido verde.]
+            reject: [vestida]
 
           - id: colours-09
             type: choose

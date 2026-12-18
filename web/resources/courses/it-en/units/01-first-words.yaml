@@ -290,6 +290,13 @@ lessons:
             type: speak
             text: Sono di Milano. Sono italiana.
             translation: I'm from Milan. I'm Italian.
+          # è (is) and e (and) are two words: here the accent counts.
+          - id: from-12
+            type: gap
+            text: Marco ___ italiano.
+            translation: Marco is Italian.
+            answers: [è]
+            strict_accents: true
 
     - id: how
       title: How are you?

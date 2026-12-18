@@ -39,8 +39,8 @@ words:
     - { text: ωραίο, gloss: nice; beautiful (with neuter words), lemma: ωραίος }
     - { text: παλιό, gloss: old (of things; with neuter words), lemma: παλιός }
     - { text: παλιός, gloss: old (of things) }
-    - { text: καινούργιο, gloss: new (with neuter words), lemma: καινούργιος }
-    - { text: καινούργιος, gloss: new }
+    - { text: καινούργιο, gloss: new (with neuter words), lemma: καινούργιος, also: [καινούριο] }
+    - { text: καινούργιος, gloss: new, also: [καινούριος] }
 
     # Lesson plurals
     - { text: οι, gloss: the (with masculine and feminine plural words) }
@@ -52,7 +52,7 @@ words:
     - { text: βιβλία, gloss: books, lemma: βιβλίο }
     - { text: γάτες, gloss: cats, lemma: γάτα }
     - { text: σκύλοι, gloss: dogs, lemma: σκύλος }
-    - { text: δύο, gloss: two }
+    - { text: δύο, gloss: two, number: 2 }
     - { text: μεγάλα, gloss: big (with neuter plural words), lemma: μεγάλος }
     - { text: μικρά, gloss: small (with neuter plural words), lemma: μικρός }
     - { text: μεγάλοι, gloss: big (with masculine plural words), lemma: μεγάλος }
