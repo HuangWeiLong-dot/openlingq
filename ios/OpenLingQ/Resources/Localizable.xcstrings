@@ -5021,6 +5021,22 @@
         }
       }
     },
+    "Watch the spelling:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attention à l’orthographe :"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuidado con la ortografía:"
+          }
+        }
+      }
+    },
     "We heard: “%@”": {
       "localizations": {
         "fr": {

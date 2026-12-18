@@ -230,8 +230,9 @@ struct AnswerDraft: Codable, Equatable, Sendable {
 
 struct AnswerResult: Codable, Equatable, Sendable {
     enum Note: String, Codable, Sendable {
-        case none = "", typo, accent, speech, match
+        case none = "", typo, accent, spelling, speech, match
 
+        /// A note this app doesn't know yet shows as no note, with the expected answer.
         init(from decoder: Decoder) throws {
             self = Note(rawValue: try decoder.singleValueContainer().decode(String.self)) ?? .none
         }

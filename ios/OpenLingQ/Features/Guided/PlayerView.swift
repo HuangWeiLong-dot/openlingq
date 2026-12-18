@@ -379,11 +379,15 @@ struct FeedbackView: View {
         }
     }
 
-    private var note: String? {
-        switch result.note {
+    private var note: String? { Self.noteText(result.note) }
+
+    /// Why a near miss passed, in words; nil for no note (or one this app doesn't know).
+    static func noteText(_ note: AnswerResult.Note) -> String? {
+        switch note {
         case .none: nil
         case .typo: String(localized: "You have a typo:")
         case .accent: String(localized: "Watch the accents:")
+        case .spelling: String(localized: "Watch the spelling:")
         case .speech: String(localized: "Close enough. It reads:")
         case .match: String(localized: "All matched.")
         }

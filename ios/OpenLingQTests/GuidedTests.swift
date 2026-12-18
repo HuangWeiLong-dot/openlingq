@@ -115,6 +115,24 @@ struct GuidedDecodingTests {
         #expect(!match.showsExpected)
     }
 
+    @Test func aSpellingSlipHasItsOwnNote() throws {
+        let slip = try JSON.decoder.decode(AnswerResult.self, from: Data(#"{"verdict":"near_miss","expected":"Πού είναι ο σταθμός;","note":"spelling","retry":false}"#.utf8))
+        #expect(slip.note == .spelling)
+        #expect(slip.showsExpected)
+        #expect(FeedbackView.noteText(.spelling) == "Watch the spelling:")
+        #expect(FeedbackView.noteText(.accent) == "Watch the accents:")
+    }
+
+    /// The server may add notes: one this app doesn't know shows as no note,
+    /// with the right answer still shown.
+    @Test func anUnknownNoteShowsAsNoNote() throws {
+        let later = try JSON.decoder.decode(AnswerResult.self, from: Data(#"{"verdict":"near_miss","expected":"Ciao.","note":"elision","retry":false}"#.utf8))
+        #expect(later.verdict.isRight)
+        #expect(later.note == .none)
+        #expect(FeedbackView.noteText(later.note) == nil)
+        #expect(later.showsExpected)
+    }
+
     @Test func theDashboardCarriesTheStreakAndTheCourse() throws {
         let dashboard: Dashboard = try GuidedFixtures.decode("dashboard-guided")
         #expect(dashboard.study?.dailyGoal == 20)
