@@ -8,6 +8,7 @@ import (
 	"math/rand/v2"
 	"slices"
 	"strings"
+	"time"
 
 	"go.laravel.com/date"
 	"go.laravel.com/db"
@@ -661,7 +662,10 @@ type MistakeView struct {
 // their glosses, and the ones missed are due for review now. A passed test
 // completes its unit and the ones before it, and their words become known.
 // Finishing again returns what the first time earned.
-func CompleteAttempt(ctx context.Context, user *models.User, attempt models.GuidedAttempt) (Completion, error) {
+//
+// finishedAt is when the device finished it, for a lesson finished offline:
+// its XP counts on that day when StudyDayAt allows. nil means now.
+func CompleteAttempt(ctx context.Context, user *models.User, attempt models.GuidedAttempt, finishedAt *time.Time) (Completion, error) {
 	course, err := model.Find[models.GuidedCourse](ctx, attempt.GuidedCourseID)
 	if err != nil {
 		return Completion{}, err
@@ -766,7 +770,12 @@ func CompleteAttempt(ctx context.Context, user *models.User, attempt models.Guid
 			}
 		}
 
-		return AwardXP(ctx, user, completion.XP, 1)
+		day, err := StudyDayAt(ctx, user, finishedAt)
+		if err != nil {
+			return err
+		}
+
+		return AwardXPOn(ctx, user, completion.XP, 1, day)
 	})
 	if err != nil {
 		return Completion{}, err

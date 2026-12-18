@@ -56,6 +56,7 @@ type Messages struct {
 	GuidedReadingLocked    string
 	GuidedAttemptFinished  string
 	GuidedAnswerEverything string
+	GuidedFinishedAt       string
 	GuidedNotInLesson      string
 	GuidedGoalInvalid      string
 	GuidedLessonRequired   string
@@ -126,6 +127,7 @@ var en = Messages{
 	GuidedReadingLocked:    "Finish the unit's lessons to open its reading.",
 	GuidedAttemptFinished:  "This lesson is already finished. Start it again to practise.",
 	GuidedAnswerEverything: "Answer every exercise before finishing the lesson.",
+	GuidedFinishedAt:       "Give the time the lesson was finished as an RFC 3339 date and time, such as 2026-12-18T21:30:00+01:00.",
 	GuidedNotInLesson:      "This exercise isn't part of the lesson.",
 	GuidedGoalInvalid:      "Choose a daily goal of 10, 20, 30 or 50 XP.",
 	GuidedLessonRequired:   "Choose a lesson, or a unit for its test.",
@@ -192,6 +194,7 @@ var fr = Messages{
 	GuidedReadingLocked:    "Terminez les leçons de l'unité pour ouvrir sa lecture.",
 	GuidedAttemptFinished:  "Cette leçon est déjà terminée. Recommencez-la pour vous entraîner.",
 	GuidedAnswerEverything: "Répondez à tous les exercices avant de terminer la leçon.",
+	GuidedFinishedAt:       "Indiquez l’heure de fin de la leçon en date et heure RFC 3339, par exemple 2026-12-18T21:30:00+01:00.",
 	GuidedNotInLesson:      "Cet exercice ne fait pas partie de la leçon.",
 	GuidedGoalInvalid:      "Choisissez un objectif quotidien de 10, 20, 30 ou 50 XP.",
 	GuidedLessonRequired:   "Choisissez une leçon, ou une unité pour passer son test.",
@@ -258,6 +261,7 @@ var es = Messages{
 	GuidedReadingLocked:    "Termina las lecciones de la unidad para abrir su lectura.",
 	GuidedAttemptFinished:  "Esta lección ya está terminada. Empiézala otra vez para practicar.",
 	GuidedAnswerEverything: "Responde a todos los ejercicios antes de terminar la lección.",
+	GuidedFinishedAt:       "Indica la hora en que terminó la lección como fecha y hora RFC 3339, por ejemplo 2026-12-18T21:30:00+01:00.",
 	GuidedNotInLesson:      "Este ejercicio no forma parte de la lección.",
 	GuidedGoalInvalid:      "Elige un objetivo diario de 10, 20, 30 o 50 XP.",
 	GuidedLessonRequired:   "Elige una lección, o una unidad para hacer su test.",

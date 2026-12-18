@@ -704,6 +704,13 @@ paths:
                 opens the next lesson. Safe to send again: a finished attempt answers
                 with the same result. `time_zone` (IANA, such as Europe/Madrid) sets
                 the learner's day for the streak.
+
+                An app that queues the completion offline sends `finished_at`, the
+                device time the lesson was finished, with `time_zone`: the lesson
+                then counts on the day it was finished. The server counts it today
+                instead when `finished_at` is missing, more than 5 minutes in the
+                future, more than 3 days back, or on a day before the learner's
+                latest study day (a later completion has already closed that day).
             parameters:
                 - { name: attempt, in: path, required: true, schema: { type: integer } }
             requestBody:
@@ -713,6 +720,12 @@ paths:
                             type: object
                             properties:
                                 time_zone: { type: string }
+                                finished_at:
+                                    type: string
+                                    format: date-time
+                                    description: >-
+                                        RFC 3339 with an offset, such as 2026-12-17T23:40:00+01:00. Optional; a value
+                                        that is not RFC 3339 is refused with 422.
             responses:
                 '200':
                     description: The result

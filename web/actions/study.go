@@ -78,14 +78,52 @@ func SetTimeZone(ctx context.Context, user *models.User, zone string) error {
 	return model.Update(ctx, user, db.Values{"time_zone": zone})
 }
 
+// MaxOfflineDays is how many days back a lesson finished offline and sent
+// later still counts on the day it was finished.
+const MaxOfflineDays = 3
+
+// clockSkew is how far ahead of the server a device's clock may be.
+const clockSkew = 5 * time.Minute
+
+// StudyDayAt is the user's day that XP earned at a moment counts on: the day
+// of that moment, in the user's time zone, for a lesson finished offline and
+// sent later. A moment in the future, more than MaxOfflineDays days back, or
+// before a day that already has XP counts today instead, so a late sync never
+// changes a day the streak has moved past.
+func StudyDayAt(ctx context.Context, user *models.User, at *time.Time) (date.Date, error) {
+	location := UserLocation(user)
+	today := date.TodayIn(ctx, location)
+	if at == nil || at.After(date.Now(ctx).Add(clockSkew)) {
+		return today, nil
+	}
+	day := date.Of(at.In(location))
+	if day.After(today) {
+		return today, nil
+	}
+	if day.DaysUntil(today) > MaxOfflineDays {
+		return today, nil
+	}
+	later, err := model.Query[models.StudyDay]().WhereEq("user_id", user.ID).WhereGt("day", day).Count(ctx)
+	if err != nil || later > 0 {
+		return today, err
+	}
+
+	return day, nil
+}
+
 // AwardXP adds XP to the user's day. The first XP of a day extends the streak:
 // missed days since the last one are covered by freezes when there are enough,
 // and every week of streak earns a freeze.
 func AwardXP(ctx context.Context, user *models.User, xp, lessons int64) error {
+	return AwardXPOn(ctx, user, xp, lessons, date.TodayIn(ctx, UserLocation(user)))
+}
+
+// AwardXPOn adds XP to one of the user's days, as AwardXP does to today. The
+// day comes from StudyDayAt, so no day after it has XP yet.
+func AwardXPOn(ctx context.Context, user *models.User, xp, lessons int64, today date.Date) error {
 	if xp <= 0 {
 		return nil
 	}
-	today := date.TodayIn(ctx, UserLocation(user))
 
 	return db.Transaction(ctx, func(ctx context.Context) error {
 		existing, err := model.Query[models.StudyDay]().WhereEq("user_id", user.ID).WhereEq("day", today).First(ctx)

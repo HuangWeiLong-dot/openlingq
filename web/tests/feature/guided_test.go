@@ -120,6 +120,17 @@ func guidedUnit(t *testing.T, client *laraveltest.Client, slug string) models.Gu
 // and finishes it.
 func play(t *testing.T, api *laraveltest.Client, course guided.Course, attempt actions.AttemptView, wrong map[string]bool) actions.Completion {
 	t.Helper()
+	answerAll(t, api, course, attempt, wrong)
+
+	return api.PostJSON(fmt.Sprintf("/api/v1/guided/attempts/%d/completion", attempt.ID), map[string]any{"time_zone": "Europe/Madrid"}).
+		AssertOK().
+		JSON[actions.Completion]()
+}
+
+// answerAll answers every exercise of an attempt, wrongly for the keys in
+// wrong, then those again in the retry round.
+func answerAll(t *testing.T, api *laraveltest.Client, course guided.Course, attempt actions.AttemptView, wrong map[string]bool) {
+	t.Helper()
 	exercises := contentExercises(course)
 
 	var again []guided.View
@@ -147,10 +158,6 @@ func play(t *testing.T, api *laraveltest.Client, course guided.Course, attempt a
 			AssertJSONPath("verdict", "correct").
 			AssertJSONPath("retry", false)
 	}
-
-	return api.PostJSON(fmt.Sprintf("/api/v1/guided/attempts/%d/completion", attempt.ID), map[string]any{"time_zone": "Europe/Madrid"}).
-		AssertOK().
-		JSON[actions.Completion]()
 }
 
 func start(t *testing.T, api *laraveltest.Client, body map[string]any) actions.AttemptView {
@@ -658,7 +665,7 @@ func TestTheDashboardShowsTheStreakAndTheCourse(t *testing.T) {
 	api.GetJSON("/api/v1/dashboard").
 		AssertOK().
 		AssertJSONPath("study.today_xp", 15.0).
-		AssertJSONPath("guided.lessons_count", 5.0)
+		AssertJSONPath("guided.lessons_count", float64(lessonsCount(course)))
 }
 
 func TestALessonResumesItsRetryRoundAfterARestart(t *testing.T) {
@@ -716,4 +723,38 @@ func TestALessonResumesItsRetryRoundAfterARestart(t *testing.T) {
 		AssertOK().
 		AssertJSONCount("due_again", 0).
 		AssertJSONPath("answers.0.comes_back", false)
+}
+
+func TestALessonFinishedOfflineCountsOnTheDayItWasFinished(t *testing.T) {
+	client := tests.New(t)
+	course := importCourses(t, client)
+	user := client.Create(factories.User.State(factories.StudyingSpanish))
+	model.Update(client.Context(), &user, db.Values{"streak_freezes": 0})
+	api := client.WithToken(appToken(t, client, user))
+	client.TravelTo(time.Date(2026, 12, 2, 9, 0, 0, 0, time.UTC))
+	hello := guidedLesson(t, client, "hello").ID
+
+	finish := func(finishedAt string) *webtest.Response {
+		t.Helper()
+		attempt := start(t, api, map[string]any{"lesson_id": hello})
+		answerAll(t, api, course, attempt, nil)
+
+		return api.PostJSON(fmt.Sprintf("/api/v1/guided/attempts/%d/completion", attempt.ID), map[string]any{"time_zone": "Europe/Madrid", "finished_at": finishedAt})
+	}
+
+	// Finished at 23:30 in Madrid on the 1st, sent the next morning.
+	finish("2026-12-01T22:30:00Z").AssertOK().AssertJSONPath("stats.streak", 1.0).AssertJSONPath("stats.studied_today", false)
+	client.AssertDatabaseHas("study_days", db.Values{"user_id": user.ID, "day": "2026-12-01", "xp": 15})
+
+	// Too old, or in the future: today.
+	finish("2026-11-20T10:00:00+01:00").AssertOK().AssertJSONPath("stats.today_xp", 15.0).AssertJSONPath("stats.streak", 2.0)
+	finish("2026-12-05T10:00:00+01:00").AssertOK().AssertJSONPath("stats.today_xp", 30.0)
+	// The 1st is behind a day that has XP now, so it isn't reopened.
+	finish("2026-12-01T20:00:00+01:00").AssertOK().AssertJSONPath("stats.today_xp", 45.0)
+	client.AssertDatabaseHas("study_days", db.Values{"user_id": user.ID, "day": "2026-12-01", "xp": 15})
+
+	attempt := start(t, api, map[string]any{"lesson_id": hello})
+	answerAll(t, api, course, attempt, nil)
+	api.PostJSON(fmt.Sprintf("/api/v1/guided/attempts/%d/completion", attempt.ID), map[string]any{"finished_at": "yesterday"}).
+		AssertInvalid("finished_at")
 }
