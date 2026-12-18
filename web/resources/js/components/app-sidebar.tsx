@@ -10,6 +10,7 @@ import {
     DashboardSquareIcon,
     DownloadIcon,
     HouseIcon,
+    RouteIcon,
     LockIcon,
     LibraryIcon,
     LogOutIcon,
@@ -82,6 +83,12 @@ export function AppSidebar() {
             href: '/dashboard',
             icon: HouseIcon,
             tint: 'bg-amber-400/20 text-amber-700 dark:text-amber-300',
+        },
+        {
+            title: t.app.nav.guided,
+            href: '/guided',
+            icon: RouteIcon,
+            tint: 'bg-orange-400/20 text-orange-700 dark:text-orange-300',
         },
         {
             title: t.app.nav.library,

@@ -75,6 +75,11 @@ export function getJSON<T>(url: string): Promise<T> {
     return send<T>('GET', url);
 }
 
+/** Sends a request that needs the server's answer now, such as checking an exercise: it is never queued. */
+export function postJSON<T>(url: string, body?: unknown): Promise<T> {
+    return send<T>('POST', url, body);
+}
+
 /**
  * Sends a change, or queues it when the browser is offline. Resolves with the
  * server's answer, or null when the change was queued.

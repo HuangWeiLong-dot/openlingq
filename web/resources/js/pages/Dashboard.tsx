@@ -1,8 +1,9 @@
 import { Link, router, usePage } from '@inertiajs/react';
-import { ArrowRightIcon, PlusIcon, RepeatIcon } from '@/components/icons';
+import { ArrowRightIcon, PlayIcon, PlusIcon, RepeatIcon, RouteIcon } from '@/components/icons';
 import { useState } from 'react';
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 
+import { StudyStatsCard } from '@/components/guided/study-stats';
 import { Illustration } from '@/components/illustration';
 import { LessonList } from '@/components/lesson-list';
 import { Button } from '@/components/ui/button';
@@ -12,6 +13,7 @@ import { Spinner } from '@/components/ui/spinner';
 import AppLayout from '@/layouts/app-layout';
 import { useI18n, useLanguageName } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
+import type { CourseProgress, StudyStats } from '@/types/guided';
 import type { LessonSummary } from '@/types/lessons';
 
 interface Stats {
@@ -24,12 +26,19 @@ interface Stats {
     history: { day: string; total: number }[];
 }
 
-export default function Dashboard({ stats, recent }: { stats: Stats | null; recent: LessonSummary[] }) {
+interface Props {
+    stats: Stats | null;
+    recent: LessonSummary[];
+    study: StudyStats;
+    guided: CourseProgress | null;
+}
+
+export default function Dashboard({ stats, recent, study, guided }: Props) {
     const { t } = useI18n();
 
     return (
         <AppLayout title={t.dashboard.title}>
-            {stats ? <Progress stats={stats} recent={recent} /> : <ChooseLanguage />}
+            {stats ? <Progress stats={stats} recent={recent} study={study} guided={guided} /> : <ChooseLanguage />}
         </AppLayout>
     );
 }
@@ -81,7 +90,7 @@ function ChooseLanguage() {
 
 const chartConfig = { total: { label: 'Known words', color: 'var(--chart-2)' } } satisfies ChartConfig;
 
-function Progress({ stats, recent }: { stats: Stats; recent: LessonSummary[] }) {
+function Progress({ stats, recent, study, guided }: Omit<Props, 'stats'> & { stats: Stats }) {
     const { t, number, date } = useI18n();
     const tiles = [
         { label: t.app.stats.known, value: stats.known },
@@ -107,6 +116,11 @@ function Progress({ stats, recent }: { stats: Stats; recent: LessonSummary[] }) 
                         </span>
                     </div>
                 ))}
+            </div>
+
+            <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
+                <GuidedCard guided={guided} />
+                <StudyStatsCard stats={study} />
             </div>
 
             <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
@@ -196,5 +210,43 @@ function Progress({ stats, recent }: { stats: Stats; recent: LessonSummary[] }) 
                 )}
             </InsetCard>
         </div>
+    );
+}
+
+/** The guided course to carry on with, or an invitation to start one. */
+function GuidedCard({ guided }: { guided: CourseProgress | null }) {
+    const { t, format } = useI18n();
+    const copy = t.app.guided;
+
+    return (
+        <InsetCard
+            title={guided ? guided.title : copy.dashboard.start}
+            description={
+                guided
+                    ? format(copy.progress, { done: guided.completed_count, total: guided.lessons_count })
+                    : copy.dashboard.startHint
+            }
+            action={<Illustration name="balloon-ride" className="-mt-1 w-12 -rotate-3" />}
+        >
+            {guided && guided.next && (
+                <p className="text-sm">{format(copy.dashboard.next, { lesson: guided.next.title })}</p>
+            )}
+            {guided && !guided.next && <p className="text-sm">{copy.courseDone}</p>}
+            <div className="flex flex-wrap gap-2">
+                <Button
+                    nativeButton={false}
+                    render={<Link href={guided ? `/guided/courses/${guided.slug}` : '/guided'} />}
+                >
+                    {guided ? <PlayIcon /> : <RouteIcon />}
+                    {guided ? copy.continue : copy.dashboard.browse}
+                </Button>
+                {guided && (
+                    <Button variant="ghost" nativeButton={false} render={<Link href="/guided" />}>
+                        {copy.allCourses}
+                        <ArrowRightIcon />
+                    </Button>
+                )}
+            </div>
+        </InsetCard>
     );
 }

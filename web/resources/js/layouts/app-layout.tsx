@@ -60,8 +60,8 @@ export default function AppLayout({ title, parent, actions, children, className 
                 )}
                 <div className={cn('flex flex-1 flex-col gap-4 p-4 md:p-6', className)}>{children}</div>
             </SidebarInset>
-            {/* The reader keeps the whole screen for the text. */}
-            {page.component !== 'Lessons/Show' && <OnboardingBuddy />}
+            {/* The reader and the guided player keep the whole screen. */}
+            {page.component !== 'Lessons/Show' && page.component !== 'Guided/Play' && <OnboardingBuddy />}
         </SidebarProvider>
     );
 }

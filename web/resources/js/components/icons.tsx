@@ -48,6 +48,14 @@ import {
     PickaxeIcon as PickaxeGlyph,
     UserGroupIcon as UserGroupGlyph,
     LockPasswordIcon as LockPasswordGlyph,
+    FireIcon as FireGlyph,
+    SnowIcon as SnowGlyph,
+    Target02Icon as Target02Glyph,
+    Mic01Icon as Mic01Glyph,
+    Cancel01Icon as Cancel01Glyph,
+    Award01Icon as Award01Glyph,
+    Route01Icon as Route01Glyph,
+    SquareLock02Icon as SquareLock02Glyph,
 } from '@hugeicons/core-free-icons';
 
 type IconProps = Omit<HugeiconsProps, 'icon'>;
@@ -108,3 +116,11 @@ export const ShieldUserIcon = make(ShieldUserGlyph);
 export const UsersIcon = make(UserGroupGlyph);
 export const PickaxeIcon = make(PickaxeGlyph);
 export const LockIcon = make(LockPasswordGlyph);
+export const FlameIcon = make(FireGlyph);
+export const SnowflakeIcon = make(SnowGlyph);
+export const TargetIcon = make(Target02Glyph);
+export const MicIcon = make(Mic01Glyph);
+export const XIcon = make(Cancel01Glyph);
+export const AwardIcon = make(Award01Glyph);
+export const RouteIcon = make(Route01Glyph);
+export const LockedIcon = make(SquareLock02Glyph);
