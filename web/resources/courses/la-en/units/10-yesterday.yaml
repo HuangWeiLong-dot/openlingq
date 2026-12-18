@@ -614,9 +614,10 @@ lessons:
       title: Suddenly, a thief!
       tip: >-
           A story needs both pasts: the imperfect sets the scene, what was going
-          on, and the perfect tells what happened. Dum dormiēbam, fūr intrāvit:
-          while I was sleeping, a thief came in. Subitō, suddenly, and tandem,
-          at last, move a story on.
+          on, and the perfect tells what happened. Dormiēbam, et subitō fūr
+          intrāvit: I was sleeping, and suddenly a thief came in. With dum,
+          while, Romans kept the present even in a story: dum Marcus legit,
+          Iūlia intrāvit, while Marcus was reading, Julia came in.
       words:
           [
               meam,
@@ -648,14 +649,14 @@ lessons:
       exercises:
           - id: story-01
             type: choose
-            prompt: Dum dormiēbam, fūr intrāvit.
+            prompt: Dormiēbam, et subitō fūr intrāvit.
             choices:
                 [
-                    'While I was sleeping, a thief came in.',
-                    'While a thief was coming in, I slept.',
-                    'When I slept, a thief comes in.',
+                    'I was sleeping, and suddenly a thief came in.',
+                    'A thief was coming in, and suddenly I slept.',
+                    'I am sleeping, and suddenly a thief comes in.',
                 ]
-            answer: While I was sleeping, a thief came in.
+            answer: I was sleeping, and suddenly a thief came in.
 
           - id: story-02
             type: match
@@ -674,9 +675,9 @@ lessons:
 
           - id: story-04
             type: gap
-            text: Dum Marcus ___, Iūlia pecūniam invēnit.
-            translation: While Marcus was reading, Julia found the money.
-            choices: [legēbat, lēgit]
+            text: Marcus librum ___, et subitō Iūlia intrāvit.
+            translation: Marcus was reading a book, and suddenly Julia came in.
+            choices: [legēbat, legēbam]
             answers: [legēbat]
 
           - id: story-05
@@ -723,9 +724,14 @@ lessons:
           - id: story-09
             type: choose
             from: en
-            prompt: While we were having dinner, grandfather came in.
-            choices: ['Dum cēnābāmus, avus intrāvit.', 'Dum cēnāvimus, avus intrābat.', 'Dum cēnāmus, avus intrat.']
-            answer: Dum cēnābāmus, avus intrāvit.
+            prompt: We were having dinner, and suddenly grandfather came in.
+            choices:
+                [
+                    'Cēnābāmus, et subitō avus intrāvit.',
+                    'Cēnāvimus, et subitō avus intrābat.',
+                    'Cēnāmus, et subitō avus intrat.',
+                ]
+            answer: Cēnābāmus, et subitō avus intrāvit.
 
           - id: story-10
             type: translate

@@ -40,7 +40,6 @@ words:
     - { text: caseum, gloss: cheese (as object), lemma: caseus }
     - { text: lac, gloss: milk }
     - { text: mel, gloss: honey }
-    - { text: paulum, gloss: a little }
 
     # Lesson table
     - { text: videō, gloss: I see, lemma: vidēre }
@@ -212,26 +211,7 @@ lessons:
           volunt. Quid vīs? asks what someone would like. Neuter words in -um,
           like ōvum and pōmum, have plurals in -a: ōva, pōma. Lac (milk) and
           mel (honey) are neuter too.
-      words:
-          [
-              volō,
-              vīs,
-              vult,
-              volumus,
-              vultis,
-              vultne,
-              volunt,
-              velle,
-              ōvum,
-              ōva,
-              pōmum,
-              pōma,
-              caseus,
-              caseum,
-              lac,
-              mel,
-              paulum,
-          ]
+      words: [volō, vīs, vult, volumus, vultis, vultne, volunt, velle, ōvum, ōva, pōmum, pōma, caseus, caseum, lac, mel]
       exercises:
           - id: want-01
             type: match
@@ -275,8 +255,8 @@ lessons:
           - id: want-06
             type: listen
             mode: type
-            text: Paulum vīnum volumus.
-            translation: We want a little wine.
+            text: Ōva et lac volumus.
+            translation: We want eggs and milk.
 
           - id: want-07
             type: build
@@ -314,13 +294,13 @@ lessons:
           - id: want-10
             type: translate
             from: la
-            prompt: Volō paulum lac, nōn multum.
+            prompt: Lac volō, sed nōn multum.
             answers:
                 [
-                    'I want a little milk, not a lot.',
-                    'I would like a little milk, not a lot.',
-                    'I want a little milk, not much.',
-                    'I would like a little milk, not much.',
+                    'I want milk, but not [a lot|much].',
+                    'I would like milk, but not [a lot|much].',
+                    'I want some milk, but not [a lot|much].',
+                    'I would like some milk, but not [a lot|much].',
                 ]
 
     - id: table
@@ -642,7 +622,7 @@ reading:
         Caupō: Salvēte, amīcī! Quid vultis?
         Marcus: Salvē, caupō! Quid habēs?
         Caupō: Pānem, caseum, ōva et piscem habeō. Vīnum quoque habeō: vīnum Graecum dulce est, et vīnum Rōmānum bonum est.
-        Sextus: Ego piscem et pānem volō, et paulum vīnum Graecum.
+        Sextus: Ego piscem et pānem volō, et vīnum Graecum, sed nōn multum.
         Marcus: Ego ōva et caseum volō. Vīnum nōn volō: aquam bibō.
         Caupō: Statim, amīcī!
         Nunc Marcus et Sextus sedent et cēnant. Cibus bonus est. Marcus amīcōs videt: Iūlia et soror Iūliae intrant. Marcus amīcās salūtat. Iūlia pōma et mel vult, quia mel dulce est.

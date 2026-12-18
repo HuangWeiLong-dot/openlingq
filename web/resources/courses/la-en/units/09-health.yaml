@@ -242,6 +242,8 @@ lessons:
               itaque,
               vocāmus,
               aegrōs,
+              cūrat,
+              cūrāre,
           ]
       exercises:
           - id: pain-01
@@ -317,14 +319,10 @@ lessons:
           - id: pain-10
             type: translate
             from: la
-            prompt: Medica aegrōs vocat, et omnēs gaudent.
+            prompt: Medica aegrōs cūrat, et omnēs gaudent.
             answers:
                 [
-                    'The doctor calls the sick, and everyone is glad.',
-                    'The doctor is calling the sick, and everyone is glad.',
-                    'The doctor calls the sick in, and everyone is glad.',
-                    'The doctor calls the sick, and everyone is happy.',
-                    'The doctor is calling the sick, and everyone is happy.',
+                    'The doctor [treats|is treating|takes care of|looks after|is looking after] the sick, and everyone is [glad|happy].',
                 ]
 
     - id: do-this
@@ -532,8 +530,6 @@ lessons:
               tē,
               mē,
               cūrā,
-              cūrat,
-              cūrāre,
               melius,
               mox,
               quiēte,

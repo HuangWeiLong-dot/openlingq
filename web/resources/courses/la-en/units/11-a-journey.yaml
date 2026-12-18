@@ -487,7 +487,7 @@ lessons:
 
           - id: journey-03
             type: gap
-            text: Ā Brundisiō in Graeciam ___.
+            text: Brundisiō in Graeciam ___.
             translation: From Brundisium we will sail to Greece.
             choices: [nāvigābimus, nāvigābunt]
             answers: [nāvigābimus]
@@ -680,7 +680,7 @@ reading:
     title: Iter in Graeciam
     text: |
         Marcus Sextō salūtem dīcit.
-        Crās Rōmā discēdam et iter in Graeciam faciam. Prīmō pedibus et raedā ad Brundisium veniam. Iter longum erit, sed viae Rōmānae bonae sunt.
+        Crās Rōmā discēdam et iter in Graeciam faciam. Prīmō pedibus et raedā Brundisium veniam. Iter longum erit, sed viae Rōmānae bonae sunt.
         Brundisiī nāvem magnam inveniam. Inde marī nāvigābimus. Sī ventus bonus erit, mox in Graeciā erimus. Sī tempestās erit, fortasse aeger erō!
         Athēnīs multa templa vidēbō, et linguam Graecam discam. Ibi magister Graecus mē docēbit, et librōs Graecōs legam.
         Tū, amīce, Rōmae manēbis. Scrībēsne mihi? Ego tibi multās epistulās scrībam.

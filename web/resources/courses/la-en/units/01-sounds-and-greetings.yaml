@@ -161,8 +161,9 @@ lessons:
           A line over a vowel, a macron, means it is long: hold it about twice
           as long. Long ā is the a of father, ē the a of late, ī the ee of see,
           ō the o of note, ū the oo of food. Romans didn't write macrons, so you
-          don't have to type them. To give your name, say mihi nōmen est, "to me
-          the name is".
+          don't have to type them, and their one letter V was both u and v: type
+          either, and i or j for the i of Iūlia (YOO-li-a). To give your name,
+          say mihi nōmen est, "to me the name is".
       words: [nōmen, mihi, tibi, quid, quis, ita, minimē, nōn, sed]
       exercises:
           - id: names-01
@@ -174,7 +175,7 @@ lessons:
           - id: names-02
             type: choose
             prompt: nōmen
-            choices: [NOH-men, NO-men, NOO-men]
+            choices: [NOH-men, NUM-en, NOW-men]
             answer: NOH-men
 
           - id: names-03

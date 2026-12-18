@@ -17,7 +17,8 @@ words:
     - { text: amās, gloss: you love; you like (one person), lemma: amāre }
     - { text: amat, gloss: he loves; she loves, lemma: amāre }
     - { text: amāre, gloss: to love; to like }
-    - { text: vīlla, gloss: house; country house }
+    - { text: vīlla, gloss: country house; farmhouse (a house with land outside the city) }
+    - { text: domus, gloss: house; home (in a town) }
     - { text: nunc, gloss: now }
     - { text: ibi, gloss: there }
 
@@ -105,7 +106,8 @@ lessons:
           A Latin verb names its doer in its ending: habitō, I live; habitās,
           you live; habitat, he or she lives. So the verb alone is a sentence,
           and ego and tū only add emphasis. Verbs like these, whose dictionary
-          form ends in -āre, are the first conjugation.
+          form ends in -āre, are the first conjugation. A Roman's house in town
+          is a domus; a vīlla is a house in the country.
       words:
           [
               habitō,
@@ -121,6 +123,7 @@ lessons:
               amat,
               amāre,
               vīlla,
+              domus,
               nunc,
               ibi,
           ]
@@ -131,7 +134,7 @@ lessons:
                 - [habitō, I live]
                 - [labōrās, you work]
                 - [amat, she loves]
-                - [vīlla, house]
+                - [vīlla, country house]
 
           - id: live-02
             type: choose
@@ -705,8 +708,8 @@ lessons:
 reading:
     title: Domī
     text: |
-        Familia mea Rōmae habitat. Vīlla nōn magna est, sed hortus magnus est.
+        Familia mea Rōmae habitat. Domus nōn magna est, sed hortus magnus est.
         Hodiē avus cēnam parat, quia avia fessa est. Māter mēnsam parat. Iūlia et Claudia aquam portant. Ego et Sextus labōrāmus, sed nōn saepe!
-        Pater nōn domī est: ibi labōrat. Avia hortum et equōs spectat.
+        Pater nōn domī est, quia labōrat. Avia hortum et rosās spectat.
         Ecce! Quīntus intrat et dōnum portat. Quīntus Iūliam amat, et Iūlia rosās amat. Iūlia dōnum spectat et laeta est.
         Sextus clāmat: "Cūr Quīntus semper dōna portat?" Nunc pater intrat et familiam salūtat. Laetī sumus, et cēnam exspectāmus.

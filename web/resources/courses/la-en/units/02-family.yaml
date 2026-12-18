@@ -53,7 +53,7 @@ words:
     - { text: fessus, gloss: tired }
     - { text: fessa, gloss: tired (with feminine words), lemma: fessus }
     - { text: laetī, gloss: happy (with masculine plural words), lemma: laetus }
-    - { text: laetae, gloss: happy (with feminine plural words), lemma: laeta }
+    - { text: laetae, gloss: happy (with feminine plural words), lemma: laetus }
     - { text: fessae, gloss: tired (with feminine plural words), lemma: fessus }
     - { text: fessī, gloss: tired (with masculine plural words), lemma: fessus }
     - { text: parvī, gloss: small; little (with masculine plural words), lemma: parvus }

@@ -73,7 +73,6 @@ words:
     # Lesson getting-around
     - { text: domum, gloss: home (going home); house (as object), lemma: domus }
     - { text: domō, gloss: from home, lemma: domus }
-    - { text: domus, gloss: house; home }
     - { text: pedibus, gloss: on foot }
     - { text: equō, gloss: '(on, by) horse; (to, for) the horse', lemma: equus }
     - { text: raeda, gloss: carriage; travelling coach }
@@ -545,7 +544,6 @@ lessons:
           [
               domum,
               domō,
-              domus,
               pedibus,
               equō,
               raeda,
@@ -693,7 +691,7 @@ lessons:
 reading:
     title: Ad forum
     text: |
-        Hodiē Marcus cum patre et sorōre Rōmae est. Domō discēdunt et ad forum ambulant. Forum nōn longē est, sed prope domum nōn est.
+        Hodiē Marcus et Iūlia cum patre domō discēdunt et ad forum ambulant. Forum nōn longē est, sed prope domum nōn est.
         In viā multī virī et fēminae sunt. Puerī per viās currunt. Ecce raeda! Virī et fēminae ad dextram et ad sinistram festīnant.
         In forō Marcus templa magna videt. Iūlia ad tabernam currit, quia pōma vult. Sed Iūlia pecūniam nōn habet!
         "Pater, potesne mihi pecūniam dare?" Pater rīdet et fīliae pecūniam dat.

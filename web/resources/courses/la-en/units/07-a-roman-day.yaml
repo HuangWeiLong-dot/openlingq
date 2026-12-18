@@ -86,7 +86,6 @@ words:
     - { text: magnam, gloss: big; great (with feminine words; as object), lemma: magnus }
     - { text: habēbat, gloss: he had; she used to have, lemma: habēre }
     - { text: lūdēbāmus, gloss: we were playing; we used to play, lemma: lūdere }
-    - { text: lavābam, gloss: I was washing; I was cleaning, lemma: lavāre }
     - { text: dum, gloss: while }
     - { text: fābula, gloss: story; tale }
     - { text: fābulās, gloss: stories (as object), lemma: fābula }
@@ -149,8 +148,8 @@ lessons:
 
           - id: hours-03
             type: gap
-            text: Hōra ___ est. Merīdiē cēnam nōn habēmus.
-            translation: It is the sixth hour. At noon we don't have dinner.
+            text: Hōra ___ est, et merīdiēs est.
+            translation: It is the sixth hour, and it is midday.
             choices: [sexta, sextus]
             answers: [sexta]
 
@@ -565,7 +564,6 @@ lessons:
               magnam,
               habēbat,
               lūdēbāmus,
-              lavābam,
               dum,
               fābula,
               fābulās,
@@ -663,21 +661,18 @@ lessons:
           - id: used-to-11
             type: translate
             from: la
-            prompt: Ubi heri erās? Domī eram et cubiculum lavābam.
+            prompt: Ubi heri erās? Domī eram et librum legēbam.
             answers:
                 [
-                    'Where were you yesterday? I was at home cleaning my bedroom.',
-                    'Where were you yesterday? I was at home and was washing the bedroom.',
-                    'Where were you yesterday? I was at home and I was cleaning the bedroom.',
-                    'Where were you yesterday? I was at home and was cleaning my bedroom.',
-                    'Where were you yesterday? I was at home cleaning the bedroom.',
+                    'Where were you yesterday? I was at home [reading|and was reading|and I was reading] a book.',
+                    'Where were you yesterday? I was at home [reading|and was reading|and I was reading] the book.',
                 ]
 
 reading:
     title: Diēs Rōmānus
     text: |
-        Cotīdiē Marcus hōrā prīmā surgit. Ientāculum capit: pānem et paulum caseum. Deinde cum Sextō in lūdum ambulat.
+        Cotīdiē Marcus hōrā prīmā surgit. Ientāculum capit: pānem et caseum. Deinde cum Sextō in lūdum ambulat.
         In lūdō discipulī legunt et scrībunt. Merīdiē domum veniunt et prandium capiunt. Post prandium in hortō lūdunt.
-        Hōrā nōnā pater ē forō venit. Tum familia ad thermās ambulat. Post thermās cēnāmus. Vesperī avus fābulās nārrat.
+        Hōrā nōnā pater ē forō venit. Tum familia ad thermās ambulat. Post thermās cēnant. Vesperī avus fābulās nārrat.
         Ōlim avus in Graeciā habitābat. Tum nauta erat, et nāvem magnam habēbat. Cotīdiē labōrābat, et nocte stellās spectābat.
-        Nunc avus nōn labōrat. Tōtum diem in hortō sedet, sed nōn dormit: fābulās nārrat, et nōs audīmus.
+        Nunc avus nōn labōrat. Tōtum diem in hortō sedet, sed nōn dormit: fābulās nārrat, et puerī audiunt.
