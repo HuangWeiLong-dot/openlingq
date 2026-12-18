@@ -7,4 +7,5 @@ var All = []laravel.Command{
 	&GrantAdmin{},
 	&ValidateCourses{},
 	&ImportCourses{},
+	&DownloadSpeech{},
 }

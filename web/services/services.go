@@ -10,6 +10,7 @@ import (
 
 	"app/docs"
 	"app/resources"
+	"app/speech"
 )
 
 type Services struct {
@@ -23,7 +24,10 @@ type Services struct {
 	DictionaryURL string
 	Stripe        Stripe
 	Desertant     Desertant
-	Docs          *docs.Library
+	// Phonon is which languages devices speak with Gradium's Phonon models,
+	// and where the model files are.
+	Phonon speech.Settings
+	Docs   *docs.Library
 	// Registration is whether new people may sign up, with a password or
 	// Google. A private install turns it off.
 	Registration bool
@@ -89,6 +93,14 @@ func New(env *config.Env, app *laravel.App) Services {
 		Desertant: Desertant{
 			Enabled: env.Bool("DESERTANT_ENABLED", true),
 			APIKey:  env.String("DESERTANT_API_KEY", ""),
+		},
+		Phonon: speech.Settings{
+			Enabled:       env.Bool("PHONON_ENABLED", true),
+			Languages:     speech.ParseLanguages(env.String("PHONON_LANGUAGES", "en")),
+			NonCommercial: env.Bool("PHONON_NONCOMMERCIAL", false),
+			Dir:           env.String("PHONON_DIR", ""),
+			URL:           env.String("PHONON_URL", ""),
+			Hub:           env.String("PHONON_HUB_URL", "https://huggingface.co"),
 		},
 		DictionaryURL:  env.String("DICTIONARY_URL", "https://en.wiktionary.org/api/rest_v1"),
 		Registration:   env.Bool("REGISTRATION_ENABLED", true),

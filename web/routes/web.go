@@ -48,6 +48,7 @@ import (
 	"app/handlers/sessions"
 	"app/handlers/sitemaps"
 	"app/handlers/sociallogin"
+	"app/handlers/speechfiles"
 	"app/handlers/studylanguages"
 	"app/handlers/subscriptions"
 	"app/handlers/suspensions"
@@ -75,6 +76,8 @@ func Web(route *routing.Router, cfg *config.Config) {
 	route.Get("/sitemap.xml", sitemaps.Show)
 	route.Get("/llms.txt", llmstxt.Show).Name("llms")
 	route.Get("/llms-full.txt", llmsfull.Show).Name("llms.full")
+	// Phonon's models and voices, for the browser and the apps to speak with.
+	route.Get("/speech/{language}/{file}", speechfiles.Show).Name("speech.files")
 
 	route.Middleware(auth.RedirectIfAuthenticated{}).WithHead(seo.Private).Group(func(route *routing.Router) {
 		route.Get("/login", sessions.Create).Name("login")

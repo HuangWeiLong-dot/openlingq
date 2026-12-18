@@ -173,6 +173,8 @@ func share(r *web.Request) (inertia.Props, error) {
 		"discord.enabled": services.From(r).DiscordEnabled,
 		// The on-device models pages may run, and their key.
 		"desertant": services.From(r).Desertant,
+		// The languages pages speak with Phonon on the device, and its files.
+		"speech": services.From(r).Phonon.Offer(cfg.App.StoragePath()),
 		// Whether to offer sign-up links at all.
 		"auth.registration": services.From(r).Registration,
 	}

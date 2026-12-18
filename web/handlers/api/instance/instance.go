@@ -3,9 +3,12 @@
 package instance
 
 import (
+	"go.laravel.com/config"
+	"go.laravel.com/urls"
 	"go.laravel.com/web"
 
 	"app/services"
+	"app/speech"
 	"app/support/languages"
 )
 
@@ -18,6 +21,9 @@ type Instance struct {
 	// Desertant says whether the apps should run Desert Ant's on-device
 	// models, and with which key.
 	Desertant services.Desertant `json:"desertant"`
+	// Speech says which languages the apps should speak with Gradium's
+	// Phonon models on the device, and where to download each one's files.
+	Speech speech.Offer `json:"speech"`
 }
 
 type Providers struct {
@@ -31,5 +37,7 @@ func Show(r *web.Request) *web.Response {
 		Providers:    Providers{Google: services.From(r).GoogleEnabled},
 		Languages:    languages.All,
 		Desertant:    services.From(r).Desertant,
+		Speech: services.From(r).Phonon.Offer(config.From(r).App.StoragePath()).
+			Absolute(func(path string) string { return urls.To(r, path) }),
 	})
 }
