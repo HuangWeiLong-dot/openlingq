@@ -31,6 +31,7 @@ import com.openlingq.app.speech.Voice
 import com.openlingq.app.ui.guided.Player
 import com.openlingq.app.ui.guided.PlayerViewModel
 import com.openlingq.app.ui.theme.OpenLingQTheme
+import java.time.OffsetDateTime
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -75,7 +76,7 @@ private class FakeServer : GuidedSource {
         }
     }
 
-    override suspend fun complete(attemptId: Long, start: StartAttempt?) =
+    override suspend fun complete(attemptId: Long, start: StartAttempt?, finishedAt: OffsetDateTime) =
         AttemptResult(attemptId, kind = AttemptKind.Lesson, score = 5, total = 6, passed = true, xp = 35, wordsAdded = 2, stats = StudyStats(streak = 3, todayXp = 35, dailyGoal = 20, goalMet = true))
 }
 

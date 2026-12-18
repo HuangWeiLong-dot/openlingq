@@ -2,6 +2,8 @@ package com.openlingq.app.data
 
 import com.openlingq.app.AppContainer
 import java.io.IOException
+import java.time.OffsetDateTime
+import java.time.format.DateTimeFormatter
 import java.util.TimeZone
 import kotlinx.serialization.builtins.serializer
 import retrofit2.HttpException
@@ -15,8 +17,11 @@ interface GuidedSource {
 
     suspend fun answer(attemptId: Long, answer: GuidedAnswer): AnswerResult
 
-    /** Finishes the attempt; null when offline, in which case it was queued to send later. */
-    suspend fun complete(attemptId: Long, start: StartAttempt?): AttemptResult?
+    /**
+     * Finishes the attempt, [finishedAt] being when its last exercise was answered; null when
+     * offline, in which case it was queued to send later, still counting on the day it was finished.
+     */
+    suspend fun complete(attemptId: Long, start: StartAttempt?, finishedAt: OffsetDateTime): AttemptResult?
 }
 
 /**
@@ -59,13 +64,13 @@ class GuidedRepository(private val container: AppContainer) : GuidedSource {
 
     override suspend fun answer(attemptId: Long, answer: GuidedAnswer) = api.answerExercise(attemptId, answer)
 
-    override suspend fun complete(attemptId: Long, start: StartAttempt?): AttemptResult? {
-        val body = TimeZoneBody(timeZone())
+    override suspend fun complete(attemptId: Long, start: StartAttempt?, finishedAt: OffsetDateTime): AttemptResult? {
+        val body = completionBody(finishedAt)
         val result = try {
             api.completeAttempt(attemptId, body)
         } catch (_: IOException) {
             // Completing is safe to send again: the server answers a finished attempt with the same result.
-            container.outbox.add("POST", "guided/attempts/$attemptId/completion", ApiJson.encodeToString(TimeZoneBody.serializer(), body))
+            container.outbox.add("POST", "guided/attempts/$attemptId/completion", ApiJson.encodeToString(CompletionBody.serializer(), body))
             OutboxWorker.schedule(container.context)
             null
         }
@@ -103,5 +108,13 @@ class GuidedRepository(private val container: AppContainer) : GuidedSource {
     companion object {
         /** The learner's IANA time zone, so the server's "today" is theirs. */
         fun timeZone(): String = TimeZone.getDefault().id
+
+        private val RFC3339 = DateTimeFormatter.ofPattern("uuuu-MM-dd'T'HH:mm:ssXXX")
+
+        /** RFC 3339 with the offset, to the second: 2026-12-17T23:40:00+01:00. */
+        fun rfc3339(time: OffsetDateTime): String = time.format(RFC3339)
+
+        /** What completing sends: the learner's time zone, and when the lesson was finished, in that zone. */
+        fun completionBody(finishedAt: OffsetDateTime, zone: String = timeZone()) = CompletionBody(zone, rfc3339(finishedAt))
     }
 }

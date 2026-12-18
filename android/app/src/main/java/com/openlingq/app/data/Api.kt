@@ -125,7 +125,7 @@ interface Api {
     suspend fun answerExercise(@Path("id") id: Long, @Body answer: GuidedAnswer): AnswerResult
 
     @POST("guided/attempts/{id}/completion")
-    suspend fun completeAttempt(@Path("id") id: Long, @Body zone: TimeZoneBody): AttemptResult
+    suspend fun completeAttempt(@Path("id") id: Long, @Body completion: CompletionBody): AttemptResult
 
     @POST("guided/units/{id}/reading")
     suspend fun openReading(@Path("id") unitId: Long): Lesson

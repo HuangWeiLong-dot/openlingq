@@ -240,8 +240,9 @@ data class AnswerResult(
     val retry: Boolean = false,
 )
 
+/** POST /guided/attempts/{id}/completion: the learner's day, and when the lesson was finished (RFC 3339 with an offset). */
 @Serializable
-data class TimeZoneBody(val timeZone: String)
+data class CompletionBody(val timeZone: String, val finishedAt: String? = null)
 
 @Serializable
 data class Mistake(

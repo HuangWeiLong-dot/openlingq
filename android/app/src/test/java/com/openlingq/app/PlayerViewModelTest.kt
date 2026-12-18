@@ -19,6 +19,8 @@ import com.openlingq.app.data.Verdict
 import com.openlingq.app.ui.guided.PlayerViewModel
 import com.openlingq.app.ui.guided.remainingTurns
 import java.io.IOException
+import java.time.OffsetDateTime
+import java.time.ZoneOffset
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -55,7 +57,9 @@ private class FakeSource(
     val sent = mutableListOf<GuidedAnswer>()
     val tried = mutableSetOf<Long>()
     var completions = 0
+    val finishedAt = mutableListOf<OffsetDateTime>()
     var failNextAnswer = false
+    var failNextCompletion = false
     var started: StartAttempt? = null
 
     override suspend fun play(start: StartAttempt): AttemptProgress {
@@ -80,8 +84,13 @@ private class FakeSource(
         }
     }
 
-    override suspend fun complete(attemptId: Long, start: StartAttempt?): AttemptResult? {
+    override suspend fun complete(attemptId: Long, start: StartAttempt?, finishedAt: OffsetDateTime): AttemptResult? {
         completions++
+        this.finishedAt += finishedAt
+        if (failNextCompletion) {
+            failNextCompletion = false
+            throw IllegalStateException("server error")
+        }
         if (offline) return null
         val right = sent.groupBy { it.exerciseId }.count { (_, answers) -> answers.first().answer == "a" || answers.first().pairs != null }
         return AttemptResult(attemptId = attemptId, score = right, total = progress.attempt.exercises.size, xp = 10 + 5 * right)
@@ -324,5 +333,35 @@ class PlayerViewModelTest {
         val attempt = lesson(1, 2)
         val answers = listOf(GivenAnswer(exerciseId = 1, verdict = Verdict.Wrong))
         assertEquals(listOf(2L, 1L), remainingTurns(AttemptProgress(attempt, answers)).queue.map { it.id })
+    }
+
+    @Test
+    fun completingSendsWhenTheLastExerciseWasAnswered() {
+        val source = FakeSource(AttemptProgress(lesson(1)))
+        var clock = OffsetDateTime.of(2026, 12, 17, 23, 40, 0, 0, ZoneOffset.ofHours(1))
+        val model = PlayerViewModel(source, StartAttempt(lessonId = 3), SavedStateHandle(), now = { clock })
+        model.begin()
+        model.answer("a")
+        source.failNextCompletion = true
+        model.next()
+        assertNotNull(model.state.value.failure)
+        // Tried again later, past midnight: still the time the lesson was finished.
+        clock = clock.plusMinutes(30)
+        model.finish()
+        assertNotNull(model.state.value.completion)
+        val finished = OffsetDateTime.of(2026, 12, 17, 23, 40, 0, 0, ZoneOffset.ofHours(1))
+        assertEquals(listOf(finished, finished), source.finishedAt)
+    }
+
+    @Test
+    fun aLessonFinishedOfflineIsQueuedWithItsTime() {
+        val source = FakeSource(AttemptProgress(lesson(1)), offline = true)
+        val at = OffsetDateTime.of(2026, 12, 17, 23, 59, 30, 0, ZoneOffset.ofHours(-5))
+        val model = PlayerViewModel(source, StartAttempt(lessonId = 3), SavedStateHandle(), now = { at })
+        model.begin()
+        model.answer("a")
+        model.next()
+        assertTrue(model.state.value.completionQueued)
+        assertEquals(listOf(at), source.finishedAt)
     }
 }

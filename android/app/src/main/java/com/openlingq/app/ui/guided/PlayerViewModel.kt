@@ -14,6 +14,7 @@ import com.openlingq.app.data.GuidedAnswer
 import com.openlingq.app.data.GuidedSource
 import com.openlingq.app.data.StartAttempt
 import com.openlingq.app.data.Verdict
+import java.time.OffsetDateTime
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -85,6 +86,8 @@ class PlayerViewModel(
     private val source: GuidedSource,
     private val start: StartAttempt?,
     private val saved: SavedStateHandle,
+    /** The device's time, in its own zone; a test sets it. */
+    private val now: () -> OffsetDateTime = { OffsetDateTime.now() },
 ) : ViewModel() {
     private val _state = MutableStateFlow(PlayerState())
     val state = _state.asStateFlow()
@@ -94,6 +97,9 @@ class PlayerViewModel(
         set(value) {
             saved[ATTEMPT] = value
         }
+
+    /** When the last exercise was answered, kept if completing has to be tried again. */
+    private var finishedAt: OffsetDateTime? = null
 
     init {
         load()
@@ -175,9 +181,10 @@ class PlayerViewModel(
         val id = _state.value.attempt?.id ?: return
         if (_state.value.completing || _state.value.finished) return
         _state.update { it.copy(completing = true, failure = null) }
+        val at = finishedAt ?: now().also { finishedAt = it }
         viewModelScope.launch {
             try {
-                val result = source.complete(id, start)
+                val result = source.complete(id, start, at)
                 _state.update { it.copy(completing = false, completion = result, completionQueued = result == null) }
             } catch (e: CancellationException) {
                 throw e

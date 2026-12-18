@@ -7,16 +7,20 @@ import com.openlingq.app.data.AttemptKind
 import com.openlingq.app.data.AttemptProgress
 import com.openlingq.app.data.AttemptResult
 import com.openlingq.app.data.Catalogue
+import com.openlingq.app.data.CompletionBody
 import com.openlingq.app.data.CoursePath
 import com.openlingq.app.data.Dashboard
 import com.openlingq.app.data.DailyGoal
 import com.openlingq.app.data.ExerciseType
 import com.openlingq.app.data.GuidedAnswer
+import com.openlingq.app.data.GuidedRepository
 import com.openlingq.app.data.Instance
 import com.openlingq.app.data.PathState
 import com.openlingq.app.data.StartAttempt
 import com.openlingq.app.data.Verdict
 import com.openlingq.app.ui.guided.remainingTurns
+import java.time.OffsetDateTime
+import java.time.ZoneOffset
 import kotlinx.serialization.builtins.ListSerializer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -159,5 +163,14 @@ class GuidedJsonTest {
             """{"daily_goal":30,"time_zone":"Europe/Madrid"}""",
             ApiJson.encodeToString(DailyGoal.serializer(), DailyGoal(30, "Europe/Madrid")),
         )
+        assertEquals(
+            """{"time_zone":"Europe/Madrid","finished_at":"2026-12-17T23:40:00+01:00"}""",
+            ApiJson.encodeToString(
+                CompletionBody.serializer(),
+                GuidedRepository.completionBody(OffsetDateTime.of(2026, 12, 17, 23, 40, 0, 123_000_000, ZoneOffset.ofHours(1)), "Europe/Madrid"),
+            ),
+        )
+        assertEquals("2026-12-18T04:05:06Z", GuidedRepository.rfc3339(OffsetDateTime.of(2026, 12, 18, 4, 5, 6, 0, ZoneOffset.UTC)))
+        assertEquals("2026-12-18T04:05:06-03:30", GuidedRepository.rfc3339(OffsetDateTime.of(2026, 12, 18, 4, 5, 6, 0, ZoneOffset.ofHoursMinutes(-3, -30))))
     }
 }
