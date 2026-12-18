@@ -1,0 +1,595 @@
+id: first-words
+title: First words
+description: Say hello and goodbye, give your name, say where you're from and where you live, and ask how someone is.
+cefr: A1
+
+# Every word or phrase the unit's exercises and reading use for the first
+# time, with its meaning. Each one is taught by exactly one lesson below.
+words:
+    # Lesson hello
+    - { text: hallo, gloss: hello; hi }
+    - { text: guten Morgen, gloss: good morning }
+    - { text: guten Tag, gloss: hello; good day (from late morning to the evening) }
+    - { text: guten Abend, gloss: good evening }
+    - { text: gute Nacht, gloss: good night (when going to bed) }
+    - { text: guten, gloss: good (in greetings with der words), lemma: gut }
+    - { text: gute, gloss: good (with die words and plurals), lemma: gut }
+    - { text: Morgen, gloss: 'der Morgen: morning; morgen: tomorrow' }
+    - { text: Tag, gloss: 'der Tag: day' }
+    - { text: Abend, gloss: 'der Abend: evening' }
+    - { text: Nacht, gloss: 'die Nacht: night' }
+    - { text: tschüss, gloss: bye (informal) }
+    - { text: auf Wiedersehen, gloss: goodbye (polite) }
+    - { text: auf, gloss: on; onto; up }
+    - { text: Wiedersehen, gloss: 'das Wiedersehen: seeing again' }
+    - { text: danke, gloss: thank you; thanks }
+    - { text: bitte, gloss: please; you're welcome; here you are }
+
+    # Lesson names
+    - { text: ich, gloss: I }
+    - { text: du, gloss: 'you (to a friend, family, children)' }
+    - { text: Sie, gloss: 'you (polite, to one or more adults); sie: she, they' }
+    - { text: heißen, gloss: 'to be called; (wir, sie, Sie) are called' }
+    - { text: heiße, gloss: (ich) am called, lemma: heißen }
+    - { text: heißt, gloss: '(du) are called; (er, sie, es) is called', lemma: heißen }
+    - { text: wie, gloss: how; what (in wie heißt du) }
+    - { text: und, gloss: and }
+    - { text: freut mich, gloss: nice to meet you (literally it pleases me) }
+    - { text: freut, gloss: pleases }
+    - { text: mich, gloss: me }
+
+    # Lesson from
+    - { text: woher, gloss: where from }
+    - { text: kommen, gloss: 'to come; (wir, sie, Sie) come' }
+    - { text: komme, gloss: (ich) come, lemma: kommen }
+    - { text: kommst, gloss: (du) come, lemma: kommen }
+    - { text: aus, gloss: from (a place); out of }
+    - { text: ja, gloss: 'yes' }
+    - { text: nein, gloss: 'no' }
+    - { text: Herr, gloss: 'der Herr: Mr; gentleman' }
+    - { text: Frau, gloss: 'die Frau: Mrs; Ms; woman; wife' }
+
+    # Lesson live
+    - { text: wo, gloss: where }
+    - { text: wohnen, gloss: 'to live (somewhere); (wir, sie, Sie) live' }
+    - { text: wohne, gloss: (ich) live, lemma: wohnen }
+    - { text: wohnst, gloss: (du) live, lemma: wohnen }
+    - { text: in, gloss: in; into }
+    - { text: auch, gloss: too; also }
+    - { text: aber, gloss: but }
+    - { text: jetzt, gloss: now }
+    - { text: nicht, gloss: not }
+
+    # Lesson how
+    - { text: wie geht's, gloss: "how are you?; how's it going? (informal)" }
+    - { text: geht's, gloss: "goes it (in wie geht's: how are you)" }
+    - { text: wie geht es Ihnen, gloss: 'how are you? (polite)' }
+    - { text: geht, gloss: goes, lemma: gehen }
+    - { text: gehen, gloss: to go; to walk }
+    - { text: es, gloss: it }
+    - { text: Ihnen, gloss: '(to) you (polite); ihnen: (to) them' }
+    - { text: dir, gloss: (to) you (informal) }
+    - { text: mir, gloss: (to) me }
+    - { text: gut, gloss: good; well }
+    - { text: sehr, gloss: very }
+    - { text: schlecht, gloss: bad; badly }
+    - { text: so, gloss: so; like this }
+    - { text: es geht, gloss: so-so; not bad }
+
+lessons:
+    - id: hello
+      title: Hello and goodbye
+      tip: >-
+          German nouns always begin with a capital letter: der Morgen, der Tag, die Nacht.
+          Say guten Morgen until about ten, guten Tag during the day and guten Abend in the
+          evening; gute Nacht is for going to bed. Tschüss is casual, auf Wiedersehen polite.
+      words:
+          [
+              hallo,
+              guten Morgen,
+              guten Tag,
+              guten Abend,
+              gute Nacht,
+              guten,
+              gute,
+              Morgen,
+              Tag,
+              Abend,
+              Nacht,
+              tschüss,
+              auf Wiedersehen,
+              auf,
+              Wiedersehen,
+              danke,
+              bitte,
+          ]
+      exercises:
+          - id: hello-01
+            type: choose
+            prompt: Hallo!
+            choices: ['Hello!', 'Thank you!', 'Goodbye!']
+            answer: Hello!
+
+          - id: hello-02
+            type: choose
+            prompt: Danke.
+            choices: [Thank you., Please., Good night.]
+            answer: Thank you.
+
+          - id: hello-03
+            type: match
+            pairs:
+                - [hallo, hello]
+                - [tschüss, bye]
+                - [danke, thank you]
+                - [gute Nacht, good night]
+
+          - id: hello-04
+            type: listen
+            mode: pick
+            text: Guten Morgen!
+            translation: Good morning!
+            choices: ['Guten Morgen!', 'Guten Abend!', 'Gute Nacht!']
+
+          - id: hello-05
+            type: translate
+            from: de
+            prompt: Auf Wiedersehen!
+            answers: ['[Goodbye|Good bye|Bye|Bye-bye]!']
+
+          - id: hello-06
+            type: choose
+            from: en
+            prompt: Good evening!
+            choices: ['Guten Abend!', 'Guten Morgen!', 'Gute Nacht!']
+            answer: Guten Abend!
+
+          - id: hello-07
+            type: gap
+            text: Guten ___!
+            translation: Hello! (during the day)
+            choices: [Tag, Nacht]
+            answers: [Tag]
+
+          - id: hello-08
+            type: build
+            from: en
+            prompt: Hello, good morning.
+            answer: Hallo, guten Morgen.
+            distractors: [gute, Abend]
+
+          - id: hello-09
+            type: translate
+            from: en
+            prompt: Thanks, bye!
+            answers: ['Danke, tschüss!']
+
+          - id: hello-10
+            type: gap
+            text: ___ Nacht!
+            translation: Good night!
+            choices: [Gute, Guten]
+            answers: [Gute]
+
+          - id: hello-11
+            type: speak
+            text: Hallo, guten Tag!
+            translation: Hello, good day!
+
+    - id: names
+      title: What's your name?
+      tip: >-
+          Say du to friends, family, children and people of your age, and Sie, always with a
+          capital S, to adults you don't know, at work and in shops. The verb's ending changes
+          with the person: ich heiße, du heißt, Sie heißen. The letter ß sounds like ss, and
+          you may type ss instead.
+      words: [ich, du, Sie, heißen, heiße, heißt, wie, und, freut mich, freut, mich]
+      exercises:
+          - id: names-01
+            type: choose
+            prompt: Wie heißt du?
+            choices: ["What's your name?", 'How are you?', 'Where are you from?']
+            answer: What's your name?
+
+          - id: names-02
+            type: translate
+            from: de
+            prompt: Ich heiße Anna.
+            answers: ['[My name is|I am called|I am] Anna.']
+
+          - id: names-03
+            type: build
+            from: en
+            prompt: My name is Lukas.
+            answer: Ich heiße Lukas.
+            distractors: [heißt, du]
+
+          - id: names-04
+            type: gap
+            text: Wie ___ du?
+            translation: What's your name?
+            choices: [heißt, heiße, heißen]
+            answers: [heißt]
+
+          - id: names-05
+            type: match
+            pairs:
+                - [ich, I]
+                - [du, you (to a friend)]
+                - [und, and]
+                - [freut mich, nice to meet you]
+
+          - id: names-06
+            type: listen
+            mode: type
+            text: Wie heißen Sie?
+            translation: What's your name? (polite)
+
+          - id: names-07
+            type: translate
+            from: en
+            prompt: And what's your name? (to a friend)
+            answers: ['Und wie heißt du?', 'Und du? Wie heißt du?']
+
+          - id: names-08
+            type: choose
+            from: en
+            prompt: What's your name? (polite)
+            choices: ['Wie heißen Sie?', 'Wie heißt du?', 'Wie heiße ich?']
+            answer: Wie heißen Sie?
+
+          - id: names-09
+            type: gap
+            text: Ich ___ Paul.
+            translation: My name is Paul.
+            answers: [heiße]
+
+          - id: names-10
+            type: translate
+            from: en
+            prompt: Nice to meet you.
+            answers: [Freut mich.]
+
+          - id: names-11
+            type: build
+            from: de
+            prompt: Hallo, ich heiße Lena. Und du?
+            answer: Hello, my name is Lena. And you?
+            distractors: [your, are]
+
+          - id: names-12
+            type: speak
+            text: Hallo, ich heiße Jonas. Freut mich!
+            translation: Hello, my name is Jonas. Nice to meet you!
+
+    - id: from
+      title: Where are you from?
+      tip: >-
+          Most verbs take the same endings: ich komme, du kommst, Sie kommen. Use aus for the
+          country or town you come from: Ich komme aus Österreich. Herr and Frau go before a
+          surname, with Sie: Woher kommen Sie, Frau Weber?
+      words: [woher, kommen, komme, kommst, aus, ja, nein, Herr, Frau]
+      exercises:
+          - id: from-01
+            type: choose
+            prompt: Woher kommst du?
+            choices: ['Where are you from?', 'Where do you live?', "What's your name?"]
+            answer: Where are you from?
+
+          - id: from-02
+            type: match
+            pairs:
+                - [ja, 'yes']
+                - [nein, 'no']
+                - [woher, where from]
+                - [aus, from]
+
+          - id: from-03
+            type: gap
+            text: Ich ___ aus Deutschland.
+            translation: I'm from Germany.
+            choices: [komme, kommst, kommen]
+            answers: [komme]
+
+          - id: from-04
+            type: translate
+            from: de
+            prompt: Ich komme aus Wien.
+            answers: ['I [come|am] from [Vienna|Wien].']
+
+          - id: from-05
+            type: build
+            from: en
+            prompt: Where are you from, Mr Müller?
+            answer: Woher kommen Sie, Herr Müller?
+            distractors: [kommst, Frau]
+
+          - id: from-06
+            type: listen
+            mode: pick
+            text: Ja, ich komme aus Berlin.
+            translation: Yes, I'm from Berlin.
+            choices: ['Ja, ich komme aus Berlin.', 'Nein, ich komme aus Berlin.', 'Ja, ich komme aus Hamburg.']
+
+          - id: from-07
+            type: translate
+            from: en
+            prompt: Where are you from? (to a friend)
+            answers: ['Woher kommst du?']
+
+          - id: from-08
+            type: choose
+            from: en
+            prompt: Where are you from, Mrs Schmidt?
+            choices:
+                ['Woher kommen Sie, Frau Schmidt?', 'Woher kommst du, Frau Schmidt?', 'Woher kommen Sie, Herr Schmidt?']
+            answer: Woher kommen Sie, Frau Schmidt?
+
+          - id: from-09
+            type: gap
+            text: Woher ___ du, Lena?
+            translation: Where are you from, Lena?
+            answers: [kommst]
+
+          - id: from-10
+            type: translate
+            from: de
+            prompt: Nein, ich komme aus Österreich.
+            answers: ['No, I [come|am] from Austria.']
+
+          - id: from-11
+            type: speak
+            text: Ich komme aus England.
+            translation: I'm from England.
+
+    - id: live
+      title: Where do you live?
+      tip: >-
+          Wohnen means to live somewhere, and takes in: Ich wohne in Köln. Nicht makes a
+          sentence negative and comes after the verb: Ich wohne nicht in Köln. Auch means
+          too, and also comes after the verb: Ich wohne auch in Köln.
+      words: [wo, wohnen, wohne, wohnst, in, auch, aber, jetzt, nicht]
+      exercises:
+          - id: live-01
+            type: choose
+            prompt: Wo wohnst du?
+            choices: ['Where do you live?', 'Where are you from?', 'How are you?']
+            answer: Where do you live?
+
+          - id: live-02
+            type: match
+            pairs:
+                - [wo, where]
+                - [auch, too]
+                - [aber, but]
+                - [jetzt, now]
+                - [nicht, not]
+
+          - id: live-03
+            type: gap
+            text: Ich ___ in Hamburg.
+            translation: I live in Hamburg.
+            choices: [wohne, wohnst]
+            answers: [wohne]
+
+          - id: live-04
+            type: translate
+            from: de
+            prompt: Ich wohne jetzt in München.
+            answers:
+                - 'I [live|am living] in [Munich|München] now.'
+                - 'Now I [live|am living] in [Munich|München].'
+
+          - id: live-05
+            type: build
+            from: en
+            prompt: I'm from Italy, but I live in Berlin.
+            answer: Ich komme aus Italien, aber ich wohne in Berlin.
+            distractors: [wohnst, und]
+
+          - id: live-06
+            type: listen
+            mode: type
+            text: Wo wohnen Sie?
+            translation: Where do you live? (polite)
+
+          - id: live-07
+            type: translate
+            from: en
+            prompt: I don't live in Leipzig.
+            answers: [Ich wohne nicht in Leipzig.]
+
+          - id: live-08
+            type: choose
+            from: en
+            prompt: I live in Zürich too.
+            choices: [Ich wohne auch in Zürich., Ich wohne nicht in Zürich., Ich komme auch aus Zürich.]
+            answer: Ich wohne auch in Zürich.
+
+          - id: live-09
+            type: gap
+            text: Wo ___ du jetzt?
+            translation: Where do you live now?
+            answers: [wohnst]
+
+          - id: live-10
+            type: translate
+            from: en
+            prompt: Where do you live, Mrs Weber?
+            answers: ['Wo wohnen Sie, Frau Weber?']
+
+          - id: live-11
+            type: speak
+            text: Ich wohne in Köln, aber ich komme aus Leipzig.
+            translation: I live in Cologne, but I'm from Leipzig.
+
+    - id: how
+      title: How are you?
+      tip: >-
+          Ask a friend Wie geht's? or Wie geht es dir?, and an adult you say Sie to Wie geht es
+          Ihnen? The answer starts with mir, "to me": Mir geht es gut, or just Gut, danke. Es
+          geht means so-so.
+      words: [wie geht's, geht's, wie geht es Ihnen, geht, gehen, es, Ihnen, dir, mir, gut, sehr, schlecht, so, es geht]
+      exercises:
+          - id: how-01
+            type: choose
+            prompt: Wie geht's?
+            choices: ["How's it going?", "What's your name?", 'Where do you live?']
+            answer: How's it going?
+
+          - id: how-02
+            type: gap
+            text: Mir geht es sehr ___, danke.
+            translation: I'm very well, thank you.
+            choices: [gut, schlecht]
+            answers: [gut]
+
+          - id: how-03
+            type: translate
+            from: de
+            prompt: Wie geht es dir?
+            answers: ['How are you?', 'How are you doing?', "How's it going?"]
+
+          - id: how-04
+            type: match
+            pairs:
+                - [gut, good]
+                - [schlecht, bad]
+                - [sehr, very]
+                - [es geht, so-so]
+
+          - id: how-05
+            type: build
+            from: en
+            prompt: Good, thanks. And you?
+            answer: Gut, danke. Und dir?
+            distractors: [Ihnen, mich]
+
+          - id: how-06
+            type: listen
+            mode: pick
+            text: Wie geht es Ihnen?
+            translation: How are you? (polite)
+            choices: ['Wie geht es Ihnen?', 'Wie geht es dir?', 'Wie heißen Sie?']
+
+          - id: how-07
+            type: translate
+            from: en
+            prompt: How are you, Mr Becker?
+            answers: ['Wie geht es Ihnen, Herr Becker?']
+
+          - id: how-08
+            type: choose
+            from: en
+            prompt: I'm not so well.
+            choices: [Mir geht es nicht so gut., Mir geht es sehr gut., Ich heiße nicht so gut.]
+            answer: Mir geht es nicht so gut.
+
+          - id: how-09
+            type: gap
+            text: Gut, danke. Und ___, Frau Müller?
+            translation: Fine, thanks. And you, Mrs Müller?
+            choices: [Ihnen, dir]
+            answers: [Ihnen]
+
+          - id: how-10
+            type: translate
+            from: de
+            prompt: Es geht.
+            answers: [So-so., Not bad., OK., Okay., All right., Alright.]
+
+          - id: how-11
+            type: translate
+            from: en
+            prompt: I'm well too.
+            answers: [Mir geht es auch gut., Mir geht's auch gut., Auch gut.]
+
+          - id: how-12
+            type: speak
+            text: Sehr gut, danke. Und Ihnen?
+            translation: Very well, thank you. And you?
+
+# The unit's graded reading, opened in the reader once the lessons are done.
+# It uses only words the lessons taught, and the course's names.
+reading:
+    title: Guten Morgen, Anna!
+    text: |
+        Lukas: Guten Morgen! Ich heiße Lukas. Und wie heißt du?
+        Anna: Hallo, Lukas! Ich heiße Anna. Freut mich.
+        Lukas: Freut mich auch. Woher kommst du, Anna?
+        Anna: Ich komme aus Österreich, aus Salzburg. Und du?
+        Lukas: Ich komme aus Hamburg, aber ich wohne jetzt in Berlin. Wo wohnst du?
+        Anna: Ich wohne auch in Berlin.
+        Lukas: Wie geht's, Anna?
+        Anna: Gut, danke. Und dir?
+        Lukas: Es geht. Guten Tag, Frau Weber!
+        Frau Weber: Guten Tag! Wie geht es Ihnen?
+        Anna: Danke, sehr gut. Woher kommen Sie, Frau Weber?
+        Frau Weber: Ich komme aus Köln.
+        Anna: Auf Wiedersehen, Frau Weber! Tschüss, Lukas!
+        Lukas: Tschüss, Anna!
+
+test:
+    - id: first-words-test-01
+      type: choose
+      from: en
+      prompt: Good morning!
+      choices: ['Guten Morgen!', 'Gute Nacht!', 'Guten Abend!']
+      answer: Guten Morgen!
+
+    - id: first-words-test-02
+      type: translate
+      from: de
+      prompt: Wie heißen Sie?
+      answers: ["What's your name?", 'What are you called?']
+
+    - id: first-words-test-03
+      type: gap
+      text: Woher ___ Sie?
+      translation: Where are you from? (polite)
+      choices: [kommen, kommst, komme]
+      answers: [kommen]
+
+    - id: first-words-test-04
+      type: build
+      from: en
+      prompt: I live in Vienna now.
+      answer: Ich wohne jetzt in Wien.
+      distractors: [wohnst, aus]
+
+    - id: first-words-test-05
+      type: translate
+      from: en
+      prompt: My name is Emma and I'm from Canada.
+      answers: [Ich heiße Emma und ich komme aus Kanada., Ich heiße Emma und komme aus Kanada.]
+
+    - id: first-words-test-06
+      type: choose
+      prompt: Mir geht es nicht so gut.
+      choices: ["I'm not so well.", "I'm very well.", "I don't live here."]
+      answer: I'm not so well.
+
+    - id: first-words-test-07
+      type: gap
+      text: Wo ___ du?
+      translation: Where do you live?
+      answers: [wohnst]
+
+    - id: first-words-test-08
+      type: listen
+      mode: type
+      text: Auf Wiedersehen, Herr Schmidt!
+      translation: Goodbye, Mr Schmidt!
+
+    - id: first-words-test-09
+      type: translate
+      from: de
+      prompt: Ich wohne nicht in Berlin.
+      answers: ["I don't live in Berlin.", 'I am not living in Berlin.']
+
+    - id: first-words-test-10
+      type: choose
+      from: en
+      prompt: How are you? (to a friend)
+      choices: ['Wie geht es dir?', 'Wie geht es Ihnen?', 'Wie heißt du?']
+      answer: Wie geht es dir?
