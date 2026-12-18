@@ -376,7 +376,8 @@ lessons:
       tip: >-
           Phone numbers are read one digit at a time, or in pairs: tre tre otto,
           cinque due… Scusi is "excuse me" to someone you call Lei, scusa to a
-          friend. Per favore is "please", and ancora asks for something again.
+          friend. Per favore is "please". Come, scusi? is a polite "sorry?" when
+          you didn't catch something.
       words: [per favore, per, favore, scusi, scusa, giusto, certo, allora, ancora]
       exercises:
           - id: phone-01
@@ -399,8 +400,8 @@ lessons:
                 id: phone-04,
                 type: translate,
                 from: it,
-                prompt: 'Ancora, per favore.',
-                answers: ['[Again|Once more|One more time], please.'],
+                prompt: 'Come, scusi?',
+                answers: ['[Sorry|Pardon|Excuse me|I beg your pardon]?', 'Sorry, what?'],
             }
           - id: phone-05
             type: build
@@ -434,6 +435,11 @@ lessons:
             text: 'Allora, il numero è sei sei otto. È ___?'
             translation: 'So, the number is six six eight. Is that right?'
             answers: [giusto]
+          - id: phone-12
+            type: translate
+            from: it
+            prompt: Marco è ancora qui?
+            answers: ['Is Marco still here?']
           - {
                 id: phone-11,
                 type: speak,
@@ -450,7 +456,7 @@ reading:
         Matteo: Ho ventotto anni.
         Signora Colombo: E qual è il numero di telefono?
         Matteo: Tre tre otto, cinque due, sette nove.
-        Signora Colombo: Scusi, ancora, per favore.
+        Signora Colombo: Come, scusi?
         Matteo: Certo: tre tre otto, cinque due, sette nove.
         Signora Colombo: Giusto. Ha una macchina?
         Matteo: No, non ho la macchina. Ho una bicicletta.

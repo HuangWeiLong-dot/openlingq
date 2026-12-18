@@ -207,7 +207,7 @@ lessons:
           - id: seasons-04
             type: translate
             from: it
-            prompt: "D'estate fa caldo, ma la sera è fresco."
+            prompt: "D'estate fa caldo, ma la sera fa fresco."
             answers:
                 [
                     'In [the |]summer it is hot, but in the evening it is cool.',

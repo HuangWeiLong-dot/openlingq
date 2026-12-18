@@ -306,7 +306,7 @@ lessons:
                 id: drink-01,
                 type: choose,
                 prompt: 'Che cosa prendi?',
-                choices: ['What will you have?', 'What are you drinking?', 'What are you buying?'],
+                choices: ['What will you have?', 'Where are you going?', 'What are you buying?'],
                 answer: 'What will you have?',
             }
           - { id: drink-02, type: match, pairs: [[vino, wine], [birra, beer], [succo, juice], [rosso, red]] }

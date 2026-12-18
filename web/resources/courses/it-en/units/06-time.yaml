@@ -160,8 +160,8 @@ lessons:
           - {
                 id: clock-09,
                 type: gap,
-                text: 'Sono le nove e venti ___.',
-                translation: "It's twenty past nine.",
+                text: "Un'ora ha sessanta ___.",
+                translation: 'An hour has sixty minutes.',
                 choices: [minuti, ore],
                 answers: [minuti],
             }

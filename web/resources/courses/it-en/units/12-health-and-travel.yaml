@@ -596,8 +596,8 @@ test:
           id: health-and-travel-test-01,
           type: choose,
           prompt: Devo prendere una medicina.,
-          choices: [I have to take a medicine., I want to take a medicine., I took a medicine.],
-          answer: I have to take a medicine.,
+          choices: [I have to take some medicine., I want to take some medicine., I took some medicine.],
+          answer: I have to take some medicine.,
       }
     - {
           id: health-and-travel-test-02,
