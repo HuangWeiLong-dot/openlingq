@@ -23,11 +23,23 @@ function segmenter(language: string): Intl.Segmenter {
     return s;
 }
 
+/** The key a word is saved under; stress marks over Cyrillic vowels don't count (молоко́ is молоко). */
 export function normalize(text: string): string {
-    return text
+    return stripStress(text)
         .replace(/^[\p{P}\p{S}\s]+|[\p{P}\p{S}\s]+$/gu, '')
         .replace(/\s+/g, ' ')
         .toLowerCase();
+}
+
+export function stripStress(text: string): string {
+    if (!/[\u0300\u0301ѐѝ]/u.test(text)) {
+        return text;
+    }
+
+    return text
+        .normalize('NFD')
+        .replace(/(\p{Script=Cyrillic})[\u0300\u0301]/gu, '$1')
+        .normalize('NFC');
 }
 
 export function tokenize(text: string, language: string): Token[] {

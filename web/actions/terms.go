@@ -119,7 +119,7 @@ func TermsIn(ctx context.Context, user *models.User, language, text string) ([]T
 		left join terms l on l.id = t.lemma_id
 		where t.user_id = ? and t.language = ? and strpos(?, t.text) > 0
 		order by t.text`,
-		user.ID, language, strings.ToLower(text))
+		user.ID, language, strings.ToLower(reading.StripStress(text)))
 }
 
 // MarkKnown records words the user read without looking up as known, which is

@@ -49,6 +49,24 @@ func TestNormalizeLowercasesAndTrimsPunctuation(t *testing.T) {
 	}
 }
 
+func TestNormalizeDropsCyrillicStressMarksOnly(t *testing.T) {
+	cases := map[string]string{
+		"Молоко́":    "молоко",
+		"зна\u0300ю": "знаю",
+		"бу́ду":      "буду",
+		"cafe\u0301": "café",
+		"está":       "está",
+		"Ёлка":       "ёлка",
+		"ї́жак":      "їжак",
+	}
+
+	for in, want := range cases {
+		if got := reading.Normalize(in); got != want {
+			t.Errorf("Normalize(%q) = %q, want %q", in, got, want)
+		}
+	}
+}
+
 func TestParseHTMLKeepsBlocksAndSkipsChrome(t *testing.T) {
 	doc, err := reading.ParseHTML(strings.NewReader(`<html><head><title>Page</title><style>p{}</style></head>
 		<body><nav>Menu</nav><h1>El título</h1><p>Primer <b>párrafo</b>.</p>

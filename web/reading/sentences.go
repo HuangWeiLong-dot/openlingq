@@ -5,6 +5,8 @@ package reading
 import (
 	"strings"
 	"unicode"
+
+	"golang.org/x/text/unicode/norm"
 )
 
 // Paragraphs splits text on line breaks, dropping blank lines.
@@ -55,13 +57,36 @@ func Sentences(paragraph string) []string {
 }
 
 // Normalize returns the key a word or phrase is stored under: lowercase, with
-// surrounding punctuation and repeated spaces removed.
+// surrounding punctuation, repeated spaces and the stress marks of Cyrillic
+// words removed, so молоко́ is the same word as молоко.
 func Normalize(term string) string {
 	term = strings.TrimFunc(term, func(r rune) bool {
 		return unicode.IsPunct(r) || unicode.IsSpace(r) || unicode.IsSymbol(r)
 	})
 
-	return strings.ToLower(collapseSpaces(term))
+	return strings.ToLower(collapseSpaces(StripStress(term)))
+}
+
+// StripStress removes the acute and grave stress marks written over Cyrillic
+// vowels for learners. Other accents, like Spanish ones, are letters and stay.
+func StripStress(text string) string {
+	if !strings.ContainsAny(text, "\u0301\u0300ѐѝ") {
+		return text
+	}
+
+	var b strings.Builder
+	var previous rune
+	for _, r := range norm.NFD.String(text) {
+		if (r == '\u0301' || r == '\u0300') && unicode.Is(unicode.Cyrillic, previous) {
+			continue
+		}
+		if !unicode.Is(unicode.Mn, r) {
+			previous = r
+		}
+		b.WriteRune(r)
+	}
+
+	return norm.NFC.String(b.String())
 }
 
 func isTerminal(r rune) bool {
