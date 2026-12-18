@@ -1,0 +1,642 @@
+id: time
+title: Time and dates
+description: Tell the time, name the days and months, say when things happen and how often.
+cefr: A1
+
+words:
+    # Lesson clock
+    - { text: Uhr, gloss: "die Uhr: clock; watch; o'clock" }
+    - { text: wie spät, gloss: what time (in wie spät ist es) }
+    - { text: spät, gloss: late }
+    - { text: früh, gloss: early }
+    - { text: halb, gloss: half (halb vier is half past three) }
+    - { text: Viertel, gloss: 'das Viertel: quarter' }
+    - { text: nach, gloss: past (with times); after; to (a country or town) }
+    - { text: vor, gloss: to (with times); before; in front of }
+    - { text: genau, gloss: exactly }
+    - { text: schon, gloss: already }
+
+    # Lesson when
+    - { text: um, gloss: at (with clock times) }
+    - { text: wann, gloss: when }
+    - { text: von, gloss: from; of }
+    - { text: bis, gloss: until; till; to }
+    - { text: heute, gloss: today }
+    - { text: arbeiten, gloss: 'to work; (wir, sie, Sie) work' }
+    - { text: arbeite, gloss: (ich) work, lemma: arbeiten }
+    - { text: arbeitest, gloss: (du) work, lemma: arbeiten }
+    - { text: arbeitet, gloss: '(er, sie, es) works; (ihr) work', lemma: arbeiten }
+    - { text: beginnen, gloss: 'to begin; to start; (wir, sie, Sie) begin' }
+    - { text: beginnt, gloss: '(er, sie, es) begins; starts', lemma: beginnen }
+    - { text: Kurs, gloss: 'der Kurs: course; class' }
+    - { text: Film, gloss: 'der Film: film; movie' }
+
+    # Lesson days
+    - { text: Montag, gloss: 'der Montag: Monday' }
+    - { text: Dienstag, gloss: 'der Dienstag: Tuesday' }
+    - { text: Mittwoch, gloss: 'der Mittwoch: Wednesday' }
+    - { text: Donnerstag, gloss: 'der Donnerstag: Thursday' }
+    - { text: Freitag, gloss: 'der Freitag: Friday' }
+    - { text: Samstag, gloss: 'der Samstag: Saturday' }
+    - { text: Sonntag, gloss: 'der Sonntag: Sunday' }
+    - { text: Woche, gloss: 'die Woche: week' }
+    - { text: Wochenende, gloss: 'das Wochenende: weekend' }
+    - { text: Tage, gloss: days, lemma: Tag }
+    - { text: am, gloss: on (with days and dates); at the; on the (an dem) }
+    - { text: frei, gloss: 'free; off (frei haben: to have time off)' }
+    - { text: Zeit, gloss: 'die Zeit: time (Zeit haben: to be free)' }
+
+    # Lesson months
+    - { text: Januar, gloss: 'der Januar: January' }
+    - { text: Februar, gloss: 'der Februar: February' }
+    - { text: März, gloss: 'der März: March' }
+    - { text: April, gloss: 'der April: April' }
+    - { text: Mai, gloss: 'der Mai: May' }
+    - { text: Juni, gloss: 'der Juni: June' }
+    - { text: Juli, gloss: 'der Juli: July' }
+    - { text: August, gloss: 'der August: August' }
+    - { text: September, gloss: 'der September: September' }
+    - { text: Oktober, gloss: 'der Oktober: October' }
+    - { text: November, gloss: 'der November: November' }
+    - { text: Dezember, gloss: 'der Dezember: December' }
+    - { text: Monat, gloss: 'der Monat: month' }
+    - { text: Monate, gloss: months, lemma: Monat }
+    - { text: im, gloss: in the (in dem); in (with months and seasons) }
+    - { text: Geburtstag, gloss: 'der Geburtstag: birthday' }
+    - { text: ersten, gloss: first (in am ersten) }
+    - { text: zweiten, gloss: second (in am zweiten) }
+    - { text: dritten, gloss: third (in am dritten) }
+    - { text: zehnten, gloss: tenth (in am zehnten) }
+    - { text: zwanzigsten, gloss: twentieth (in am zwanzigsten) }
+
+    # Lesson often
+    - { text: immer, gloss: always }
+    - { text: oft, gloss: often }
+    - { text: manchmal, gloss: sometimes }
+    - { text: nie, gloss: never }
+    - { text: leider, gloss: unfortunately; I'm afraid }
+    - { text: vielleicht, gloss: maybe; perhaps }
+    - { text: morgens, gloss: in the morning; every morning }
+    - { text: abends, gloss: in the evening; every evening }
+    - { text: heute Abend, gloss: this evening; tonight }
+    - { text: gehe, gloss: (ich) go, lemma: gehen }
+    - { text: gehst, gloss: (du) go, lemma: gehen }
+    - { text: ins, gloss: into the; to the (in das) }
+    - { text: Kino, gloss: 'das Kino: cinema; movie theater' }
+    - { text: Party, gloss: 'die Party: party' }
+
+lessons:
+    - id: clock
+      title: What time is it?
+      tip: >-
+          Halb looks ahead to the next hour: halb vier is half past three, not half past four.
+          Viertel nach drei is quarter past three, Viertel vor vier quarter to four, and zehn
+          nach sechs ten past six. Es ist drei Uhr: Uhr takes no plural.
+      words: [Uhr, wie spät, spät, früh, halb, Viertel, nach, vor, genau, schon]
+      exercises:
+          - id: clock-01
+            type: choose
+            prompt: Wie spät ist es?
+            choices: ['What time is it?', 'How old are you?', 'Is it late?']
+            answer: What time is it?
+
+          - id: clock-02
+            type: translate
+            from: de
+            prompt: Es ist drei Uhr.
+            answers: ["It is [three o'clock|three|3 o'clock|3:00|3]."]
+
+          - id: clock-03
+            type: match
+            pairs:
+                - [halb vier, half past three]
+                - [Viertel nach drei, quarter past three]
+                - [Viertel vor vier, quarter to four]
+                - [drei Uhr, three o'clock]
+
+          - id: clock-04
+            type: gap
+            text: Es ist ___ acht.
+            translation: It's half past seven.
+            choices: [halb, Viertel]
+            answers: [halb]
+
+          - id: clock-05
+            type: listen
+            mode: pick
+            text: Es ist Viertel nach zehn.
+            translation: It's quarter past ten.
+            choices: [Es ist Viertel nach zehn., Es ist Viertel vor zehn., Es ist halb zehn.]
+
+          - id: clock-06
+            type: build
+            from: en
+            prompt: It's quarter to nine.
+            answer: Es ist Viertel vor neun.
+            distractors: [nach, halb]
+
+          - id: clock-07
+            type: translate
+            from: en
+            prompt: It's half past four.
+            answers: [Es ist halb fünf., Es ist vier Uhr dreißig., Halb fünf.]
+
+          - id: clock-08
+            type: gap
+            text: Es ist schon ___.
+            translation: It's already late.
+            answers: [spät]
+
+          - id: clock-09
+            type: choose
+            from: en
+            prompt: It's exactly twelve o'clock.
+            choices: [Es ist genau zwölf Uhr., Es ist halb zwölf., Es ist schon zwölf Uhr.]
+            answer: Es ist genau zwölf Uhr.
+
+          - id: clock-10
+            type: translate
+            from: de
+            prompt: Es ist zehn nach sechs.
+            answers: ['It is [ten past six|ten after six|six ten|6:10].']
+
+          - id: clock-11
+            type: translate
+            from: en
+            prompt: It's still early.
+            answers: [Es ist noch früh.]
+
+          - id: clock-12
+            type: speak
+            text: Es ist halb neun. Es ist schon spät!
+            translation: It's half past eight. It's already late!
+
+    - id: when
+      title: When does it start?
+      tip: >-
+          Use um with clock times: um acht Uhr. In a German statement the verb is always the
+          second item. When a time comes first, the subject moves after the verb: Ich arbeite
+          heute becomes Heute arbeite ich.
+      words: [um, wann, von, bis, heute, arbeiten, arbeite, arbeitest, arbeitet, beginnen, beginnt, Kurs, Film]
+      exercises:
+          - id: when-01
+            type: choose
+            prompt: Wann beginnt der Kurs?
+            choices: ['When does the course start?', 'Where is the course?', 'When does the film start?']
+            answer: When does the course start?
+
+          - id: when-02
+            type: gap
+            text: Der Film beginnt ___ acht Uhr.
+            translation: The film starts at eight o'clock.
+            choices: [um, für]
+            answers: [um]
+
+          - id: when-03
+            type: translate
+            from: de
+            prompt: Heute arbeite ich bis fünf.
+            answers: ['[Today I|I] [work|am working] [until|till] [five|5][ today|].']
+
+          - id: when-04
+            type: build
+            from: en
+            prompt: Today I'm working from nine to five.
+            answer: Heute arbeite ich von neun bis fünf.
+            answers: [Ich arbeite heute von neun bis fünf.]
+            distractors: [arbeitest, um]
+
+          - id: when-05
+            type: match
+            pairs:
+                - [heute, today]
+                - [morgen, tomorrow]
+                - [wann, when]
+                - [bis, until]
+                - [von, from]
+
+          - id: when-06
+            type: listen
+            mode: type
+            text: Morgen arbeite ich nicht.
+            translation: I'm not working tomorrow.
+
+          - id: when-07
+            type: gap
+            text: Morgen ___ ich um acht Uhr.
+            translation: Tomorrow I work at eight o'clock.
+            choices: [arbeite, arbeitet, arbeitest]
+            answers: [arbeite]
+
+          - id: when-08
+            type: translate
+            from: en
+            prompt: When are you working tomorrow? (to a friend)
+            answers: ['Wann arbeitest du morgen?']
+
+          - id: when-09
+            type: choose
+            from: en
+            prompt: Tomorrow I'm working.
+            choices: [Morgen arbeite ich., Morgen ich arbeite., Ich morgen arbeite.]
+            answer: Morgen arbeite ich.
+
+          - id: when-10
+            type: gap
+            text: Er ___ heute von acht bis vier.
+            translation: He's working from eight to four today.
+            answers: [arbeitet]
+
+          - id: when-11
+            type: translate
+            from: de
+            prompt: Der Kurs beginnt um halb sieben.
+            answers: ['The [course|class] [begins|starts|is starting] at [half past six|six thirty|6:30].']
+
+          - id: when-12
+            type: translate
+            from: en
+            prompt: The film starts at nine o'clock.
+            answers: ['Der Film beginnt um [neun|9][ Uhr|].']
+
+          - id: when-13
+            type: speak
+            text: Heute arbeite ich von acht bis vier.
+            translation: Today I work from eight to four.
+
+    - id: days
+      title: Days of the week
+      tip: >-
+          The days are all der words, and you say am with them: am Montag, am Wochenende. The
+          verb stays second: Am Samstag habe ich frei. Zeit haben, to have time, is how German
+          says to be free.
+      words:
+          [Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag, Woche, Wochenende, Tage, am, frei, Zeit]
+      exercises:
+          - id: days-01
+            type: match
+            pairs:
+                - [Montag, Monday]
+                - [Dienstag, Tuesday]
+                - [Mittwoch, Wednesday]
+                - [Donnerstag, Thursday]
+                - [Freitag, Friday]
+
+          - id: days-02
+            type: match
+            pairs:
+                - [Samstag, Saturday]
+                - [Sonntag, Sunday]
+                - [Woche, week]
+                - [Wochenende, weekend]
+                - [Zeit, time]
+
+          - id: days-03
+            type: gap
+            text: ___ Montag arbeite ich.
+            translation: On Monday I work.
+            choices: [Am, Um]
+            answers: [Am]
+
+          - id: days-04
+            type: translate
+            from: de
+            prompt: Am Wochenende habe ich frei.
+            answers:
+                - '[At|On] the weekend I [am free|am off|do not work].'
+                - 'I [am free|am off|do not work] [at|on] the weekend.'
+                - 'I have the weekend off.'
+
+          - id: days-05
+            type: build
+            from: en
+            prompt: On Saturday I have time.
+            answer: Am Samstag habe ich Zeit.
+            answers: [Ich habe am Samstag Zeit.]
+            distractors: [hat, um]
+
+          - id: days-06
+            type: listen
+            mode: pick
+            text: Hast du am Freitag Zeit?
+            translation: Are you free on Friday?
+            choices: ['Hast du am Freitag Zeit?', 'Hast du am Donnerstag Zeit?', 'Hast du am Samstag Zeit?']
+
+          - id: days-07
+            type: choose
+            prompt: Heute ist Mittwoch.
+            choices: [Today is Wednesday., Today is Monday., Tomorrow is Wednesday.]
+            answer: Today is Wednesday.
+
+          - id: days-08
+            type: translate
+            from: en
+            prompt: On Sunday I'm not working.
+            answers: [Am Sonntag arbeite ich nicht., Ich arbeite am Sonntag nicht.]
+
+          - id: days-09
+            type: gap
+            text: Heute ist Dienstag. Morgen ist ___.
+            translation: Today is Tuesday. Tomorrow is Wednesday.
+            answers: [Mittwoch]
+
+          - id: days-10
+            type: choose
+            from: en
+            prompt: I'm off on Tuesday.
+            choices: [Am Dienstag habe ich frei., Am Dienstag ich habe frei., Um Dienstag habe ich frei.]
+            answer: Am Dienstag habe ich frei.
+
+          - id: days-11
+            type: translate
+            from: de
+            prompt: Die Woche hat sieben Tage.
+            answers: ['[The|A] week has [seven|7] days.']
+
+          - id: days-12
+            type: speak
+            text: Am Wochenende habe ich Zeit.
+            translation: I'm free at the weekend.
+
+    - id: months
+      title: Months and birthdays
+      tip: >-
+          Months are der words and take im: im Mai, im Dezember. For a date, say am with an
+          ordinal that ends in -ten up to 19 and -sten from 20: am zweiten Mai, am zwanzigsten
+          Juni. First and third are irregular: am ersten, am dritten.
+      words:
+          [
+              Januar,
+              Februar,
+              März,
+              April,
+              Mai,
+              Juni,
+              Juli,
+              August,
+              September,
+              Oktober,
+              November,
+              Dezember,
+              Monat,
+              Monate,
+              im,
+              Geburtstag,
+              ersten,
+              zweiten,
+              dritten,
+              zehnten,
+              zwanzigsten,
+          ]
+      exercises:
+          - id: months-01
+            type: match
+            pairs:
+                - [Januar, January]
+                - [März, March]
+                - [Mai, May]
+                - [Juli, July]
+                - [Oktober, October]
+
+          - id: months-02
+            type: choose
+            prompt: Wann hast du Geburtstag?
+            choices: ['When is your birthday?', 'How old are you?', 'When are you free?']
+            answer: When is your birthday?
+
+          - id: months-03
+            type: gap
+            text: Mein Geburtstag ist ___ Juni.
+            translation: My birthday is in June.
+            choices: [im, am, um]
+            answers: [im]
+
+          - id: months-04
+            type: translate
+            from: de
+            prompt: Ich habe am ersten April Geburtstag.
+            answers:
+                - 'My birthday is on [the first of April|April the first|April first|1 April|April 1|1st April|April 1st].'
+
+          - id: months-05
+            type: build
+            from: en
+            prompt: The course starts on the third of May.
+            answer: Der Kurs beginnt am dritten Mai.
+            distractors: [im, ersten]
+
+          - id: months-06
+            type: listen
+            mode: type
+            text: Im Dezember habe ich frei.
+            translation: I'm off in December.
+
+          - id: months-07
+            type: match
+            pairs:
+                - [ersten, first]
+                - [zweiten, second]
+                - [dritten, third]
+                - [zehnten, tenth]
+                - [zwanzigsten, twentieth]
+
+          - id: months-08
+            type: translate
+            from: en
+            prompt: In August I'm not working.
+            answers: [Im August arbeite ich nicht., Ich arbeite im August nicht.]
+
+          - id: months-09
+            type: gap
+            text: Ein Jahr hat zwölf ___.
+            translation: A year has twelve months.
+            answers: [Monate]
+
+          - id: months-10
+            type: choose
+            from: en
+            prompt: on the twentieth of July
+            choices: [am zwanzigsten Juli, im zwanzigsten Juli, am zwanzig Juli]
+            answer: am zwanzigsten Juli
+
+          - id: months-11
+            type: translate
+            from: en
+            prompt: When is your birthday? (polite)
+            answers: ['Wann haben Sie Geburtstag?', 'Wann ist Ihr Geburtstag?']
+
+          - id: months-12
+            type: speak
+            text: Ich habe im September Geburtstag.
+            translation: My birthday is in September.
+
+    - id: often
+      title: Always, often, never
+      tip: >-
+          Immer, oft, manchmal and nie usually come after the verb: Ich gehe oft ins Kino. Put
+          one first and the verb follows straight after it: Manchmal gehe ich ins Kino. Leider,
+          unfortunately, is how to say no politely.
+      words:
+          [immer, oft, manchmal, nie, leider, vielleicht, morgens, abends, heute Abend, gehe, gehst, ins, Kino, Party]
+      exercises:
+          - id: often-01
+            type: choose
+            prompt: Ich gehe oft ins Kino.
+            choices: [I often go to the cinema., I never go to the cinema., I sometimes go to the cinema.]
+            answer: I often go to the cinema.
+
+          - id: often-02
+            type: match
+            pairs:
+                - [immer, always]
+                - [oft, often]
+                - [manchmal, sometimes]
+                - [nie, never]
+                - [leider, unfortunately]
+
+          - id: often-03
+            type: gap
+            text: Manchmal ___ ich ins Kino.
+            translation: Sometimes I go to the cinema.
+            choices: [gehe, gehen, geht]
+            answers: [gehe]
+
+          - id: often-04
+            type: translate
+            from: de
+            prompt: Hast du heute Abend Zeit?
+            answers: ['Are you free [tonight|this evening]?', 'Do you have time [tonight|this evening]?']
+
+          - id: often-05
+            type: translate
+            from: de
+            prompt: Leider nicht. Vielleicht am Samstag?
+            answers:
+                - '[Unfortunately not|Sadly not|I am afraid not|Sorry, no]. [Maybe|Perhaps] [on Saturday|Saturday]?'
+
+          - id: often-06
+            type: build
+            from: en
+            prompt: In the morning I always drink coffee.
+            answer: Morgens trinke ich immer Kaffee.
+            answers: [Ich trinke morgens immer Kaffee., Ich trinke immer morgens Kaffee.]
+            distractors: [trinkt, nie]
+
+          - id: often-07
+            type: listen
+            mode: pick
+            text: Gehst du heute Abend ins Kino?
+            translation: Are you going to the cinema tonight?
+            choices:
+                ['Gehst du heute Abend ins Kino?', 'Gehst du morgen Abend ins Kino?', 'Gehen Sie heute Abend ins Kino?']
+
+          - id: often-08
+            type: translate
+            from: en
+            prompt: I never work on Sunday.
+            answers: [Ich arbeite nie am Sonntag., Am Sonntag arbeite ich nie., Ich arbeite am Sonntag nie.]
+
+          - id: often-09
+            type: gap
+            text: Wir ___ heute Abend ins Kino.
+            translation: We're going to the cinema tonight.
+            answers: [gehen]
+
+          - id: often-10
+            type: choose
+            from: en
+            prompt: Maybe tomorrow.
+            choices: [Vielleicht morgen., Leider morgen., Immer morgen.]
+            answer: Vielleicht morgen.
+
+          - id: often-11
+            type: translate
+            from: en
+            prompt: In the evening I often go to the cinema.
+            answers: [Abends gehe ich oft ins Kino., Ich gehe abends oft ins Kino., Am Abend gehe ich oft ins Kino.]
+
+          - id: often-12
+            type: speak
+            text: Leider habe ich heute keine Zeit.
+            translation: Unfortunately I don't have time today.
+
+reading:
+    title: Eine Woche mit Sophie
+    text: |
+        Ich heiße Sophie und ich wohne in Wien. Am Montag, am Dienstag und am Mittwoch arbeite ich von acht bis vier.
+        Am Donnerstag arbeite ich bis halb eins. Abends um sieben Uhr beginnt mein Kurs.
+        Am Freitag gehe ich abends oft ins Kino, manchmal mit Lukas. Der Film beginnt um Viertel nach acht, aber Lukas kommt immer zu spät.
+        Am Wochenende habe ich frei. Am Samstag ist eine Party. Die Party beginnt um neun.
+        Am Sonntag habe ich Zeit für meine Familie. Mein Bruder hat am dritten Mai Geburtstag. Er ist zwanzig.
+        Und du? Wann arbeitest du? Wann hast du Zeit?
+
+test:
+    - id: time-test-01
+      type: gap
+      text: Es ist ___ drei.
+      translation: It's half past two.
+      choices: [halb, Viertel, nach]
+      answers: [halb]
+
+    - id: time-test-02
+      type: translate
+      from: en
+      prompt: Today I'm working until six.
+      answers:
+          [
+              Heute arbeite ich bis sechs.,
+              Ich arbeite heute bis sechs.,
+              'Heute arbeite ich bis sechs Uhr.',
+              'Ich arbeite heute bis sechs Uhr.',
+          ]
+
+    - id: time-test-03
+      type: choose
+      from: en
+      prompt: On Friday I'm going to the cinema.
+      choices: [Am Freitag gehe ich ins Kino., Am Freitag ich gehe ins Kino., Im Freitag gehe ich ins Kino.]
+      answer: Am Freitag gehe ich ins Kino.
+
+    - id: time-test-04
+      type: build
+      from: en
+      prompt: When does the film start?
+      answer: Wann beginnt der Film?
+      distractors: [beginnen, um]
+
+    - id: time-test-05
+      type: translate
+      from: de
+      prompt: Ich habe im Juli Geburtstag.
+      answers: ['My birthday is in July.']
+
+    - id: time-test-06
+      type: gap
+      text: Der Kurs beginnt ___ zehnten Oktober.
+      translation: The course starts on the tenth of October.
+      choices: [am, im, um]
+      answers: [am]
+
+    - id: time-test-07
+      type: listen
+      mode: type
+      text: Es ist Viertel vor elf.
+      translation: It's quarter to eleven.
+
+    - id: time-test-08
+      type: translate
+      from: en
+      prompt: I never have time.
+      answers: [Ich habe nie Zeit.]
+
+    - id: time-test-09
+      type: choose
+      prompt: Leider nicht.
+      choices: [Unfortunately not., Maybe not., Never.]
+      answer: Unfortunately not.
+
+    - id: time-test-10
+      type: gap
+      text: Am Samstag ___ ich frei.
+      translation: I'm off on Saturday.
+      answers: [habe]
