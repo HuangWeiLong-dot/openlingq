@@ -24,7 +24,26 @@ names:
     - Monterrey
     - España
     - México
+    - Javier
+    - Elena
+    - Diego
+    - Sofía
+    - Valeria
+    - Mateo
+    - Laura
+    - Daniel
+    - Isabel
+    - Andrés
+    - Barcelona
+    - Valencia
+    - Bogotá
+    - Colombia
+    - Lima
+    - Perú
+    - Buenos Aires
+    - Argentina
 
 # The unit files in units/, in the order of the path.
 units:
     - 01-first-words
+    - 02-family

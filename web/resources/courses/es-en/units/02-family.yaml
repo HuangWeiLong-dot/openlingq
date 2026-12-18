@@ -1,0 +1,635 @@
+id: family
+title: Family and numbers
+description: Talk about your family, count to twenty and say how old you are.
+cefr: A1
+
+words:
+    # Lesson family
+    - { text: familia, gloss: family }
+    - { text: padre, gloss: father }
+    - { text: madre, gloss: mother }
+    - { text: padres, gloss: parents; fathers, lemma: padre }
+    - { text: hermano, gloss: brother }
+    - { text: hermana, gloss: sister }
+    - { text: hermanos, gloss: brothers; brothers and sisters; siblings, lemma: hermano }
+    - { text: abuelo, gloss: grandfather }
+    - { text: abuela, gloss: grandmother }
+    - { text: abuelos, gloss: grandparents; grandfathers, lemma: abuelo }
+    - { text: los, gloss: the (with masculine plural words) }
+    - { text: las, gloss: the (with feminine plural words) }
+    - { text: son, gloss: they are; you are (plural), lemma: ser }
+    - { text: quién, gloss: who }
+    - { text: mis, gloss: my (with plural words), lemma: mi }
+    - { text: abuelas, gloss: grandmothers, lemma: abuela }
+    - { text: mexicanos, gloss: Mexican (plural); Mexicans, lemma: mexicano }
+
+    # Lesson have
+    - { text: tener, gloss: to have }
+    - { text: tengo, gloss: I have, lemma: tener }
+    - { text: tienes, gloss: you have (to a friend), lemma: tener }
+    - { text: tiene, gloss: he has; she has; you have (formal), lemma: tener }
+    - { text: un, gloss: a; an (with masculine words) }
+    - { text: una, gloss: a; an (with feminine words); one (with feminine words) }
+    - { text: hijo, gloss: son }
+    - { text: hija, gloss: daughter }
+    - { text: hijos, gloss: children (sons and daughters); sons, lemma: hijo }
+    - { text: esposo, gloss: husband }
+    - { text: esposa, gloss: wife }
+    - { text: perro, gloss: dog }
+    - { text: gato, gloss: cat }
+
+    # Lesson count
+    - { text: cero, gloss: zero }
+    - { text: uno, gloss: one }
+    - { text: dos, gloss: two }
+    - { text: tres, gloss: three }
+    - { text: cuatro, gloss: four }
+    - { text: cinco, gloss: five }
+    - { text: seis, gloss: six }
+    - { text: siete, gloss: seven }
+    - { text: ocho, gloss: eight }
+    - { text: nueve, gloss: nine }
+    - { text: diez, gloss: ten }
+    - { text: cuántos, gloss: how many (with masculine words) }
+    - { text: cuántas, gloss: how many (with feminine words) }
+    - { text: hermanas, gloss: sisters, lemma: hermana }
+    - { text: perros, gloss: dogs, lemma: perro }
+    - { text: gatos, gloss: cats, lemma: gato }
+
+    # Lesson age
+    - { text: once, gloss: eleven }
+    - { text: doce, gloss: twelve }
+    - { text: trece, gloss: thirteen }
+    - { text: catorce, gloss: fourteen }
+    - { text: quince, gloss: fifteen }
+    - { text: dieciséis, gloss: sixteen }
+    - { text: diecisiete, gloss: seventeen }
+    - { text: dieciocho, gloss: eighteen }
+    - { text: diecinueve, gloss: nineteen }
+    - { text: veinte, gloss: twenty }
+    - { text: año, gloss: year }
+    - { text: años, gloss: years, lemma: año }
+    - { text: cuántos años tienes, gloss: 'how old are you? (to a friend)' }
+
+    # Lesson whose
+    - { text: tu, gloss: your (to a friend) }
+    - { text: su, gloss: his; her; their; your (formal) }
+    - { text: tus, gloss: 'your (with plural words, to a friend)', lemma: tu }
+    - { text: sus, gloss: his; her; their; your (formal) (with plural words), lemma: su }
+    - { text: se llama, gloss: his name is; her name is; your name is (formal) }
+    - { text: se, gloss: himself; herself; itself; yourself (formal) }
+    - { text: llama, gloss: he calls; she calls, lemma: llamar }
+    - { text: mayor, gloss: older; elder }
+    - { text: menor, gloss: younger }
+    - { text: pequeño, gloss: small; little; young (of a child) }
+    - { text: pequeña, gloss: small; little; young (of a girl), lemma: pequeño }
+    - { text: pequeños, gloss: small; little; young (plural), lemma: pequeño }
+    - { text: mayores, gloss: older; elder (plural), lemma: mayor }
+    - { text: llaman, gloss: they call, lemma: llamar }
+
+lessons:
+    - id: family-members
+      title: My family
+      tip: >-
+          Every Spanish noun is masculine or feminine, and "the" agrees with it: el padre, la madre. In the
+          plural, el becomes los and la becomes las. A masculine plural also names a mixed group: los padres are
+          the parents, los hermanos the brothers and sisters. My is mi, and mis before a plural: mis padres.
+      words:
+          [
+              familia,
+              padre,
+              madre,
+              padres,
+              hermano,
+              hermana,
+              hermanos,
+              abuelo,
+              abuela,
+              abuelos,
+              abuelas,
+              los,
+              las,
+              son,
+              quién,
+              mis,
+              mexicanos,
+          ]
+      exercises:
+          - id: family-members-01
+            type: choose
+            prompt: la madre
+            choices: [the mother, the father, the sister]
+            answer: the mother
+
+          - id: family-members-02
+            type: match
+            pairs:
+                - [padre, father]
+                - [madre, mother]
+                - [hermano, brother]
+                - [hermana, sister]
+                - [abuela, grandmother]
+
+          - id: family-members-03
+            type: gap
+            text: ___ padres de Ana son de Sevilla.
+            translation: Ana's parents are from Seville.
+            choices: [Los, Las, El]
+            answers: [Los]
+
+          - id: family-members-04
+            type: choose
+            prompt: ¿Quién es?
+            choices: ['Who is it?', 'Where is it?', 'How are you?']
+            answer: Who is it?
+
+          - id: family-members-05
+            type: translate
+            from: es
+            prompt: Es mi hermano.
+            answers: ['[He is|It is|This is] my brother.']
+
+          - id: family-members-06
+            type: listen
+            mode: pick
+            text: Mis abuelos son de México.
+            translation: My grandparents are from Mexico.
+            choices: [Mis abuelos son de México., Mis abuelas son de México., Mis padres son de México.]
+
+          - id: family-members-07
+            type: build
+            from: en
+            prompt: She is my grandmother.
+            answer: Ella es mi abuela.
+            distractors: [abuelo, él]
+
+          - id: family-members-08
+            type: translate
+            from: en
+            prompt: Who is she?
+            answers: ['¿Quién es [ella|]?', '¿Ella quién es?']
+
+          - id: family-members-09
+            type: gap
+            text: Mis padres ___ de Madrid.
+            translation: My parents are from Madrid.
+            choices: [son, es, eres]
+            answers: [son]
+
+          - id: family-members-10
+            type: translate
+            from: es
+            prompt: Los hermanos de Pablo son mexicanos.
+            answers:
+                - Pablo's [brothers|siblings|brothers and sisters] are Mexican.
+                - The [brothers|siblings|brothers and sisters] of Pablo are Mexican.
+
+          - id: family-members-11
+            type: speak
+            text: Esta es mi familia.
+            translation: This is my family.
+
+    - id: have
+      title: I have a brother
+      tip: >-
+          Tener means "to have": tengo, tienes, tiene. Un and una mean "a": un hijo, una hija. To say you have
+          none, put no before the verb and drop un or una: No tengo hijos.
+      words: [tener, tengo, tienes, tiene, un, una, hijo, hija, hijos, esposo, esposa, perro, gato]
+      exercises:
+          - id: have-01
+            type: choose
+            prompt: Tengo un perro.
+            choices: [I have a dog., I have a cat., You have a dog.]
+            answer: I have a dog.
+
+          - id: have-02
+            type: match
+            pairs:
+                - [tengo, I have]
+                - [tienes, you have]
+                - [hijo, son]
+                - [hija, daughter]
+                - [esposa, wife]
+
+          - id: have-03
+            type: gap
+            text: Tengo ___ hermana.
+            translation: I have a sister.
+            choices: [una, un]
+            answers: [una]
+
+          - id: have-04
+            type: translate
+            from: es
+            prompt: ¿Tienes hermanos?
+            answers:
+                - Do you have [brothers|siblings|brothers and sisters|any brothers|any siblings|any brothers and sisters]?
+                - Have you got [brothers|siblings|brothers and sisters|any brothers|any siblings|any brothers and sisters]?
+
+          - id: have-05
+            type: build
+            from: en
+            prompt: I don't have children.
+            answer: No tengo hijos.
+            distractors: [tienes, un]
+
+          - id: have-06
+            type: listen
+            mode: type
+            text: Mi hermana tiene un gato.
+            translation: My sister has a cat.
+
+          - id: have-07
+            type: choose
+            from: en
+            prompt: Do you have a dog? (to a friend)
+            choices: ['¿Tienes un perro?', '¿Tengo un perro?', '¿Tiene un gato?']
+            answer: ¿Tienes un perro?
+
+          - id: have-08
+            type: translate
+            from: en
+            prompt: Ana has a son and a daughter.
+            answers: [Ana tiene un hijo y una hija.]
+
+          - id: have-09
+            type: gap
+            text: El señor López ___ una hija.
+            translation: Mr López has a daughter.
+            choices: [tiene, tengo, tienes]
+            answers: [tiene]
+
+          - id: have-10
+            type: translate
+            from: es
+            prompt: Mi esposo es de Monterrey.
+            answers: ['My husband is from Monterrey.']
+
+          - id: have-11
+            type: speak
+            text: Tengo un hermano y una hermana.
+            translation: I have a brother and a sister.
+
+    - id: count
+      title: One to ten
+      tip: >-
+          Uno is the number one, but before a masculine noun it becomes un, and before a feminine noun una: un
+          perro, una hermana. Cuántos and cuántas, "how many", agree with the noun: ¿cuántos perros?, ¿cuántas
+          hermanas?
+      words:
+          [
+              cero,
+              uno,
+              dos,
+              tres,
+              cuatro,
+              cinco,
+              seis,
+              siete,
+              ocho,
+              nueve,
+              diez,
+              cuántos,
+              cuántas,
+              hermanas,
+              perros,
+              gatos,
+          ]
+      exercises:
+          - id: count-01
+            type: match
+            pairs:
+                - [uno, one]
+                - [dos, two]
+                - [tres, three]
+                - [cuatro, four]
+                - [cinco, five]
+
+          - id: count-02
+            type: match
+            pairs:
+                - [seis, six]
+                - [siete, seven]
+                - [ocho, eight]
+                - [nueve, nine]
+                - [diez, ten]
+
+          - id: count-03
+            type: choose
+            from: en
+            prompt: three cats
+            choices: [tres gatos, tres perros, seis gatos]
+            answer: tres gatos
+
+          - id: count-04
+            type: listen
+            mode: pick
+            text: Tengo siete hermanos.
+            translation: I have seven brothers and sisters.
+            choices: [Tengo siete hermanos., Tengo seis hermanos., Tengo diez hermanos.]
+
+          - id: count-05
+            type: gap
+            text: ¿___ hermanas tienes?
+            translation: How many sisters do you have?
+            choices: [Cuántas, Cuántos]
+            answers: [Cuántas]
+
+          - id: count-06
+            type: translate
+            from: es
+            prompt: ¿Cuántos hijos tiene usted?
+            answers: ['How many children do you have?', 'How many children have you got?', 'How many sons do you have?']
+
+          - id: count-07
+            type: build
+            from: en
+            prompt: I have two dogs and a cat.
+            answer: Tengo dos perros y un gato.
+            answers: [Tengo un gato y dos perros.]
+            distractors: [una, gatos]
+
+          - id: count-08
+            type: listen
+            mode: type
+            text: Cinco, seis, siete, ocho.
+            translation: Five, six, seven, eight.
+            answers: [5, 6, 7, 8.]
+
+          - id: count-09
+            type: translate
+            from: en
+            prompt: How many brothers do you have?
+            answers:
+                - ¿Cuántos hermanos [tienes|tiene|tiene usted|tienes tú]?
+
+          - id: count-10
+            type: choose
+            prompt: cero
+            choices: [zero, ten, four]
+            answer: zero
+
+          - id: count-11
+            type: speak
+            text: Uno, dos, tres, cuatro, cinco.
+            translation: One, two, three, four, five.
+
+    - id: age
+      title: How old are you?
+      tip: >-
+          Spanish counts age with tener, "to have": Tengo veinte años, "I am twenty", literally "I have twenty
+          years". Ask a friend ¿Cuántos años tienes? and someone you call usted ¿Cuántos años tiene?
+      words:
+          [
+              once,
+              doce,
+              trece,
+              catorce,
+              quince,
+              dieciséis,
+              diecisiete,
+              dieciocho,
+              diecinueve,
+              veinte,
+              año,
+              años,
+              cuántos años tienes,
+          ]
+      exercises:
+          - id: age-01
+            type: match
+            pairs:
+                - [once, eleven]
+                - [doce, twelve]
+                - [trece, thirteen]
+                - [quince, fifteen]
+                - [veinte, twenty]
+
+          - id: age-02
+            type: choose
+            prompt: ¿Cuántos años tienes?
+            choices: ['How old are you?', 'How many brothers do you have?', 'Where are you from?']
+            answer: How old are you?
+
+          - id: age-03
+            type: gap
+            text: Tengo dieciocho ___.
+            translation: I'm eighteen.
+            answers: [años]
+
+          - id: age-04
+            type: translate
+            from: es
+            prompt: Mi hermana tiene catorce años.
+            answers:
+                - My sister is fourteen [years old|].
+                - My sister is 14 [years old|].
+
+          - id: age-05
+            type: choose
+            from: en
+            prompt: I'm sixteen.
+            choices: [Tengo dieciséis años., Soy dieciséis años., Estoy dieciséis años.]
+            answer: Tengo dieciséis años.
+
+          - id: age-06
+            type: listen
+            mode: pick
+            text: Pablo tiene diecinueve años.
+            translation: Pablo is nineteen.
+            choices: [Pablo tiene diecinueve años., Pablo tiene diecisiete años., Pablo tiene doce años.]
+
+          - id: age-07
+            type: build
+            from: en
+            prompt: How old is Pablo's sister?
+            answer: ¿Cuántos años tiene la hermana de Pablo?
+            distractors: [tienes, cuántas]
+
+          - id: age-08
+            type: translate
+            from: en
+            prompt: I'm twenty years old.
+            answers: ['[Yo |]tengo veinte años.']
+
+          - id: age-09
+            type: listen
+            mode: type
+            text: Tengo trece años.
+            translation: I'm thirteen.
+            answers: [Tengo 13 años.]
+
+          - id: age-10
+            type: translate
+            from: en
+            prompt: How old are you? (formal)
+            answers: ['¿Cuántos años tiene [usted|]?', '¿Usted cuántos años tiene?']
+
+          - id: age-11
+            type: speak
+            text: Hola, me llamo Ana y tengo once años.
+            translation: Hello, my name is Ana and I'm eleven.
+
+    - id: whose
+      title: My parents, your sisters
+      tip: >-
+          Mi, tu and su add an -s before a plural noun: mis padres, tus hermanas, sus hijos. Su means his, her,
+          their or your (to usted): su hermano can be her brother or your brother. Se llama, "his or her name is",
+          comes from llamarse like me llamo.
+      words: [tu, su, tus, sus, se llama, se, llama, llaman, mayor, mayores, menor, pequeño, pequeña, pequeños]
+      exercises:
+          - id: whose-01
+            type: choose
+            prompt: tus padres
+            choices: [your parents, my parents, his parents]
+            answer: your parents
+
+          - id: whose-02
+            type: match
+            pairs:
+                - [mis, my]
+                - [tus, your]
+                - [mayor, older]
+                - [menor, younger]
+
+          - id: whose-03
+            type: gap
+            text: ___ hermanos son de Sevilla.
+            translation: My brothers and sisters are from Seville.
+            choices: [Mis, Mi]
+            answers: [Mis]
+
+          - id: whose-04
+            type: translate
+            from: es
+            prompt: Su hija se llama Lucía.
+            answers:
+                - "[His|Her|Their|Your] daughter's name is Lucía."
+                - '[His|Her|Their|Your] daughter is called Lucía.'
+                - '[His|Her|Their|Your] daughter is named Lucía.'
+
+          - id: whose-05
+            type: build
+            from: en
+            prompt: My older brother is called Pablo.
+            answer: Mi hermano mayor se llama Pablo.
+            distractors: [menor, mis]
+
+          - id: whose-06
+            type: listen
+            mode: pick
+            text: ¿Cómo se llama tu hermana?
+            translation: What's your sister's name?
+            choices: ['¿Cómo se llama tu hermana?', '¿Cómo te llamas tú?', '¿Cómo se llama tu hermano?']
+
+          - id: whose-07
+            type: translate
+            from: en
+            prompt: What's your father's name? (to a friend)
+            answers: ['¿Cómo se llama tu padre?']
+
+          - id: whose-08
+            type: choose
+            from: en
+            prompt: her parents
+            choices: [sus padres, su padres, tus padres]
+            answer: sus padres
+
+          - id: whose-09
+            type: translate
+            from: es
+            prompt: Mi hermana pequeña tiene cinco años.
+            answers:
+                - My little sister is five [years old|].
+                - My younger sister is five [years old|].
+                - My [little|younger] sister is 5 [years old|].
+
+          - id: whose-10
+            type: gap
+            text: ¿Tus hermanos son ___?
+            translation: Are your brothers and sisters older?
+            choices: [mayores, mayor]
+            answers: [mayores]
+
+          - id: whose-11
+            type: speak
+            text: Mis abuelos se llaman Carlos y Marta.
+            translation: My grandparents are called Carlos and Marta.
+
+reading:
+    title: La familia de Lucía
+    text: |
+        Hola, me llamo Lucía. Soy española, de Sevilla, y tengo diecinueve años.
+        Esta es mi familia. Mi padre se llama Javier y mi madre se llama Elena. Mis padres son de Sevilla también.
+        Tengo dos hermanos: un hermano mayor y una hermana menor. Mi hermano mayor se llama Diego y tiene veinte años. Mi hermana pequeña se llama Sofía. Tiene once años.
+        Mis abuelos son de Madrid. Mi abuelo tiene un perro, y mi abuela tiene dos gatos.
+        ¿Y tú? ¿Cuántos hermanos tienes? ¿Cuántos años tienes? ¿Tienes un perro o un gato?
+
+test:
+    - id: family-test-01
+      type: choose
+      prompt: Mis abuelos son mexicanos.
+      choices: [My grandparents are Mexican., My parents are Mexican., My grandfather is Mexican.]
+      answer: My grandparents are Mexican.
+
+    - id: family-test-02
+      type: gap
+      text: ¿Cuántos años ___ tu hermano?
+      translation: How old is your brother?
+      choices: [tiene, tienes, tengo]
+      answers: [tiene]
+
+    - id: family-test-03
+      type: translate
+      from: en
+      prompt: I have three sisters.
+      answers: ['[Yo |]tengo tres hermanas.']
+
+    - id: family-test-04
+      type: translate
+      from: es
+      prompt: Mi abuela tiene un gato.
+      answers: [My grandmother has a cat., My grandmother has got a cat.]
+
+    - id: family-test-05
+      type: build
+      from: en
+      prompt: My parents are from Madrid.
+      answer: Mis padres son de Madrid.
+      distractors: [mi, es]
+
+    - id: family-test-06
+      type: listen
+      mode: type
+      text: Tengo quince años.
+      translation: I'm fifteen.
+      answers: [Tengo 15 años.]
+
+    - id: family-test-07
+      type: choose
+      from: en
+      prompt: a daughter
+      choices: [una hija, un hija, un hijo]
+      answer: una hija
+
+    - id: family-test-08
+      type: gap
+      text: ___ hijos son pequeños.
+      translation: Your children are little. (to a friend)
+      choices: [Tus, Tu]
+      answers: [Tus]
+
+    - id: family-test-09
+      type: translate
+      from: en
+      prompt: How many children do you have? (to a friend)
+      answers: ['¿Cuántos hijos tienes [tú|]?']
+
+    - id: family-test-10
+      type: translate
+      from: es
+      prompt: Su esposa se llama Ana y tiene veinte años.
+      answers:
+          - "[His|Her|Your] wife's name is Ana and she is twenty [years old|]."
+          - '[His|Her|Your] wife is called Ana and she is twenty [years old|].'
+          - '[His|Her|Your] wife is named Ana and she is twenty [years old|].'
