@@ -18,7 +18,7 @@ words:
 
     # Lesson eating
     - { text: ї́сти, gloss: to eat }
-    - { text: їм, gloss: I eat, lemma: ї́сти }
+    - { text: їм, gloss: I eat; them; to them (dative of вони́), lemma: ї́сти }
     - { text: їси́, gloss: you eat (to a friend), lemma: ї́сти }
     - { text: їсть, gloss: he eats; she eats, lemma: ї́сти }
     - { text: їмо́, gloss: we eat, lemma: ї́сти }
