@@ -16,6 +16,8 @@ private final class GuidedFixtures {
     var completion: GuidedCompletion?
     var offline = false
     var failAnswers = false
+    var failCompletion = false
+    private(set) var finishedAt: [Date] = []
     private(set) var sent: [(exercise: Int, draft: AnswerDraft)] = []
     private(set) var completed = 0
     private(set) var forgotten: [PlayRequest] = []
@@ -38,7 +40,9 @@ private final class GuidedFixtures {
         return AnswerResult(verdict: .correct, expected: "", note: .none, retry: false)
     }
 
-    func complete(attempt: Int) async throws(APIError) -> GuidedCompletion? {
+    func complete(attempt: Int, finishedAt: Date) async throws(APIError) -> GuidedCompletion? {
+        self.finishedAt.append(finishedAt)
+        if failCompletion { throw .server(status: 500, message: nil) }
         completed += 1
         return offline ? nil : completion
     }
@@ -148,6 +152,21 @@ struct GuidedDecodingTests {
         let old: AttemptProgress = try GuidedFixtures.decode("guided-progress")
         #expect(old.dueAgain == nil)
         #expect(old.answers.allSatisfy { $0.comesBack == nil })
+    }
+
+    @Test func theCompletionSaysWhenTheLessonWasFinished() throws {
+        let paris = try #require(TimeZone(identifier: "Europe/Paris"))
+        // 22:40 UTC is 23:40 in Paris, still the 17th there.
+        let endpoint = Session.completion(attempt: 7, finishedAt: Date(timeIntervalSince1970: 1_797_547_200), zone: paris)
+        #expect(endpoint.method == "POST")
+        #expect(endpoint.path == "guided/attempts/7/completion")
+        let body = try #require(endpoint.body)
+        let object = try #require(try JSONSerialization.jsonObject(with: body) as? [String: String])
+        #expect(object == ["time_zone": "Europe/Paris", "finished_at": "2026-12-17T23:40:00+01:00"])
+        // Queued offline, the same body waits on disk and is sent later.
+        let queued = try JSON.decoder.decode(PendingWrite.self, from: JSON.encoder.encode(PendingWrite(endpoint)))
+        #expect(queued.endpoint.body == endpoint.body)
+        #expect(queued.path == endpoint.path)
     }
 
     @Test func theDashboardCarriesTheStreakAndTheCourse() throws {
@@ -393,6 +412,37 @@ struct PlayerModelTests {
         #expect(backend.completed == 1)
     }
 
+    @Test func theCompletionCarriesWhenTheLastExerciseWasDone() async throws {
+        let (model, backend) = try model()
+        await model.load()
+        model.begin()
+        let before = Date()
+        for _ in 0..<model.total {
+            await model.submit(.text("x"))
+            await model.next()
+        }
+        let at = try #require(backend.finishedAt.first)
+        #expect(at >= before && at <= Date())
+    }
+
+    @Test func tryingToFinishAgainKeepsTheTimeItWasFinished() async throws {
+        let (model, backend) = try model()
+        await model.load()
+        model.begin()
+        backend.failCompletion = true
+        for _ in 0..<model.total {
+            await model.submit(.text("x"))
+            await model.next()
+        }
+        if case .failed = model.phase {} else { Issue.record("Expected a failure, got \(model.phase)") }
+        try await Task.sleep(for: .milliseconds(20))
+        backend.failCompletion = false
+        await model.finish()
+        if case .results = model.phase {} else { Issue.record("Expected results, got \(model.phase)") }
+        #expect(backend.finishedAt.count == 2)
+        #expect(backend.finishedAt[0] == backend.finishedAt[1])
+    }
+
     @Test func aFinishedAttemptGoesStraightToTheResults() async throws {
         let (model, backend) = try model(finished: true)
         await model.load()
@@ -410,6 +460,7 @@ struct PlayerModelTests {
             await model.next()
         }
         #expect(model.phase == .savedOffline)
+        #expect(backend.finishedAt.count == 1)
     }
 }
 

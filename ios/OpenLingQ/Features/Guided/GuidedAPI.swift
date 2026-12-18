@@ -6,7 +6,8 @@ import Foundation
     func startAttempt(_ start: PlayRequest) async throws(APIError) -> AttemptProgress
     func answer(attempt: Int, exercise: Int, _ draft: AnswerDraft) async throws(APIError) -> AnswerResult
     /// Nil when the server can't be reached: the completion waits in the offline queue.
-    func complete(attempt: Int) async throws(APIError) -> GuidedCompletion?
+    /// `finishedAt` goes with it, so a lesson sent later counts on the day it was finished.
+    func complete(attempt: Int, finishedAt: Date) async throws(APIError) -> GuidedCompletion?
     /// Forgets the attempt in progress once it is finished.
     func forgetAttempt(_ start: PlayRequest)
 }
@@ -33,6 +34,17 @@ extension Session {
 
     /// The user's time zone, so "today" on the server is today here.
     static var timeZone: String { TimeZone.current.identifier }
+
+    /// Finishing an attempt, with the time zone and when it was finished: RFC 3339
+    /// with the offset of `zone`, such as 2026-12-17T23:40:00+01:00.
+    nonisolated static func completion(attempt: Int, finishedAt: Date, zone: TimeZone = .current) -> Endpoint {
+        struct Body: Encodable { let timeZone: String; let finishedAt: String }
+        let format = ISO8601DateFormatter()
+        format.formatOptions = [.withInternetDateTime]
+        format.timeZone = zone
+        let body = Body(timeZone: zone.identifier, finishedAt: format.string(from: finishedAt))
+        return .send("POST", "guided/attempts/\(attempt)/completion", body)
+    }
 
     func guidedCatalogue() async throws(APIError) -> GuidedCatalogue {
         try await fetch(.get("guided"), cacheKey: Self.guidedCatalogueKey)
@@ -87,10 +99,10 @@ extension Session: GuidedBackend {
         return try await send(.send("POST", "guided/attempts/\(attempt)/answers", body))
     }
 
-    /// Finishing is safe to send again, so offline it waits in the queue like other writes.
-    func complete(attempt: Int) async throws(APIError) -> GuidedCompletion? {
-        struct Body: Encodable { let timeZone: String }
-        let endpoint = Endpoint.send("POST", "guided/attempts/\(attempt)/completion", Body(timeZone: Self.timeZone))
+    /// Finishing is safe to send again, so offline it waits in the queue like other writes,
+    /// with the time it was finished.
+    func complete(attempt: Int, finishedAt: Date) async throws(APIError) -> GuidedCompletion? {
+        let endpoint = Self.completion(attempt: attempt, finishedAt: finishedAt)
         do {
             let completion: GuidedCompletion = try await send(endpoint)
             vocabularyRevision += 1

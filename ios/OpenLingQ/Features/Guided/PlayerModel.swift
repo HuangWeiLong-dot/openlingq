@@ -69,6 +69,9 @@ final class PlayerModel {
     private(set) var error: String?
     /// Counts turns, so an exercise that comes back gets a fresh view.
     private(set) var turn = 0
+    /// When the last exercise was answered: sent with the completion, even when
+    /// it waits offline, so the lesson counts on the day it was finished.
+    private(set) var finishedAt: Date?
 
     @ObservationIgnored private let backend: GuidedBackend
 
@@ -94,6 +97,7 @@ final class PlayerModel {
 
     func load() async {
         phase = .loading
+        finishedAt = nil
         do {
             let progress = try await backend.startAttempt(request)
             attempt = progress.attempt
@@ -149,8 +153,11 @@ final class PlayerModel {
     func finish() async {
         guard let attempt else { return }
         phase = .finishing
+        // Trying again after a failure keeps the time it was finished.
+        let finishedAt = finishedAt ?? Date()
+        self.finishedAt = finishedAt
         do {
-            if let completion = try await backend.complete(attempt: attempt.id) {
+            if let completion = try await backend.complete(attempt: attempt.id, finishedAt: finishedAt) {
                 phase = .results(completion)
             } else {
                 phase = .savedOffline
