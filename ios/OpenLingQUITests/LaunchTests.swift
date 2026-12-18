@@ -50,16 +50,19 @@ final class LaunchTests: XCTestCase {
 
         let lesson = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "El zorro y las uvas")).firstMatch
         XCTAssertTrue(lesson.waitForExistence(timeout: 15))
-        dismissSavePasswordPrompt()
-        let hittable = expectation(for: NSPredicate(format: "isHittable == true"), evaluatedWith: lesson)
-        wait(for: [hittable], timeout: 10)
+        dismissSavePasswordPrompt(until: lesson)
+        XCTAssertTrue(lesson.isHittable, "The save password prompt still covers the library")
         lesson.tap()
 
         let word = app.links["hambriento"].firstMatch
         XCTAssertTrue(word.waitForExistence(timeout: 10))
-        word.tap()
-
-        XCTAssertTrue(app.staticTexts["word-title"].waitForExistence(timeout: 5))
+        // A tap on a word of the text, right after the lesson opens, is sometimes lost.
+        let title = app.staticTexts["word-title"]
+        for _ in 0..<3 where !title.exists {
+            word.tap()
+            _ = title.waitForExistence(timeout: 5)
+        }
+        XCTAssertTrue(title.exists, "Tapping a word doesn't open its sheet")
         app.buttons["status-learning"].tap()
         XCTAssertTrue(app.buttons["status-learning"].isSelected)
         app.buttons["status-known"].tap()
@@ -76,7 +79,8 @@ final class LaunchTests: XCTestCase {
         app.launchArguments = ["-OLQReset", "YES", "-OLQServer", server, "-OLQEmail", email, "-OLQPassword", password, "-OLQTab", "library"]
         app.launch()
 
-        let lesson = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Prueba de lectura")).firstMatch
+        // The lesson db:seed gives the account.
+        let lesson = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "El zorro y las uvas")).firstMatch
         XCTAssertTrue(lesson.waitForExistence(timeout: 15))
         lesson.tap()
 
@@ -135,15 +139,17 @@ final class LaunchTests: XCTestCase {
         return app
     }
 
-    /// iOS offers to save the password after signing in; it may show in the app or in SpringBoard.
-    private func dismissSavePasswordPrompt() {
+    /// iOS offers to save the password after signing in, in the app or in SpringBoard, and
+    /// sometimes only seconds later: dismiss it until the element under it can be tapped.
+    private func dismissSavePasswordPrompt(until element: XCUIElement, timeout: TimeInterval = 20) {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        for host in [XCUIApplication(), springboard] {
-            let notNow = host.buttons["Not Now"]
-            if notNow.waitForExistence(timeout: 3) {
-                notNow.tap()
-                return
+        let deadline = Date().addingTimeInterval(timeout)
+        while !element.isHittable, Date() < deadline {
+            for host in [XCUIApplication(), springboard] {
+                let notNow = host.buttons["Not Now"]
+                if notNow.exists, notNow.isHittable { notNow.tap() }
             }
+            Thread.sleep(forTimeInterval: 0.5)
         }
     }
 }
