@@ -790,7 +790,7 @@ components:
 
         Instance:
             type: object
-            required: [name, registration, providers, languages, desertant]
+            required: [name, registration, providers, languages, desertant, speech]
             properties:
                 name: { type: string, const: OpenLingQ }
                 registration: { type: boolean, description: 'Whether new accounts can sign up (on the web).' }
@@ -814,6 +814,56 @@ components:
                             {
                                 type: string,
                                 description: 'The key to pass to DesertAnt.configure before the first model loads; empty in development.',
+                            }
+                speech: { $ref: '#/components/schemas/Speech' }
+
+        Speech:
+            type: object
+            required: [phonon]
+            description: >-
+                How to read text aloud on the device (listening exercises, listen buttons). Speak a language with
+                Gradium's Phonon when it is listed in `phonon`; otherwise use the system voice
+                (AVSpeechSynthesizer, TextToSpeech); without one, show the sentence's meaning.
+            properties:
+                phonon:
+                    type: array
+                    description: >-
+                        The languages to speak with Phonon, each with its checkpoint's files. Empty when the server
+                        turns Phonon off. Download each file once and keep it; a URL changes when the checkpoint does.
+                    items: { $ref: '#/components/schemas/PhononLanguage' }
+
+        PhononLanguage:
+            type: object
+            required: [language, model, revision, license, sample_rate, files, voice]
+            properties:
+                language: { type: string, example: es, description: 'Also the language to normalise text as.' }
+                model: { type: string, example: gradium/phonon-40m-es, description: 'The Hugging Face repository.' }
+                revision: { type: string, description: 'The commit of the repository the files come from.' }
+                license:
+                    {
+                        type: string,
+                        example: cc-by-nc-4.0,
+                        description: 'apache-2.0 or cc-by-nc-4.0 (the server offers the latter only if it does not charge).',
+                    }
+                sample_rate: { type: integer, example: 24000, description: 'Of the mono audio the model generates.' }
+                files:
+                    type: object
+                    required: [config, tokenizer, weights_q8]
+                    description: Absolute URLs, on this server, a CDN or Hugging Face.
+                    properties:
+                        config: { type: string, format: uri, description: The checkpoint's config.json. }
+                        tokenizer: { type: string, format: uri, description: The checkpoint's tokenizer.json. }
+                        weights_q8: { type: string, format: uri, description: 'model.q8.gguf, the 8-bit weights.' }
+                voice:
+                    type: object
+                    required: [name, url]
+                    properties:
+                        name: { type: string, example: Nerea, description: 'From gradium/phonon-voices.' }
+                        url:
+                            {
+                                type: string,
+                                format: uri,
+                                description: 'The voice embedding (.safetensors, one tensor speaker_wavs, 1x512x125 float32).',
                             }
 
         Language:
