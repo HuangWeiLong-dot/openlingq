@@ -1,0 +1,736 @@
+id: work-study
+title: 'Work, study and languages'
+description: 'Say what you do, which languages you speak, what you study and what you like: the present tense.'
+cefr: A1
+
+words:
+    # Lesson i-read
+    - { text: чита́ть, gloss: to read }
+    - { text: чита́ю, gloss: I read; I am reading, lemma: чита́ть }
+    - { text: чита́ешь, gloss: you read (to a friend), lemma: чита́ть }
+    - { text: чита́ет, gloss: he reads; she reads, lemma: чита́ть }
+    - { text: чита́ем, gloss: we read, lemma: чита́ть }
+    - { text: чита́ете, gloss: you read (polite or plural), lemma: чита́ть }
+    - { text: чита́ют, gloss: they read, lemma: чита́ть }
+    - { text: де́лать, gloss: to do; to make }
+    - { text: де́лаю, gloss: I do; I make, lemma: де́лать }
+    - { text: де́лаешь, gloss: you do (to a friend), lemma: де́лать }
+    - { text: де́лаете, gloss: you do (polite or plural), lemma: де́лать }
+    - { text: де́лает, gloss: he does; she does, lemma: де́лать }
+    - { text: слу́шать, gloss: to listen; to listen to }
+    - { text: слу́шаю, gloss: I listen, lemma: слу́шать }
+    - { text: слу́шает, gloss: he listens; she listens, lemma: слу́шать }
+    - { text: ра́дио, gloss: radio }
+
+    # Lesson languages
+    - { text: говори́ть, gloss: to speak; to talk; to say }
+    - { text: говорю́, gloss: I speak, lemma: говори́ть }
+    - { text: говори́шь, gloss: you speak (to a friend), lemma: говори́ть }
+    - { text: говори́т, gloss: he speaks; she speaks, lemma: говори́ть }
+    - { text: говори́м, gloss: we speak, lemma: говори́ть }
+    - { text: говори́те, gloss: 'you speak (polite or plural); speak! (polite)', lemma: говори́ть }
+    - { text: говоря́т, gloss: they speak, lemma: говори́ть }
+    - { text: по-ру́сски, gloss: 'in Russian; Russian (speak, write)' }
+    - { text: по-англи́йски, gloss: 'in English; English (speak, write)' }
+    - { text: понима́ть, gloss: to understand }
+    - { text: понима́ю, gloss: I understand, lemma: понима́ть }
+    - { text: понима́ешь, gloss: you understand (to a friend), lemma: понима́ть }
+    - { text: немно́го, gloss: a little; a bit }
+    - { text: ме́дленно, gloss: slowly }
+    - { text: повтори́те, gloss: repeat (polite), lemma: повтори́ть }
+    - { text: повтори́ть, gloss: to repeat }
+
+    # Lesson jobs
+    - { text: кто вы по профе́ссии, gloss: 'what do you do (for a living)?' }
+    - { text: по профе́ссии, gloss: by profession }
+    - { text: рабо́тать, gloss: to work }
+    - { text: рабо́таю, gloss: I work, lemma: рабо́тать }
+    - { text: рабо́таешь, gloss: you work (to a friend), lemma: рабо́тать }
+    - { text: рабо́тает, gloss: he works; she works, lemma: рабо́тать }
+    - { text: рабо́таете, gloss: you work (polite or plural), lemma: рабо́тать }
+    - { text: рабо́тают, gloss: they work, lemma: рабо́тать }
+    - { text: рабо́таем, gloss: we work, lemma: рабо́тать }
+    - { text: врач, gloss: doctor }
+    - { text: инжене́р, gloss: engineer }
+    - { text: программи́ст, gloss: programmer }
+    - { text: журнали́ст, gloss: journalist (a man) }
+    - { text: журнали́стка, gloss: journalist (a woman) }
+    - { text: по́вар, gloss: cook; chef }
+    - { text: ме́неджер, gloss: manager }
+    - { text: мно́го, gloss: a lot; much; many }
+
+    # Lesson study
+    - { text: учи́ть, gloss: to learn; to study (a subject); to teach }
+    - { text: учу́, gloss: I learn, lemma: учи́ть }
+    - { text: у́чишь, gloss: you learn (to a friend), lemma: учи́ть }
+    - { text: у́чит, gloss: he learns; she learns, lemma: учи́ть }
+    - { text: у́чим, gloss: we learn, lemma: учи́ть }
+    - { text: у́чите, gloss: you learn (polite or plural), lemma: учи́ть }
+    - { text: у́чат, gloss: they learn, lemma: учи́ть }
+    - { text: язы́к, gloss: language; tongue }
+    - { text: ру́сский язы́к, gloss: the Russian language }
+    - { text: англи́йский, gloss: English (of things) }
+    - { text: писа́ть, gloss: to write }
+    - { text: пишу́, gloss: I write, lemma: писа́ть }
+    - { text: пи́шешь, gloss: you write (to a friend), lemma: писа́ть }
+    - { text: пи́шет, gloss: he writes; she writes, lemma: писа́ть }
+    - { text: сейча́с, gloss: now; right now }
+
+    # Lesson likes
+    - { text: люби́ть, gloss: to love; to like }
+    - { text: люблю́, gloss: I love; I like, lemma: люби́ть }
+    - { text: лю́бишь, gloss: you love; you like (to a friend), lemma: люби́ть }
+    - { text: лю́бит, gloss: he likes; she likes, lemma: люби́ть }
+    - { text: лю́бите, gloss: you like (polite or plural), lemma: люби́ть }
+    - { text: лю́бят, gloss: they like, lemma: люби́ть }
+    - { text: смотре́ть, gloss: to watch; to look }
+    - { text: смотрю́, gloss: I watch, lemma: смотре́ть }
+    - { text: смо́тришь, gloss: you watch (to a friend), lemma: смотре́ть }
+    - { text: смо́трит, gloss: he watches; she watches, lemma: смотре́ть }
+    - { text: телеви́зор, gloss: television; TV }
+    - { text: фильм, gloss: film; movie }
+    - { text: фи́льмы, gloss: films, lemma: фильм }
+    - { text: игра́ть, gloss: to play }
+    - { text: игра́ю, gloss: I play, lemma: игра́ть }
+    - { text: футбо́л, gloss: football; soccer }
+    - { text: гуля́ть, gloss: to go for a walk; to stroll }
+    - { text: спорт, gloss: sport }
+    - { text: лю́бим, gloss: we like; we love, lemma: люби́ть }
+    - { text: в, gloss: in; into; (in игра́ть в футбо́л) play football }
+    - { text: смо́трят, gloss: they watch, lemma: смотре́ть }
+    - { text: игра́ет, gloss: he plays; she plays, lemma: игра́ть }
+    - { text: спать, gloss: to sleep }
+    - { text: сплю, gloss: I sleep; I am asleep, lemma: спать }
+    - { text: спит, gloss: he sleeps; she sleeps; is asleep, lemma: спать }
+
+lessons:
+    - id: i-read
+      title: 'I read, you read'
+      tip: >-
+          Verbs change their ending with the person. Most verbs in -ать work like
+          чита́ть, "to read": я чита́ю, ты чита́ешь, он чита́ет, мы чита́ем, вы
+          чита́ете, они́ чита́ют. Take away -ть and add the endings. The present tense
+          also means "I am reading": Я чита́ю is both "I read" and "I'm reading".
+      words:
+          [
+              чита́ть,
+              чита́ю,
+              чита́ешь,
+              чита́ет,
+              чита́ем,
+              чита́ете,
+              чита́ют,
+              де́лать,
+              де́лаю,
+              де́лаешь,
+              де́лаете,
+              де́лает,
+              слу́шать,
+              слу́шаю,
+              слу́шает,
+              ра́дио,
+          ]
+      exercises:
+          - id: i-read-01
+            type: match
+            pairs:
+                - [чита́ю, I read]
+                - [чита́ешь, you read]
+                - [чита́ет, she reads]
+                - [чита́ем, we read]
+                - [чита́ют, they read]
+
+          - id: i-read-02
+            type: choose
+            prompt: 'Что ты де́лаешь?'
+            choices: ['What are you doing?', 'What are you reading?', 'Who are you?']
+            answer: 'What are you doing?'
+
+          - id: i-read-03
+            type: gap
+            text: Они́ ___ письмо́.
+            translation: "They're reading a letter."
+            choices: [чита́ют, чита́ет, чита́ем]
+            answers: [чита́ют]
+
+          - id: i-read-04
+            type: gap
+            text: 'Вы ___ кни́ги?'
+            translation: 'Do you read books?'
+            choices: [чита́ете, чита́ешь, чита́ют]
+            answers: [чита́ете]
+
+          - id: i-read-05
+            type: translate
+            prompt: 'Па́па чита́ет, а ма́ма слу́шает ра́дио.'
+            answers:
+                [
+                    'Dad is reading, and Mum is listening to the radio.',
+                    'Dad reads, and Mum listens to the radio.',
+                    'Dad is reading, while Mum is listening to the radio.',
+                    '[My |][Dad|Father] is reading, and [my |][Mum|Mom|Mother] is listening to the radio.',
+                ]
+
+          - id: i-read-06
+            type: translate
+            from: en
+            prompt: 'What are you doing? (polite)'
+            answers: ['Что вы де́лаете?']
+
+          - id: i-read-07
+            type: build
+            from: en
+            prompt: "I'm reading a letter."
+            answer: Я чита́ю письмо́.
+            distractors: [чита́ет, чита́ешь]
+
+          - id: i-read-08
+            type: listen
+            mode: pick
+            text: Я слу́шаю ра́дио.
+            translation: "I'm listening to the radio."
+            choices: [Я слу́шаю ра́дио., Я чита́ю., Он слу́шает ра́дио.]
+
+          - id: i-read-09
+            type: listen
+            mode: type
+            text: 'Что ты чита́ешь?'
+            translation: 'What are you reading?'
+
+          - id: i-read-10
+            type: choose
+            from: en
+            prompt: "We're reading."
+            choices: [Мы чита́ем., Мы чита́ют., Вы чита́ете.]
+            answer: Мы чита́ем.
+
+          - id: i-read-11
+            type: speak
+            text: 'Я чита́ю, а ты?'
+            translation: "I'm reading, and you?"
+
+    - id: languages
+      title: 'Do you speak Russian?'
+      tip: >-
+          Some verbs, like говори́ть, "to speak", take -и- endings: я говорю́, ты
+          говори́шь, он говори́т, мы говори́м, вы говори́те, они́ говоря́т. "In
+          Russian" is one word written with a hyphen: по-ру́сски, по-англи́йски.
+      words:
+          [
+              говори́ть,
+              говорю́,
+              говори́шь,
+              говори́т,
+              говори́м,
+              говори́те,
+              говоря́т,
+              по-ру́сски,
+              по-англи́йски,
+              понима́ть,
+              понима́ю,
+              понима́ешь,
+              немно́го,
+              ме́дленно,
+              повтори́те,
+              повтори́ть,
+          ]
+      exercises:
+          - id: languages-01
+            type: match
+            pairs:
+                - [говорю́, I speak]
+                - [понима́ю, I understand]
+                - [немно́го, a little]
+                - [ме́дленно, slowly]
+                - [повтори́те, repeat]
+
+          - id: languages-02
+            type: choose
+            prompt: 'Вы говори́те по-англи́йски?'
+            choices: ['Do you speak English?', 'Do you understand English?', 'Are you English?']
+            answer: 'Do you speak English?'
+
+          - id: languages-03
+            type: gap
+            text: 'Ты ___ по-ру́сски?'
+            translation: 'Do you speak Russian? (to a friend)'
+            choices: [говори́шь, говори́те, говорю́]
+            answers: [говори́шь]
+
+          - id: languages-04
+            type: gap
+            text: Они́ ___ по-англи́йски.
+            translation: They speak English.
+            choices: [говоря́т, говори́т, говори́м]
+            answers: [говоря́т]
+
+          - id: languages-05
+            type: translate
+            prompt: Я немно́го говорю́ по-ру́сски.
+            answers:
+                [
+                    I speak a little Russian.,
+                    I speak Russian a little.,
+                    I speak a bit of Russian.,
+                    I speak a little bit of Russian.,
+                ]
+
+          - id: languages-06
+            type: translate
+            from: en
+            prompt: "I don't understand."
+            answers: [Я не понима́ю., Не понима́ю.]
+
+          - id: languages-07
+            type: build
+            from: en
+            prompt: Please speak slowly.
+            answer: 'Говори́те ме́дленно, пожа́луйста.'
+            answers: ['Пожа́луйста, говори́те ме́дленно.']
+            distractors: [говори́шь, немно́го]
+
+          - id: languages-08
+            type: listen
+            mode: pick
+            text: 'Повтори́те, пожа́луйста.'
+            translation: Please say that again.
+            choices: ['Повтори́те, пожа́луйста.', 'Извини́те, пожа́луйста.', 'Спаси́бо, пожа́луйста.']
+
+          - id: languages-09
+            type: listen
+            mode: type
+            text: Мы говори́м по-ру́сски.
+            translation: We speak Russian.
+
+          - id: languages-10
+            type: translate
+            prompt: 'Ты понима́ешь по-ру́сски?'
+            answers: ['Do you understand Russian?']
+
+          - id: languages-11
+            type: choose
+            from: en
+            prompt: He speaks Russian well.
+            choices: [Он хорошо́ говори́т по-ру́сски., Он хорошо́ говори́т по-англи́йски., Он пло́хо говори́т по-ру́сски.]
+            answer: Он хорошо́ говори́т по-ру́сски.
+
+          - id: languages-12
+            type: speak
+            text: 'Извини́те, я не понима́ю.'
+            translation: "Sorry, I don't understand."
+
+    - id: jobs
+      title: 'What do you do?'
+      tip: >-
+          Ask Кто вы по профе́ссии?, "What do you do for a living?", and answer with
+          no verb: Я врач, "I'm a doctor". Some jobs have a word for a woman
+          (журнали́стка), others one word for both (врач).
+      words:
+          [
+              кто вы по профе́ссии,
+              по профе́ссии,
+              рабо́тать,
+              рабо́таю,
+              рабо́таешь,
+              рабо́тает,
+              рабо́таете,
+              рабо́тают,
+              рабо́таем,
+              врач,
+              инжене́р,
+              программи́ст,
+              журнали́ст,
+              журнали́стка,
+              по́вар,
+              ме́неджер,
+              мно́го,
+          ]
+      exercises:
+          - id: jobs-01
+            type: match
+            pairs:
+                - [врач, doctor]
+                - [инжене́р, engineer]
+                - [по́вар, cook]
+                - [ме́неджер, manager]
+                - [программи́ст, programmer]
+
+          - id: jobs-02
+            type: choose
+            prompt: 'Кто вы по профе́ссии?'
+            choices: ['What do you do for a living?', 'Where are you from?', 'Who are you?']
+            answer: 'What do you do for a living?'
+
+          - id: jobs-03
+            type: gap
+            text: 'Ты ___?'
+            translation: 'Do you work?'
+            choices: [рабо́таешь, рабо́таете, рабо́таю]
+            answers: [рабо́таешь]
+
+          - id: jobs-04
+            type: gap
+            text: Мои́ роди́тели не ___.
+            translation: "My parents don't work."
+            choices: [рабо́тают, рабо́тает, рабо́таем]
+            answers: [рабо́тают]
+
+          - id: jobs-05
+            type: translate
+            prompt: 'Моя́ мать врач, а оте́ц инжене́р.'
+            answers:
+                [
+                    'My mother is a doctor, and my father is an engineer.',
+                    'My mum is a doctor, and my dad is an engineer.',
+                    'My mother is a doctor, while my father is an engineer.',
+                ]
+
+          - id: jobs-06
+            type: translate
+            from: en
+            prompt: "I'm a programmer."
+            answers: [Я программи́ст.]
+
+          - id: jobs-07
+            type: build
+            from: en
+            prompt: "She's a journalist."
+            answer: Она́ журнали́стка.
+            distractors: [журнали́ст, он]
+
+          - id: jobs-08
+            type: listen
+            mode: pick
+            text: Он по́вар.
+            translation: "He's a cook."
+            choices: [Он по́вар., Он врач., Он ме́неджер.]
+
+          - id: jobs-09
+            type: listen
+            mode: type
+            text: 'Вы рабо́таете?'
+            translation: 'Do you work?'
+
+          - id: jobs-10
+            type: choose
+            from: en
+            prompt: He works.
+            choices: [Он рабо́тает., Он рабо́таю., Он рабо́тают.]
+            answer: Он рабо́тает.
+
+          - id: jobs-11
+            type: speak
+            text: 'Я ме́неджер. А вы?'
+            translation: "I'm a manager. And you?"
+
+    - id: study
+      title: "I'm learning Russian"
+      tip: >-
+          Учи́ть is "to learn" a subject or a language: я учу́, ты у́чишь, они́ у́чат.
+          After у, ч, ш and щ, Russian writes -у and -ат, not -ю and -ят. Писа́ть, "to
+          write", changes its с to ш: я пишу́, ты пи́шешь.
+      words:
+          [
+              учи́ть,
+              учу́,
+              у́чишь,
+              у́чит,
+              у́чим,
+              у́чите,
+              у́чат,
+              язы́к,
+              ру́сский язы́к,
+              англи́йский,
+              писа́ть,
+              пишу́,
+              пи́шешь,
+              пи́шет,
+              сейча́с,
+          ]
+      exercises:
+          - id: study-01
+            type: match
+            pairs:
+                - [учу́, I learn]
+                - [пишу́, I write]
+                - [язы́к, language]
+                - [сейча́с, now]
+
+          - id: study-02
+            type: choose
+            prompt: Я учу́ ру́сский язы́к.
+            choices: ["I'm learning Russian.", I speak Russian., I teach English.]
+            answer: "I'm learning Russian."
+
+          - id: study-03
+            type: gap
+            text: Кейт ___ ру́сский язы́к.
+            translation: Kate is learning Russian.
+            choices: [у́чит, у́чишь, учу́]
+            answers: [у́чит]
+
+          - id: study-04
+            type: gap
+            text: 'Что ты ___?'
+            translation: 'What are you writing?'
+            choices: [пи́шешь, пишу́, пи́шет]
+            answers: [пи́шешь]
+
+          - id: study-05
+            type: gap
+            text: Они́ ___ англи́йский.
+            translation: "They're learning English."
+            choices: [у́чат, у́чит, у́чим]
+            answers: [у́чат]
+
+          - id: study-06
+            type: translate
+            prompt: Сейча́с я пишу́ письмо́.
+            answers:
+                [
+                    I am writing a letter now.,
+                    Now I am writing a letter.,
+                    I am writing a letter right now.,
+                    Right now I am writing a letter.,
+                ]
+
+          - id: study-07
+            type: translate
+            from: en
+            prompt: 'Are you learning English? (polite)'
+            answers: ['Вы у́чите англи́йский?', 'Вы у́чите англи́йский язы́к?']
+
+          - id: study-08
+            type: build
+            from: en
+            prompt: "We're learning Russian."
+            answer: Мы у́чим ру́сский язы́к.
+            distractors: [у́чат, ру́сская]
+
+          - id: study-09
+            type: listen
+            mode: pick
+            text: Он пи́шет по-ру́сски.
+            translation: He writes in Russian.
+            choices: [Он пи́шет по-ру́сски., Он говори́т по-ру́сски., Он чита́ет по-ру́сски.]
+
+          - id: study-10
+            type: listen
+            mode: type
+            text: Я учу́ ру́сский язы́к.
+            translation: "I'm learning Russian."
+
+          - id: study-11
+            type: choose
+            from: en
+            prompt: Russian is a beautiful language.
+            choices: [Ру́сский язы́к краси́вый., Ру́сский язы́к ма́ленький., Ру́сская кни́га краси́вая.]
+            answer: Ру́сский язы́к краси́вый.
+
+          - id: study-12
+            type: speak
+            text: Я пишу́ и чита́ю по-ру́сски.
+            translation: I write and read in Russian.
+
+    - id: likes
+      title: I love to read
+      tip: >-
+          Люби́ть is "to love" and "to like", people and things: я люблю́ чай. With a
+          verb after it, it says what you like doing: я люблю́ чита́ть. Its forms add
+          an л: я люблю́, ты лю́бишь. Смотре́ть, "to watch", has its stress on -о́- in
+          all forms but the first: я смотрю́, ты смо́тришь.
+      words:
+          [
+              люби́ть,
+              люблю́,
+              лю́бишь,
+              лю́бит,
+              лю́бите,
+              лю́бят,
+              смотре́ть,
+              смотрю́,
+              смо́тришь,
+              смо́трит,
+              телеви́зор,
+              фильм,
+              фи́льмы,
+              игра́ть,
+              игра́ю,
+              футбо́л,
+              гуля́ть,
+              спорт,
+              лю́бим,
+              в,
+              смо́трят,
+              игра́ет,
+              спать,
+              сплю,
+              спит,
+          ]
+      exercises:
+          - id: likes-01
+            type: match
+            pairs:
+                - [люблю́, I love]
+                - [смотрю́, I watch]
+                - [игра́ть, to play]
+                - [гуля́ть, to go for a walk]
+                - [телеви́зор, TV]
+
+          - id: likes-02
+            type: choose
+            prompt: Я люблю́ гуля́ть.
+            choices: [I like going for walks., I like playing., "I'm going for a walk."]
+            answer: I like going for walks.
+
+          - id: likes-03
+            type: gap
+            text: 'Ты ___ спорт?'
+            translation: 'Do you like sport?'
+            choices: [лю́бишь, люблю́, лю́бит]
+            answers: [лю́бишь]
+
+          - id: likes-04
+            type: gap
+            text: Ба́бушка ___ телеви́зор.
+            translation: "Granny's watching TV."
+            choices: [смо́трит, смотрю́, смо́тришь]
+            answers: [смо́трит]
+
+          - id: likes-05
+            type: translate
+            prompt: Мой сын лю́бит футбо́л.
+            answers: ['My son [likes|loves] football.', 'My son [likes|loves] soccer.']
+
+          - id: likes-06
+            type: translate
+            from: en
+            prompt: I like watching films.
+            answers: [Я люблю́ смотре́ть фи́льмы.]
+
+          - id: likes-07
+            type: build
+            from: en
+            prompt: 'What do you like to do? (polite)'
+            answer: 'Что вы лю́бите де́лать?'
+            distractors: [лю́бишь, де́лаешь]
+
+          - id: likes-08
+            type: listen
+            mode: pick
+            text: Мы лю́бим чита́ть.
+            translation: We love reading.
+            choices: [Мы лю́бим чита́ть., Мы лю́бим игра́ть., Мы лю́бим гуля́ть.]
+
+          - id: likes-09
+            type: listen
+            mode: type
+            text: Они́ лю́бят спорт.
+            translation: They like sport.
+
+          - id: likes-10
+            type: translate
+            prompt: 'Я игра́ю в футбо́л, а мой брат смо́трит телеви́зор.'
+            answers:
+                [
+                    'I play football, and my brother watches TV.',
+                    'I am playing football, and my brother is watching TV.',
+                    'I play football, while my brother watches television.',
+                ]
+
+          - id: likes-11
+            type: choose
+            from: en
+            prompt: 'Do you like tea? (to a friend)'
+            choices: ['Ты лю́бишь чай?', 'Вы лю́бите чай?', 'Ты лю́бит чай?']
+            answer: 'Ты лю́бишь чай?'
+
+          - id: likes-12
+            type: speak
+            text: Я о́чень люблю́ чита́ть.
+            translation: I really love reading.
+
+          - id: likes-13
+            type: gap
+            text: Кот ___.
+            translation: The cat is asleep.
+            choices: [спит, сплю]
+            answers: [спит]
+
+# The unit's graded reading: only words the course has taught so far.
+reading:
+    title: Кто что де́лает
+    text: |
+        Э́то на́ша семья́. Сейча́с ве́чер, и мы до́ма.
+        Па́па чита́ет. Он лю́бит ста́рые кни́ги.
+        Ма́ма слу́шает ра́дио. Она́ врач и мно́го рабо́тает.
+        Ба́бушка и де́душка смо́трят телеви́зор. Они́ о́чень лю́бят фи́льмы.
+        Мой брат Ди́ма — программи́ст. Сейча́с он не рабо́тает, он игра́ет. Он лю́бит игра́ть.
+        А я студе́нтка. Я учу́ англи́йский язы́к и немно́го говорю́ по-англи́йски.
+        Сейча́с я пишу́ письмо́. Я пишу́ по-англи́йски — ме́дленно, но хорошо́!
+        Кейт — америка́нка. Она́ у́чит ру́сский язы́к, и она́ то́же пи́шет мне.
+        А что де́лает кот? Кот спит. Он о́чень лю́бит спать.
+
+# The unit test: new sentences from the whole unit.
+test:
+    - id: work-study-test-01
+      type: choose
+      prompt: 'Ты говори́шь по-ру́сски?'
+      choices: ['Do you speak Russian?', 'Do you read Russian?', 'Are you Russian?']
+      answer: 'Do you speak Russian?'
+
+    - id: work-study-test-02
+      type: choose
+      from: en
+      prompt: They work.
+      choices: [Они́ рабо́тают., Они́ рабо́тает., Они́ рабо́таем.]
+      answer: Они́ рабо́тают.
+
+    - id: work-study-test-03
+      type: gap
+      text: Я ___ ру́сский язы́к.
+      translation: "I'm learning Russian."
+      choices: [учу́, у́чит, у́чат]
+      answers: [учу́]
+
+    - id: work-study-test-04
+      type: listen
+      mode: pick
+      text: 'Говори́те ме́дленно, пожа́луйста.'
+      translation: Please speak slowly.
+      choices: ['Говори́те ме́дленно, пожа́луйста.', 'Повтори́те, пожа́луйста.', 'Говори́те по-ру́сски, пожа́луйста.']
+
+    - id: work-study-test-05
+      type: translate
+      prompt: 'Кто вы по профе́ссии? Я инжене́р.'
+      answers:
+          [
+              'What do you do for a living? I am an engineer.',
+              'What do you do? I am an engineer.',
+              'What is your profession? I am an engineer.',
+              'What is your job? I am an engineer.',
+          ]
+
+    - id: work-study-test-06
+      type: build
+      from: en
+      prompt: My sister likes to read.
+      answer: Моя́ сестра́ лю́бит чита́ть.
+      distractors: [люблю́, мой]
+
+    - id: work-study-test-07
+      type: translate
+      from: en
+      prompt: "I don't speak English."
+      answers: [Я не говорю́ по-англи́йски.]
+
+    - id: work-study-test-08
+      type: listen
+      mode: type
+      text: 'Что вы де́лаете?'
+      translation: 'What are you doing?'
+
+    - id: work-study-test-09
+      type: translate
+      prompt: Они́ смо́трят фильм.
+      answers: [They are watching a film., They are watching a movie., They watch a film., They watch a movie.]
