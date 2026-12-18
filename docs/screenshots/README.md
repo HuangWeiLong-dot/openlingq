@@ -150,6 +150,34 @@ Every screen of OpenLingQ on the web, iOS and Android, captured on the project's
 |---|---|
 | <img src="ios/47-sign-in-google.png" alt="Sign in, with Google"> | <img src="ios/48-sign-in-google-dark.png" alt="Sign in, with Google, dark"> |
 
+| Home: streak, daily goal and the guided course | Guided courses | A course's path | A lesson's tip and new words |
+|---|---|---|---|
+| <img src="ios/49-home-guided.png" alt="Home: streak, daily goal and the guided course"> | <img src="ios/50-guided-courses.png" alt="Guided courses"> | <img src="ios/51-guided-path.png" alt="A course's path"> | <img src="ios/52-guided-intro.png" alt="A lesson's tip and new words"> |
+
+| Choose the right translation | Write the translation | Build the sentence with tiles | Match the pairs |
+|---|---|---|---|
+| <img src="ios/53-guided-choose.png" alt="Choose the right translation"> | <img src="ios/54-guided-translate.png" alt="Write the translation"> | <img src="ios/55-guided-build.png" alt="Build the sentence with tiles"> | <img src="ios/56-guided-match.png" alt="Match the pairs"> |
+
+| Fill in the gap | Listen and write | Say the sentence | A wrong answer, which comes back |
+|---|---|---|---|
+| <img src="ios/57-guided-gap.png" alt="Fill in the gap"> | <img src="ios/58-guided-listen.png" alt="Listen and write"> | <img src="ios/59-guided-speak.png" alt="Say the sentence"> | <img src="ios/60-guided-wrong.png" alt="A wrong answer, which comes back"> |
+
+| A right answer | The retry round | Lesson results | The unit test |
+|---|---|---|---|
+| <img src="ios/61-guided-right.png" alt="A right answer"> | <img src="ios/62-guided-retry-round.png" alt="The retry round"> | <img src="ios/63-guided-results.png" alt="Lesson results"> | <img src="ios/64-guided-unit-test.png" alt="The unit test"> |
+
+| The unit's reading in the reader | Listening without a voice: the meaning instead | Settings: the daily goal | A course's path, dark |
+|---|---|---|---|
+| <img src="ios/65-guided-reading.png" alt="The unit's reading in the reader"> | <img src="ios/66-guided-listen-without-voice.png" alt="Listening without a voice: the meaning instead"> | <img src="ios/67-settings-daily-goal.png" alt="Settings: the daily goal"> | <img src="ios/68-guided-path-dark.png" alt="A course's path, dark"> |
+
+| An exercise, dark | A course's path in French | An exercise in French |
+|---|---|---|
+| <img src="ios/69-guided-exercise-dark.png" alt="An exercise, dark"> | <img src="ios/73-guided-path-fr.png" alt="A course's path in French"> | <img src="ios/74-guided-exercise-fr.png" alt="An exercise in French"> |
+
+| iPad: a course's path | iPad: an exercise | iPad: guided courses |
+|---|---|---|
+| <img src="ios/70-ipad-guided-path.png" alt="iPad: a course's path"> | <img src="ios/71-ipad-guided-exercise.png" alt="iPad: an exercise"> | <img src="ios/72-ipad-guided-courses.png" alt="iPad: guided courses"> |
+
 ## Android
 
 | Server address | Server address with an invalid address | Sign in | Choose the language you're learning |
