@@ -1,0 +1,712 @@
+id: at-home
+title: At home
+description: Say where you live and what you do at home, with the verbs in -āre, and name what you do it to with the accusative.
+cefr: A1
+
+words:
+    # Lesson live
+    - { text: habitō, gloss: I live, lemma: habitāre }
+    - { text: habitās, gloss: you live (one person), lemma: habitāre }
+    - { text: habitat, gloss: he lives; she lives, lemma: habitāre }
+    - { text: habitāre, gloss: to live (in a place) }
+    - { text: labōrō, gloss: I work, lemma: labōrāre }
+    - { text: labōrās, gloss: you work (one person), lemma: labōrāre }
+    - { text: labōrat, gloss: he works; she works, lemma: labōrāre }
+    - { text: labōrāre, gloss: to work }
+    - { text: amō, gloss: I love; I like, lemma: amāre }
+    - { text: amās, gloss: you love; you like (one person), lemma: amāre }
+    - { text: amat, gloss: he loves; she loves, lemma: amāre }
+    - { text: amāre, gloss: to love; to like }
+    - { text: vīlla, gloss: house; country house }
+    - { text: nunc, gloss: now }
+    - { text: ibi, gloss: there }
+
+    # Lesson we-work
+    - { text: habitāmus, gloss: we live, lemma: habitāre }
+    - { text: habitātis, gloss: you live (several people), lemma: habitāre }
+    - { text: habitant, gloss: they live, lemma: habitāre }
+    - { text: labōrāmus, gloss: we work, lemma: labōrāre }
+    - { text: labōrātis, gloss: you work (several people), lemma: labōrāre }
+    - { text: labōrant, gloss: they work, lemma: labōrāre }
+    - { text: ambulō, gloss: I walk, lemma: ambulāre }
+    - { text: ambulat, gloss: he walks; she walks, lemma: ambulāre }
+    - { text: ambulāmus, gloss: we walk, lemma: ambulāre }
+    - { text: ambulant, gloss: they walk, lemma: ambulāre }
+    - { text: ambulāre, gloss: to walk }
+    - { text: saepe, gloss: often }
+    - { text: semper, gloss: always }
+    - { text: numquam, gloss: never }
+
+    # Lesson object
+    - { text: cēna, gloss: dinner (the main meal; in the afternoon) }
+    - { text: cēnam, gloss: dinner (as object), lemma: cēna }
+    - { text: aqua, gloss: water }
+    - { text: aquam, gloss: water (as object), lemma: aqua }
+    - { text: mēnsa, gloss: table }
+    - { text: mēnsam, gloss: table (as object), lemma: mēnsa }
+    - { text: hortus, gloss: garden }
+    - { text: hortum, gloss: garden (as object), lemma: hortus }
+    - { text: equus, gloss: horse }
+    - { text: equum, gloss: horse (as object), lemma: equus }
+    - { text: puerum, gloss: boy (as object), lemma: puer }
+    - { text: puellam, gloss: girl (as object), lemma: puella }
+    - { text: familiam, gloss: family (as object), lemma: familia }
+    - { text: parō, gloss: I prepare; I get ready, lemma: parāre }
+    - { text: parat, gloss: he prepares; she prepares, lemma: parāre }
+    - { text: parant, gloss: they prepare, lemma: parāre }
+    - { text: parāre, gloss: to prepare; to get ready }
+    - { text: portat, gloss: he carries; she carries, lemma: portāre }
+    - { text: portant, gloss: they carry, lemma: portāre }
+    - { text: portāre, gloss: to carry }
+    - { text: spectat, gloss: he watches; she watches; he looks at, lemma: spectāre }
+    - { text: spectāre, gloss: to watch; to look at }
+
+    # Lesson more
+    - { text: rosa, gloss: rose }
+    - { text: rosae, gloss: roses, lemma: rosa }
+    - { text: rosās, gloss: roses (as object), lemma: rosa }
+    - { text: equī, gloss: horses, lemma: equus }
+    - { text: spectant, gloss: they watch; they look at, lemma: spectāre }
+    - { text: amant, gloss: they love; they like, lemma: amāre }
+    - { text: exspectant, gloss: they wait for, lemma: exspectāre }
+    - { text: puellās, gloss: girls (as object), lemma: puella }
+    - { text: equōs, gloss: horses (as object), lemma: equus }
+    - { text: amīcōs, gloss: friends (as object), lemma: amīcus }
+    - { text: amīcās, gloss: friends (women; as object), lemma: amīca }
+    - { text: cubiculum, gloss: bedroom }
+    - { text: cubicula, gloss: bedrooms, lemma: cubiculum }
+    - { text: dōnum, gloss: gift; present }
+    - { text: dōna, gloss: gifts; presents, lemma: dōnum }
+    - { text: vocat, gloss: he calls; she calls, lemma: vocāre }
+    - { text: vocant, gloss: they call, lemma: vocāre }
+    - { text: vocāre, gloss: to call; to invite }
+    - { text: exspectat, gloss: he waits for; she waits for, lemma: exspectāre }
+    - { text: exspectāmus, gloss: we wait for, lemma: exspectāre }
+    - { text: exspectāre, gloss: to wait for; to expect }
+
+    # Lesson order
+    - { text: cūr, gloss: why }
+    - { text: quia, gloss: because }
+    - { text: ecce, gloss: look!; here is }
+    - { text: salūtat, gloss: he greets; she greets, lemma: salūtāre }
+    - { text: salūtant, gloss: they greet, lemma: salūtāre }
+    - { text: salūtāre, gloss: to greet }
+    - { text: clāmās, gloss: you shout (one person), lemma: clāmāre }
+    - { text: clāmat, gloss: he shouts; she shouts, lemma: clāmāre }
+    - { text: clāmāre, gloss: to shout }
+    - { text: clāmant, gloss: they shout, lemma: clāmāre }
+    - { text: intrat, gloss: he comes in; she comes in; he enters, lemma: intrāre }
+    - { text: intrāre, gloss: to come in; to enter }
+
+lessons:
+    - id: live
+      title: I live, you work
+      tip: >-
+          A Latin verb names its doer in its ending: habitō, I live; habitās,
+          you live; habitat, he or she lives. So the verb alone is a sentence,
+          and ego and tū only add emphasis. Verbs like these, whose dictionary
+          form ends in -āre, are the first conjugation.
+      words:
+          [
+              habitō,
+              habitās,
+              habitat,
+              habitāre,
+              labōrō,
+              labōrās,
+              labōrat,
+              labōrāre,
+              amō,
+              amās,
+              amat,
+              amāre,
+              vīlla,
+              nunc,
+              ibi,
+          ]
+      exercises:
+          - id: live-01
+            type: match
+            pairs:
+                - [habitō, I live]
+                - [labōrās, you work]
+                - [amat, she loves]
+                - [vīlla, house]
+
+          - id: live-02
+            type: choose
+            prompt: Rōmae habitō.
+            choices: [I live in Rome., You live in Rome., She lives in Rome.]
+            answer: I live in Rome.
+
+          - id: live-03
+            type: gap
+            text: Ubi ___, Marce?
+            translation: Where do you live, Marcus?
+            choices: [habitās, habitō, habitat]
+            answers: [habitās]
+
+          - id: live-04
+            type: gap
+            text: Pater nunc domī ___.
+            translation: Father is working at home now.
+            choices: [labōrat, labōrō, labōrās]
+            answers: [labōrat]
+
+          - id: live-05
+            type: translate
+            from: la
+            prompt: Iūlia ibi labōrat.
+            answers: ['Julia works there.', 'Julia is working there.', 'Julia works over there.']
+
+          - id: live-06
+            type: listen
+            mode: pick
+            text: Ibi labōrās.
+            translation: You work there.
+            choices: [Ibi labōrās., Ibi labōrō., Ibi habitās.]
+
+          - id: live-07
+            type: translate
+            from: en
+            prompt: I work at home.
+            answers:
+                [
+                    'Domī labōrō.',
+                    'Labōrō domī.',
+                    'Ego domī labōrō.',
+                    'Ego labōrō domī.',
+                    'Domī ego labōrō.',
+                    'Domī labōrō ego.',
+                    'Labōrō ego domī.',
+                    'Labōrō domī ego.',
+                ]
+
+          - id: live-08
+            type: build
+            from: en
+            prompt: My mother lives in Rome now.
+            answer: Māter mea nunc Rōmae habitat.
+            answers:
+                [
+                    'Nunc māter mea Rōmae habitat.',
+                    'Māter mea Rōmae nunc habitat.',
+                    'Māter mea Rōmae habitat nunc.',
+                    'Māter mea nunc habitat Rōmae.',
+                    'Nunc māter mea habitat Rōmae.',
+                ]
+            distractors: [habitō, meus]
+
+          - id: live-09
+            type: translate
+            from: la
+            prompt: Ubi labōrās? Ibi labōrō.
+            answers:
+                [
+                    'Where do you work? I work there.',
+                    'Where are you working? I am working there.',
+                    'Where do you work? I work over there.',
+                ]
+
+          - id: live-10
+            type: choose
+            from: en
+            prompt: She lives there now.
+            choices: [Nunc ibi habitat., Nunc ibi habitō., Nunc ibi habitās.]
+            answer: Nunc ibi habitat.
+
+    - id: we-work
+      title: We work, they walk
+      tip: >-
+          In the plural, -mus is we, -tis is you (several people) and -nt is
+          they: labōrāmus, labōrātis, labōrant. Words of how often, like saepe
+          (often) and numquam (never), usually come just before the verb.
+      words:
+          [
+              habitāmus,
+              habitātis,
+              habitant,
+              labōrāmus,
+              labōrātis,
+              labōrant,
+              ambulō,
+              ambulat,
+              ambulāmus,
+              ambulant,
+              ambulāre,
+              saepe,
+              semper,
+              numquam,
+          ]
+      exercises:
+          - id: we-work-01
+            type: match
+            pairs:
+                - [habitāmus, we live]
+                - [habitātis, you all live]
+                - [habitant, they live]
+                - [ambulō, I walk]
+
+          - id: we-work-02
+            type: match
+            pairs:
+                - [saepe, often]
+                - [semper, always]
+                - [numquam, never]
+                - [nunc, now]
+
+          - id: we-work-03
+            type: gap
+            text: Nōs Rōmae ___.
+            translation: We live in Rome.
+            choices: [habitāmus, habitant, habitātis]
+            answers: [habitāmus]
+
+          - id: we-work-04
+            type: gap
+            text: Puerī numquam ___.
+            translation: The boys never work.
+            choices: [labōrant, labōrat, labōrāmus]
+            answers: [labōrant]
+
+          - id: we-work-05
+            type: choose
+            prompt: Ubi habitātis?
+            choices: ['Where do you live?', 'Where do they live?', 'Where do we live?']
+            answer: Where do you live?
+
+          - id: we-work-06
+            type: translate
+            from: la
+            prompt: Avus et avia saepe ambulant.
+            answers:
+                [
+                    '[Grandfather|Grandpa|The grandfather] and [grandmother|grandma|the grandmother] often [walk|go for a walk|go for walks].',
+                    'My grandparents often [walk|go for a walk|go for walks].',
+                    'The grandparents often [walk|go for a walk|go for walks].',
+                ]
+
+          - id: we-work-07
+            type: listen
+            mode: pick
+            text: Semper labōrāmus.
+            translation: We are always working.
+            choices: [Semper labōrāmus., Semper labōrātis., Numquam labōrāmus.]
+
+          - id: we-work-08
+            type: build
+            from: en
+            prompt: My friends and I often walk.
+            answer: Ego et amīcī meī saepe ambulāmus.
+            answers: ['Amīcī meī et ego saepe ambulāmus.']
+            distractors: [ambulant, numquam]
+
+          - id: we-work-09
+            type: translate
+            from: en
+            prompt: Where do you work, friends?
+            answers:
+                ['Ubi labōrātis, amīcī?', 'Amīcī, ubi labōrātis?', 'Ubi labōrātis, amīcae?', 'Amīcae, ubi labōrātis?']
+
+          - id: we-work-10
+            type: translate
+            from: la
+            prompt: Marcus semper labōrat, sed Sextus numquam labōrat.
+            answers:
+                [
+                    'Marcus always works, but Sextus never works.',
+                    'Marcus is always working, but Sextus is never working.',
+                    'Marcus always works, but Sextus never does.',
+                ]
+
+          - id: we-work-11
+            type: choose
+            from: en
+            prompt: He walks, but they work.
+            choices: ['Ambulat, sed labōrant.', 'Ambulant, sed labōrat.', 'Ambulō, sed labōrāmus.']
+            answer: Ambulat, sed labōrant.
+
+    - id: object
+      title: Father makes dinner
+      tip: >-
+          The thing a verb acts on, its object, changes its ending: -a becomes
+          -am, -us becomes -um. Māter cēnam parat: mother prepares dinner.
+          Puer equum spectat: the boy watches the horse. This form is the
+          accusative, and it usually comes before the verb.
+      words:
+          [
+              cēna,
+              cēnam,
+              aqua,
+              aquam,
+              mēnsa,
+              mēnsam,
+              hortus,
+              hortum,
+              equus,
+              equum,
+              puerum,
+              puellam,
+              familiam,
+              parō,
+              parat,
+              parant,
+              parāre,
+              portat,
+              portant,
+              portāre,
+              spectat,
+              spectāre,
+          ]
+      exercises:
+          - id: object-01
+            type: match
+            pairs:
+                - [cēna, dinner]
+                - [aqua, water]
+                - [mēnsa, table]
+                - [hortus, garden]
+                - [equus, horse]
+
+          - id: object-02
+            type: choose
+            prompt: Pater cēnam parat.
+            choices: [Father is making dinner., Father is eating dinner., Father loves dinner.]
+            answer: Father is making dinner.
+
+          - id: object-03
+            type: gap
+            text: Sextus aquam ___.
+            translation: Sextus carries the water.
+            choices: [portat, portāre]
+            answers: [portat]
+
+          - id: object-04
+            type: gap
+            text: Puer ___ spectat.
+            translation: The boy is watching the horse.
+            choices: [equum, equus]
+            answers: [equum]
+
+          - id: object-05
+            type: gap
+            text: Iūlia ___ parat.
+            translation: Julia is setting the table.
+            choices: [mēnsam, mēnsa]
+            answers: [mēnsam]
+
+          - id: object-06
+            type: translate
+            from: la
+            prompt: Avus hortum spectat.
+            answers: ['[Grandfather|Grandpa|The grandfather] [is looking at|looks at|is watching|watches] the garden.']
+
+          - id: object-07
+            type: listen
+            mode: type
+            text: Māter cēnam parat.
+            translation: Mother is making dinner.
+
+          - id: object-08
+            type: build
+            from: en
+            prompt: The girls are getting dinner ready.
+            answer: 'Puellae cēnam parant.'
+            answers:
+                [
+                    'Puellae parant cēnam.',
+                    'Cēnam puellae parant.',
+                    'Cēnam parant puellae.',
+                    'Parant puellae cēnam.',
+                    'Parant cēnam puellae.',
+                ]
+            distractors: [parat, cēna]
+
+          - id: object-09
+            type: translate
+            from: en
+            prompt: I am making dinner.
+            answers:
+                [
+                    'Cēnam parō.',
+                    'Parō cēnam.',
+                    'Ego cēnam parō.',
+                    'Ego parō cēnam.',
+                    'Cēnam ego parō.',
+                    'Cēnam parō ego.',
+                    'Parō ego cēnam.',
+                    'Parō cēnam ego.',
+                ]
+
+          - id: object-10
+            type: choose
+            from: en
+            prompt: The horse is looking at the boy.
+            choices: [Equus puerum spectat., Puer equum spectat., Equum puer spectat.]
+            answer: Equus puerum spectat.
+
+          - id: object-11
+            type: translate
+            from: la
+            prompt: Nunc Marcus mēnsam portat.
+            answers:
+                [
+                    'Marcus is carrying the table now.',
+                    'Now Marcus is carrying the table.',
+                    'Now Marcus carries the table.',
+                    'Marcus is now carrying the table.',
+                    'Marcus is carrying a table now.',
+                    'Now Marcus is carrying a table.',
+                ]
+
+    - id: more
+      title: Roses and gifts
+      tip: >-
+          Plural objects end in -ās and -ōs: rosās, equōs. Neuter words, like
+          cubiculum (bedroom) and dōnum (gift), look the same as subject and as
+          object, and their plural ends in -a: dōna.
+      words:
+          [
+              rosa,
+              rosae,
+              rosās,
+              equī,
+              spectant,
+              amant,
+              exspectant,
+              ecce,
+              puellās,
+              equōs,
+              amīcōs,
+              amīcās,
+              cubiculum,
+              cubicula,
+              dōnum,
+              dōna,
+              vocat,
+              vocant,
+              vocāre,
+              exspectat,
+              exspectāmus,
+              exspectāre,
+          ]
+      exercises:
+          - id: more-01
+            type: match
+            pairs:
+                - [rosās, roses]
+                - [cubiculum, bedroom]
+                - [dōnum, gift]
+                - [vocat, he calls]
+
+          - id: more-02
+            type: gap
+            text: Claudia ___ amat.
+            translation: Claudia loves roses.
+            choices: [rosās, rosa, rosae]
+            answers: [rosās]
+
+          - id: more-03
+            type: gap
+            text: Marcus amīcōs ___.
+            translation: Marcus invites his friends.
+            choices: [vocat, vocant]
+            answers: [vocat]
+
+          - id: more-04
+            type: choose
+            prompt: Puerī equōs spectant.
+            choices:
+                [The boys are watching the horses., The horses are watching the boys., The boy is watching the horses.]
+            answer: The boys are watching the horses.
+
+          - id: more-05
+            type: translate
+            from: la
+            prompt: Ecce dōna! Fīliae dōna amant.
+            answers:
+                [
+                    'Look, presents! The daughters love the presents.',
+                    'Look at the presents! The daughters love the presents.',
+                    'Here are the presents! The daughters love presents.',
+                    'Look, gifts! The daughters love the gifts.',
+                    'Here are the gifts! The daughters love gifts.',
+                    'Look, presents! The daughters love presents.',
+                    'Look, gifts! The daughters love gifts.',
+                ]
+
+          - id: more-06
+            type: listen
+            mode: pick
+            text: Amīcōs exspectāmus.
+            translation: We are waiting for our friends.
+            choices: [Amīcōs exspectāmus., Amīcī exspectant., Amīcōs exspectat.]
+
+          - id: more-07
+            type: build
+            from: en
+            prompt: Mother is calling the girls.
+            answer: 'Māter puellās vocat.'
+            answers:
+                [
+                    'Māter vocat puellās.',
+                    'Puellās māter vocat.',
+                    'Puellās vocat māter.',
+                    'Vocat māter puellās.',
+                    'Vocat puellās māter.',
+                ]
+            distractors: [puellae, vocant]
+
+          - id: more-08
+            type: translate
+            from: en
+            prompt: The bedrooms are small.
+            answers:
+                [
+                    'Cubicula parva sunt.',
+                    'Cubicula sunt parva.',
+                    'Parva cubicula sunt.',
+                    'Parva sunt cubicula.',
+                    'Sunt cubicula parva.',
+                    'Sunt parva cubicula.',
+                ]
+
+          - id: more-09
+            type: translate
+            from: la
+            prompt: Quīntus dōnum portat et Iūliam exspectat.
+            answers:
+                [
+                    'Quintus is carrying a [gift|present] and [waiting|is waiting] for Julia.',
+                    'Quintus carries a [gift|present] and waits for Julia.',
+                    'Quintus is bringing a [gift|present] and [waiting|is waiting] for Julia.',
+                ]
+
+          - id: more-10
+            type: choose
+            from: en
+            prompt: The friends are calling the horses.
+            choices: [Amīcī equōs vocant., Amīcōs equī vocant., Amīcī equum vocat.]
+            answer: Amīcī equōs vocant.
+
+    - id: order
+      title: Who greets whom?
+      tip: >-
+          Because endings show who does what, Latin can move its words.
+          Marcus Iūliam salūtat, Iūliam Marcus salūtat and Iūliam salūtat
+          Marcus all mean Marcus greets Julia. The plain order puts the doer
+          first and the verb last; moving a word to the front gives it weight:
+          Iūliam Marcus salūtat, it is Julia that Marcus greets.
+      words: [cūr, quia, salūtat, salūtant, salūtāre, clāmās, clāmat, clāmant, clāmāre, intrat, intrāre]
+      exercises:
+          - id: order-01
+            type: choose
+            prompt: Iūliam Marcus salūtat.
+            choices: [Marcus greets Julia., Julia greets Marcus., Julia and Marcus say hello.]
+            answer: Marcus greets Julia.
+
+          - id: order-02
+            type: choose
+            prompt: Marcum Iūlia salūtat.
+            choices: [Julia greets Marcus., Marcus greets Julia., Marcus and Julia say hello.]
+            answer: Julia greets Marcus.
+
+          - id: order-03
+            type: match
+            pairs:
+                - [cūr, why]
+                - [quia, because]
+                - [ecce, look!]
+                - [intrat, she comes in]
+                - [clāmat, he shouts]
+
+          - id: order-04
+            type: gap
+            text: Amīcī Sextum ___.
+            translation: The friends greet Sextus.
+            choices: [salūtant, salūtat]
+            answers: [salūtant]
+
+          - id: order-05
+            type: gap
+            text: ___ Claudia salūtat.
+            translation: Claudia greets Quintus.
+            choices: [Quīntum, Quīntus]
+            answers: [Quīntum]
+
+          - id: order-06
+            type: translate
+            from: la
+            prompt: Cūr clāmat Sextus? Quia fessus est.
+            answers: ['Why is Sextus shouting? Because he is tired.', 'Why does Sextus shout? Because he is tired.']
+
+          - id: order-07
+            type: listen
+            mode: pick
+            text: Ecce, Cornēlia intrat!
+            translation: Look, Cornelia is coming in!
+            choices: ['Ecce, Cornēlia intrat!', 'Ecce, Cornēlia clāmat!', 'Ecce, Cornēliam vocat!']
+
+          - id: order-08
+            type: build
+            from: en
+            prompt: The girl greets the boy.
+            answer: 'Puella puerum salūtat.'
+            answers:
+                [
+                    'Puella salūtat puerum.',
+                    'Puerum puella salūtat.',
+                    'Puerum salūtat puella.',
+                    'Salūtat puella puerum.',
+                    'Salūtat puerum puella.',
+                ]
+            distractors: [puer, puellam]
+
+          - id: order-09
+            type: translate
+            from: en
+            prompt: Julia greets her friends.
+            answers:
+                [
+                    'Iūlia amīcōs salūtat.',
+                    'Iūlia salūtat amīcōs.',
+                    'Amīcōs Iūlia salūtat.',
+                    'Amīcōs salūtat Iūlia.',
+                    'Salūtat Iūlia amīcōs.',
+                    'Salūtat amīcōs Iūlia.',
+                    'Iūlia amīcās salūtat.',
+                    'Iūlia salūtat amīcās.',
+                    'Amīcās Iūlia salūtat.',
+                    'Amīcās salūtat Iūlia.',
+                    'Salūtat Iūlia amīcās.',
+                    'Salūtat amīcās Iūlia.',
+                ]
+
+          - id: order-10
+            type: translate
+            from: la
+            prompt: Equum puer spectat, nōn puellam.
+            answers:
+                [
+                    'The boy is watching the horse, not the girl.',
+                    'The boy watches the horse, not the girl.',
+                    'The boy is looking at the horse, not the girl.',
+                    'It is the horse the boy is watching, not the girl.',
+                    "It's the horse that the boy is watching, not the girl.",
+                ]
+
+          - id: order-11
+            type: choose
+            from: en
+            prompt: Why are you shouting, Marcus?
+            choices: ['Cūr clāmās, Marce?', 'Cūr clāmat, Marce?', 'Cūr clāmant, Marce?']
+            answer: Cūr clāmās, Marce?
+
+reading:
+    title: Domī
+    text: |
+        Familia mea Rōmae habitat. Vīlla nōn magna est, sed hortus magnus est.
+        Hodiē avus cēnam parat, quia avia fessa est. Māter mēnsam parat. Iūlia et Claudia aquam portant. Ego et Sextus labōrāmus, sed nōn saepe!
+        Pater nōn domī est: ibi labōrat. Avia hortum et equōs spectat.
+        Ecce! Quīntus intrat et dōnum portat. Quīntus Iūliam amat, et Iūlia rosās amat. Iūlia dōnum spectat et laeta est.
+        Sextus clāmat: "Cūr Quīntus semper dōna portat?" Nunc pater intrat et familiam salūtat. Laetī sumus, et cēnam exspectāmus.

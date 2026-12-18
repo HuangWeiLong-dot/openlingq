@@ -47,7 +47,7 @@ words:
     - { text: magnus, gloss: big; great; tall }
     - { text: magna, gloss: big; great; tall (with feminine words), lemma: magnus }
     - { text: parvus, gloss: small; little }
-    - { text: parva, gloss: small; little (with feminine words), lemma: parvus }
+    - { text: parva, gloss: small; little (with feminine words; with neuter plurals), lemma: parvus }
     - { text: bonus, gloss: good }
     - { text: bona, gloss: good (with feminine words), lemma: bonus }
     - { text: fessus, gloss: tired }
