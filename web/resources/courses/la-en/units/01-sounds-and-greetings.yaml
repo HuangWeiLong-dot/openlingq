@@ -1,0 +1,544 @@
+id: sounds-and-greetings
+title: Sounds and greetings
+description: Say hello and goodbye, give your name, and learn to read Latin aloud as the Romans of Cicero's time spoke it.
+cefr: A1
+
+words:
+    # Lesson hello
+    - { text: salvē, gloss: hello (to one person) }
+    - { text: salvēte, gloss: hello (to several people) }
+    - { text: valē, gloss: goodbye (to one person) }
+    - { text: valēte, gloss: goodbye (to several people) }
+    - { text: ego, gloss: I }
+    - { text: tū, gloss: you (one person) }
+    - { text: sum, gloss: I am, lemma: esse }
+    - { text: es, gloss: you are (one person), lemma: esse }
+    - { text: est, gloss: is; he is; she is; it is; there is, lemma: esse }
+    - { text: esse, gloss: to be }
+    - { text: et, gloss: and }
+
+    # Lesson names
+    - { text: nōmen, gloss: name }
+    - { text: mihi, gloss: to me; for me (mihi nōmen est = my name is) }
+    - { text: tibi, gloss: to you; for you (one person) }
+    - { text: quid, gloss: what }
+    - { text: quis, gloss: who }
+    - { text: ita, gloss: yes; so; thus }
+    - { text: minimē, gloss: no; not at all }
+    - { text: nōn, gloss: not }
+    - { text: sed, gloss: but }
+
+    # Lesson people
+    - { text: puella, gloss: girl }
+    - { text: puer, gloss: boy }
+    - { text: fēmina, gloss: woman }
+    - { text: vir, gloss: man; husband }
+    - { text: nauta, gloss: sailor (a man) }
+    - { text: poēta, gloss: poet }
+    - { text: laetus, gloss: happy; glad (of a man or boy) }
+    - { text: laeta, gloss: happy; glad (of a woman or girl) }
+
+    # Lesson how
+    - { text: quid agis, gloss: 'how are you? (literally what are you doing?)' }
+    - { text: agis, gloss: you do; you drive, lemma: agō }
+    - { text: agō, gloss: I do; I drive; (grātiās agō) I thank }
+    - { text: bene, gloss: well }
+    - { text: male, gloss: badly; unwell }
+    - { text: optimē, gloss: very well; excellent }
+    - { text: grātiās, gloss: thanks }
+    - { text: satis, gloss: enough; fairly }
+    - { text: quoque, gloss: also; too (after the word it adds) }
+    - { text: valeō, gloss: I am well; I am strong }
+
+    # Lesson friends
+    - { text: hic, gloss: this; this man; this boy }
+    - { text: haec, gloss: this; this woman; this girl }
+    - { text: amīcus, gloss: friend (a man or boy) }
+    - { text: amīca, gloss: friend (a woman or girl) }
+    - { text: meus, gloss: my (with a man or boy) }
+    - { text: mea, gloss: my (with a woman or girl) }
+    - { text: tuus, gloss: "your (one person's, with a man or boy)" }
+    - { text: tua, gloss: "your (one person's, with a woman or girl)" }
+    - { text: estne, gloss: 'is …? (est with -ne, which asks a yes-or-no question)', lemma: esse }
+
+lessons:
+    - id: hello
+      title: Hello and goodbye
+      tip: >-
+          This course speaks Latin as Cicero did. Say every letter: c is always
+          hard like k (Cicerō is KIK-eh-roh), g is always hard as in get, and v
+          sounds like English w (valē is WAH-lay). Say salvē and valē to one
+          person, salvēte and valēte to several.
+      words: [salvē, salvēte, valē, valēte, ego, tū, sum, es, est, esse, et]
+      exercises:
+          - id: hello-01
+            type: choose
+            prompt: Salvē!
+            choices: [Hello!, Goodbye!, Thank you!]
+            answer: Hello!
+
+          - id: hello-02
+            type: choose
+            prompt: valē
+            choices: [WAH-lay, VAY-lee, VAH-lee]
+            answer: WAH-lay
+
+          - id: hello-03
+            type: choose
+            prompt: Cicerō
+            choices: [KIK-eh-roh, SIS-eh-roh, CHEE-cheh-roh]
+            answer: KIK-eh-roh
+
+          - id: hello-04
+            type: match
+            pairs:
+                - [salvē, hello (to one person)]
+                - [salvēte, hello (to several people)]
+                - [valē, goodbye (to one person)]
+                - [valēte, goodbye (to several people)]
+
+          - id: hello-05
+            type: translate
+            from: la
+            prompt: Ego sum Marcus.
+            answers: [I am Marcus., My name is Marcus.]
+
+          - id: hello-06
+            type: gap
+            text: Ego ___ Iūlia.
+            translation: I am Julia.
+            choices: [sum, es, est]
+            answers: [sum]
+
+          - id: hello-07
+            type: choose
+            from: en
+            prompt: Goodbye, everyone!
+            choices: [Valēte!, Valē!, Salvēte!]
+            answer: Valēte!
+
+          - id: hello-08
+            type: listen
+            mode: pick
+            text: Salvē, Iūlia!
+            translation: Hello, Julia!
+            choices: ['Salvē, Iūlia!', 'Valē, Iūlia!']
+
+          - id: hello-09
+            type: build
+            from: en
+            prompt: Hello, I am Marcus.
+            answer: Salvē, ego sum Marcus.
+            answers: ['Salvē, ego Marcus sum.', 'Salvē, Marcus ego sum.', 'Salvē, Marcus sum ego.']
+            distractors: [es, valē]
+
+          - id: hello-10
+            type: translate
+            from: en
+            prompt: You are Julia.
+            answers:
+                [
+                    'Tū es Iūlia.',
+                    'Tū Iūlia es.',
+                    'Es tū Iūlia.',
+                    'Es Iūlia tū.',
+                    'Iūlia tū es.',
+                    'Iūlia es tū.',
+                    'Es Iūlia.',
+                    'Iūlia es.',
+                ]
+
+          - id: hello-11
+            type: gap
+            text: Tū ___ Sextus.
+            translation: You are Sextus.
+            choices: [es, sum, est]
+            answers: [es]
+
+    - id: names
+      title: What's your name?
+      tip: >-
+          A line over a vowel, a macron, means it is long: hold it about twice
+          as long. Long ā is the a of father, ē the a of late, ī the ee of see,
+          ō the o of note, ū the oo of food. Romans didn't write macrons, so you
+          don't have to type them. To give your name, say mihi nōmen est, "to me
+          the name is".
+      words: [nōmen, mihi, tibi, quid, quis, ita, minimē, nōn, sed]
+      exercises:
+          - id: names-01
+            type: choose
+            prompt: Quid tibi nōmen est?
+            choices: ["What's your name?", 'Who are you?', 'How are you?']
+            answer: What's your name?
+
+          - id: names-02
+            type: choose
+            prompt: nōmen
+            choices: [NOH-men, NO-men, NOO-men]
+            answer: NOH-men
+
+          - id: names-03
+            type: translate
+            from: la
+            prompt: Mihi nōmen est Iūlia.
+            answers: [My name is Julia., I am Julia., I am called Julia.]
+
+          - id: names-04
+            type: match
+            pairs:
+                - [quis, who]
+                - [quid, what]
+                - [ita, 'yes']
+                - [minimē, 'no']
+                - [sed, but]
+
+          - id: names-05
+            type: gap
+            text: ___ es tū?
+            translation: Who are you?
+            choices: [Quis, Quid]
+            answers: [Quis]
+
+          - id: names-06
+            type: translate
+            from: en
+            prompt: My name is Marcus.
+            answers:
+                [
+                    'Mihi nōmen est Marcus.',
+                    'Mihi nōmen Marcus est.',
+                    'Mihi est nōmen Marcus.',
+                    'Mihi est Marcus nōmen.',
+                    'Mihi Marcus nōmen est.',
+                    'Mihi Marcus est nōmen.',
+                    'Nōmen mihi est Marcus.',
+                    'Nōmen mihi Marcus est.',
+                    'Nōmen est mihi Marcus.',
+                    'Nōmen est Marcus mihi.',
+                    'Nōmen Marcus mihi est.',
+                    'Nōmen Marcus est mihi.',
+                    'Est mihi nōmen Marcus.',
+                    'Est mihi Marcus nōmen.',
+                    'Est nōmen mihi Marcus.',
+                    'Est nōmen Marcus mihi.',
+                    'Est Marcus mihi nōmen.',
+                    'Est Marcus nōmen mihi.',
+                    'Marcus mihi nōmen est.',
+                    'Marcus mihi est nōmen.',
+                    'Marcus nōmen mihi est.',
+                    'Marcus nōmen est mihi.',
+                    'Marcus est mihi nōmen.',
+                    'Marcus est nōmen mihi.',
+                    'Ego sum Marcus.',
+                    'Ego Marcus sum.',
+                    'Sum ego Marcus.',
+                    'Sum Marcus ego.',
+                    'Marcus ego sum.',
+                    'Marcus sum ego.',
+                    'Sum Marcus.',
+                    'Marcus sum.',
+                ]
+
+          - id: names-07
+            type: build
+            from: en
+            prompt: No, I am not Sextus.
+            answer: Minimē, ego nōn sum Sextus.
+            answers: ['Minimē, nōn sum Sextus ego.', 'Minimē, ego Sextus nōn sum.', 'Minimē, Sextus ego nōn sum.']
+            distractors: [ita, es]
+
+          - id: names-08
+            type: listen
+            mode: pick
+            text: Quis es?
+            translation: Who are you?
+            choices: ['Quis es?', 'Quid est?', 'Quis est?']
+
+          - id: names-09
+            type: translate
+            from: la
+            prompt: Ita, ego sum Sextus, sed tū nōn es Marcus.
+            answers: ['Yes, I am Sextus, but you are not Marcus.']
+
+          - id: names-10
+            type: gap
+            text: Quid ___ nōmen est?
+            translation: "What's your name?"
+            choices: [tibi, mihi]
+            answers: [tibi]
+
+    - id: people
+      title: Girls, boys, women and men
+      tip: >-
+          Some vowels go in pairs: ae sounds like the eye of English (Caesar is
+          KYE-sar), au like the ow of how, oe like the oy of boy. Say double
+          letters twice as long: puella is poo-EL-la. And every vowel counts:
+          poēta has three syllables, po-AY-ta.
+      words: [puella, puer, fēmina, vir, nauta, poēta, laetus, laeta]
+      exercises:
+          - id: people-01
+            type: match
+            pairs:
+                - [puella, girl]
+                - [puer, boy]
+                - [fēmina, woman]
+                - [vir, man]
+
+          - id: people-02
+            type: choose
+            prompt: Caesar
+            choices: [KYE-sar, SEE-zar, CHAY-zar]
+            answer: KYE-sar
+
+          - id: people-03
+            type: choose
+            prompt: puella
+            choices: [poo-EL-la, PWEL-a, poo-EE-la]
+            answer: poo-EL-la
+
+          - id: people-04
+            type: choose
+            prompt: poēta
+            choices: [po-AY-ta, POY-ta, PEE-ta]
+            answer: po-AY-ta
+
+          - id: people-05
+            type: translate
+            from: la
+            prompt: Puella laeta est.
+            answers: ['[The|A] girl is [happy|glad].']
+
+          - id: people-06
+            type: gap
+            text: Puer ___ est.
+            translation: The boy is happy.
+            choices: [laetus, laeta]
+            answers: [laetus]
+
+          - id: people-07
+            type: choose
+            from: en
+            prompt: The woman is a poet.
+            choices: [Fēmina poēta est., Fēmina nauta est., Vir poēta est.]
+            answer: Fēmina poēta est.
+
+          - id: people-08
+            type: listen
+            mode: pick
+            text: Vir nauta est.
+            translation: The man is a sailor.
+            choices: [Vir nauta est., Vir poēta est., Puer nauta est.]
+
+          - id: people-09
+            type: build
+            from: en
+            prompt: The girl is happy, but the boy is not happy.
+            answer: Puella laeta est, sed puer nōn est laetus.
+            answers:
+                [
+                    'Puella laeta est, sed puer laetus nōn est.',
+                    'Puella est laeta, sed puer nōn est laetus.',
+                    'Puella est laeta, sed puer laetus nōn est.',
+                ]
+            distractors: [sum, et]
+
+          - id: people-10
+            type: translate
+            from: en
+            prompt: I am a sailor.
+            answers:
+                [
+                    'Ego nauta sum.',
+                    'Ego sum nauta.',
+                    'Nauta ego sum.',
+                    'Nauta sum ego.',
+                    'Sum ego nauta.',
+                    'Sum nauta ego.',
+                    'Nauta sum.',
+                    'Sum nauta.',
+                ]
+
+          - id: people-11
+            type: translate
+            from: la
+            prompt: Fēmina laeta est et vir laetus est.
+            answers:
+                [
+                    'The woman is [happy|glad] and the man is [happy|glad].',
+                    'The woman is [happy|glad] and so is the man.',
+                    'The woman and the man are [happy|glad].',
+                ]
+
+    - id: how
+      title: How are you?
+      tip: >-
+          Romans asked quid agis?, "what are you doing?", to mean how are you.
+          Stress falls on the first syllable of a two-syllable word (BE-ne). In
+          longer words it falls on the last syllable but one when that syllable
+          is long (a-MĪ-cus, pu-EL-la), otherwise on the one before (FĒ-mi-na).
+      words: [quid agis, agis, agō, bene, male, optimē, grātiās, satis, quoque, valeō]
+      exercises:
+          - id: how-01
+            type: choose
+            prompt: Quid agis?
+            choices: ['How are you?', 'Where are you?', 'Who are you?']
+            answer: How are you?
+
+          - id: how-02
+            type: match
+            pairs:
+                - [bene, well]
+                - [male, badly]
+                - [optimē, very well]
+                - [grātiās, thanks]
+                - [satis, enough]
+
+          - id: how-03
+            type: choose
+            prompt: fēmina
+            choices: [FAY-mi-na, fay-MEE-na, fay-mi-NAH]
+            answer: FAY-mi-na
+
+          - id: how-04
+            type: translate
+            from: la
+            prompt: Bene, grātiās. Et tū?
+            answers:
+                ['[Well|Fine|Good], [thanks|thank you]. And you?', 'I am [well|fine], [thanks|thank you]. And you?']
+
+          - id: how-05
+            type: gap
+            text: Ego quoque ___ valeō.
+            translation: I'm also very well.
+            choices: [optimē, male]
+            answers: [optimē]
+
+          - id: how-06
+            type: listen
+            mode: pick
+            text: Satis bene, grātiās.
+            translation: Fairly well, thanks.
+            choices: ['Satis bene, grātiās.', 'Optimē, grātiās.', 'Male, grātiās.']
+
+          - id: how-07
+            type: build
+            from: en
+            prompt: Hello, Marcus! How are you?
+            answer: Salvē, Marce! Quid agis?
+            distractors: [salvēte, quis]
+
+          - id: how-08
+            type: translate
+            from: en
+            prompt: Badly, but thanks.
+            answers: ['Male, sed grātiās.']
+
+          - id: how-09
+            type: choose
+            from: en
+            prompt: "I'm fine too."
+            choices: [Ego quoque bene valeō., Ego quoque male valeō., Ego nōn bene valeō.]
+            answer: Ego quoque bene valeō.
+
+          - id: how-10
+            type: translate
+            from: la
+            prompt: Salvē, Iūlia! Quid agis?
+            answers: ['[Hello|Hi], Julia! How are you[ doing|]?']
+
+    - id: friends
+      title: This is my friend
+      tip: >-
+          Latin has no word for a or the: amīcus is a friend or the friend.
+          Words for men and boys often end in -us, for women and girls in -a,
+          and words that describe them follow: amīcus meus, amīca mea. Speaking
+          to Marcus, say Marce: names in -us end in -e when you call someone.
+          Add -ne to the first word to ask a yes-or-no question: estne?, is it?
+      words: [hic, haec, amīcus, amīca, meus, mea, tuus, tua, estne]
+      exercises:
+          - id: friends-01
+            type: choose
+            prompt: Hic est amīcus meus.
+            choices: [This is my friend., This is your friend., Here is a sailor.]
+            answer: This is my friend.
+
+          - id: friends-02
+            type: match
+            pairs:
+                - [hic, this man]
+                - [haec, this woman]
+                - [amīca, friend (a woman)]
+                - [tuus, your (with a man)]
+
+          - id: friends-03
+            type: gap
+            text: Haec est amīca ___.
+            translation: This is my friend.
+            choices: [mea, meus]
+            answers: [mea]
+
+          - id: friends-04
+            type: gap
+            text: Hic est ___ tuus.
+            translation: This is your friend.
+            choices: [amīcus, amīca]
+            answers: [amīcus]
+
+          - id: friends-05
+            type: translate
+            from: la
+            prompt: Haec est Iūlia, amīca mea.
+            answers:
+                ['[This|Here] is Julia, my friend.', 'This is my friend Julia.', 'This is Julia, a friend of mine.']
+
+          - id: friends-06
+            type: build
+            from: en
+            prompt: Is this your friend?
+            answer: Estne hic amīcus tuus?
+            answers: ['Estne amīcus tuus hic?', 'Estne hic tuus amīcus?']
+            distractors: [tua, mea]
+
+          - id: friends-07
+            type: listen
+            mode: type
+            text: Hic est Sextus.
+            translation: This is Sextus.
+
+          - id: friends-08
+            type: translate
+            from: en
+            prompt: This is my friend Claudia.
+            answers: ['Haec est Claudia, amīca mea.', 'Haec est amīca mea Claudia.', 'Haec Claudia est, amīca mea.']
+
+          - id: friends-09
+            type: choose
+            from: en
+            prompt: Quintus is not my friend, but yours.
+            choices:
+                [
+                    'Quīntus nōn est amīcus meus, sed tuus.',
+                    'Quīntus est amīcus meus et tuus.',
+                    'Quīntus nōn est amīcus tuus, sed meus.',
+                ]
+            answer: Quīntus nōn est amīcus meus, sed tuus.
+
+          - id: friends-10
+            type: translate
+            from: la
+            prompt: Salvē, Marce! Haec est amīca mea.
+            answers: ['[Hello|Hi], Marcus! This is my friend.', '[Hello|Hi], Marcus! This is a friend of mine.']
+
+reading:
+    title: Salvē, Sexte!
+    text: |
+        Marcus: Salvē! Ego sum Marcus. Quid tibi nōmen est?
+        Sextus: Salvē, Marce! Mihi nōmen est Sextus. Quid agis?
+        Marcus: Bene, grātiās. Et tū?
+        Sextus: Optimē! Haec est Iūlia, amīca mea.
+        Iūlia: Salvēte! Tū es Marcus?
+        Marcus: Ita, ego sum Marcus. Quis est hic puer?
+        Iūlia: Hic est Quīntus. Quīntus nōn est nauta, sed poēta est.
+        Quīntus: Ita, ego sum poēta, et poēta laetus sum!
+        Marcus: Optimē! Ego quoque poēta sum. Et tū, Iūlia?
+        Iūlia: Minimē, ego nōn sum poēta, sed nauta! Valēte!
