@@ -26,13 +26,13 @@ words:
     - { text: hodiē, gloss: today }
 
     # Lesson plural
-    - { text: puellae, gloss: girls, lemma: puella }
-    - { text: puerī, gloss: boys; children, lemma: puer }
-    - { text: fēminae, gloss: women, lemma: fēmina }
+    - { text: puellae, gloss: "girls; (of) the girl, the girl's", lemma: puella }
+    - { text: puerī, gloss: "boys; children; (of) the boy, the boy's", lemma: puer }
+    - { text: fēminae, gloss: "women; (of) the woman, the woman's", lemma: fēmina }
     - { text: virī, gloss: men, lemma: vir }
-    - { text: fīliī, gloss: sons; children, lemma: fīlius }
-    - { text: fīliae, gloss: daughters, lemma: fīlia }
-    - { text: amīcī, gloss: friends (men; or men and women), lemma: amīcus }
+    - { text: fīliī, gloss: "sons; children; (of) the son, the son's", lemma: fīlius }
+    - { text: fīliae, gloss: "daughters; (of) the daughter, the daughter's", lemma: fīlia }
+    - { text: amīcī, gloss: "friends (men; or men and women); (of) the friend, the friend's", lemma: amīcus }
     - { text: amīcae, gloss: friends (women), lemma: amīca }
     - { text: frātrēs, gloss: brothers, lemma: frāter }
     - { text: sorōrēs, gloss: sisters, lemma: soror }

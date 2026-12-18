@@ -1,0 +1,649 @@
+id: food
+title: Food and dinner
+description: Say what you have, want and like to eat, order at an inn, and say whose things are with the genitive.
+cefr: A1
+
+words:
+    # Lesson have
+    - { text: habeō, gloss: I have, lemma: habēre }
+    - { text: habēs, gloss: you have (one person), lemma: habēre }
+    - { text: habet, gloss: he has; she has; it has, lemma: habēre }
+    - { text: habēmus, gloss: we have, lemma: habēre }
+    - { text: habētis, gloss: you have (several people), lemma: habēre }
+    - { text: habent, gloss: they have, lemma: habēre }
+    - { text: habēsne, gloss: 'do you have …? (one person)', lemma: habēre }
+    - { text: habētisne, gloss: 'do you have …? (several people)', lemma: habēre }
+    - { text: habēre, gloss: to have; to hold }
+    - { text: cibus, gloss: food }
+    - { text: cibum, gloss: food (as object), lemma: cibus }
+    - { text: pānis, gloss: bread; a loaf }
+    - { text: pānem, gloss: bread (as object), lemma: pānis }
+    - { text: vīnum, gloss: wine }
+    - { text: multum, gloss: a lot; much }
+    - { text: multī, gloss: many (with masculine words), lemma: multus }
+    - { text: multus, gloss: much; (in the plural) many }
+
+    # Lesson want
+    - { text: volō, gloss: I want, lemma: velle }
+    - { text: vīs, gloss: you want (one person), lemma: velle }
+    - { text: vult, gloss: he wants; she wants, lemma: velle }
+    - { text: volumus, gloss: we want, lemma: velle }
+    - { text: vultis, gloss: you want (several people), lemma: velle }
+    - { text: vultne, gloss: 'does he want …?; does she want …?', lemma: velle }
+    - { text: volunt, gloss: they want, lemma: velle }
+    - { text: velle, gloss: to want; to wish }
+    - { text: ōvum, gloss: egg }
+    - { text: ōva, gloss: eggs, lemma: ōvum }
+    - { text: pōmum, gloss: fruit; apple }
+    - { text: pōma, gloss: fruit; apples, lemma: pōmum }
+    - { text: caseus, gloss: cheese }
+    - { text: caseum, gloss: cheese (as object), lemma: caseus }
+    - { text: lac, gloss: milk }
+    - { text: mel, gloss: honey }
+    - { text: paulum, gloss: a little }
+
+    # Lesson table
+    - { text: videō, gloss: I see, lemma: vidēre }
+    - { text: vidēs, gloss: you see (one person), lemma: vidēre }
+    - { text: videt, gloss: he sees; she sees, lemma: vidēre }
+    - { text: vident, gloss: they see, lemma: vidēre }
+    - { text: vidēsne, gloss: 'do you see …?; can you see …?', lemma: vidēre }
+    - { text: vidēre, gloss: to see }
+    - { text: sedet, gloss: he sits; she sits; he is sitting, lemma: sedēre }
+    - { text: sedēmus, gloss: we sit; we are sitting, lemma: sedēre }
+    - { text: sedent, gloss: they sit; they are sitting, lemma: sedēre }
+    - { text: sedēre, gloss: to sit }
+    - { text: cēnāmus, gloss: we have dinner, lemma: cēnāre }
+    - { text: cēnat, gloss: he has dinner; she has dinner, lemma: cēnāre }
+    - { text: cēnant, gloss: they have dinner, lemma: cēnāre }
+    - { text: cēnāre, gloss: to have dinner; to dine }
+    - { text: bibit, gloss: he drinks; she drinks, lemma: bibere }
+    - { text: bibunt, gloss: they drink, lemma: bibere }
+    - { text: bibere, gloss: to drink }
+    - { text: placet, gloss: it pleases (mihi placet = I like it) }
+
+    # Lesson whose
+    - { text: avī, gloss: "grandfather's; of the grandfather", lemma: avus }
+    - { text: patris, gloss: "father's; of the father", lemma: pater }
+    - { text: mātris, gloss: "mother's; of the mother", lemma: māter }
+    - { text: frātris, gloss: "brother's; of the brother", lemma: frāter }
+    - { text: Rōmānus, gloss: Roman; a Roman (man) }
+    - { text: Rōmāna, gloss: Roman (with feminine words); a Roman woman, lemma: Rōmānus }
+    - { text: Rōmānum, gloss: Roman (with neuter words; or as object), lemma: Rōmānus }
+    - { text: familiae, gloss: "(of) the family, the family's", lemma: familia }
+    - { text: Graecum, gloss: Greek (with neuter words; or as object), lemma: Graecus }
+    - { text: Graecus, gloss: Greek; a Greek (man) }
+    - { text: Graeca, gloss: Greek (with feminine words); a Greek woman, lemma: Graecus }
+    - { text: dulce, gloss: sweet (with neuter words), lemma: dulcis }
+    - { text: dulcis, gloss: sweet }
+
+    # Lesson inn
+    - { text: caupō, gloss: innkeeper }
+    - { text: taberna, gloss: inn; shop; snack bar }
+    - { text: piscis, gloss: fish }
+    - { text: piscem, gloss: fish (as object), lemma: piscis }
+    - { text: bibō, gloss: I drink, lemma: bibere }
+    - { text: bibis, gloss: you drink (one person), lemma: bibere }
+    - { text: bonum, gloss: good (with neuter words; or as object), lemma: bonus }
+    - { text: statim, gloss: at once; right away }
+    - { text: amīce, gloss: 'friend! (calling a man or boy)', lemma: amīcus }
+    - { text: in, gloss: in; on (with a place in -ā or -ō) }
+    - { text: intrant, gloss: they come in; they enter, lemma: intrāre }
+
+lessons:
+    - id: have
+      title: What do we have?
+      tip: >-
+          Verbs whose dictionary form ends in -ēre, the second conjugation, keep
+          their e: habeō, habēs, habet, habēmus, habētis, habent. Many nouns
+          make their object in -em, like pānis, bread: pānem habeō, I have
+          bread. Multī, many, agrees like any adjective.
+      words:
+          [
+              habeō,
+              habēs,
+              habet,
+              habēmus,
+              habētis,
+              habent,
+              habēsne,
+              habētisne,
+              habēre,
+              cibus,
+              cibum,
+              pānis,
+              pānem,
+              vīnum,
+              multum,
+              multī,
+              multus,
+          ]
+      exercises:
+          - id: have-01
+            type: match
+            pairs:
+                - [cibus, food]
+                - [pānis, bread]
+                - [vīnum, wine]
+                - [aqua, water]
+
+          - id: have-02
+            type: choose
+            prompt: Pānem habēmus.
+            choices: [We have bread., They have bread., We want bread.]
+            answer: We have bread.
+
+          - id: have-03
+            type: gap
+            text: Habēsne ___?
+            translation: Do you have any food?
+            choices: [cibum, cibus]
+            answers: [cibum]
+
+          - id: have-04
+            type: gap
+            text: Avus et avia multum vīnum ___.
+            translation: Grandfather and grandmother have a lot of wine.
+            choices: [habent, habet, habēmus]
+            answers: [habent]
+
+          - id: have-05
+            type: translate
+            from: la
+            prompt: Hodiē pānem et aquam habētis.
+            answers: ['Today you have bread and water.', 'You have bread and water today.']
+
+          - id: have-06
+            type: listen
+            mode: pick
+            text: Multī amīcī cibum habent.
+            translation: Many friends have food.
+            choices: [Multī amīcī cibum habent., Multī amīcī cibum habēmus., Multum vīnum habent.]
+
+          - id: have-07
+            type: build
+            from: en
+            prompt: I have bread, but I don't have wine.
+            answer: Pānem habeō, sed vīnum nōn habeō.
+            answers:
+                [
+                    'Pānem habeō, sed nōn habeō vīnum.',
+                    'Habeō pānem, sed vīnum nōn habeō.',
+                    'Habeō pānem, sed nōn habeō vīnum.',
+                ]
+            distractors: [habēs, pānis]
+
+          - id: have-08
+            type: translate
+            from: en
+            prompt: The boy has a horse.
+            answers:
+                [
+                    'Puer equum habet.',
+                    'Puer habet equum.',
+                    'Equum puer habet.',
+                    'Equum habet puer.',
+                    'Habet puer equum.',
+                    'Habet equum puer.',
+                ]
+
+          - id: have-09
+            type: choose
+            from: en
+            prompt: Do you have food, friends?
+            choices: ['Habētisne cibum, amīcī?', 'Habēsne cibum, amīcī?', 'Habētisne vīnum, amīcī?']
+            answer: Habētisne cibum, amīcī?
+
+          - id: have-10
+            type: translate
+            from: la
+            prompt: Familia mea nōn multum cibum habet.
+            answers:
+                [
+                    'My family does not have [a lot of|much] food.',
+                    'My family has not got [a lot of|much] food.',
+                    'My family has little food.',
+                ]
+
+    - id: want
+      title: What would you like?
+      tip: >-
+          Velle, to want, is irregular: volō, vīs, vult; volumus, vultis,
+          volunt. Quid vīs? asks what someone would like. Neuter words in -um,
+          like ōvum and pōmum, have plurals in -a: ōva, pōma. Lac (milk) and
+          mel (honey) are neuter too.
+      words:
+          [
+              volō,
+              vīs,
+              vult,
+              volumus,
+              vultis,
+              vultne,
+              volunt,
+              velle,
+              ōvum,
+              ōva,
+              pōmum,
+              pōma,
+              caseus,
+              caseum,
+              lac,
+              mel,
+              paulum,
+          ]
+      exercises:
+          - id: want-01
+            type: match
+            pairs:
+                - [ōvum, egg]
+                - [pōmum, apple]
+                - [caseus, cheese]
+                - [lac, milk]
+                - [mel, honey]
+
+          - id: want-02
+            type: choose
+            prompt: Quid vīs?
+            choices: ['What would you like?', 'What do you have?', 'What is it?']
+            answer: What would you like?
+
+          - id: want-03
+            type: gap
+            text: Ego ōva et pānem ___.
+            translation: I want eggs and bread.
+            choices: [volō, vīs, vult]
+            answers: [volō]
+
+          - id: want-04
+            type: gap
+            text: Puerī lac et mel ___.
+            translation: The boys want milk and honey.
+            choices: [volunt, vult, volumus]
+            answers: [volunt]
+
+          - id: want-05
+            type: translate
+            from: la
+            prompt: Iūlia caseum nōn vult, sed pōma vult.
+            answers:
+                [
+                    'Julia does not want cheese, but she wants [fruit|apples].',
+                    'Julia does not want [the|any] cheese, but she [wants|would like] [fruit|apples|the apples|the fruit].',
+                ]
+
+          - id: want-06
+            type: listen
+            mode: type
+            text: Paulum vīnum volumus.
+            translation: We want a little wine.
+
+          - id: want-07
+            type: build
+            from: en
+            prompt: What would you like, Marcus? I would like an egg.
+            answer: Quid vīs, Marce? Ōvum volō.
+            answers: ['Quid vīs, Marce? Volō ōvum.']
+            distractors: [vult, ōva]
+
+          - id: want-08
+            type: translate
+            from: en
+            prompt: We want bread and cheese.
+            answers:
+                [
+                    'Pānem et caseum volumus.',
+                    'Volumus pānem et caseum.',
+                    'Caseum et pānem volumus.',
+                    'Volumus caseum et pānem.',
+                    'Nōs pānem et caseum volumus.',
+                    'Nōs volumus pānem et caseum.',
+                    'Pānem et caseum nōs volumus.',
+                    'Pānem et caseum volumus nōs.',
+                    'Volumus nōs pānem et caseum.',
+                    'Volumus pānem et caseum nōs.',
+                ]
+
+          - id: want-09
+            type: choose
+            from: en
+            prompt: Does Sextus want an apple?
+            choices: ['Vultne Sextus pōmum?', 'Vultne Sextus ōvum?', 'Vultne Sextus pōma?']
+            answer: Vultne Sextus pōmum?
+
+          - id: want-10
+            type: translate
+            from: la
+            prompt: Volō paulum lac, nōn multum.
+            answers:
+                [
+                    'I want a little milk, not a lot.',
+                    'I would like a little milk, not a lot.',
+                    'I want a little milk, not much.',
+                    'I would like a little milk, not much.',
+                ]
+
+    - id: table
+      title: At the table
+      tip: >-
+          Mihi placet, "it pleases me", is how Latin says I like it: vīnum mihi
+          placet, I like the wine. Bibere, to drink, belongs to another family
+          of verbs, the third conjugation: bibit, he drinks, bibunt, they
+          drink. You will meet the whole family in the next unit.
+      words:
+          [
+              videō,
+              vidēs,
+              videt,
+              vident,
+              vidēsne,
+              vidēre,
+              sedet,
+              sedēmus,
+              sedent,
+              sedēre,
+              cēnāmus,
+              cēnat,
+              cēnant,
+              cēnāre,
+              bibit,
+              bibunt,
+              bibere,
+              placet,
+          ]
+      exercises:
+          - id: table-01
+            type: match
+            pairs:
+                - [videō, I see]
+                - [sedent, they sit]
+                - [cēnāmus, we have dinner]
+                - [bibit, she drinks]
+
+          - id: table-02
+            type: choose
+            prompt: Vīnum mihi placet.
+            choices: [I like the wine., I want the wine., I see the wine.]
+            answer: I like the wine.
+
+          - id: table-03
+            type: gap
+            text: Nunc ___ et cēnāmus.
+            translation: Now we sit down and have dinner.
+            choices: [sedēmus, sedent, sedet]
+            answers: [sedēmus]
+
+          - id: table-04
+            type: gap
+            text: Pater vīnum ___, sed puerī aquam bibunt.
+            translation: Father drinks wine, but the boys drink water.
+            choices: [bibit, bibunt]
+            answers: [bibit]
+
+          - id: table-05
+            type: translate
+            from: la
+            prompt: Vidēsne cibum? Cibum videō, sed pānem nōn videō.
+            answers:
+                [
+                    'Do you see the food? I see the food, but I do not see the bread.',
+                    'Can you see the food? I can see the food, but I cannot see the bread.',
+                ]
+
+          - id: table-06
+            type: listen
+            mode: pick
+            text: Puellae sedent et cēnant.
+            translation: The girls sit and have dinner.
+            choices: [Puellae sedent et cēnant., Puellae sedet et cēnat., Puerī sedent et cēnant.]
+
+          - id: table-07
+            type: build
+            from: en
+            prompt: The family is having dinner, and grandfather is sitting.
+            answer: Familia cēnat, et avus sedet.
+            answers: ['Familia cēnat, et sedet avus.', 'Cēnat familia, et avus sedet.', 'Cēnat familia, et sedet avus.']
+            distractors: [cēnant, sedent]
+
+          - id: table-08
+            type: translate
+            from: en
+            prompt: I like milk.
+            answers:
+                [
+                    'Lac mihi placet.',
+                    'Lac placet mihi.',
+                    'Mihi lac placet.',
+                    'Mihi placet lac.',
+                    'Placet lac mihi.',
+                    'Placet mihi lac.',
+                ]
+
+          - id: table-09
+            type: choose
+            from: en
+            prompt: The friends see the table.
+            choices: [Amīcī mēnsam vident., Amīcī mēnsam videt., Amīcus mēnsam vident.]
+            answer: Amīcī mēnsam vident.
+
+          - id: table-10
+            type: translate
+            from: la
+            prompt: Cibus Rōmae semper placet.
+            answers:
+                [
+                    'The food in Rome is always good.',
+                    'The food is always good in Rome.',
+                    'In Rome the food always pleases.',
+                    'Food in Rome always pleases.',
+                    'The food in Rome always pleases.',
+                    'In Rome the food is always good.',
+                    'People always like the food in Rome.',
+                ]
+
+    - id: whose
+      title: Father's wine, mother's bread
+      tip: >-
+          To say whose something is, Latin uses the genitive: -ae in the a
+          words, -ī in the us words, -is in the others. Vīnum patris, father's
+          wine; cēna familiae, the family's dinner; equus Marcī, Marcus's
+          horse. So puellae means the girls or the girl's, and the rest of the
+          sentence tells you which.
+      words: [avī, patris, mātris, frātris, Rōmānus, Rōmāna, Rōmānum, familiae, Graecum, Graecus, Graeca, dulce, dulcis]
+      exercises:
+          - id: whose-01
+            type: choose
+            prompt: vīnum patris
+            choices: [father's wine, father and wine, the father drinks wine]
+            answer: father's wine
+
+          - id: whose-02
+            type: match
+            pairs:
+                - [avī, the grandfather's]
+                - [patris, the father's]
+                - [mātris, the mother's]
+                - [frātris, the brother's]
+
+          - id: whose-03
+            type: gap
+            text: Hic est equus ___.
+            translation: "This is my brother's horse."
+            choices: [frātris, frāter]
+            answers: [frātris]
+
+          - id: whose-04
+            type: gap
+            text: Pānis ___ dulcis est.
+            translation: "Mother's bread is sweet."
+            choices: [mātris, māter]
+            answers: [mātris]
+
+          - id: whose-05
+            type: translate
+            from: la
+            prompt: Hortus avī magnus est.
+            answers:
+                [
+                    "[Grandfather's|Grandpa's|The grandfather's] garden is [big|large].",
+                    'The garden of the grandfather is [big|large].',
+                ]
+
+          - id: whose-06
+            type: listen
+            mode: pick
+            text: Vīnum Graecum dulce est.
+            translation: Greek wine is sweet.
+            choices: [Vīnum Graecum dulce est., Vīnum Graecum nōn dulce est., Vīnum Rōmānum dulce est.]
+
+          - id: whose-07
+            type: build
+            from: en
+            prompt: "Marcus's sister is a Roman girl."
+            answer: Soror Marcī puella Rōmāna est.
+            answers:
+                ['Marcī soror puella Rōmāna est.', 'Soror Marcī est puella Rōmāna.', 'Marcī soror est puella Rōmāna.']
+            distractors: [Rōmānus, Marcus]
+
+          - id: whose-08
+            type: translate
+            from: en
+            prompt: "Julia's friend is Greek."
+            answers:
+                [
+                    'Amīca Iūliae Graeca est.',
+                    'Amīcus Iūliae Graecus est.',
+                    'Iūliae amīca Graeca est.',
+                    'Iūliae amīcus Graecus est.',
+                    'Amīca Iūliae est Graeca.',
+                    'Amīcus Iūliae est Graecus.',
+                ]
+
+          - id: whose-09
+            type: choose
+            from: en
+            prompt: "the family's dinner"
+            choices: [cēna familiae, cēna familia, cēnam familiam]
+            answer: cēna familiae
+
+          - id: whose-10
+            type: translate
+            from: la
+            prompt: Mel dulce est, et lac quoque dulce est.
+            answers:
+                [
+                    'Honey is sweet, and milk is sweet too.',
+                    'The honey is sweet, and the milk is sweet too.',
+                    'Honey is sweet, and milk is also sweet.',
+                    'The honey is sweet, and the milk is also sweet.',
+                ]
+
+    - id: inn
+      title: At the inn
+      tip: >-
+          Calling someone, a word in -us ends in -e (Marce, amīce), but most
+          other words don't change: caupō!, innkeeper! Neuter adjectives end in
+          -um like their nouns: vīnum bonum. Romans bought hot food and wine at
+          a taberna, a snack bar open onto the street: in tabernā, in the inn.
+      words: [caupō, taberna, piscis, piscem, bibō, bibis, bonum, statim, amīce, in, intrant]
+      exercises:
+          - id: inn-01
+            type: match
+            pairs:
+                - [caupō, innkeeper]
+                - [taberna, inn]
+                - [piscis, fish]
+                - [statim, at once]
+
+          - id: inn-02
+            type: choose
+            prompt: Caupō, quid habēs?
+            choices: ['Innkeeper, what do you have?', 'Innkeeper, what would you like?', 'Innkeeper, where are you?']
+            answer: Innkeeper, what do you have?
+
+          - id: inn-03
+            type: gap
+            text: Piscem et vīnum ___, caupō!
+            translation: I want fish and wine, innkeeper!
+            choices: [volō, vult]
+            answers: [volō]
+
+          - id: inn-04
+            type: gap
+            text: Quid ___, amīce? Aquam bibō.
+            translation: What are you drinking, my friend? I am drinking water.
+            choices: [bibis, bibit, bibunt]
+            answers: [bibis]
+
+          - id: inn-05
+            type: translate
+            from: la
+            prompt: Hic piscis bonus est, et vīnum quoque bonum est.
+            answers: ['This fish is good, and the wine is good too.', 'This fish is good, and the wine is also good.']
+
+          - id: inn-06
+            type: listen
+            mode: pick
+            text: Statim, amīce!
+            translation: Right away, my friend!
+            choices: ['Statim, amīce!', 'Satis, amīce!', 'Salvē, amīce!']
+
+          - id: inn-07
+            type: build
+            from: en
+            prompt: Innkeeper, do you have fish?
+            answer: Caupō, habēsne piscem?
+            distractors: [piscis, habet]
+
+          - id: inn-08
+            type: translate
+            from: en
+            prompt: The bread is good.
+            answers:
+                [
+                    'Pānis bonus est.',
+                    'Pānis est bonus.',
+                    'Bonus pānis est.',
+                    'Bonus est pānis.',
+                    'Est pānis bonus.',
+                    'Est bonus pānis.',
+                ]
+
+          - id: inn-09
+            type: choose
+            from: en
+            prompt: The wine is good.
+            choices: [Vīnum bonum est., Vīnum bonus est., Vīnum bona est.]
+            answer: Vīnum bonum est.
+
+          - id: inn-10
+            type: translate
+            from: la
+            prompt: In tabernā sedēmus, et caupō cibum statim portat.
+            answers:
+                [
+                    'We are sitting in the inn, and the innkeeper brings the food at once.',
+                    'We sit in the inn, and the innkeeper brings food right away.',
+                    'We are sitting in the snack bar, and the innkeeper brings the food at once.',
+                    'We are sitting in the inn, and the innkeeper is bringing food right away.',
+                    'We sit in the inn, and the innkeeper carries the food at once.',
+                ]
+
+          - id: inn-11
+            type: translate
+            from: la
+            prompt: Ego aquam bibō, sed tū vīnum bibis.
+            answers: ['I drink water, but you drink wine.', 'I am drinking water, but you are drinking wine.']
+
+reading:
+    title: In tabernā
+    text: |
+        Marcus et Sextus Rōmae ambulant. Fessī sunt, et cibum volunt. Ecce taberna!
+        Caupō: Salvēte, amīcī! Quid vultis?
+        Marcus: Salvē, caupō! Quid habēs?
+        Caupō: Pānem, caseum, ōva et piscem habeō. Vīnum quoque habeō: vīnum Graecum dulce est, et vīnum Rōmānum bonum est.
+        Sextus: Ego piscem et pānem volō, et paulum vīnum Graecum.
+        Marcus: Ego ōva et caseum volō. Vīnum nōn volō: aquam bibō.
+        Caupō: Statim, amīcī!
+        Nunc Marcus et Sextus sedent et cēnant. Cibus bonus est. Marcus amīcōs videt: Iūlia et soror Iūliae intrant. Marcus amīcās salūtat. Iūlia pōma et mel vult, quia mel dulce est.
+        Sextus: Mihi placet haec taberna!
