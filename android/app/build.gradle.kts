@@ -14,12 +14,19 @@ val keystoreProperties = Properties().apply {
     if (file.exists()) file.inputStream().use(::load)
 }
 
+// The versions Phonon's native library is built with: scripts/phonon.sh and CI read the same file.
+val phononPins = Properties().apply {
+    rootProject.file("phonon.properties").inputStream().use(::load)
+}
+
 android {
     namespace = "com.openlingq.app"
     // Current AndroidX and OkHttp releases need to compile against API 37.
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
+    // The NDK libptts_ffi.so is built with also strips the native libraries the APK packages.
+    ndkVersion = phononPins.getProperty("ndkVersion")
 
     defaultConfig {
         applicationId = "com.openlingq.app"
@@ -106,8 +113,9 @@ dependencies {
     implementation(libs.desertant.voz)
     implementation(libs.desertant.tongue)
     // Gradium's Phonon speaks the guided courses' sentences on the device. Its native library,
-    // libptts_ffi.so, is built from source by scripts/phonon.sh into src/main/jniLibs; without it the
-    // app speaks with the system's TextToSpeech. JNA calls it.
+    // libptts_ffi.so, is built from source by scripts/phonon.sh (and by CI) into src/main/jniLibs, at
+    // the versions in phonon.properties; without it the app speaks with the system's TextToSpeech.
+    // JNA calls it.
     implementation(libs.jna) { artifact { type = "aar" } }
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
