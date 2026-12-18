@@ -1,0 +1,746 @@
+id: plans
+title: 'Hobbies, plans and travel'
+description: 'Say who you do things with and what you do in your free time, tell finished actions from unfinished ones, and talk about plans and trips: the instrumental case, aspect and the future.'
+cefr: A2
+
+words:
+    # Lesson with
+    - { text: с, gloss: with }
+    - { text: дру́гом, gloss: friend (after с), lemma: друг }
+    - { text: ма́мой, gloss: Mum (after с), lemma: ма́ма }
+    - { text: сестро́й, gloss: sister (after с), lemma: сестра́ }
+    - { text: бра́том, gloss: brother (after с), lemma: брат }
+    - { text: молоко́м, gloss: milk (after с), lemma: молоко́ }
+    - { text: са́хар, gloss: sugar }
+    - { text: са́харом, gloss: sugar (after с), lemma: са́хар }
+    - { text: со мной, gloss: with me }
+    - { text: мной, gloss: 'me (after с: со мной)' }
+    - { text: тобо́й, gloss: you (to a friend; after с), lemma: ты }
+    - { text: с удово́льствием, gloss: "with pleasure; I'd love to" }
+    - { text: удово́льствием, gloss: pleasure (after с), lemma: удово́льствие }
+    - { text: удово́льствие, gloss: pleasure }
+    - { text: вме́сте, gloss: together }
+    - { text: игра́ем, gloss: we play, lemma: игра́ть }
+    - { text: гуля́ю, gloss: I go for a walk; I walk, lemma: гуля́ть }
+
+    # Lesson hobbies
+    - { text: занима́ться, gloss: 'to do (sport, music); to study' }
+    - { text: занима́юсь, gloss: I do; I study, lemma: занима́ться }
+    - { text: занима́ешься, gloss: you do (to a friend), lemma: занима́ться }
+    - { text: занима́ется, gloss: he does; she does, lemma: занима́ться }
+    - { text: спо́ртом, gloss: sport (after занима́ться), lemma: спорт }
+    - { text: му́зыка, gloss: music }
+    - { text: му́зыкой, gloss: 'music (after занима́ться, интересова́ться)', lemma: му́зыка }
+    - { text: интересова́ться, gloss: to be interested in }
+    - { text: интересу́юсь, gloss: "I'm interested in", lemma: интересова́ться }
+    - { text: исто́рия, gloss: history; story }
+    - { text: исто́рией, gloss: history (after интересова́ться), lemma: исто́рия }
+    - { text: врачо́м, gloss: 'doctor (after рабо́тать: as a doctor)', lemma: врач }
+    - { text: учи́телем, gloss: 'teacher (after рабо́тать: as a teacher)', lemma: учи́тель }
+    - { text: свобо́дное вре́мя, gloss: free time; spare time }
+    - { text: свобо́дное, gloss: free (with a neuter word), lemma: свобо́дный }
+    - { text: свобо́дный, gloss: free (not busy) }
+    - { text: му́зыку, gloss: music (as the object), lemma: му́зыка }
+    - { text: чем, gloss: 'what (after с, or занима́ться: чем ты занима́ешься?)', lemma: что }
+    - { text: интересу́ется, gloss: he is interested in; she is interested in, lemma: интересова́ться }
+    - { text: инжене́ром, gloss: 'engineer (after рабо́тать: as an engineer)', lemma: инжене́р }
+
+    # Lesson finished
+    - { text: прочита́ть, gloss: to read (to the end; perfective of чита́ть) }
+    - { text: прочита́л, gloss: read; have read (all of it; a man), lemma: прочита́ть }
+    - { text: прочита́ла, gloss: read; have read (all of it; a woman), lemma: прочита́ть }
+    - { text: написа́ть, gloss: to write (and finish; perfective of писа́ть) }
+    - { text: написа́л, gloss: wrote; have written (a man), lemma: написа́ть }
+    - { text: написа́ла, gloss: wrote; have written (a woman), lemma: написа́ть }
+    - { text: сде́лать, gloss: to do; to make (and finish; perfective of де́лать) }
+    - { text: сде́лал, gloss: did; have done (a man), lemma: сде́лать }
+    - { text: сде́лала, gloss: did; have done (a woman), lemma: сде́лать }
+    - { text: посмотре́ть, gloss: to watch; to see (perfective of смотре́ть) }
+    - { text: посмотре́ли, gloss: watched; have seen (several people), lemma: посмотре́ть }
+    - { text: купи́л, gloss: bought (a man), lemma: купи́ть }
+    - { text: купи́ла, gloss: bought (a woman), lemma: купи́ть }
+    - { text: уже́, gloss: already }
+    - { text: ещё, gloss: still; yet; more }
+    - { text: ещё не, gloss: not yet }
+    - { text: э́ту, gloss: 'this (feminine, as the object)', lemma: э́та }
+    - { text: писа́л, gloss: wrote; was writing (a man), lemma: писа́ть }
+
+    # Lesson future
+    - { text: бу́ду, gloss: I will; I will be, lemma: быть }
+    - { text: бу́дешь, gloss: you will; you will be (to a friend), lemma: быть }
+    - { text: бу́дет, gloss: he will; she will; it will be, lemma: быть }
+    - { text: бу́дем, gloss: we will; we will be, lemma: быть }
+    - { text: бу́дете, gloss: you will; you will be (polite or plural), lemma: быть }
+    - { text: бу́дут, gloss: they will; they will be, lemma: быть }
+
+    # Lesson trip
+    - { text: пое́хать, gloss: 'to go (by transport, set off; perfective of е́хать)' }
+    - { text: пое́ду, gloss: I will go (by transport), lemma: пое́хать }
+    - { text: пое́дем, gloss: "we will go; let's go", lemma: пое́хать }
+    - { text: куплю́, gloss: I will buy, lemma: купи́ть }
+    - { text: напишу́, gloss: I will write, lemma: написа́ть }
+    - { text: позвони́ть, gloss: to phone (once; perfective of звони́ть) }
+    - { text: позвоню́, gloss: I will phone, lemma: позвони́ть }
+    - { text: биле́т, gloss: ticket }
+    - { text: гости́ница, gloss: hotel }
+    - { text: гости́нице, gloss: hotel (after в), lemma: гости́ница }
+    - { text: о́тпуск, gloss: holiday; vacation (from work) }
+    - { text: в о́тпуск, gloss: on holiday }
+    - { text: Петербу́рг, gloss: St Petersburg }
+    - { text: че́рез, gloss: in (time from now); across; through }
+    - { text: неде́лю, gloss: 'week (as the object; че́рез неде́лю: in a week)', lemma: неде́ля }
+    - { text: биле́ты, gloss: tickets, lemma: биле́т }
+    - { text: покупа́ть, gloss: 'to buy (often, or in progress; imperfective of купи́ть)' }
+    - { text: покупа́ю, gloss: I buy; I am buying, lemma: покупа́ть }
+    - { text: покупа́ла, gloss: bought; was buying (a woman), lemma: покупа́ть }
+    - { text: жи́ли, gloss: lived (several people), lemma: жить }
+    - { text: план, gloss: plan }
+    - { text: пла́ны, gloss: plans, lemma: план }
+    - { text: Петербу́рге, gloss: St Petersburg (after в), lemma: Петербу́рг }
+    - { text: музе́и, gloss: museums, lemma: музе́й }
+
+lessons:
+    - id: with
+      title: With a friend
+      tip: >-
+          С, "with", takes the instrumental case. Masculine and neuter nouns end in
+          -ом (с дру́гом, с молоко́м), feminine ones in -ой (с ма́мой, с сестро́й).
+          The pronouns are со мной, с тобо́й, с ним, с ней, с на́ми, с ва́ми. Мы с
+          дру́гом is "my friend and I". С удово́льствием!, "with pleasure", is how you
+          say yes to an invitation.
+      words:
+          [
+              с,
+              дру́гом,
+              ма́мой,
+              сестро́й,
+              бра́том,
+              молоко́м,
+              са́хар,
+              са́харом,
+              со мной,
+              мной,
+              тобо́й,
+              с удово́льствием,
+              удово́льствием,
+              удово́льствие,
+              вме́сте,
+              игра́ем,
+              гуля́ю,
+          ]
+      exercises:
+          - id: with-01
+            type: match
+            pairs:
+                - [с дру́гом, with a friend]
+                - [со мной, with me]
+                - [вме́сте, together]
+                - [са́хар, sugar]
+                - [с удово́льствием, with pleasure]
+
+          - id: with-02
+            type: choose
+            prompt: 'Ко́фе с молоко́м, пожа́луйста.'
+            choices: ['Coffee with milk, please.', 'Coffee without milk, please.', 'Milk with coffee, please.']
+            answer: 'Coffee with milk, please.'
+
+          - id: with-03
+            type: gap
+            text: Я гуля́ю в па́рке с ___.
+            translation: "I'm walking in the park with my sister."
+            choices: [сестро́й, сестра́, сестру́]
+            answers: [сестро́й]
+
+          - id: with-04
+            type: gap
+            text: Он живёт с ___.
+            translation: He lives with his brother.
+            choices: [бра́том, брат, бра́та]
+            answers: [бра́том]
+
+          - id: with-05
+            type: translate
+            prompt: Мы с дру́гом ча́сто хо́дим в кино́.
+            answers:
+                [
+                    My friend and I often go to the cinema.,
+                    My friend and I often go to the movies.,
+                    I often go to the cinema with my friend.,
+                    I often go to the movies with my friend.,
+                ]
+
+          - id: with-06
+            type: translate
+            from: en
+            prompt: 'Are you coming with me? (to a friend)'
+            answers: ['Ты идёшь со мной?', 'Ты со мной?']
+
+          - id: with-07
+            type: build
+            from: en
+            prompt: 'Tea with sugar, please.'
+            answer: 'Чай с са́харом, пожа́луйста.'
+            answers: ['Пожа́луйста, чай с са́харом.']
+            distractors: [са́хар, молоко́м]
+
+          - id: with-08
+            type: listen
+            mode: pick
+            text: Я живу́ с ма́мой.
+            translation: I live with my mum.
+            choices: [Я живу́ с ма́мой., Я живу́ с бра́том., Я звоню́ ма́ме.]
+
+          - id: with-09
+            type: listen
+            mode: type
+            text: Мы всегда́ вме́сте.
+            translation: "We're always together."
+
+          - id: with-10
+            type: choose
+            from: en
+            prompt: 'With pleasure!'
+            choices: ['С удово́льствием!', 'С молоко́м!', 'Пожа́луйста!']
+            answer: 'С удово́льствием!'
+
+          - id: with-11
+            type: speak
+            text: Я пью чай с молоко́м.
+            translation: I drink tea with milk.
+
+    - id: hobbies
+      title: Free time
+      tip: >-
+          Some verbs take the instrumental without a preposition: занима́ться
+          спо́ртом, "to do sport", интересова́ться исто́рией, "to be interested in
+          history", рабо́тать врачо́м, "to work as a doctor". Занима́ться is
+          reflexive: я занима́юсь, ты занима́ешься, он занима́ется.
+      words:
+          [
+              занима́ться,
+              занима́юсь,
+              занима́ешься,
+              занима́ется,
+              спо́ртом,
+              му́зыка,
+              му́зыкой,
+              интересова́ться,
+              интересу́юсь,
+              исто́рия,
+              исто́рией,
+              врачо́м,
+              учи́телем,
+              свобо́дное вре́мя,
+              свобо́дное,
+              свобо́дный,
+              му́зыку,
+              чем,
+              интересу́ется,
+              инжене́ром,
+          ]
+      exercises:
+          - id: hobbies-01
+            type: match
+            pairs:
+                - [спорт, sport]
+                - [му́зыка, music]
+                - [исто́рия, history]
+                - [свобо́дное вре́мя, free time]
+
+          - id: hobbies-02
+            type: choose
+            prompt: 'Чем ты занима́ешься в свобо́дное вре́мя?'
+            choices:
+                [
+                    'What do you do in your free time?',
+                    'Where do you go in your free time?',
+                    'When do you have free time?',
+                ]
+            answer: 'What do you do in your free time?'
+
+          - id: hobbies-03
+            type: gap
+            text: Я занима́юсь ___.
+            translation: I do sport.
+            choices: [спо́ртом, спорт]
+            answers: [спо́ртом]
+
+          - id: hobbies-04
+            type: gap
+            text: Моя́ мать рабо́тает ___.
+            translation: My mother works as a doctor.
+            choices: [врачо́м, врач]
+            answers: [врачо́м]
+
+          - id: hobbies-05
+            type: gap
+            text: Он интересу́ется ___.
+            translation: "He's interested in history."
+            choices: [исто́рией, исто́рия]
+            answers: [исто́рией]
+
+          - id: hobbies-06
+            type: gap
+            text: 'Ты ___ спо́ртом?'
+            translation: 'Do you do any sport?'
+            choices: [занима́ешься, занима́юсь, занима́ется]
+            answers: [занима́ешься]
+
+          - id: hobbies-07
+            type: translate
+            prompt: Я интересу́юсь исто́рией.
+            answers: [I am interested in history.]
+
+          - id: hobbies-08
+            type: translate
+            from: en
+            prompt: She does music.
+            answers: [Она́ занима́ется му́зыкой.]
+
+          - id: hobbies-09
+            type: build
+            from: en
+            prompt: My father works as a teacher.
+            answer: Мой оте́ц рабо́тает учи́телем.
+            distractors: [учи́тель, рабо́тают]
+
+          - id: hobbies-10
+            type: listen
+            mode: pick
+            text: В свобо́дное вре́мя я чита́ю.
+            translation: In my free time I read.
+            choices: [В свобо́дное вре́мя я чита́ю., В свобо́дное вре́мя я гуля́ю., В свобо́дное вре́мя я сплю.]
+
+          - id: hobbies-11
+            type: listen
+            mode: type
+            text: Ле́том я занима́юсь спо́ртом.
+            translation: In summer I do sport.
+
+          - id: hobbies-12
+            type: speak
+            text: Я люблю́ му́зыку и спорт.
+            translation: I love music and sport.
+
+    - id: finished
+      title: Finished or not
+      tip: >-
+          Most verbs come in pairs. The imperfective (чита́ть) is for a process or a
+          habit; the perfective (прочита́ть) for one action, done and finished. Вчера́
+          я чита́л кни́гу: "I was reading a book". Я прочита́л кни́гу: "I've read the
+          book", all of it. Уже́ is "already"; ещё не is "not yet".
+      words:
+          [
+              прочита́ть,
+              прочита́л,
+              прочита́ла,
+              написа́ть,
+              написа́л,
+              написа́ла,
+              сде́лать,
+              сде́лал,
+              сде́лала,
+              посмотре́ть,
+              посмотре́ли,
+              купи́л,
+              купи́ла,
+              уже́,
+              ещё,
+              ещё не,
+              э́ту,
+              писа́л,
+          ]
+      exercises:
+          - id: finished-01
+            type: match
+            pairs:
+                - [прочита́ть, to read (to the end)]
+                - [написа́ть, to write (and finish)]
+                - [уже́, already]
+                - [ещё не, not yet]
+
+          - id: finished-02
+            type: choose
+            prompt: Я уже́ прочита́ла э́ту кни́гу.
+            choices: ["I've already read this book.", "I'm reading this book now.", "I'll read this book."]
+            answer: "I've already read this book."
+
+          - id: finished-03
+            type: gap
+            text: 'Ты уже́ ___ письмо́?'
+            translation: 'Have you written the letter yet? (to a man)'
+            choices: [написа́л, писа́л]
+            answers: [написа́л]
+
+          - id: finished-04
+            type: gap
+            text: Я ___ кни́гу. Она́ о́чень хоро́шая.
+            translation: "I've read the book. It's very good."
+            choices: [прочита́л, прочита́ть]
+            answers: [прочита́л]
+
+          - id: finished-05
+            type: gap
+            text: Мы ___ э́тот фильм.
+            translation: "We've seen this film."
+            choices: [посмотре́ли, смотре́ли]
+            answers: [посмотре́ли]
+
+          - id: finished-06
+            type: translate
+            prompt: Ма́ма купи́ла хлеб и молоко́.
+            answers:
+                [
+                    Mum bought bread and milk.,
+                    Mum has bought bread and milk.,
+                    'Mum bought [the |]bread and [the |]milk.',
+                    '[My |][Mum|Mom|mother] bought bread and milk.',
+                ]
+
+          - id: finished-07
+            type: translate
+            from: en
+            prompt: "I haven't done it yet. (a man speaking)"
+            answers: [Я ещё не сде́лал., Я ещё э́то не сде́лал., Я э́то ещё не сде́лал., Я ещё не сде́лал э́то.]
+
+          - id: finished-08
+            type: build
+            from: en
+            prompt: She has read the letter.
+            answer: Она́ прочита́ла письмо́.
+            distractors: [чита́ла, прочита́л]
+
+          - id: finished-09
+            type: listen
+            mode: pick
+            text: 'Он уже́ купи́л молоко́?'
+            translation: 'Has he bought the milk yet?'
+            choices: ['Он уже́ купи́л молоко́?', 'Он уже́ купи́л хлеб?', 'Она́ уже́ купи́ла молоко́?']
+
+          - id: finished-10
+            type: listen
+            mode: type
+            text: Я написа́ла письмо́.
+            translation: "I've written the letter."
+
+          - id: finished-11
+            type: choose
+            from: en
+            prompt: I was writing a letter yesterday. (a man speaking)
+            choices: [Вчера́ я писа́л письмо́., Вчера́ я написа́л письмо́., Вчера́ я пишу́ письмо́.]
+            answer: Вчера́ я писа́л письмо́.
+
+          - id: finished-12
+            type: speak
+            text: Я уже́ сде́лала э́то.
+            translation: "I've already done it."
+
+    - id: future
+      title: "Tomorrow I'll work"
+      tip: >-
+          The future of an imperfective verb is бу́ду with the infinitive: я бу́ду
+          рабо́тать, ты бу́дешь, он бу́дет, мы бу́дем, вы бу́дете, они́ бу́дут. On its
+          own бу́ду is "I will be": За́втра я бу́ду до́ма.
+      words: [бу́ду, бу́дешь, бу́дет, бу́дем, бу́дете, бу́дут]
+      exercises:
+          - id: future-01
+            type: match
+            pairs:
+                - [бу́ду, I will]
+                - [бу́дешь, you will]
+                - [бу́дем, we will]
+                - [бу́дут, they will]
+
+          - id: future-02
+            type: choose
+            prompt: 'Что ты бу́дешь де́лать в суббо́ту?'
+            choices:
+                ['What will you do on Saturday?', 'What did you do on Saturday?', 'What are you doing on Saturday?']
+            answer: 'What will you do on Saturday?'
+
+          - id: future-03
+            type: gap
+            text: За́втра мы ___ рабо́тать.
+            translation: "Tomorrow we'll work."
+            choices: [бу́дем, бу́дут, бу́ду]
+            answers: [бу́дем]
+
+          - id: future-04
+            type: gap
+            text: Ве́чером я ___ до́ма.
+            translation: "I'll be at home in the evening."
+            choices: [бу́ду, бу́дет, был]
+            answers: [бу́ду]
+
+          - id: future-05
+            type: gap
+            text: Они́ бу́дут ___ телеви́зор.
+            translation: "They'll watch TV."
+            choices: [смотре́ть, смо́трят, смотре́ли]
+            answers: [смотре́ть]
+
+          - id: future-06
+            type: translate
+            prompt: За́втра бу́дет хо́лодно.
+            answers: [It will be cold tomorrow., Tomorrow it will be cold., Tomorrow will be cold.]
+
+          - id: future-07
+            type: translate
+            from: en
+            prompt: "I'll be learning Russian."
+            answers: [Я бу́ду учи́ть ру́сский язы́к., Я бу́ду учи́ть ру́сский.]
+
+          - id: future-08
+            type: build
+            from: en
+            prompt: 'What will you do tomorrow? (polite)'
+            answer: 'Что вы бу́дете де́лать за́втра?'
+            answers: ['Что за́втра вы бу́дете де́лать?', 'Что вы за́втра бу́дете де́лать?']
+            distractors: [бу́дешь, де́лает]
+
+          - id: future-09
+            type: listen
+            mode: pick
+            text: 'Где ты бу́дешь ве́чером?'
+            translation: 'Where will you be in the evening?'
+            choices: ['Где ты бу́дешь ве́чером?', 'Где ты был ве́чером?', 'Где ты бу́дешь у́тром?']
+
+          - id: future-10
+            type: listen
+            mode: type
+            text: В суббо́ту мы бу́дем гуля́ть.
+            translation: "On Saturday we'll go for a walk."
+
+          - id: future-11
+            type: translate
+            prompt: Ле́том они́ бу́дут жить в дере́вне.
+            answers:
+                [
+                    In summer they will live in the village.,
+                    In summer they will be living in the village.,
+                    They will live in the village in summer.,
+                    They will be living in the village in the summer.,
+                    In the summer they will live in the village.,
+                    In summer they will live in the countryside.,
+                ]
+
+          - id: future-12
+            type: speak
+            text: За́втра я бу́ду рабо́тать.
+            translation: "Tomorrow I'll be working."
+
+    - id: trip
+      title: A trip to Petersburg
+      tip: >-
+          A perfective verb has no present: its present forms are the future. Я куплю́
+          биле́т is "I will buy a ticket", я позвоню́ "I will call", мы пое́дем "we
+          will go". Че́рез неде́лю is "in a week's time".
+      words:
+          [
+              пое́хать,
+              пое́ду,
+              пое́дем,
+              куплю́,
+              напишу́,
+              позвони́ть,
+              позвоню́,
+              биле́т,
+              гости́ница,
+              гости́нице,
+              о́тпуск,
+              в о́тпуск,
+              Петербу́рг,
+              че́рез,
+              неде́лю,
+              биле́ты,
+              покупа́ть,
+              покупа́ю,
+              покупа́ла,
+              жи́ли,
+              план,
+              пла́ны,
+              Петербу́рге,
+              музе́и,
+          ]
+      exercises:
+          - id: trip-01
+            type: match
+            pairs:
+                - [биле́т, ticket]
+                - [гости́ница, hotel]
+                - [о́тпуск, holiday]
+                - [че́рез неде́лю, in a week]
+
+          - id: trip-02
+            type: choose
+            prompt: Я позвоню́ тебе́ за́втра.
+            choices: ["I'll call you tomorrow.", I called you yesterday., Call me tomorrow.]
+            answer: "I'll call you tomorrow."
+
+          - id: trip-03
+            type: gap
+            text: Че́рез неде́лю мы ___ в Петербу́рг.
+            translation: "In a week we'll go to St Petersburg."
+            choices: [пое́дем, е́дем, е́здим]
+            answers: [пое́дем]
+
+          - id: trip-04
+            type: gap
+            text: Сего́дня я ___ биле́т.
+            translation: "Today I'll buy a ticket."
+            choices: [куплю́, купи́л, покупа́ю]
+            answers: [куплю́]
+
+          - id: trip-05
+            type: gap
+            text: Мы бу́дем жить в ___.
+            translation: "We'll stay in a hotel."
+            choices: [гости́нице, гости́ница]
+            answers: [гости́нице]
+
+          - id: trip-06
+            type: translate
+            prompt: Ле́том я пое́ду в о́тпуск на мо́ре.
+            answers:
+                [
+                    In summer I will go on holiday to the sea.,
+                    In summer I will go to the sea on holiday.,
+                    This summer I will go on holiday to the seaside.,
+                    In summer I will go on vacation to the sea.,
+                    In the summer I will go on holiday to the sea.,
+                    In summer I am going on holiday to the sea.,
+                ]
+
+          - id: trip-07
+            type: translate
+            from: en
+            prompt: "I'll write to you. (to a friend)"
+            answers: [Я напишу́ тебе́., Я тебе́ напишу́.]
+
+          - id: trip-08
+            type: build
+            from: en
+            prompt: "Let's go to Moscow!"
+            answer: 'Пое́дем в Москву́!'
+            distractors: [Москве́, е́дем]
+
+          - id: trip-09
+            type: listen
+            mode: pick
+            text: 'Где вы бу́дете жить?'
+            translation: 'Where will you stay?'
+            choices: ['Где вы бу́дете жить?', 'Где вы живёте?', 'Где вы жи́ли?']
+
+          - id: trip-10
+            type: listen
+            mode: type
+            text: Я куплю́ биле́т на по́езд.
+            translation: "I'll buy a train ticket."
+
+          - id: trip-11
+            type: translate
+            prompt: Че́рез неде́лю я позвоню́ ма́ме.
+            answers:
+                [
+                    In a week I will call Mum.,
+                    I will call Mum in a week.,
+                    In a week I will phone Mum.,
+                    I will phone Mum in a week.,
+                    In a week I will call my mum.,
+                    I will call my mum in a week.,
+                    I will phone my mother in a week.,
+                ]
+
+          - id: trip-12
+            type: speak
+            text: Че́рез неде́лю я пое́ду в Петербу́рг.
+            translation: "In a week I'll go to St Petersburg."
+
+# The unit's graded reading: only words the course has taught so far.
+reading:
+    title: Пла́ны на ле́то
+    text: |
+        Меня́ зову́т Том. Я англича́нин, но я живу́ в Москве́ и рабо́таю инжене́ром.
+        В свобо́дное вре́мя я занима́юсь спо́ртом и учу́ ру́сский язы́к.
+        Вчера́ я прочита́л кни́гу по-ру́сски. Она́ о́чень хоро́шая!
+        Ле́том у меня́ бу́дет о́тпуск. Я пое́ду в Петербу́рг с дру́гом Ива́ном.
+        Мы пое́дем на по́езде. Я уже́ купи́л биле́ты.
+        В Петербу́рге мы бу́дем жить в гости́нице в це́нтре.
+        Мы бу́дем гуля́ть, смотре́ть музе́и и ходи́ть в теа́тр.
+        Пото́м я пое́ду в Ло́ндон. Там живу́т мои́ роди́тели.
+        Я ещё не написа́л ма́ме, но за́втра я ей позвоню́.
+        А что вы бу́дете де́лать ле́том?
+
+# The unit test: new sentences from the whole unit.
+test:
+    - id: plans-test-01
+      type: choose
+      prompt: Мы с бра́том игра́ем в футбо́л.
+      choices: [My brother and I play football., My brother plays football., We play football against my brother.]
+      answer: My brother and I play football.
+
+    - id: plans-test-02
+      type: choose
+      from: en
+      prompt: "I've already bought the tickets. (a woman speaking)"
+      choices: [Я уже́ купи́ла биле́ты., Я уже́ покупа́ла биле́ты., Я уже́ куплю́ биле́ты.]
+      answer: Я уже́ купи́ла биле́ты.
+
+    - id: plans-test-03
+      type: gap
+      text: В свобо́дное вре́мя я занима́юсь ___.
+      translation: In my free time I do music.
+      choices: [му́зыкой, му́зыка, му́зыку]
+      answers: [му́зыкой]
+
+    - id: plans-test-04
+      type: listen
+      mode: pick
+      text: За́втра я бу́ду до́ма.
+      translation: "Tomorrow I'll be at home."
+      choices: [За́втра я бу́ду до́ма., Вчера́ я был до́ма., За́втра я бу́ду на рабо́те.]
+
+    - id: plans-test-05
+      type: translate
+      prompt: Че́рез неде́лю мы пое́дем в о́тпуск.
+      answers:
+          [
+              In a week we will go on holiday.,
+              We will go on holiday in a week.,
+              In a week we are going on holiday.,
+              In a week we will go on vacation.,
+              We are going on holiday in a week.,
+          ]
+
+    - id: plans-test-06
+      type: build
+      from: en
+      prompt: "I'll call you tomorrow. (polite)"
+      answer: Я позвоню́ вам за́втра.
+      answers: [За́втра я позвоню́ вам., Я вам позвоню́ за́втра., За́втра я вам позвоню́.]
+      distractors: [звоню́, тебе́]
+
+    - id: plans-test-07
+      type: translate
+      from: en
+      prompt: 'Do you work as an engineer? (polite)'
+      answers: ['Вы рабо́таете инжене́ром?']
+
+    - id: plans-test-08
+      type: listen
+      mode: type
+      text: Я ещё не прочита́л э́ту кни́гу.
+      translation: "I haven't read this book yet."
+
+    - id: plans-test-09
+      type: translate
+      prompt: Он рабо́тает врачо́м и занима́ется спо́ртом.
+      answers:
+          [
+              He works as a doctor and does sport.,
+              He works as a doctor and does sports.,
+              He works as a doctor and plays sport.,
+              He works as a doctor and plays sports.,
+              He is a doctor and does sport.,
+              He works as a doctor and he does sport.,
+          ]
