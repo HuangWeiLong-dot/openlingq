@@ -37,9 +37,7 @@ export function StudyStatsCard({ stats, goals }: { stats: StudyStats; goals?: nu
                 </span>
             }
             description={
-                stats.studied_today || stats.streak === 0
-                    ? format(copy.longest, { count: stats.longest })
-                    : copy.studyToday
+                stats.studied_today || stats.streak === 0 ? plural(copy.longest, stats.longest) : copy.studyToday
             }
             footer={
                 <>

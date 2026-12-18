@@ -544,7 +544,7 @@ const en = {
                 goal: '{xp} of {goal} XP today',
                 goalMet: 'Daily goal reached',
                 studyToday: 'Study today to keep your streak going.',
-                longest: 'Longest: {count} days',
+                longest: { one: 'Longest: {count} day', other: 'Longest: {count} days' },
                 totalXP: '{count} XP in all',
                 week: 'The last seven days',
                 dayXP: '{day}: {xp} XP',

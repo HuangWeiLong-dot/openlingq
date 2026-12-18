@@ -550,7 +550,7 @@ const fr: Dictionary = {
                 goal: '{xp} XP sur {goal} aujourd’hui',
                 goalMet: 'Objectif du jour atteint',
                 studyToday: 'Étudiez aujourd’hui pour garder votre série.',
-                longest: 'Record : {count} jours',
+                longest: { one: 'Record : {count} jour', other: 'Record : {count} jours' },
                 totalXP: '{count} XP au total',
                 week: 'Les sept derniers jours',
                 dayXP: '{day} : {xp} XP',
