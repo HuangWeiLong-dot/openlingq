@@ -1,0 +1,632 @@
+id: food
+title: Food and drink
+description: Say what you like to eat and drink, order in a café and learn the accusative.
+cefr: A1
+
+words:
+    # Lesson drinks
+    - { text: trinken, gloss: 'to drink; (wir, sie, Sie) drink' }
+    - { text: trinke, gloss: (ich) drink, lemma: trinken }
+    - { text: trinkst, gloss: (du) drink, lemma: trinken }
+    - { text: trinkt, gloss: '(er, sie, es) drinks; (ihr) drink', lemma: trinken }
+    - { text: Kaffee, gloss: 'der Kaffee: coffee' }
+    - { text: Tee, gloss: 'der Tee: tea' }
+    - { text: Wasser, gloss: 'das Wasser: water' }
+    - { text: Milch, gloss: 'die Milch: milk' }
+    - { text: Saft, gloss: 'der Saft: juice' }
+    - { text: Bier, gloss: 'das Bier: beer' }
+    - { text: Wein, gloss: 'der Wein: wine' }
+    - { text: Zucker, gloss: 'der Zucker: sugar' }
+    - { text: gern, gloss: gladly; (after a verb) like to }
+    - { text: mit, gloss: with }
+    - { text: ohne, gloss: without }
+
+    # Lesson eat
+    - { text: essen, gloss: 'to eat; (wir, sie, Sie) eat; das Essen: food, meal' }
+    - { text: esse, gloss: (ich) eat, lemma: essen }
+    - { text: isst, gloss: '(du) eat; (er, sie, es) eats', lemma: essen }
+    - { text: Brot, gloss: 'das Brot: bread' }
+    - { text: Käse, gloss: 'der Käse: cheese' }
+    - { text: Apfel, gloss: 'der Apfel: apple' }
+    - { text: Äpfel, gloss: apples, lemma: Apfel }
+    - { text: Fleisch, gloss: 'das Fleisch: meat' }
+    - { text: Fisch, gloss: 'der Fisch: fish' }
+    - { text: Salat, gloss: 'der Salat: salad; lettuce' }
+    - { text: Kuchen, gloss: 'der Kuchen: cake' }
+    - { text: Obst, gloss: 'das Obst: fruit' }
+    - { text: Gemüse, gloss: 'das Gemüse: vegetables' }
+    - { text: was, gloss: what }
+    - { text: oder, gloss: or }
+
+    # Lesson order
+    - { text: möchten, gloss: 'would like; (wir, sie, Sie) would like' }
+    - { text: möchte, gloss: '(ich, er, sie, es) would like', lemma: möchten }
+    - { text: möchtest, gloss: (du) would like, lemma: möchten }
+    - { text: einen, gloss: a; an (der words in the accusative), lemma: ein }
+    - { text: den, gloss: the (der words in the accusative), lemma: der }
+    - { text: nehmen, gloss: 'to take; to have (food, in a café); (wir, sie, Sie) take' }
+    - { text: nehme, gloss: (ich) take; (ich) will have, lemma: nehmen }
+    - { text: nimmst, gloss: (du) take, lemma: nehmen }
+    - { text: nimmt, gloss: '(er, sie, es) takes', lemma: nehmen }
+    - { text: Glas, gloss: 'das Glas: glass' }
+    - { text: Tasse, gloss: 'die Tasse: cup' }
+    - { text: Suppe, gloss: 'die Suppe: soup' }
+    - { text: Cola, gloss: 'die Cola: cola' }
+
+    # Lesson none
+    - { text: kein, gloss: no; not a (with der and das words) }
+    - { text: keine, gloss: no; not a (with die words and plurals), lemma: kein }
+    - { text: keinen, gloss: no; not a (der words in the accusative), lemma: kein }
+    - { text: Hunger, gloss: 'der Hunger: hunger (Hunger haben: to be hungry)' }
+    - { text: Durst, gloss: 'der Durst: thirst (Durst haben: to be thirsty)' }
+    - { text: mögen, gloss: 'to like; (wir, sie, Sie) like' }
+    - { text: mag, gloss: '(ich, er, sie, es) like; likes', lemma: mögen }
+    - { text: magst, gloss: (du) like, lemma: mögen }
+    - { text: lecker, gloss: tasty; delicious }
+    - { text: Vegetarier, gloss: 'der Vegetarier: vegetarian (a man)' }
+    - { text: Vegetarierin, gloss: 'die Vegetarierin: vegetarian (a woman)' }
+
+    # Lesson cafe
+    - { text: Café, gloss: 'das Café: café' }
+    - { text: Kellner, gloss: 'der Kellner: waiter' }
+    - { text: Kellnerin, gloss: 'die Kellnerin: waitress' }
+    - { text: Speisekarte, gloss: 'die Speisekarte: menu' }
+    - { text: Rechnung, gloss: 'die Rechnung: bill; check' }
+    - { text: zahlen, gloss: to pay }
+    - { text: ich hätte gern, gloss: I would like (polite) }
+    - { text: hätte, gloss: would have, lemma: haben }
+    - { text: Entschuldigung, gloss: 'die Entschuldigung: excuse me; sorry' }
+    - { text: noch, gloss: still; another (in noch ein) }
+    - { text: etwas, gloss: something; a little }
+    - { text: zusammen, gloss: together }
+    - { text: getrennt, gloss: separately }
+    - { text: Moment, gloss: 'der Moment: moment' }
+    - { text: guten Appetit, gloss: enjoy your meal }
+    - { text: Appetit, gloss: 'der Appetit: appetite' }
+    - { text: natürlich, gloss: of course; natural }
+    - { text: sofort, gloss: right away; at once }
+    - { text: wirklich, gloss: really }
+
+lessons:
+    - id: drinks
+      title: Coffee or tea?
+      tip: >-
+          Gern after a verb says you like doing it: Ich trinke gern Kaffee, I like drinking
+          coffee. Nicht gern says you don't. Trinken is regular: ich trinke, du trinkst, er
+          trinkt.
+      words: [trinken, trinke, trinkst, trinkt, Kaffee, Tee, Wasser, Milch, Saft, Bier, Wein, Zucker, gern, mit, ohne]
+      exercises:
+          - id: drinks-01
+            type: choose
+            prompt: Ich trinke Kaffee.
+            choices: [I drink coffee., I drink tea., I like coffee.]
+            answer: I drink coffee.
+
+          - id: drinks-02
+            type: match
+            pairs:
+                - [Kaffee, coffee]
+                - [Tee, tea]
+                - [Wasser, water]
+                - [Milch, milk]
+                - [Saft, juice]
+
+          - id: drinks-03
+            type: gap
+            text: Ich trinke ___ Tee.
+            translation: I like drinking tea.
+            choices: [gern, gut]
+            answers: [gern]
+
+          - id: drinks-04
+            type: translate
+            from: de
+            prompt: Trinkst du gern Wein?
+            answers: ['Do you like [drinking|to drink] wine?', 'Do you like wine?']
+
+          - id: drinks-05
+            type: build
+            from: en
+            prompt: I drink coffee with milk.
+            answer: Ich trinke Kaffee mit Milch.
+            distractors: [ohne, trinkst]
+
+          - id: drinks-06
+            type: listen
+            mode: pick
+            text: Sie trinkt Tee ohne Zucker.
+            translation: She drinks tea without sugar.
+            choices: [Sie trinkt Tee ohne Zucker., Sie trinkt Tee mit Zucker., Sie trinkt Kaffee ohne Zucker.]
+
+          - id: drinks-07
+            type: gap
+            text: Du ___ gern Saft.
+            translation: You like drinking juice.
+            answers: [trinkst]
+
+          - id: drinks-08
+            type: translate
+            from: en
+            prompt: We like drinking beer.
+            answers: [Wir trinken gern Bier.]
+
+          - id: drinks-09
+            type: choose
+            from: en
+            prompt: coffee without sugar
+            choices: [Kaffee ohne Zucker, Kaffee mit Zucker, Tee ohne Zucker]
+            answer: Kaffee ohne Zucker
+
+          - id: drinks-10
+            type: translate
+            from: de
+            prompt: Mein Vater trinkt gern Wein.
+            answers: ['My father likes [drinking|to drink] wine.', 'My father likes wine.']
+
+          - id: drinks-11
+            type: speak
+            text: Ich trinke gern Tee mit Milch.
+            translation: I like drinking tea with milk.
+
+    - id: eat
+      title: What do you like to eat?
+      tip: >-
+          Some verbs change their vowel after du and er: essen, du isst, er isst. Ask with was,
+          what: Was isst du gern? Oder offers a choice: Fisch oder Fleisch?
+      words: [essen, esse, isst, Brot, Käse, Apfel, Äpfel, Fleisch, Fisch, Salat, Kuchen, Obst, Gemüse, was, oder]
+      exercises:
+          - id: eat-01
+            type: choose
+            prompt: Was isst du gern?
+            choices: ['What do you like to eat?', 'What do you like to drink?', 'Do you like eating?']
+            answer: What do you like to eat?
+
+          - id: eat-02
+            type: match
+            pairs:
+                - [Brot, bread]
+                - [Käse, cheese]
+                - [Apfel, apple]
+                - [Fisch, fish]
+                - [Kuchen, cake]
+
+          - id: eat-03
+            type: gap
+            text: Er ___ gern Fisch.
+            translation: He likes eating fish.
+            choices: [isst, esse, essen]
+            answers: [isst]
+
+          - id: eat-04
+            type: translate
+            from: de
+            prompt: Ich esse Brot mit Käse.
+            answers: ['I [eat|am eating] bread with cheese.']
+
+          - id: eat-05
+            type: build
+            from: en
+            prompt: Do you eat meat or fish? (to a friend)
+            answer: Isst du Fleisch oder Fisch?
+            distractors: [esse, und]
+
+          - id: eat-06
+            type: listen
+            mode: type
+            text: Wir essen gern Obst und Gemüse.
+            translation: We like eating fruit and vegetables.
+
+          - id: eat-07
+            type: translate
+            from: en
+            prompt: What are you eating? (to a friend)
+            answers: ['Was isst du?']
+
+          - id: eat-08
+            type: choose
+            from: en
+            prompt: apples
+            choices: [Äpfel, Apfel, Kuchen]
+            answer: Äpfel
+
+          - id: eat-09
+            type: gap
+            text: Ich ___ gern Salat.
+            translation: I like eating salad.
+            answers: [esse]
+
+          - id: eat-10
+            type: translate
+            from: en
+            prompt: The cake is very good.
+            answers: [Der Kuchen ist sehr gut.]
+
+          - id: eat-11
+            type: translate
+            from: de
+            prompt: Isst Anna Fleisch?
+            answers: ['[Does Anna eat|Is Anna eating] meat?']
+
+          - id: eat-12
+            type: speak
+            text: Ich esse gern Äpfel, aber ich esse nicht gern Fisch.
+            translation: I like eating apples, but I don't like eating fish.
+
+    - id: order
+      title: A coffee, please
+      tip: >-
+          What you have, take or want is in the accusative. Only der words change: der Kaffee
+          becomes den Kaffee, and ein Kaffee becomes einen Kaffee. Die, das and plurals stay as
+          they are: Ich möchte eine Suppe und ein Wasser. Nehmen changes its vowel: du nimmst,
+          er nimmt.
+      words: [möchten, möchte, möchtest, einen, den, nehmen, nehme, nimmst, nimmt, Glas, Tasse, Suppe, Cola]
+      exercises:
+          - id: order-01
+            type: gap
+            text: Ich möchte ___ Kaffee.
+            translation: I'd like a coffee.
+            choices: [einen, ein, eine]
+            answers: [einen]
+
+          - id: order-02
+            type: choose
+            prompt: Ich nehme den Fisch.
+            choices: [I'll have the fish., I'll have the meat., I like the fish.]
+            answer: I'll have the fish.
+
+          - id: order-03
+            type: match
+            pairs:
+                - [das Glas, the glass]
+                - [die Tasse, the cup]
+                - [die Suppe, the soup]
+                - [möchten, would like]
+                - [nehmen, to take]
+
+          - id: order-04
+            type: translate
+            from: en
+            prompt: I'd like a glass of water.
+            answers: [Ich möchte ein Glas Wasser.]
+
+          - id: order-05
+            type: build
+            from: en
+            prompt: Would you like a cup of tea? (to a friend)
+            answer: Möchtest du eine Tasse Tee?
+            distractors: [einen, möchte]
+
+          - id: order-06
+            type: gap
+            text: Er ___ den Salat.
+            translation: He's having the salad.
+            choices: [nimmt, nehme, nimmst]
+            answers: [nimmt]
+
+          - id: order-07
+            type: listen
+            mode: pick
+            text: Ich nehme einen Tee und einen Kuchen.
+            translation: I'll have a tea and a cake.
+            choices:
+                - Ich nehme einen Tee und einen Kuchen.
+                - Ich nehme einen Kaffee und einen Kuchen.
+                - Ich nehme einen Tee und eine Suppe.
+
+          - id: order-08
+            type: translate
+            from: de
+            prompt: Was möchten Sie?
+            answers: ['What would you like?', 'What do you want?', 'What will you have?']
+
+          - id: order-09
+            type: gap
+            text: Ich möchte ___ Salat, bitte.
+            translation: I'd like the salad, please.
+            answers: [den]
+
+          - id: order-10
+            type: translate
+            from: en
+            prompt: She'd like a soup.
+            answers: [Sie möchte eine Suppe.]
+
+          - id: order-11
+            type: choose
+            from: en
+            prompt: I'll have the cake.
+            choices: [Ich nehme den Kuchen., Ich nehme der Kuchen., Ich nehme das Kuchen.]
+            answer: Ich nehme den Kuchen.
+
+          - id: order-12
+            type: translate
+            from: en
+            prompt: What are you having? (to a friend)
+            answers: ['Was nimmst du?']
+
+          - id: order-13
+            type: speak
+            text: Ich möchte einen Kaffee mit Milch, bitte.
+            translation: I'd like a coffee with milk, please.
+
+    - id: none
+      title: No meat, thanks
+      tip: >-
+          Kein is the negative of ein, with the same endings: kein Fleisch, keine Milch, keinen
+          Kaffee. Use nicht with the rest: Der Kuchen ist nicht lecker. German has Hunger and
+          has Durst where English is hungry and thirsty.
+      words: [kein, keine, keinen, Hunger, Durst, mögen, mag, magst, lecker, Vegetarier, Vegetarierin]
+      exercises:
+          - id: none-01
+            type: choose
+            prompt: Ich habe Hunger.
+            choices: [I'm hungry., I'm thirsty., I'm not hungry.]
+            answer: I'm hungry.
+
+          - id: none-02
+            type: gap
+            text: Ich habe ___ Hunger.
+            translation: I'm not hungry.
+            choices: [keinen, keine, kein]
+            answers: [keinen]
+
+          - id: none-03
+            type: gap
+            text: Wir haben ___ Milch.
+            translation: We have no milk.
+            choices: [keine, keinen, kein]
+            answers: [keine]
+
+          - id: none-04
+            type: translate
+            from: de
+            prompt: Ich esse kein Fleisch. Ich bin Vegetarierin.
+            answers: ['I [do not eat|eat no] meat. I am [a |]vegetarian.']
+
+          - id: none-05
+            type: match
+            pairs:
+                - [Hunger, hunger]
+                - [Durst, thirst]
+                - [lecker, tasty]
+                - [mögen, to like]
+
+          - id: none-06
+            type: build
+            from: en
+            prompt: Do you like fish? (to a friend)
+            answer: Magst du Fisch?
+            distractors: [mag, keinen]
+
+          - id: none-07
+            type: listen
+            mode: type
+            text: Der Kuchen ist sehr lecker.
+            translation: The cake is very tasty.
+
+          - id: none-08
+            type: translate
+            from: en
+            prompt: I don't like coffee.
+            answers: [Ich mag keinen Kaffee., Ich mag Kaffee nicht., Ich trinke nicht gern Kaffee.]
+
+          - id: none-09
+            type: gap
+            text: Hast du Durst? Nein, ich habe ___ Durst.
+            translation: Are you thirsty? No, I'm not thirsty.
+            answers: [keinen]
+
+          - id: none-10
+            type: choose
+            from: en
+            prompt: He isn't a vegetarian.
+            choices: [Er ist kein Vegetarier., Er ist keine Vegetarier., Er ist keinen Vegetarier.]
+            answer: Er ist kein Vegetarier.
+
+          - id: none-11
+            type: translate
+            from: de
+            prompt: Magst du Käse?
+            answers: ['Do you like cheese?']
+
+          - id: none-12
+            type: speak
+            text: Ich habe Durst. Ich möchte ein Glas Wasser.
+            translation: I'm thirsty. I'd like a glass of water.
+
+    - id: cafe
+      title: In a café
+      tip: >-
+          Order with Ich hätte gern… or Ich möchte…, and bitte. The waiter says Sie to you, and
+          you to the waiter. To pay, say Die Rechnung, bitte or Wir möchten zahlen; you'll be
+          asked Zusammen oder getrennt?, one bill or separate ones.
+      words:
+          [
+              Café,
+              Kellner,
+              Kellnerin,
+              Speisekarte,
+              Rechnung,
+              zahlen,
+              ich hätte gern,
+              hätte,
+              Entschuldigung,
+              noch,
+              etwas,
+              zusammen,
+              getrennt,
+              Moment,
+              guten Appetit,
+              Appetit,
+              natürlich,
+              sofort,
+              wirklich,
+          ]
+      exercises:
+          - id: cafe-01
+            type: choose
+            prompt: Die Rechnung, bitte.
+            choices: ['The bill, please.', 'The menu, please.', 'A coffee, please.']
+            answer: The bill, please.
+
+          - id: cafe-02
+            type: match
+            pairs:
+                - [Speisekarte, menu]
+                - [Rechnung, bill]
+                - [zusammen, together]
+                - [getrennt, separately]
+                - [sofort, right away]
+
+          - id: cafe-03
+            type: translate
+            from: de
+            prompt: Entschuldigung, wir möchten zahlen.
+            answers: ["[Excuse me|Sorry], [we would like|we'd like|we want] to pay."]
+
+          - id: cafe-04
+            type: gap
+            text: Ich hätte ___ einen Tee.
+            translation: I'd like a tea.
+            choices: [gern, gut]
+            answers: [gern]
+
+          - id: cafe-05
+            type: build
+            from: en
+            prompt: Another coffee, please.
+            answer: Noch einen Kaffee, bitte.
+            distractors: [ein, kein]
+
+          - id: cafe-06
+            type: listen
+            mode: pick
+            text: Zusammen oder getrennt?
+            translation: Together or separately?
+            choices: ['Zusammen oder getrennt?', 'Die Speisekarte, bitte.', 'Einen Moment, bitte.']
+
+          - id: cafe-07
+            type: translate
+            from: en
+            prompt: The menu, please.
+            answers: ['Die Speisekarte, bitte.']
+
+          - id: cafe-08
+            type: gap
+            text: Guten ___!
+            translation: Enjoy your meal!
+            answers: [Appetit]
+
+          - id: cafe-09
+            type: translate
+            from: en
+            prompt: I'd like a soup, please.
+            answers: ['[Ich hätte gern|Ich möchte|Ich nehme] eine Suppe, bitte.', 'Eine Suppe, bitte.']
+
+          - id: cafe-10
+            type: choose
+            from: en
+            prompt: One moment, please.
+            choices: ['Einen Moment, bitte.', 'Ein Moment, bitte.', 'Einen Moment, danke.']
+            answer: Einen Moment, bitte.
+
+          - id: cafe-11
+            type: translate
+            from: de
+            prompt: Natürlich, sofort.
+            answers: ['[Of course|Certainly|Sure], [right away|at once|immediately].']
+
+          - id: cafe-12
+            type: translate
+            from: en
+            prompt: Would you like something to eat too? (polite)
+            answers: ['Möchten Sie auch etwas essen?', 'Möchten Sie etwas essen?']
+
+          - id: cafe-13
+            type: speak
+            text: Entschuldigung, die Rechnung, bitte.
+            translation: Excuse me, the bill, please.
+
+reading:
+    title: Kaffee und Kuchen
+    text: |
+        Kellner: Guten Tag! Was möchten Sie trinken?
+        Sophie: Ich hätte gern einen Kaffee mit Milch, bitte.
+        Jonas: Und ich nehme einen Tee ohne Zucker.
+        Kellner: Möchten Sie auch etwas essen?
+        Sophie: Ja. Haben Sie Kuchen?
+        Kellner: Natürlich. Der Kuchen hier ist sehr lecker.
+        Sophie: Gut, ich nehme den Kuchen.
+        Jonas: Ich habe keinen Hunger, aber ich habe Durst. Ein Glas Wasser, bitte.
+        Kellner: Sofort. … Bitte, ein Kaffee, ein Tee, ein Wasser und ein Kuchen. Guten Appetit!
+        Sophie: Danke! Der Kuchen ist wirklich lecker.
+        Jonas: Entschuldigung, wir möchten zahlen.
+        Kellner: Zusammen oder getrennt?
+        Sophie: Zusammen, bitte.
+        Kellner: Einen Moment, bitte. … Danke und auf Wiedersehen!
+
+test:
+    - id: food-test-01
+      type: gap
+      text: Ich nehme ___ Salat.
+      translation: I'll have a salad.
+      choices: [einen, ein, eine]
+      answers: [einen]
+
+    - id: food-test-02
+      type: translate
+      from: en
+      prompt: I don't eat fish.
+      answers: [Ich esse keinen Fisch., Ich esse Fisch nicht., Ich esse nicht gern Fisch.]
+
+    - id: food-test-03
+      type: choose
+      prompt: Was trinkst du gern?
+      choices: ['What do you like to drink?', 'What do you like to eat?', 'What are you having?']
+      answer: What do you like to drink?
+
+    - id: food-test-04
+      type: gap
+      text: Mein Bruder ___ gern Kuchen.
+      translation: My brother likes eating cake.
+      choices: [isst, esse, essen]
+      answers: [isst]
+
+    - id: food-test-05
+      type: build
+      from: en
+      prompt: We'd like the bill, please.
+      answer: Wir möchten die Rechnung, bitte.
+      distractors: [möchte, den]
+
+    - id: food-test-06
+      type: translate
+      from: de
+      prompt: Ich habe keinen Durst.
+      answers: ["I'm not thirsty."]
+
+    - id: food-test-07
+      type: listen
+      mode: type
+      text: Ich hätte gern ein Glas Wein.
+      translation: I'd like a glass of wine.
+
+    - id: food-test-08
+      type: gap
+      text: Wir haben ___ Brot.
+      translation: We have no bread.
+      choices: [kein, keine, keinen]
+      answers: [kein]
+
+    - id: food-test-09
+      type: translate
+      from: en
+      prompt: Do you like tea? (polite)
+      answers: ['Mögen Sie Tee?', 'Trinken Sie gern Tee?']
+
+    - id: food-test-10
+      type: choose
+      from: en
+      prompt: I'll have the soup.
+      choices: [Ich nehme die Suppe., Ich nehme den Suppe., Ich nehme der Suppe.]
+      answer: Ich nehme die Suppe.
