@@ -297,6 +297,23 @@ function ExerciseCard({ attempt, view, number, total, onResult, onNext }: CardPr
     const [error, setError] = useState<string | null>(null);
     const heading = useRef<HTMLHeadingElement>(null);
     const next = useRef<HTMLButtonElement>(null);
+    const form = useRef<HTMLFormElement>(null);
+
+    // Enter checks the answer from anywhere, not only from a text field: after
+    // picking a choice with a number key, focus is on the page, not a field.
+    useEffect(() => {
+        const onKey = (event: KeyboardEvent) => {
+            const target = event.target as HTMLElement | null;
+            if (event.key !== 'Enter' || target?.closest('input, textarea, button, a, select, summary')) {
+                return;
+            }
+            event.preventDefault();
+            form.current?.requestSubmit();
+        };
+        window.addEventListener('keydown', onKey);
+
+        return () => window.removeEventListener('keydown', onKey);
+    }, []);
 
     useEffect(() => {
         if (!['translate', 'gap', 'listen'].includes(view.type) || view.choices) {
@@ -333,6 +350,7 @@ function ExerciseCard({ attempt, view, number, total, onResult, onNext }: CardPr
 
     return (
         <form
+            ref={form}
             aria-label={format(t.app.guided.player.position, { number, total })}
             onSubmit={(event) => {
                 event.preventDefault();
