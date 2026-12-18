@@ -1,0 +1,711 @@
+id: free-time
+title: Free time and weather
+description: Talk about hobbies and what you like best, the weather and the seasons, and say what you do if it rains.
+cefr: A2
+
+words:
+    # Lesson hobbies
+    - { text: Hobby, gloss: 'das Hobby: hobby' }
+    - { text: Hobbys, gloss: hobbies, lemma: Hobby }
+    - { text: spielen, gloss: 'to play; (wir, sie, Sie) play' }
+    - { text: spiele, gloss: (ich) play, lemma: spielen }
+    - { text: spielst, gloss: (du) play, lemma: spielen }
+    - { text: spielt, gloss: '(er, sie, es) plays', lemma: spielen }
+    - { text: Fußball, gloss: 'der Fußball: football; soccer' }
+    - { text: Tennis, gloss: 'das Tennis: tennis' }
+    - { text: Gitarre, gloss: 'die Gitarre: guitar' }
+    - { text: Klavier, gloss: 'das Klavier: piano' }
+    - { text: Sport, gloss: 'der Sport: sport; sports (Sport machen: to do sport)' }
+    - { text: Musik, gloss: 'die Musik: music' }
+    - { text: hören, gloss: 'to hear; to listen to; (wir, sie, Sie) hear' }
+    - { text: höre, gloss: (ich) hear; listen to, lemma: hören }
+    - { text: hörst, gloss: (du) hear; listen to, lemma: hören }
+    - { text: hört, gloss: '(er, sie, es) hears; listens to', lemma: hören }
+    - { text: schwimmen, gloss: to swim }
+    - { text: tanzen, gloss: to dance }
+    - { text: singen, gloss: to sing }
+    - { text: singe, gloss: (ich) sing, lemma: singen }
+    - { text: wandern, gloss: to hike; to go walking }
+    - { text: tanzt, gloss: '(du) dance; (er, sie, es) dances', lemma: tanzen }
+    - { text: schwimme, gloss: (ich) swim, lemma: schwimmen }
+    - { text: Karten, gloss: 'cards (Karten spielen: to play cards)', lemma: Karte }
+
+    # Lesson favourite
+    - { text: Freizeit, gloss: 'die Freizeit: free time; spare time' }
+    - { text: deiner, gloss: your (to a friend; die words in the dative), lemma: dein }
+    - { text: lieber, gloss: rather; prefer to (gern → lieber) }
+    - { text: am liebsten, gloss: best of all; most like to }
+    - { text: liebsten, gloss: best (in am liebsten) }
+    - { text: fotografieren, gloss: to take photos }
+    - { text: malen, gloss: to paint }
+    - { text: joggen, gloss: to jog; to go jogging }
+    - { text: fotografiere, gloss: (ich) take photos, lemma: fotografieren }
+    - { text: fotografierst, gloss: (du) take photos, lemma: fotografieren }
+    - { text: malst, gloss: (du) paint, lemma: malen }
+    - { text: wandere, gloss: (ich) hike, lemma: wandern }
+
+    # Lesson weather
+    - { text: Wetter, gloss: 'das Wetter: weather' }
+    - { text: Sonne, gloss: 'die Sonne: sun' }
+    - { text: scheinen, gloss: to shine; to seem }
+    - { text: scheint, gloss: shines; seems, lemma: scheinen }
+    - { text: regnen, gloss: to rain }
+    - { text: regnet, gloss: "rains (es regnet: it's raining)", lemma: regnen }
+    - { text: Regen, gloss: 'der Regen: rain' }
+    - { text: schneit, gloss: "snows (es schneit: it's snowing)", lemma: schneien }
+    - { text: schneien, gloss: to snow }
+    - { text: Schnee, gloss: 'der Schnee: snow' }
+    - { text: Wind, gloss: 'der Wind: wind' }
+    - { text: windig, gloss: windy }
+    - { text: kalt, gloss: cold }
+    - { text: warm, gloss: warm }
+    - { text: heiß, gloss: hot }
+    - { text: Grad, gloss: 'das Grad: degree; degrees' }
+    - { text: wieder, gloss: again }
+    - { text: Regenschirm, gloss: 'der Regenschirm: umbrella' }
+
+    # Lesson seasons
+    - { text: Jahreszeit, gloss: 'die Jahreszeit: season' }
+    - { text: Frühling, gloss: 'der Frühling: spring' }
+    - { text: Sommer, gloss: 'der Sommer: summer' }
+    - { text: Herbst, gloss: 'der Herbst: autumn; fall' }
+    - { text: Winter, gloss: 'der Winter: winter' }
+    - { text: Urlaub, gloss: 'der Urlaub: holiday; vacation' }
+    - { text: Meer, gloss: 'das Meer: sea' }
+    - { text: Strand, gloss: 'der Strand: beach' }
+    - { text: Berg, gloss: 'der Berg: mountain' }
+    - { text: Berge, gloss: 'mountains (in die Berge: to the mountains)', lemma: Berg }
+    - { text: ans, gloss: to the (an das) }
+    - { text: Ski, gloss: 'der Ski: ski (Ski fahren: to ski)' }
+
+    # Lesson if
+    - { text: wenn, gloss: if; when; whenever (sends the verb to the end) }
+    - { text: bleiben, gloss: 'to stay; (wir, sie, Sie) stay' }
+    - { text: bleibe, gloss: (ich) stay, lemma: bleiben }
+    - { text: bleibst, gloss: (du) stay, lemma: bleiben }
+    - { text: bleibt, gloss: '(er, sie, es) stays', lemma: bleiben }
+    - { text: draußen, gloss: outside; outdoors }
+    - { text: spazieren gehen, gloss: to go for a walk }
+    - { text: spazieren, gloss: to stroll (in spazieren gehen) }
+    - { text: Lust, gloss: 'die Lust: desire (Lust haben: to feel like)' }
+    - { text: Grüße, gloss: 'die Grüße (plural): greetings; regards' }
+
+lessons:
+    - id: hobbies
+      title: Hobbies
+      tip: >-
+          Spielen is for games, sports and instruments: Ich spiele Fußball, Ich spiele Gitarre,
+          with no article. Hören is to listen to, with no word for to: Ich höre Musik. Sport
+          machen is to do sport.
+      words:
+          [
+              Hobby,
+              Hobbys,
+              spielen,
+              spiele,
+              spielst,
+              spielt,
+              Fußball,
+              Tennis,
+              Gitarre,
+              Klavier,
+              Sport,
+              Musik,
+              hören,
+              höre,
+              hörst,
+              hört,
+              schwimmen,
+              tanzen,
+              singen,
+              singe,
+              wandern,
+              tanzt,
+              schwimme,
+              Karten,
+          ]
+      exercises:
+          - id: hobbies-01
+            type: choose
+            prompt: Ich spiele gern Fußball.
+            choices: [I like playing football., I like watching football., I play tennis.]
+            answer: I like playing football.
+
+          - id: hobbies-02
+            type: match
+            pairs:
+                - [schwimmen, to swim]
+                - [tanzen, to dance]
+                - [singen, to sing]
+                - [wandern, to hike]
+                - [hören, to listen]
+
+          - id: hobbies-03
+            type: gap
+            text: Spielst du ___?
+            translation: Do you play the piano?
+            choices: [Klavier, das Klavier]
+            answers: [Klavier]
+
+          - id: hobbies-04
+            type: translate
+            from: de
+            prompt: Meine Schwester hört gern Musik.
+            answers: ['My sister likes [listening|to listen] to music.']
+
+          - id: hobbies-05
+            type: build
+            from: en
+            prompt: What are your hobbies? (to a friend)
+            answer: Was sind deine Hobbys?
+            distractors: [dein, ist]
+
+          - id: hobbies-06
+            type: listen
+            mode: type
+            text: Er spielt sehr gut Gitarre.
+            translation: He plays the guitar very well.
+
+          - id: hobbies-07
+            type: translate
+            from: en
+            prompt: We play tennis on Saturday.
+            answers: [Wir spielen am Samstag Tennis., Am Samstag spielen wir Tennis.]
+
+          - id: hobbies-08
+            type: gap
+            text: Ich mache jeden Tag ___.
+            translation: I do sport every day.
+            answers: [Sport]
+
+          - id: hobbies-09
+            type: choose
+            from: en
+            prompt: Do you like dancing? (to a friend)
+            choices: ['Tanzt du gern?', 'Tanzen du gern?', 'Du tanzt gern?']
+            answer: Tanzt du gern?
+
+          - id: hobbies-10
+            type: translate
+            from: de
+            prompt: Am Wochenende gehen wir oft wandern.
+            answers: ['[At|On] the weekend we often go hiking.', 'We often go hiking [at|on] the weekend.']
+
+          - id: hobbies-11
+            type: translate
+            from: en
+            prompt: I sing and my brother plays the guitar.
+            answers: [Ich singe und mein Bruder spielt Gitarre.]
+
+          - id: hobbies-12
+            type: speak
+            text: Ich schwimme gern und ich höre gern Musik.
+            translation: I like swimming and I like listening to music.
+
+    - id: favourite
+      title: What I like best
+      tip: >-
+          Gern says you like doing something, lieber that you prefer it, and am liebsten that you
+          like it best of all: Ich lese gern, ich male lieber, aber am liebsten fotografiere
+          ich. Freizeit, free time, is a die word: in deiner Freizeit.
+      words:
+          [
+              Freizeit,
+              deiner,
+              lieber,
+              am liebsten,
+              liebsten,
+              fotografieren,
+              malen,
+              joggen,
+              fotografiere,
+              fotografierst,
+              malst,
+              wandere,
+          ]
+      exercises:
+          - id: favourite-01
+            type: choose
+            prompt: Was machst du in deiner Freizeit?
+            choices: ['What do you do in your free time?', 'What do you do at work?', 'Do you have free time?']
+            answer: What do you do in your free time?
+
+          - id: favourite-02
+            type: gap
+            text: Ich trinke gern Tee, aber ich trinke ___ Kaffee.
+            translation: I like tea, but I prefer coffee.
+            choices: [lieber, gern]
+            answers: [lieber]
+
+          - id: favourite-03
+            type: match
+            pairs:
+                - [fotografieren, to take photos]
+                - [malen, to paint]
+                - [joggen, to jog]
+                - [Freizeit, free time]
+
+          - id: favourite-04
+            type: translate
+            from: de
+            prompt: Am liebsten spiele ich Tennis.
+            answers:
+                [
+                    '[Best of all|Most of all] I like playing tennis.',
+                    'I like playing tennis [best|most][ of all|].',
+                    'I like tennis best.',
+                ]
+
+          - id: favourite-05
+            type: build
+            from: en
+            prompt: I prefer to stay at home.
+            answer: Ich bin lieber zu Hause.
+            distractors: [gern, Haus]
+
+          - id: favourite-06
+            type: listen
+            mode: pick
+            text: Malst du lieber oder fotografierst du lieber?
+            translation: Do you prefer painting or taking photos?
+            choices:
+                [
+                    'Malst du lieber oder fotografierst du lieber?',
+                    'Malst du gern oder fotografierst du gern?',
+                    'Malst du am liebsten?',
+                ]
+
+          - id: favourite-07
+            type: translate
+            from: en
+            prompt: In my free time I like to go jogging.
+            answers: [In meiner Freizeit gehe ich gern joggen., Ich gehe in meiner Freizeit gern joggen.]
+
+          - id: favourite-08
+            type: gap
+            text: Ich fahre gern Fahrrad, aber am ___ wandere ich.
+            translation: I like cycling, but best of all I like hiking.
+            answers: [liebsten]
+
+          - id: favourite-09
+            type: choose
+            from: en
+            prompt: What do you like doing best? (to a friend)
+            choices: ['Was machst du am liebsten?', 'Was machst du lieber?', 'Was machst du gern?']
+            answer: Was machst du am liebsten?
+
+          - id: favourite-10
+            type: translate
+            from: en
+            prompt: I'd rather watch a film.
+            answers: [Ich sehe lieber einen Film., Ich möchte lieber einen Film sehen.]
+
+          - id: favourite-11
+            type: translate
+            from: de
+            prompt: Mein Vater kocht gern, aber er isst lieber im Restaurant.
+            answers:
+                [
+                    'My father likes cooking, but he prefers [eating|to eat] [in a|at a|in the] restaurant.',
+                    'My father likes to cook, but he prefers [eating|to eat] [in a|at a|in the] restaurant.',
+                    'My father likes [cooking|to cook], but he would rather eat [in a|at a|in the] restaurant.',
+                ]
+
+          - id: favourite-12
+            type: speak
+            text: Am liebsten fotografiere ich im Park.
+            translation: Best of all, I like taking photos in the park.
+
+    - id: weather
+      title: What's the weather like?
+      tip: >-
+          Weather verbs take es: es regnet, it's raining; es schneit, it's snowing. Die Sonne
+          scheint is the sun is shining. Temperatures are in Grad: Es ist zwanzig Grad.
+      words:
+          [
+              Wetter,
+              Sonne,
+              scheinen,
+              scheint,
+              regnen,
+              regnet,
+              Regen,
+              schneit,
+              schneien,
+              Schnee,
+              Wind,
+              windig,
+              kalt,
+              warm,
+              heiß,
+              Grad,
+              wieder,
+              Regenschirm,
+          ]
+      exercises:
+          - id: weather-01
+            type: choose
+            prompt: Wie ist das Wetter?
+            choices: ["What's the weather like?", 'Is it cold?', "What's the time?"]
+            answer: What's the weather like?
+
+          - id: weather-02
+            type: match
+            pairs:
+                - [kalt, cold]
+                - [warm, warm]
+                - [heiß, hot]
+                - [windig, windy]
+                - [Schnee, snow]
+
+          - id: weather-03
+            type: gap
+            text: Heute ___ die Sonne.
+            translation: The sun is shining today.
+            choices: [scheint, regnet]
+            answers: [scheint]
+
+          - id: weather-04
+            type: translate
+            from: de
+            prompt: Es regnet schon wieder.
+            answers: ["It's raining again.", "It's raining yet again.", "It's already raining again."]
+
+          - id: weather-05
+            type: build
+            from: en
+            prompt: It's snowing and it's very cold.
+            answer: Es schneit und es ist sehr kalt.
+            distractors: [regnet, warm]
+
+          - id: weather-06
+            type: listen
+            mode: type
+            text: Heute ist es heiß, dreißig Grad.
+            translation: It's hot today, thirty degrees.
+            answers: ['Heute ist es heiß, 30 Grad.']
+
+          - id: weather-07
+            type: translate
+            from: en
+            prompt: The weather is nice today.
+            answers:
+                [
+                    Das Wetter ist heute schön.,
+                    Heute ist das Wetter schön.,
+                    Das Wetter ist heute gut.,
+                    Heute ist das Wetter gut.,
+                ]
+
+          - id: weather-08
+            type: gap
+            text: Es ist ___. Ich brauche eine Jacke.
+            translation: It's cold. I need a jacket.
+            answers: [kalt]
+
+          - id: weather-09
+            type: choose
+            from: en
+            prompt: It's windy.
+            choices: [Es ist windig., Es windig., Es ist Wind.]
+            answer: Es ist windig.
+
+          - id: weather-10
+            type: translate
+            from: en
+            prompt: It's raining. Do you have an umbrella?
+            answers: ['Es regnet. Hast du einen Regenschirm?', 'Es regnet. Haben Sie einen Regenschirm?']
+
+          - id: weather-11
+            type: translate
+            from: de
+            prompt: Morgen gibt es viel Regen.
+            answers:
+                [
+                    'There will be [a lot of|lots of|much] rain tomorrow.',
+                    'Tomorrow there will be [a lot of|lots of|much] rain.',
+                    "There's [a lot of|lots of] rain tomorrow.",
+                ]
+
+          - id: weather-12
+            type: speak
+            text: Die Sonne scheint und es ist warm.
+            translation: The sun is shining and it's warm.
+
+    - id: seasons
+      title: The seasons
+      tip: >-
+          The seasons are der words and take im, like the months: im Sommer, im Winter. Going to
+          a place takes the accusative: ans Meer (an das), in die Berge. Ski fahren, literally to drive skis,
+          is to ski.
+      words: [Jahreszeit, Frühling, Sommer, Herbst, Winter, Urlaub, Meer, Strand, Berg, Berge, ans, Ski]
+      exercises:
+          - id: seasons-01
+            type: match
+            pairs:
+                - [Frühling, spring]
+                - [Sommer, summer]
+                - [Herbst, autumn]
+                - [Winter, winter]
+                - [Urlaub, holiday]
+
+          - id: seasons-02
+            type: choose
+            prompt: Im Winter fahre ich Ski.
+            choices: [In winter I go skiing., In summer I go skiing., In winter I go to the sea.]
+            answer: In winter I go skiing.
+
+          - id: seasons-03
+            type: gap
+            text: ___ Sommer fahren wir ans Meer.
+            translation: In summer we go to the seaside.
+            choices: [Im, Am, Um]
+            answers: [Im]
+
+          - id: seasons-04
+            type: translate
+            from: de
+            prompt: Welche Jahreszeit magst du am liebsten?
+            answers:
+                [
+                    'Which season do you like [best|most]?',
+                    'What season do you like [best|most]?',
+                    "What's your favourite season?",
+                    "What's your favorite season?",
+                    'Which is your [favourite|favorite] season?',
+                ]
+
+          - id: seasons-05
+            type: build
+            from: en
+            prompt: In autumn we go to the mountains.
+            answer: Im Herbst fahren wir in die Berge.
+            answers: [Wir fahren im Herbst in die Berge.]
+            distractors: [den, Berg]
+
+          - id: seasons-06
+            type: listen
+            mode: pick
+            text: Im Frühling ist es oft windig.
+            translation: In spring it's often windy.
+            choices: [Im Frühling ist es oft windig., Im Winter ist es oft windig., Im Frühling ist es oft warm.]
+
+          - id: seasons-07
+            type: translate
+            from: en
+            prompt: I'm on holiday in August.
+            answers:
+                [
+                    Ich habe im August Urlaub.,
+                    Im August habe ich Urlaub.,
+                    Ich bin im August im Urlaub.,
+                    Im August bin ich im Urlaub.,
+                ]
+
+          - id: seasons-08
+            type: gap
+            text: Wir gehen jeden Tag an den ___.
+            translation: We go to the beach every day.
+            answers: [Strand]
+
+          - id: seasons-09
+            type: choose
+            from: en
+            prompt: We're going to the seaside.
+            choices: [Wir fahren ans Meer., Wir fahren am Meer., Wir fahren im Meer.]
+            answer: Wir fahren ans Meer.
+
+          - id: seasons-10
+            type: translate
+            from: en
+            prompt: In summer it's very hot.
+            answers: [Im Sommer ist es sehr heiß.]
+
+          - id: seasons-11
+            type: translate
+            from: de
+            prompt: Im Herbst regnet es viel.
+            answers:
+                [
+                    '[In autumn|In the autumn|In fall|In the fall] it rains a lot.',
+                    'It rains a lot in [autumn|the autumn|fall|the fall].',
+                ]
+
+          - id: seasons-12
+            type: speak
+            text: Im Winter fahren wir in die Berge und fahren Ski.
+            translation: In winter we go to the mountains and ski.
+
+    - id: if-it-rains
+      title: If it rains…
+      tip: >-
+          Wenn, if or when, sends the verb to the end like weil. When the wenn part comes first,
+          the main verb follows straight after the comma: Wenn es regnet, bleibe ich zu Hause.
+          Lust haben is to feel like: Hast du Lust?
+      words: [wenn, bleiben, bleibe, bleibst, bleibt, draußen, spazieren gehen, spazieren, Lust, Grüße]
+      exercises:
+          - id: if-it-rains-01
+            type: choose
+            prompt: Wenn es regnet, bleibe ich zu Hause.
+            choices: ['If it rains, I stay at home.', 'If it rains, I go out.', "When it's sunny, I stay at home."]
+            answer: If it rains, I stay at home.
+
+          - id: if-it-rains-02
+            type: gap
+            text: Wenn die Sonne scheint, ___ wir draußen.
+            translation: When the sun shines, we play outside.
+            choices: [spielen, wir spielen]
+            answers: [spielen]
+
+          - id: if-it-rains-03
+            type: choose
+            from: en
+            prompt: If the weather is nice, we'll go for a walk.
+            choices:
+                [
+                    'Wenn das Wetter schön ist, gehen wir spazieren.',
+                    'Wenn das Wetter ist schön, gehen wir spazieren.',
+                    'Wenn das Wetter schön ist, wir gehen spazieren.',
+                ]
+            answer: Wenn das Wetter schön ist, gehen wir spazieren.
+
+          - id: if-it-rains-04
+            type: match
+            pairs:
+                - [wenn, if]
+                - [bleiben, to stay]
+                - [draußen, outside]
+                - [spazieren gehen, to go for a walk]
+                - [Lust, desire]
+
+          - id: if-it-rains-05
+            type: translate
+            from: de
+            prompt: Hast du Lust, spazieren zu gehen?
+            answers:
+                [
+                    'Do you feel like [going for a walk|a walk]?',
+                    'Would you like to go for a walk?',
+                    'Do you want to go for a walk?',
+                    'Fancy going for a walk?',
+                    'Do you fancy [going for a walk|a walk]?',
+                ]
+
+          - id: if-it-rains-06
+            type: build
+            from: en
+            prompt: If I have time, I'll call you.
+            answer: Wenn ich Zeit habe, rufe ich dich an.
+            distractors: [hat, mich]
+
+          - id: if-it-rains-07
+            type: listen
+            mode: type
+            text: Bleibst du heute zu Hause?
+            translation: Are you staying at home today?
+
+          - id: if-it-rains-08
+            type: translate
+            from: en
+            prompt: If it's cold, I stay at home.
+            answers: ['Wenn es kalt ist, bleibe ich zu Hause.', 'Ich bleibe zu Hause, wenn es kalt ist.']
+
+          - id: if-it-rains-09
+            type: gap
+            text: Wenn es schneit, ___ die Kinder draußen.
+            translation: When it snows, the children play outside.
+            answers: [spielen]
+
+          - id: if-it-rains-10
+            type: translate
+            from: en
+            prompt: I don't feel like it today.
+            answers: [Ich habe heute keine Lust., Heute habe ich keine Lust.]
+
+          - id: if-it-rains-11
+            type: translate
+            from: de
+            prompt: Er bleibt im Bett, wenn er müde ist.
+            answers:
+                ["He stays in bed [if|when|whenever] he's tired.", "[If|When|Whenever] he's tired, he stays in bed."]
+
+          - id: if-it-rains-12
+            type: speak
+            text: Wenn das Wetter schön ist, gehen wir spazieren.
+            translation: If the weather is nice, we'll go for a walk.
+
+reading:
+    title: Hallo, Jonas!
+    text: |
+        Hallo Jonas,
+        wie geht's? Hier in Salzburg ist das Wetter im Moment toll: Die Sonne scheint und es ist warm, ungefähr zwanzig Grad.
+        Im Sommer gehe ich hier am liebsten wandern. Die Berge sind so schön! Am Wochenende fahre ich mit Anna in die Berge. Wenn das Wetter gut ist, wandern wir viel. Wenn es regnet, bleiben wir im Hotel, lesen und spielen Karten. Anna spielt auch sehr gut Gitarre und ich singe.
+        Und du? Was machst du in deiner Freizeit? Spielst du noch Fußball? Oder fotografierst du lieber?
+        Im Winter musst du nach Salzburg kommen! Wenn es schneit, fahren wir zusammen Ski.
+        Viele Grüße
+        Lena
+
+test:
+    - id: free-time-test-01
+      type: gap
+      text: Wenn es regnet, ___ ich ein Buch.
+      translation: When it rains, I read a book.
+      choices: [lese, ich lese, liest]
+      answers: [lese]
+
+    - id: free-time-test-02
+      type: translate
+      from: en
+      prompt: I play the piano.
+      answers: [Ich spiele Klavier.]
+
+    - id: free-time-test-03
+      type: choose
+      prompt: Ich höre lieber Musik.
+      choices: [I'd rather listen to music., I like music best of all., I don't like music.]
+      answer: I'd rather listen to music.
+
+    - id: free-time-test-04
+      type: build
+      from: en
+      prompt: In winter it often snows.
+      answer: Im Winter schneit es oft.
+      answers: [Es schneit im Winter oft.]
+      distractors: [regnet, Sommer]
+
+    - id: free-time-test-05
+      type: translate
+      from: de
+      prompt: Es ist kalt und windig.
+      answers: ["It's cold and windy."]
+
+    - id: free-time-test-06
+      type: gap
+      text: Am ___ schwimme ich.
+      translation: Best of all I like swimming.
+      answers: [liebsten]
+
+    - id: free-time-test-07
+      type: listen
+      mode: type
+      text: Im Sommer fahren wir ans Meer.
+      translation: In summer we go to the seaside.
+
+    - id: free-time-test-08
+      type: translate
+      from: en
+      prompt: Do you feel like going to the cinema? (to a friend)
+      answers: ['Hast du Lust auf Kino?', 'Hast du Lust, ins Kino zu gehen?', 'Möchtest du ins Kino gehen?']
+
+    - id: free-time-test-09
+      type: choose
+      from: en
+      prompt: If I'm tired, I sleep.
+      choices: ['Wenn ich müde bin, schlafe ich.', 'Wenn ich bin müde, schlafe ich.', 'Wenn ich müde bin, ich schlafe.']
+      answer: Wenn ich müde bin, schlafe ich.
+
+    - id: free-time-test-10
+      type: gap
+      text: Heute scheint die ___.
+      translation: The sun is shining today.
+      answers: [Sonne]
