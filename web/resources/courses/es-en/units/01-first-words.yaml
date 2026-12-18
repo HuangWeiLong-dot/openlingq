@@ -81,7 +81,7 @@ words:
     - { text: ella, gloss: she }
     - { text: usted, gloss: you (formal) }
     - { text: el, gloss: the (with masculine words) }
-    - { text: la, gloss: the (with feminine words) }
+    - { text: la, gloss: 'the (with feminine words); her, it (as object)' }
     - { text: señor, gloss: Mr; sir; gentleman }
     - { text: señora, gloss: Mrs; madam; lady }
     - { text: encantado, gloss: pleased to meet you (said by a man) }
