@@ -47,6 +47,7 @@ An answer is compared with every accepted answer of the exercise after normalisi
 - **English** contractions count as their long form: *I'm* is *I am*, *don't* is *do not*.
 - **Russian and Ukrainian** stress marks (U+0301) are ignored, and the apostrophes Ukrainian writes inside words like *м'ясо* match whether they are straight (') or curly (’ or ʼ). In Russian, *е* matches *ё*.
 - **German** *ä*, *ö*, *ü* and *ß* match *ae*, *oe*, *ue* and *ss*, as people type them on keyboards without them. Plain *a*, *o*, *u* pass with an accent note.
+- **Latin** macrons and breves are ignored (*rosa* is *rosā*), *i* matches *j* and *u* matches *v*, as editions write them either way (*Iulia* is *Julia*, *uinum* is *vīnum*). A choice that differs from another only by a macron can't be told apart, so courses don't offer one.
 - In every language, straight and curly apostrophes are the same (*l'acqua* is *l’acqua*), and a hyphen counts as a space.
 
 Then, if no answer matched exactly:
@@ -57,6 +58,19 @@ Then, if no answer matched exactly:
 - **Speaking** passes when at least 75% of the expected words are heard in order.
 
 A pass with a note is a *near miss*: it counts as right, and the player shows the answer as written so the learner can see the slip.
+
+## Language notes
+
+What a course in one language does differently, and why.
+
+### Latin
+
+The Latin course teaches the restored classical pronunciation, and none of the speech models OpenLingQ uses has Latin, so:
+
+- **No speaking exercises.** Voz doesn't transcribe Latin, so the course has no `speak` exercises.
+- **No Italian voice.** Browsers and phones have no Latin voice, and Gradium's Phonon, which gives OpenLingQ its natural voices, has none either. An Italian voice could read the sentences, but in the church pronunciation, the opposite of what the course teaches: *Cicerō* as "Chichero", *caelum* as "chelum", *vīnum* with an English *v*. That would mislead, so OpenLingQ doesn't substitute one. Listening exercises fall back as in any language without a voice: they show the sentence's meaning and ask for the Latin. A device that has a voice for Latin itself (eSpeak NG has one, on Linux) reads it. Without one, the reader and the reviews hide their listen button rather than let another language's voice read the word.
+- **The language hint works.** Tongue, which suggests the language of a pasted text, recognizes Latin.
+- **Macrons.** The course writes the macron over every long vowel a beginner meets (*Rōma*, *puellā*), since vowel length is part of the word. Most real texts leave them out, so the vocabulary saves words without them (*rosā* and *rosa* are one term) and answers match with or without them.
 
 ## XP, daily goal and streak
 

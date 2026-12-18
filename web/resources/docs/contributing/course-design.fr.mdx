@@ -47,6 +47,7 @@ Une réponse est comparée à chaque réponse acceptée de l’exercice, après 
 - En **anglais**, les contractions valent leur forme longue : *I'm* vaut *I am*, *don't* vaut *do not*.
 - En **russe et ukrainien**, les accents toniques (U+0301) sont ignorés, et les apostrophes que l’ukrainien écrit dans des mots comme *м'ясо* correspondent, droites (') ou courbes (’ ou ʼ). En russe, *е* correspond à *ё*.
 - En **allemand**, *ä*, *ö*, *ü* et *ß* correspondent à *ae*, *oe*, *ue* et *ss*, comme on les tape sur un clavier qui ne les a pas. *a*, *o*, *u* tout courts passent avec une remarque sur les accents.
+- En **latin**, les macrons et les brèves sont ignorés (*rosa* vaut *rosā*), *i* correspond à *j* et *u* à *v*, puisque les éditions les écrivent d’une façon ou de l’autre (*Iulia* vaut *Julia*, *uinum* vaut *vīnum*). Deux choix qui ne diffèrent que par un macron ne se distinguent pas : un cours n’en propose pas.
 - Dans toutes les langues, les apostrophes droites et courbes sont les mêmes (*l'acqua* vaut *l’acqua*), et un trait d’union compte comme une espace.
 
 Puis, si aucune réponse ne correspond exactement :
@@ -57,6 +58,19 @@ Puis, si aucune réponse ne correspond exactement :
 - **La prononciation** passe quand au moins 75 % des mots attendus sont entendus dans l’ordre.
 
 Une réponse acceptée avec une remarque est un *presque juste* : elle compte comme juste, et le lecteur d’exercices montre la réponse telle qu’écrite pour que l’apprenant voie son erreur.
+
+## Notes par langue
+
+Ce qu’un cours fait autrement dans une langue, et pourquoi.
+
+### Latin
+
+Le cours de latin enseigne la prononciation classique restituée, et aucun des modèles de parole qu’utilise OpenLingQ ne connaît le latin. Donc :
+
+- **Pas d’exercices de prononciation.** Voz ne transcrit pas le latin : le cours n’a pas d’exercices `speak`.
+- **Pas de voix italienne.** Les navigateurs et les téléphones n’ont pas de voix latine, et Phonon, de Gradium, qui donne à OpenLingQ ses voix naturelles, n’en a pas non plus. Une voix italienne pourrait lire les phrases, mais avec la prononciation d’Église, le contraire de ce qu’enseigne le cours : *Cicerō* lu « Tchitchéro », *caelum* « tchéloum », *vīnum* avec un *v* français. Ce serait trompeur : OpenLingQ n’en met donc pas à la place. Les exercices d’écoute se replient comme dans toute langue sans voix : ils montrent le sens de la phrase et demandent le latin. Un appareil qui a lui-même une voix latine (eSpeak NG en a une, sous Linux) la lit. Sans voix latine, le lecteur et les révisions masquent leur bouton d’écoute, plutôt que de laisser la voix d’une autre langue lire le mot.
+- **La suggestion de langue marche.** Tongue, qui suggère la langue d’un texte collé, reconnaît le latin.
+- **Les macrons.** Le cours écrit le macron sur chaque voyelle longue qu’un débutant rencontre (*Rōma*, *puellā*), car la longueur des voyelles fait partie du mot. La plupart des vrais textes ne les écrivent pas : le vocabulaire enregistre donc les mots sans eux (*rosā* et *rosa* sont un seul mot) et les réponses passent avec ou sans eux.
 
 ## XP, objectif quotidien et série
 

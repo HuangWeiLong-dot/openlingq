@@ -47,6 +47,7 @@ Una respuesta se compara con cada respuesta aceptada del ejercicio, después de 
 - En **inglés**, las contracciones valen por su forma larga: *I'm* es *I am*, *don't* es *do not*.
 - En **ruso y ucraniano**, se ignoran las marcas de acento (U+0301), y los apóstrofos que el ucraniano escribe dentro de palabras como *м'ясо* coinciden, rectos (') o curvos (’ o ʼ). En ruso, *е* coincide con *ё*.
 - En **alemán**, *ä*, *ö*, *ü* y *ß* coinciden con *ae*, *oe*, *ue* y *ss*, como se escriben en teclados que no las tienen. *a*, *o*, *u* sin más valen con una nota sobre los acentos.
+- En **latín**, se ignoran los macrones y las breves (*rosa* es *rosā*), *i* coincide con *j* y *u* con *v*, ya que las ediciones los escriben de una forma u otra (*Iulia* es *Julia*, *uinum* es *vīnum*). Dos opciones que solo se distinguen por un macrón no se pueden diferenciar, así que un curso no las ofrece.
 - En todos los idiomas, los apóstrofos rectos y curvos son iguales (*l'acqua* es *l’acqua*), y un guion cuenta como un espacio.
 
 Después, si ninguna respuesta coincide exactamente:
@@ -57,6 +58,19 @@ Después, si ninguna respuesta coincide exactamente:
 - **El habla** vale cuando se oye al menos el 75 % de las palabras esperadas, en orden.
 
 Una respuesta aceptada con nota es un *casi*: cuenta como correcta, y el reproductor muestra la respuesta tal como está escrita para que se vea el despiste.
+
+## Notas por idioma
+
+Lo que un curso hace de otra forma en un idioma, y por qué.
+
+### Latín
+
+El curso de latín enseña la pronunciación clásica restituida, y ninguno de los modelos de voz que usa OpenLingQ tiene latín. Por eso:
+
+- **Sin ejercicios de habla.** Voz no transcribe el latín, así que el curso no tiene ejercicios `speak`.
+- **Sin voz italiana.** Los navegadores y los móviles no tienen voz latina, y Phonon, de Gradium, que da a OpenLingQ sus voces naturales, tampoco. Una voz italiana podría leer las frases, pero con la pronunciación eclesiástica, lo contrario de lo que enseña el curso: *Cicerō* como «Chíchero», *caelum* como «chélum», *vīnum* con una *v* inglesa. Sería engañoso, así que OpenLingQ no la usa en su lugar. Los ejercicios de escucha se adaptan como en cualquier idioma sin voz: muestran el significado de la frase y piden el latín. Un dispositivo que tenga su propia voz latina (eSpeak NG tiene una, en Linux) la lee. Sin voz latina, el lector y los repasos ocultan su botón de escuchar, en lugar de dejar que la voz de otro idioma lea la palabra.
+- **La sugerencia de idioma funciona.** Tongue, que sugiere el idioma de un texto pegado, reconoce el latín.
+- **Los macrones.** El curso escribe el macrón sobre cada vocal larga que encuentra un principiante (*Rōma*, *puellā*), porque la cantidad vocálica forma parte de la palabra. La mayoría de los textos reales no los escriben, así que el vocabulario guarda las palabras sin ellos (*rosā* y *rosa* son un mismo término) y las respuestas valen con o sin ellos.
 
 ## XP, objetivo diario y racha
 
