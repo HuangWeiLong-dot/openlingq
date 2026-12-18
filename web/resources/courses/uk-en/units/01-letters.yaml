@@ -1,0 +1,563 @@
+id: letters
+title: Letters and first words
+description: Read the Ukrainian alphabet through real words, a few letters at a time.
+cefr: A1
+
+words:
+    # Lesson letters-familiar: А, К, М, О, Т, Е, І
+    - { text: ма́ма, gloss: mum; mom }
+    - { text: та́то, gloss: dad }
+    - { text: так, gloss: 'yes; so' }
+    - { text: там, gloss: there }
+    - { text: кіт, gloss: cat (a tomcat; any cat) }
+    - { text: і, gloss: and }
+    - { text: а, gloss: and; but (to set two things side by side) }
+
+    # Lesson letters-false-friends: В, Н, Р, С, У, Х, И
+    - { text: він, gloss: he; it (for a masculine word) }
+    - { text: вона́, gloss: she; it (for a feminine word) }
+    - { text: ні, gloss: 'no' }
+    - { text: вода́, gloss: water }
+    - { text: сік, gloss: juice }
+    - { text: сестра́, gloss: sister }
+    - { text: син, gloss: son }
+    - { text: тут, gloss: here }
+    - { text: хто, gloss: who }
+    - { text: ось, gloss: here is; here are; look }
+    - { text: ти, gloss: 'you (to a friend, family, a child)' }
+    - { text: ми, gloss: we }
+
+    # Lesson letters-new-shapes: Б, Г, Ґ, Д, З, Л, П
+    - { text: приві́т, gloss: hi; hello (to friends) }
+    - { text: брат, gloss: brother }
+    - { text: дім, gloss: house; home }
+    - { text: хліб, gloss: bread }
+    - { text: молоко́, gloss: milk }
+    - { text: до́бре, gloss: well; fine; good; okay }
+    - { text: га́рно, gloss: nice; nicely; beautifully }
+    - { text: ґа́нок, gloss: porch; front steps }
+    - { text: друг, gloss: friend (a man or boy) }
+    - { text: по́друга, gloss: friend (a woman or girl) }
+
+    # Lesson letters-soft: Я, Ю, Є, Ї, Й, Ь and the apostrophe
+    - { text: я, gloss: I }
+    - { text: мій, gloss: my (with a masculine word) }
+    - { text: моя́, gloss: my (with a feminine word) }
+    - { text: її́, gloss: her; hers; its }
+    - { text: сімʼя́, gloss: family }
+    - { text: день, gloss: day }
+    - { text: до́брий, gloss: good; kind (with a masculine word) }
+    - { text: до́брий день, gloss: 'hello; good afternoon (polite, any time of day)' }
+    - { text: дя́кую, gloss: thank you; thanks }
+    - { text: є, gloss: there is; there are; is (exists) }
+
+    # Lesson letters-last: Ж, Ц, Ч, Ш, Щ, Ф
+    - { text: що, gloss: what; that (joining two parts of a sentence) }
+    - { text: це, gloss: this; that; this is; it is }
+    - { text: чи, gloss: or (in questions); whether }
+    - { text: чай, gloss: tea }
+    - { text: ка́ва, gloss: coffee }
+    - { text: борщ, gloss: borscht (beetroot soup) }
+    - { text: жі́нка, gloss: woman }
+    - { text: чолові́к, gloss: man; husband }
+    - { text: фо́то, gloss: photo; picture }
+
+lessons:
+    - id: letters-familiar
+      title: Familiar letters
+      tip: >-
+          Ukrainian is written in Cyrillic: 33 letters and an apostrophe. А, К, М, О and Т look and sound
+          almost as in English; Е is the e of set, and І is the ee of see. Ukrainian has no words for a or
+          the, and usually no is: кіт там is "the cat is there". The accent on а́ only shows the stressed
+          syllable: Ukrainians don't write it, and you never need to type it.
+      words: [ма́ма, та́то, так, там, кіт, і, а]
+      exercises:
+          - id: letters-familiar-01
+            type: choose
+            prompt: Ма́ма
+            choices: [Mum, Dad, 'Yes']
+            answer: Mum
+
+          - id: letters-familiar-02
+            type: listen
+            mode: pick
+            text: Та́то.
+            translation: Dad.
+            choices: [Та́то., Ма́ма., Там.]
+
+          - id: letters-familiar-03
+            type: match
+            pairs:
+                - [ма́ма, mum]
+                - [та́то, dad]
+                - [так, 'yes']
+                - [кіт, cat]
+                - [там, there]
+
+          - id: letters-familiar-04
+            type: choose
+            from: en
+            prompt: cat
+            choices: [кіт, так, там]
+            answer: кіт
+
+          - id: letters-familiar-05
+            type: listen
+            mode: pick
+            text: Так.
+            translation: 'Yes.'
+            choices: [Так., Там., Кіт.]
+
+          - id: letters-familiar-06
+            type: translate
+            from: uk
+            prompt: Ма́ма і та́то.
+            answers: ['[Mum|Mom|Mother] and [dad|father].']
+
+          - id: letters-familiar-07
+            type: gap
+            text: Кіт ___.
+            translation: The cat is there.
+            choices: [там, так]
+            answers: [там]
+
+          - id: letters-familiar-08
+            type: build
+            from: en
+            prompt: Yes, the cat is there.
+            answer: Так, кіт там.
+            answers: ['Так, там кіт.']
+            distractors: [та́то, і]
+
+          - id: letters-familiar-09
+            type: choose
+            prompt: Там ма́ма, а там та́то.
+            choices:
+                - Mum is there, and Dad is over there.
+                - Mum and Dad are here.
+                - Yes, Mum is there.
+            answer: Mum is there, and Dad is over there.
+
+          - id: letters-familiar-10
+            type: translate
+            from: uk
+            prompt: Так, кіт там.
+            answers:
+                - 'Yes, [the|a] cat is [over |]there.'
+                - 'Yes, there is a cat [over |]there.'
+
+          - id: letters-familiar-11
+            type: speak
+            text: Ма́ма і та́то.
+            translation: Mum and Dad.
+
+    - id: letters-false-friends
+      title: Letters that trick you
+      tip: >-
+          These letters look English but aren't: В is v, Н is n, Р is a rolled r, С is s, У is the oo of
+          food, and Х is a breathy kh, as in Scottish loch. И is a short i, as in sit: ти, ми, син.
+      words: [він, вона́, ні, вода́, сік, сестра́, син, тут, хто, ось, ти, ми]
+      exercises:
+          - id: letters-false-friends-01
+            type: choose
+            prompt: Ось вода́.
+            choices: [Here's the water., Here's the juice., Here's my sister.]
+            answer: Here's the water.
+
+          - id: letters-false-friends-02
+            type: match
+            pairs:
+                - [він, he]
+                - [вона́, she]
+                - [ти, you]
+                - [ми, we]
+                - [ні, 'no']
+
+          - id: letters-false-friends-03
+            type: listen
+            mode: pick
+            text: Хто там?
+            translation: Who's there?
+            choices: ['Хто там?', 'Хто тут?', 'Ось там.']
+
+          - id: letters-false-friends-04
+            type: gap
+            text: Він тут, а вона́ ___.
+            translation: He's here, and she's there.
+            choices: [там, тут]
+            answers: [там]
+
+          - id: letters-false-friends-05
+            type: translate
+            from: uk
+            prompt: Ось сік.
+            answers: ["Here['s| is] [the |some |]juice."]
+
+          - id: letters-false-friends-06
+            type: choose
+            from: en
+            prompt: sister
+            choices: [сестра́, син, сік]
+            answer: сестра́
+
+          - id: letters-false-friends-07
+            type: build
+            from: en
+            prompt: He's here, and she's there.
+            answer: Він тут, а вона́ там.
+            distractors: [ти, ні]
+
+          - id: letters-false-friends-08
+            type: translate
+            from: uk
+            prompt: Ні, син там.
+            answers: ['No, [the|my] son is [over |]there.']
+
+          - id: letters-false-friends-09
+            type: listen
+            mode: pick
+            text: Ми тут.
+            translation: We're here.
+            choices: [Ми тут., Ти тут., Ми там.]
+
+          - id: letters-false-friends-10
+            type: choose
+            prompt: Ти тут?
+            choices: ['Are you here?', 'Are we here?', 'Is he here?']
+            answer: Are you here?
+
+          - id: letters-false-friends-11
+            type: speak
+            text: Хто там? Ма́ма і та́то.
+            translation: Who's there? Mum and Dad.
+
+    - id: letters-new-shapes
+      title: New shapes
+      tip: >-
+          Г is a soft h, as in hello: га́рно. Ґ is the hard g of go, and rare: ґа́нок. Б is b, Д is d, З
+          is z, Л is l and П is p. From now on some exercises ask you to type Ukrainian: add the Ukrainian
+          keyboard on your device.
+      words: [приві́т, брат, дім, хліб, молоко́, до́бре, га́рно, ґа́нок, друг, по́друга]
+      exercises:
+          - id: letters-new-shapes-01
+            type: choose
+            prompt: Приві́т!
+            choices: [Hi!, Thanks!, 'Yes!']
+            answer: Hi!
+
+          - id: letters-new-shapes-02
+            type: match
+            pairs:
+                - [брат, brother]
+                - [хліб, bread]
+                - [молоко́, milk]
+                - [дім, house]
+                - [друг, friend (a man)]
+                - [по́друга, friend (a woman)]
+
+          - id: letters-new-shapes-03
+            type: listen
+            mode: pick
+            text: Ось хліб і молоко́.
+            translation: Here's bread and milk.
+            choices: [Ось хліб і молоко́., Ось хліб і вода́., Ось сік і молоко́.]
+
+          - id: letters-new-shapes-04
+            type: gap
+            text: Тут ___.
+            translation: It's nice here.
+            choices: [га́рно, хліб]
+            answers: [га́рно]
+
+          - id: letters-new-shapes-05
+            type: translate
+            from: uk
+            prompt: Брат тут, а сестра́ там.
+            answers:
+                - '[My |The |]brother is here, [and|but] [my |the |]sister is [over |]there.'
+
+          - id: letters-new-shapes-06
+            type: choose
+            from: en
+            prompt: bread
+            choices: [хліб, брат, дім]
+            answer: хліб
+
+          - id: letters-new-shapes-07
+            type: build
+            from: en
+            prompt: Here's the house, and there's the porch.
+            answer: Ось дім, а там ґа́нок.
+            distractors: [брат, тут]
+
+          - id: letters-new-shapes-08
+            type: translate
+            from: uk
+            prompt: До́бре!
+            answers: ['[Good|Fine|Okay|OK|All right|Alright]!']
+
+          - id: letters-new-shapes-09
+            type: listen
+            mode: type
+            text: Тут га́рно.
+            translation: It's nice here.
+
+          - id: letters-new-shapes-10
+            type: choose
+            prompt: Він друг, а вона́ по́друга.
+            choices:
+                - He's a friend, and she's a friend too.
+                - He's a brother, and she's a sister.
+                - He's here, and she's there.
+            answer: He's a friend, and she's a friend too.
+
+          - id: letters-new-shapes-11
+            type: speak
+            text: Приві́т! Ось хліб, молоко́ і сік.
+            translation: Hi! Here's bread, milk and juice.
+
+    - id: letters-soft
+      title: Ya, yu, ye, yi
+      tip: >-
+          Я, Ю, Є and Ї say ya, yu, ye and yi; Й is a short y, as in boy. Ь has no sound: it softens the
+          letter before it, as in день. The apostrophe keeps the letter before я, ю, є or ї hard and
+          separate: сімʼя́ is sim-ya. Type it with any apostrophe key.
+      words: [я, мій, моя́, її́, сімʼя́, день, до́брий, до́брий день, дя́кую, є]
+      exercises:
+          - id: letters-soft-01
+            type: choose
+            prompt: До́брий день!
+            choices: [Hello!, Thank you!, Hi there, Mum!]
+            answer: Hello!
+
+          - id: letters-soft-02
+            type: match
+            pairs:
+                - [я, I]
+                - [дя́кую, thank you]
+                - [сімʼя́, family]
+                - [день, day]
+                - [її́, her]
+
+          - id: letters-soft-03
+            type: gap
+            text: ___ сестра́ тут.
+            translation: My sister is here.
+            choices: [Моя́, Мій]
+            answers: [Моя́]
+
+          - id: letters-soft-04
+            type: gap
+            text: ___ брат там.
+            translation: My brother is there.
+            choices: [Мій, Моя́]
+            answers: [Мій]
+
+          - id: letters-soft-05
+            type: listen
+            mode: pick
+            text: Ось моя́ сімʼя́.
+            translation: Here's my family.
+            choices: [Ось моя́ сімʼя́., Ось мій брат., Ось її́ сімʼя́.]
+
+          - id: letters-soft-06
+            type: translate
+            from: uk
+            prompt: Тут є хліб?
+            answers: ['Is there [any |some |]bread here?']
+
+          - id: letters-soft-07
+            type: translate
+            from: uk
+            prompt: Так, є. Дя́кую!
+            answers: ['Yes, there is. [Thank you|Thanks]!']
+
+          - id: letters-soft-08
+            type: build
+            from: en
+            prompt: My dad is here, and her dad is there.
+            answer: Мій та́то тут, а її́ та́то там.
+            distractors: [моя́, я]
+
+          - id: letters-soft-09
+            type: choose
+            from: en
+            prompt: Thank you!
+            choices: [Дя́кую!, До́брий день!, Приві́т!]
+            answer: Дя́кую!
+
+          - id: letters-soft-10
+            type: listen
+            mode: type
+            text: Дя́кую.
+            translation: Thank you.
+
+          - id: letters-soft-11
+            type: speak
+            text: До́брий день! Я Оле́на.
+            translation: Hello! I'm Olena.
+
+    - id: letters-last
+      title: The last letters
+      tip: >-
+          Ж is the s of pleasure, Ц is ts, Ч is ch, Ш is sh, Щ is shch, as at the end of борщ, and Ф is f.
+          Це means "this is" or "it is": Це чай, "This is tea". Чи is "or" in a question.
+      words: [що, це, чи, чай, ка́ва, борщ, жі́нка, чолові́к, фо́то]
+      exercises:
+          - id: letters-last-01
+            type: choose
+            prompt: Що це?
+            choices: ['What is this?', 'Who is this?', 'Is this tea?']
+            answer: What is this?
+
+          - id: letters-last-02
+            type: choose
+            prompt: Хто це?
+            choices: ['Who is this?', 'What is this?', 'Is this my sister?']
+            answer: Who is this?
+
+          - id: letters-last-03
+            type: match
+            pairs:
+                - [чай, tea]
+                - [ка́ва, coffee]
+                - [борщ, borscht]
+                - [жі́нка, woman]
+                - [чолові́к, man]
+
+          - id: letters-last-04
+            type: gap
+            text: Це ка́ва ___ чай?
+            translation: Is this coffee or tea?
+            choices: [чи, і]
+            answers: [чи]
+
+          - id: letters-last-05
+            type: listen
+            mode: pick
+            text: Це мій чолові́к.
+            translation: This is my husband.
+            choices: [Це мій чолові́к., Це мій брат., Це мій кіт.]
+
+          - id: letters-last-06
+            type: translate
+            from: uk
+            prompt: Це борщ.
+            answers: ['[This|That|It] is [the |][borscht|borsch|borshch].']
+
+          - id: letters-last-07
+            type: build
+            from: en
+            prompt: Who is this? This is my sister.
+            answer: Хто це? Це моя́ сестра́.
+            distractors: [що, мій]
+
+          - id: letters-last-08
+            type: translate
+            from: uk
+            prompt: Що це? Це фо́то.
+            answers: ['What is [this|that]? [This|That|It] is [a|the] [photo|photograph|picture].']
+
+          - id: letters-last-09
+            type: choose
+            from: en
+            prompt: This is tea.
+            choices: ['Це чай.', 'Це ка́ва.', 'Що це?']
+            answer: Це чай.
+
+          - id: letters-last-10
+            type: listen
+            mode: type
+            text: Хто це?
+            translation: Who is this?
+
+          - id: letters-last-11
+            type: speak
+            text: Це жі́нка, а це чолові́к.
+            translation: This is a woman, and this is a man.
+
+reading:
+    title: Фо́то
+    text: |
+        Оле́на: Приві́т, Тара́се!
+        Тара́с: Приві́т! Що це?
+        Оле́на: Це фо́то. Це моя́ сімʼя́.
+        Тара́с: Хто це?
+        Оле́на: Це ма́ма, а це та́то.
+        Тара́с: А хто це?
+        Оле́на: Це мій брат. А це моя́ сестра́ і її́ чолові́к.
+        Тара́с: А кіт? Кіт є?
+        Оле́на: Так, є! Ось він, тут.
+        Тара́с: Га́рно! А що це? Ка́ва?
+        Оле́на: Ні, це чай. А це борщ і хліб.
+        Тара́с: До́бре. Дя́кую, Оле́но!
+
+test:
+    - id: letters-test-01
+      type: choose
+      prompt: Ось мій брат і моя́ сестра́.
+      choices:
+          - Here are my brother and my sister.
+          - Here are my mum and my dad.
+          - My brother and sister are there.
+      answer: Here are my brother and my sister.
+
+    - id: letters-test-02
+      type: listen
+      mode: pick
+      text: Ось хліб.
+      translation: Here's the bread.
+      choices: [Ось хліб., Ось брат., Ось дім.]
+
+    - id: letters-test-03
+      type: gap
+      text: ___ це? Це мій друг.
+      translation: Who is this? This is my friend.
+      choices: [Хто, Що]
+      answers: [Хто]
+
+    - id: letters-test-04
+      type: translate
+      from: uk
+      prompt: Це ка́ва чи чай?
+      answers: ['Is [this|that|it] coffee or tea?']
+
+    - id: letters-test-05
+      type: build
+      from: en
+      prompt: Hi! This is my family.
+      answer: Приві́т! Це моя́ сімʼя́.
+      distractors: [мій, що]
+
+    - id: letters-test-06
+      type: choose
+      from: en
+      prompt: milk
+      choices: [молоко́, ма́ма, вода́]
+      answer: молоко́
+
+    - id: letters-test-07
+      type: translate
+      from: uk
+      prompt: Ні, це вода́.
+      answers: ['No, [this|that|it] is [the |]water.']
+
+    - id: letters-test-08
+      type: gap
+      text: Тут є молоко́? Так, ___.
+      translation: Is there any milk here? Yes, there is.
+      choices: [є, ні]
+      answers: [є]
+
+    - id: letters-test-09
+      type: listen
+      mode: type
+      text: Ось ма́ма і та́то.
+      translation: Here are Mum and Dad.
+
+    - id: letters-test-10
+      type: build
+      from: en
+      prompt: She is my friend.
+      answer: Вона́ моя́ по́друга.
+      distractors: [він, мій]
