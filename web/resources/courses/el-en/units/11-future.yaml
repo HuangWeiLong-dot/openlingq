@@ -1,0 +1,696 @@
+id: weather-health-plans
+title: 'Weather, health and plans'
+description: "Talk about the weather and the seasons, say what you will do with θα, make plans, and say what hurts at the doctor's."
+cefr: A2
+
+words:
+    # Lesson weather
+    - { text: καιρός, gloss: weather; time }
+    - { text: καιρό, gloss: weather (after a verb or a preposition), lemma: καιρός }
+    - { text: τι καιρό κάνει, gloss: "what's the weather like?" }
+    - { text: ζέστη, gloss: "heat; in κάνει ζέστη: it's hot" }
+    - { text: κρύο, gloss: "cold; in κάνει κρύο: it's cold" }
+    - { text: βρέχει, gloss: "it's raining; it rains" }
+    - { text: χιονίζει, gloss: "it's snowing; it snows" }
+    - { text: ήλιος, gloss: sun }
+    - { text: ήλιο, gloss: sun (after a verb or a preposition), lemma: ήλιος }
+    - { text: συννεφιά, gloss: clouds; cloudy weather }
+    - { text: αέρα, gloss: wind (after a verb); air, lemma: αέρας }
+    - { text: αέρας, gloss: wind; air }
+    - { text: έκανε, gloss: he did; she made; it was (of the weather), lemma: κάνω }
+
+    # Lesson seasons
+    - { text: άνοιξη, gloss: spring }
+    - { text: καλοκαίρι, gloss: summer }
+    - { text: φθινόπωρο, gloss: autumn; fall }
+    - { text: χειμώνας, gloss: winter }
+    - { text: χειμώνα, gloss: 'winter; in winter (after a verb, or as a time)', lemma: χειμώνας }
+    - { text: Αύγουστος, gloss: August }
+    - { text: Αύγουστο, gloss: 'August; in August (after a verb, or as a time)', lemma: Αύγουστος }
+    - { text: μήνας, gloss: month }
+    - { text: χωριό, gloss: village }
+    - { text: παππού, gloss: grandfather (after a verb or a preposition), lemma: παππούς }
+    - { text: νησιά, gloss: islands, lemma: νησί }
+    - { text: νησί, gloss: island }
+    - { text: ζεστός, gloss: hot; warm }
+
+    # Lesson future
+    - { text: έρθω, gloss: 'come (one time, after θα or να)', lemma: έρχομαι }
+    - { text: έρθει, gloss: 'he comes; she comes (one time, after θα or να)', lemma: έρχομαι }
+    - { text: φάω, gloss: 'eat (one time, after θα or να)', lemma: τρώω }
+    - { text: φάμε, gloss: 'we eat (one time, after θα or να)', lemma: τρώω }
+    - { text: πιω, gloss: 'drink (one time, after θα or να)', lemma: πίνω }
+    - { text: δω, gloss: 'see (one time, after θα or να)', lemma: βλέπω }
+    - { text: δούμε, gloss: 'we see (one time, after θα or να)', lemma: βλέπω }
+    - { text: μείνω, gloss: 'stay (one time, after θα or να)', lemma: μένω }
+    - { text: μείνουμε, gloss: 'we stay (one time, after θα or να)', lemma: μένω }
+    - { text: αγοράσω, gloss: 'buy (one time, after θα or να)', lemma: αγοράζω }
+    - { text: απόψε, gloss: tonight; this evening }
+    - { text: πιείτε, gloss: 'you drink (polite, or to several people; one time, after θα or να)', lemma: πίνω }
+    - { text: έρθεις, gloss: 'you come (to a friend; one time, after θα or να)', lemma: έρχομαι }
+    - { text: δει, gloss: 'he sees; she sees (one time, after θα or να)', lemma: βλέπω }
+    - { text: καλύτερα, gloss: better }
+
+    # Lesson plans
+    - { text: ταξιδεύω, gloss: I travel; to travel }
+    - { text: ταξίδεψα, gloss: I travelled; I traveled, lemma: ταξιδεύω }
+    - { text: γιατρό, gloss: doctor (after a verb or a preposition), lemma: γιατρός }
+    - { text: θες, gloss: you want (to a friend; short for θέλεις), lemma: θέλω }
+    - { text: ταξιδέψω, gloss: 'travel (one time, after θα or να)', lemma: ταξιδεύω }
+    - { text: παίξει, gloss: 'he plays; she plays (one time, after θα or να)', lemma: παίζω }
+    - { text: ταξιδέψουμε, gloss: 'we travel (one time, after θα or να)', lemma: ταξιδεύω }
+    - { text: δουλέψω, gloss: 'work (one time, after θα or να)', lemma: δουλεύω }
+    - { text: μιλήσω, gloss: 'speak; talk (one time, after θα or να)', lemma: μιλάω }
+    - { text: κολυμπήσουμε, gloss: 'we swim (one time, after θα or να)', lemma: κολυμπάω }
+    - { text: ίσως, gloss: maybe; perhaps }
+    - { text: μάλλον, gloss: probably; rather }
+    - { text: άλλη, gloss: other; next (with feminine words), lemma: άλλος }
+    - { text: άλλος, gloss: other; another; next }
+    - { text: του χρόνου, gloss: next year }
+    - { text: χρόνου, gloss: 'of the year (in του χρόνου: next year)', lemma: χρόνος }
+    - { text: χρόνος, gloss: year; time }
+    - { text: μαζί, gloss: 'together; with (in μαζί μας: with us)' }
+
+    # Lesson health
+    - { text: πονάει, gloss: hurts; aches, lemma: πονάω }
+    - { text: πονάνε, gloss: hurt; ache (more than one thing), lemma: πονάω }
+    - { text: πονάω, gloss: I hurt; I am in pain }
+    - { text: κεφάλι, gloss: head }
+    - { text: στομάχι, gloss: stomach }
+    - { text: λαιμός, gloss: throat; neck }
+    - { text: άρρωστος, gloss: ill; sick }
+    - { text: άρρωστη, gloss: ill; sick (of a woman), lemma: άρρωστος }
+    - { text: κουρασμένος, gloss: tired }
+    - { text: κουρασμένη, gloss: tired (of a woman), lemma: κουρασμένος }
+    - { text: φάρμακο, gloss: medicine; drug }
+    - { text: πυρετό, gloss: fever; temperature (after a verb), lemma: πυρετός }
+    - { text: πυρετός, gloss: fever; temperature }
+    - { text: περαστικά, gloss: get well soon }
+    - { text: τι έχετε, gloss: "what's wrong? (polite; literally what do you have)" }
+
+lessons:
+    - id: weather
+      title: "What's the weather like?"
+      tip: >-
+          Greek talks about the weather with κάνει, "it makes": κάνει ζέστη, "it's
+          hot", κάνει κρύο, "it's cold", and τι καιρό κάνει;, "what's the weather
+          like?". Rain and snow are verbs: βρέχει, χιονίζει. Έχει ήλιο is "it's
+          sunny", and έχει συννεφιά "it's cloudy".
+      words: [καιρός, καιρό, τι καιρό κάνει, ζέστη, κρύο, βρέχει, χιονίζει, ήλιος, ήλιο, συννεφιά, αέρα, αέρας, έκανε]
+      exercises:
+          - id: weather-01
+            type: match
+            pairs:
+                - [ζέστη, heat]
+                - [κρύο, cold]
+                - [βρέχει, "it's raining"]
+                - [χιονίζει, "it's snowing"]
+                - [ήλιος, sun]
+
+          - id: weather-02
+            type: choose
+            prompt: Τι καιρό κάνει;
+            choices: ["What's the weather like?", 'What time is it?', 'What are you doing?']
+            answer: "What's the weather like?"
+
+          - id: weather-03
+            type: gap
+            text: Σήμερα κάνει πολύ ___.
+            translation: "It's very hot today."
+            choices: [ζέστη, ήλιο]
+            answers: [ζέστη]
+
+          - id: weather-04
+            type: gap
+            text: Σήμερα ___ ήλιο.
+            translation: "It's sunny today."
+            choices: [έχει, κάνει]
+            answers: [έχει]
+
+          - id: weather-05
+            type: translate
+            prompt: Στην Αθήνα βρέχει.
+            answers: ["It's raining in Athens.", "In Athens it's raining.", It rains in Athens.]
+
+          - id: weather-06
+            type: translate
+            from: en
+            prompt: "It's cold today."
+            answers: [Σήμερα κάνει κρύο., Κάνει κρύο σήμερα.]
+
+          - id: weather-07
+            type: listen
+            mode: pick
+            text: Έχει συννεφιά και αέρα.
+            translation: "It's cloudy and windy."
+            choices: [Έχει συννεφιά και αέρα., Έχει ήλιο και αέρα., Έχει συννεφιά και βρέχει.]
+
+          - id: weather-08
+            type: build
+            from: en
+            prompt: "It's snowing in Thessaloniki."
+            answer: Χιονίζει στη Θεσσαλονίκη.
+            distractors: [βρέχει, στο]
+
+          - id: weather-09
+            type: listen
+            mode: type
+            text: Ο καιρός είναι πολύ ωραίος.
+            translation: The weather is very nice.
+
+          - id: weather-10
+            type: translate
+            from: en
+            prompt: Yesterday it was very hot.
+            answers: [Χτες έκανε πολύ ζέστη., Έκανε πολύ ζέστη χτες.]
+
+          - id: weather-11
+            type: choose
+            from: en
+            prompt: "It's windy."
+            choices: [Έχει αέρα., Έχει ήλιο., Κάνει κρύο.]
+            answer: Έχει αέρα.
+
+          - id: weather-12
+            type: speak
+            text: Τι καιρό κάνει σήμερα στην Αθήνα;
+            translation: "What's the weather like in Athens today?"
+
+    - id: seasons
+      title: Seasons
+      tip: >-
+          The seasons are η άνοιξη, το καλοκαίρι, το φθινόπωρο and ο χειμώνας. "In" a
+          season or a month uses the object form with no preposition: το καλοκαίρι,
+          τον χειμώνα, τον Αύγουστο. August is the month of holidays in Greece: many
+          shops close, and everyone goes to the islands or the village.
+      words:
+          [
+              άνοιξη,
+              καλοκαίρι,
+              φθινόπωρο,
+              χειμώνας,
+              χειμώνα,
+              Αύγουστος,
+              Αύγουστο,
+              μήνας,
+              χωριό,
+              παππού,
+              νησιά,
+              νησί,
+              ζεστός,
+          ]
+      exercises:
+          - id: seasons-01
+            type: match
+            pairs:
+                - [άνοιξη, spring]
+                - [καλοκαίρι, summer]
+                - [φθινόπωρο, autumn]
+                - [χειμώνας, winter]
+                - [νησί, island]
+
+          - id: seasons-02
+            type: choose
+            prompt: Τον χειμώνα κάνει κρύο.
+            choices: ["In winter it's cold.", "In summer it's hot.", In winter it rains.]
+            answer: "In winter it's cold."
+
+          - id: seasons-03
+            type: gap
+            text: ___ καλοκαίρι πάμε στα νησιά.
+            translation: In summer we go to the islands.
+            choices: [Το, Τον, Τη]
+            answers: [Το]
+
+          - id: seasons-04
+            type: translate
+            prompt: Τον Αύγουστο πάμε στο χωριό.
+            answers: [In August we go to the village., We go to the village in August.]
+
+          - id: seasons-05
+            type: translate
+            from: en
+            prompt: I like spring.
+            answers: [Μου αρέσει η άνοιξη.]
+
+          - id: seasons-06
+            type: listen
+            mode: pick
+            text: Το φθινόπωρο βρέχει πολύ.
+            translation: In autumn it rains a lot.
+            choices: [Το φθινόπωρο βρέχει πολύ., Τον χειμώνα βρέχει πολύ., Το φθινόπωρο βρέχει λίγο.]
+
+          - id: seasons-07
+            type: build
+            from: en
+            prompt: August is a hot month.
+            answer: Ο Αύγουστος είναι ένας ζεστός μήνας.
+            distractors: [ζέστη, ένα]
+
+          - id: seasons-08
+            type: listen
+            mode: type
+            text: Αγαπάω το καλοκαίρι.
+            translation: I love summer.
+
+          - id: seasons-09
+            type: translate
+            from: en
+            prompt: The village is near the sea.
+            answers: [Το χωριό είναι κοντά στη θάλασσα.]
+
+          - id: seasons-10
+            type: choose
+            from: en
+            prompt: in winter
+            choices: [τον χειμώνα, ο χειμώνας, στο χειμώνα]
+            answer: τον χειμώνα
+
+          - id: seasons-11
+            type: translate
+            prompt: Η Κρήτη είναι ένα μεγάλο νησί.
+            answers: [Crete is a big island., Crete is a large island.]
+
+          - id: seasons-12
+            type: speak
+            text: Το καλοκαίρι πάμε πάντα στο χωριό.
+            translation: In summer we always go to the village.
+
+    - id: future
+      title: I will go
+      tip: >-
+          Θα before a verb makes the future. For one action, Greek uses the short form
+          you met after να: θα πληρώσω, "I'll pay". Many short forms are the past
+          without its ε-: αγόρασα, θα αγοράσω; δούλεψα, θα δουλέψω. Some are
+          irregular: θα πάω, θα έρθω, "I'll come", θα φάω, θα πιω, θα δω, "I'll see".
+          With the present form, θα means something that goes on: θα δουλεύω, "I'll be
+          working".
+      words: [έρθω, έρθει, φάω, φάμε, πιω, δω, δούμε, μείνω, μείνουμε, αγοράσω, απόψε, πιείτε, έρθεις, δει, καλύτερα]
+      exercises:
+          - id: future-01
+            type: match
+            pairs:
+                - [θα έρθω, "I'll come"]
+                - [θα φάω, "I'll eat"]
+                - [θα πιω, "I'll drink"]
+                - [θα δω, "I'll see"]
+                - [απόψε, tonight]
+
+          - id: future-02
+            type: gap
+            text: Αύριο θα ___ στην Αθήνα.
+            translation: "Tomorrow I'll go to Athens."
+            choices: [πάω, πήγα]
+            answers: [πάω]
+
+          - id: future-03
+            type: gap
+            text: Απόψε θα ___ ψάρι.
+            translation: "Tonight we'll eat fish."
+            choices: [φάμε, φάγαμε, τρώμε]
+            answers: [φάμε]
+
+          - id: future-04
+            type: choose
+            prompt: Θα έρθει το Σάββατο.
+            choices: ["He'll come on Saturday.", He came on Saturday., He comes on Saturday.]
+            answer: "He'll come on Saturday."
+
+          - id: future-05
+            type: translate
+            prompt: Θα μείνουμε δύο εβδομάδες στην Κρήτη.
+            answers:
+                [
+                    We will stay in Crete for two weeks.,
+                    We will stay two weeks in Crete.,
+                    "We're going to stay in Crete for two weeks.",
+                ]
+
+          - id: future-06
+            type: translate
+            from: en
+            prompt: "I'll buy the tickets."
+            answers: [Θα αγοράσω τα εισιτήρια.]
+
+          - id: future-07
+            type: listen
+            mode: pick
+            text: Θα σε δω αύριο.
+            translation: "I'll see you tomorrow."
+            choices: [Θα σε δω αύριο., Θα σε δω απόψε., Θα σε δω το βράδυ.]
+
+          - id: future-08
+            type: build
+            from: en
+            prompt: "We'll see the Acropolis tomorrow."
+            answer: Αύριο θα δούμε την Ακρόπολη.
+            answers: [Θα δούμε την Ακρόπολη αύριο.]
+            distractors: [είδαμε, δω]
+
+          - id: future-09
+            type: listen
+            mode: type
+            text: Τι θα πιείτε;
+            translation: 'What will you have to drink?'
+
+          - id: future-10
+            type: translate
+            from: en
+            prompt: 'Will you come tonight? (to a friend)'
+            answers: [Θα έρθεις απόψε;, Απόψε θα έρθεις;]
+
+          - id: future-11
+            type: translate
+            prompt: Θα είναι καλύτερα αύριο.
+            answers: [It will be better tomorrow., Tomorrow it will be better.]
+
+          - id: future-12
+            type: choose
+            from: en
+            prompt: "I'll drink a coffee."
+            choices: [Θα πιω έναν καφέ., Ήπια έναν καφέ., Πίνω έναν καφέ.]
+            answer: Θα πιω έναν καφέ.
+
+          - id: future-13
+            type: speak
+            text: Θα έρθω αύριο το πρωί.
+            translation: "I'll come tomorrow morning."
+
+    - id: plans
+      title: Plans
+      tip: >-
+          Θέλω να and μπορώ να take the same short forms as θα: θέλω να ταξιδέψω, "I
+          want to travel"; δεν μπορώ να έρθω, "I can't come". Ίσως is "maybe" and
+          μάλλον "probably". "Next" is άλλος in Greek: την άλλη εβδομάδα, "next week";
+          του χρόνου is "next year".
+      words:
+          [
+              ταξιδεύω,
+              ταξίδεψα,
+              γιατρό,
+              θες,
+              ταξιδέψω,
+              παίξει,
+              ταξιδέψουμε,
+              δουλέψω,
+              μιλήσω,
+              κολυμπήσουμε,
+              ίσως,
+              μάλλον,
+              άλλη,
+              άλλος,
+              του χρόνου,
+              χρόνου,
+              χρόνος,
+              μαζί,
+          ]
+      exercises:
+          - id: plans-01
+            type: match
+            pairs:
+                - [ταξιδεύω, I travel]
+                - [ίσως, maybe]
+                - [μάλλον, probably]
+                - [άλλος, other]
+                - [του χρόνου, next year]
+
+          - id: plans-02
+            type: gap
+            text: Θέλω να ___ στην Ελλάδα.
+            translation: I want to travel to Greece.
+            choices: [ταξιδέψω, ταξιδεύω, ταξίδεψα]
+            answers: [ταξιδέψω]
+
+          - id: plans-03
+            type: gap
+            text: Δεν μπορώ να ___ σήμερα.
+            translation: "I can't come today."
+            choices: [έρθω, έρχομαι]
+            answers: [έρθω]
+
+          - id: plans-04
+            type: choose
+            prompt: Του χρόνου θα ταξιδέψουμε στην Αμερική.
+            choices:
+                [
+                    "Next year we'll travel to America.",
+                    Last year we travelled to America.,
+                    Every year we travel to America.,
+                ]
+            answer: "Next year we'll travel to America."
+
+          - id: plans-05
+            type: translate
+            prompt: Ίσως έρθει την άλλη εβδομάδα.
+            answers:
+                [
+                    '[Maybe|Perhaps] [he|she] will come next week.',
+                    '[He|She] might come next week.',
+                    '[He|She] may come next week.',
+                ]
+
+          - id: plans-06
+            type: translate
+            from: en
+            prompt: I want to speak with the doctor.
+            answers: [Θέλω να μιλήσω με τον γιατρό.]
+
+          - id: plans-07
+            type: listen
+            mode: pick
+            text: Μάλλον θα βρέχει αύριο.
+            translation: It will probably rain tomorrow.
+            choices: [Μάλλον θα βρέχει αύριο., Μάλλον θα βρέχει απόψε., Μάλλον θα χιονίζει αύριο.]
+
+          - id: plans-08
+            type: build
+            from: en
+            prompt: 'Can we swim here?'
+            answer: Μπορούμε να κολυμπήσουμε εδώ;
+            distractors: [κολυμπήσαμε, μπορείς]
+
+          - id: plans-09
+            type: listen
+            mode: type
+            text: Θα δουλέψω το Σάββατο.
+            translation: "I'll work on Saturday."
+
+          - id: plans-10
+            type: translate
+            from: en
+            prompt: 'Do you want to come with us? (to a friend)'
+            answers: [Θέλεις να έρθεις μαζί μας;, Θες να έρθεις μαζί μας;]
+
+          - id: plans-11
+            type: translate
+            prompt: Την άλλη εβδομάδα πάμε στο χωριό.
+            answers:
+                [
+                    "Next week we're going to the village.",
+                    Next week we go to the village.,
+                    "We're going to the village next week.",
+                ]
+
+          - id: plans-12
+            type: choose
+            from: en
+            prompt: maybe
+            choices: [ίσως, μάλλον, ποτέ]
+            answer: ίσως
+
+          - id: plans-13
+            type: speak
+            text: Θέλω να μείνω στην Ελλάδα όλο το καλοκαίρι.
+            translation: I want to stay in Greece all summer.
+
+    - id: health
+      title: "At the doctor's"
+      tip: >-
+          To say what hurts, Greek says "it hurts me": με πονάει το κεφάλι μου, "my
+          head hurts", and με πονάνε τα πόδια μου for more than one. Άρρωστος, "ill",
+          and κουρασμένος, "tired", agree like any adjective: είμαι άρρωστη, says a
+          woman. To someone ill, say περαστικά!, "get well soon!".
+      words:
+          [
+              πονάει,
+              πονάνε,
+              πονάω,
+              κεφάλι,
+              στομάχι,
+              λαιμός,
+              άρρωστος,
+              άρρωστη,
+              κουρασμένος,
+              κουρασμένη,
+              φάρμακο,
+              πυρετό,
+              πυρετός,
+              περαστικά,
+              τι έχετε,
+          ]
+      exercises:
+          - id: health-01
+            type: match
+            pairs:
+                - [κεφάλι, head]
+                - [στομάχι, stomach]
+                - [φάρμακο, medicine]
+                - [πυρετός, fever]
+                - [περαστικά, get well soon]
+
+          - id: health-02
+            type: choose
+            prompt: Με πονάει το κεφάλι μου.
+            choices: [My head hurts., My stomach hurts., My feet hurt.]
+            answer: My head hurts.
+
+          - id: health-03
+            type: gap
+            text: Με ___ τα πόδια μου.
+            translation: My feet hurt.
+            choices: [πονάνε, πονάει]
+            answers: [πονάνε]
+
+          - id: health-04
+            type: gap
+            text: Η Μαρία είναι ___.
+            translation: Maria is ill.
+            choices: [άρρωστη, άρρωστος]
+            answers: [άρρωστη]
+
+          - id: health-05
+            type: translate
+            prompt: Έχω πυρετό από χτες.
+            answers:
+                [
+                    I have had a fever since yesterday.,
+                    "I've had a temperature since yesterday.",
+                    I have a fever since yesterday.,
+                ]
+
+          - id: health-06
+            type: translate
+            from: en
+            prompt: "I'm very tired. (a man speaking)"
+            answers: [Είμαι πολύ κουρασμένος.]
+
+          - id: health-07
+            type: listen
+            mode: pick
+            text: Τι έχετε;
+            translation: "What's wrong?"
+            choices: [Τι έχετε;, Τι κάνετε;, Τι θέλετε;]
+
+          - id: health-08
+            type: build
+            from: en
+            prompt: My stomach hurts.
+            answer: Με πονάει το στομάχι μου.
+            distractors: [πονάνε, κεφάλι]
+
+          - id: health-09
+            type: listen
+            mode: type
+            text: 'Περαστικά!'
+            translation: 'Get well soon!'
+
+          - id: health-10
+            type: translate
+            from: en
+            prompt: 'Do you have something for a fever? (polite)'
+            answers: [Έχετε κάτι για τον πυρετό;, Έχετε κάτι για πυρετό;]
+
+          - id: health-11
+            type: translate
+            prompt: Ο λαιμός μου πονάει πολύ.
+            answers: [My throat hurts a lot., My throat really hurts., My throat hurts very much.]
+
+          - id: health-12
+            type: choose
+            from: en
+            prompt: She is tired.
+            choices: [Είναι κουρασμένη., Είναι κουρασμένος., Είμαι κουρασμένη.]
+            answer: Είναι κουρασμένη.
+
+          - id: health-13
+            type: speak
+            text: Με πονάει ο λαιμός και έχω πυρετό.
+            translation: My throat hurts and I have a fever.
+
+# The unit's graded reading: only words the course has taught so far.
+reading:
+    title: Το καλοκαίρι στην Κρήτη
+    text: |
+        Του χρόνου, τον Αύγουστο, θα πάμε στην Κρήτη. Θα μείνουμε τρεις εβδομάδες στο χωριό της γιαγιάς μου, κοντά στη θάλασσα.
+        Το καλοκαίρι στην Κρήτη κάνει ζέστη και έχει πάντα ήλιο. Δεν βρέχει ποτέ!
+        Θα πάμε με το πλοίο από τον Πειραιά. Εγώ θα αγοράσω τα εισιτήρια.
+        Στο χωριό θα δούμε τη γιαγιά και τον παππού. Η γιαγιά μου μαγειρεύει πολύ ωραία. Θα φάμε ψάρι και σαλάτα στον κήπο, και ο παππούς θα παίξει κιθάρα.
+        Ίσως έρθει και ο φίλος μου ο Νίκος από τη Θεσσαλονίκη. Θέλει να δει την Κρήτη. Θα κολυμπήσουμε στη θάλασσα και θα ταξιδέψουμε στα νησιά με ένα καΐκι.
+        Θα είναι ένα πολύ ωραίο καλοκαίρι!
+
+# The unit test: new sentences from the whole unit.
+test:
+    - id: weather-health-plans-test-01
+      type: choose
+      prompt: Θα ταξιδέψουμε το καλοκαίρι.
+      choices: ["We'll travel in the summer.", We travelled in the summer., We travel in the summer.]
+      answer: "We'll travel in the summer."
+
+    - id: weather-health-plans-test-02
+      type: choose
+      from: en
+      prompt: "It's cold."
+      choices: [Κάνει κρύο., Έχει κρύο., Είναι κρύο.]
+      answer: Κάνει κρύο.
+
+    - id: weather-health-plans-test-03
+      type: gap
+      text: Αύριο θα ___ την Ακρόπολη.
+      translation: "Tomorrow I'll see the Acropolis."
+      choices: [δω, είδα, βλέπω]
+      answers: [δω]
+
+    - id: weather-health-plans-test-04
+      type: listen
+      mode: pick
+      text: Με πονάει το στομάχι μου.
+      translation: My stomach hurts.
+      choices: [Με πονάει το στομάχι μου., Με πονάει το κεφάλι μου., Με πονάνε τα πόδια μου.]
+
+    - id: weather-health-plans-test-05
+      type: listen
+      mode: type
+      text: Τον χειμώνα χιονίζει στο χωριό.
+      translation: In winter it snows in the village.
+
+    - id: weather-health-plans-test-06
+      type: translate
+      prompt: Θα μείνω στο σπίτι απόψε.
+      answers: [I will stay at home tonight., "I'll stay home tonight.", Tonight I will stay at home.]
+
+    - id: weather-health-plans-test-07
+      type: translate
+      from: en
+      prompt: "Next year I'll travel to Greece."
+      answers: [Του χρόνου θα ταξιδέψω στην Ελλάδα., Θα ταξιδέψω στην Ελλάδα του χρόνου.]
+
+    - id: weather-health-plans-test-08
+      type: build
+      from: en
+      prompt: It will probably rain tomorrow.
+      answer: Μάλλον θα βρέχει αύριο.
+      answers: [Αύριο μάλλον θα βρέχει.]
+      distractors: [ίσως, έχει]
+
+    - id: weather-health-plans-test-09
+      type: translate
+      from: en
+      prompt: 'Get well soon!'
+      answers: ['Περαστικά!']
+
+    - id: weather-health-plans-test-10
+      type: gap
+      text: Ο Νίκος είναι ___.
+      translation: Nikos is tired.
+      choices: [κουρασμένος, κουρασμένη]
+      answers: [κουρασμένος]
