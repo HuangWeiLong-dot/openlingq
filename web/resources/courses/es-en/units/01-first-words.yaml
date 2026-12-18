@@ -1,0 +1,497 @@
+id: first-words
+title: First words
+description: Say hello and goodbye, give your name, say where you're from and ask how someone is.
+cefr: A1
+
+# Every word or phrase the unit's exercises and reading use for the first
+# time, with its meaning. Each one is taught by exactly one lesson below.
+words:
+  # Lesson hello
+  - { text: hola, gloss: hello; hi }
+  - { text: adiós, gloss: goodbye; bye }
+  - { text: buenos días, gloss: good morning; hello (until about lunchtime) }
+  - { text: buenas tardes, gloss: good afternoon; good evening (until dark) }
+  - { text: buenas noches, gloss: good evening; good night (after dark) }
+  - { text: buenos, gloss: good (with masculine plural words) }
+  - { text: buenas, gloss: good (with feminine plural words) }
+  - { text: días, gloss: days }
+  - { text: tardes, gloss: afternoons; evenings }
+  - { text: noches, gloss: nights }
+  - { text: gracias, gloss: thank you; thanks }
+  - { text: hasta luego, gloss: see you later; bye }
+  - { text: hasta, gloss: until }
+  - { text: luego, gloss: later; then }
+
+  # Lesson names
+  - { text: me llamo, gloss: my name is (literally I call myself) }
+  - { text: te llamas, gloss: your name is (literally you call yourself) }
+  - { text: me, gloss: me; myself }
+  - { text: te, gloss: you; yourself (to a friend) }
+  - { text: llamo, gloss: I call, lemma: llamar }
+  - { text: llamas, gloss: you call, lemma: llamar }
+  - { text: llamar, gloss: to call (llamarse is to be called) }
+  - { text: cómo, gloss: how }
+  - { text: yo, gloss: I }
+  - { text: tú, gloss: "you (to a friend, family, children)" }
+  - { text: y, gloss: and }
+  - { text: mucho gusto, gloss: nice to meet you }
+  - { text: mucho, gloss: much; a lot }
+  - { text: gusto, gloss: pleasure; taste }
+
+  # Lesson from
+  - { text: soy, gloss: I am, lemma: ser }
+  - { text: eres, gloss: you are (to a friend), lemma: ser }
+  - { text: es, gloss: he is; she is; it is; you are (formal), lemma: ser }
+  - { text: ser, gloss: "to be (who or what someone is, where they're from)" }
+  - { text: de, gloss: from; of }
+  - { text: dónde, gloss: where }
+  - { text: español, gloss: Spanish; Spanish man }
+  - { text: española, gloss: Spanish (of a woman); Spanish woman }
+  - { text: mexicano, gloss: Mexican; Mexican man }
+  - { text: mexicana, gloss: Mexican (of a woman); Mexican woman }
+  - { text: inglés, gloss: English; Englishman }
+  - { text: inglesa, gloss: English (of a woman); Englishwoman }
+  - { text: sí, gloss: "yes" }
+  - { text: "no", gloss: no; not }
+
+  # Lesson how
+  - { text: qué tal, gloss: "how are things?; how's it going?" }
+  - { text: qué, gloss: what }
+  - { text: tal, gloss: "such; so (in qué tal: how)" }
+  - { text: estoy, gloss: I am, lemma: estar }
+  - { text: estás, gloss: you are (to a friend), lemma: estar }
+  - { text: está, gloss: he is; she is; it is; you are (formal), lemma: estar }
+  - { text: estar, gloss: to be (how or where someone is right now) }
+  - { text: bien, gloss: well; fine }
+  - { text: muy, gloss: very }
+  - { text: mal, gloss: badly; unwell }
+  - { text: más o menos, gloss: so-so; more or less }
+  - { text: más, gloss: more }
+  - { text: o, gloss: or }
+  - { text: menos, gloss: less }
+  - { text: también, gloss: too; also }
+
+  # Lesson people
+  - { text: este, gloss: this (with masculine words) }
+  - { text: esta, gloss: this (with feminine words) }
+  - { text: mi, gloss: my }
+  - { text: amigo, gloss: friend (a man or boy) }
+  - { text: amiga, gloss: friend (a woman or girl) }
+  - { text: él, gloss: he }
+  - { text: ella, gloss: she }
+  - { text: usted, gloss: you (formal) }
+  - { text: el, gloss: the (with masculine words) }
+  - { text: la, gloss: the (with feminine words) }
+  - { text: señor, gloss: Mr; sir; gentleman }
+  - { text: señora, gloss: Mrs; madam; lady }
+  - { text: encantado, gloss: pleased to meet you (said by a man) }
+  - { text: encantada, gloss: pleased to meet you (said by a woman) }
+  - { text: profesor, gloss: teacher (a man) }
+  - { text: profesora, gloss: teacher (a woman) }
+
+lessons:
+  - id: hello
+    title: Hello and goodbye
+    tip: >-
+      Questions and exclamations in Spanish open with an upside-down mark:
+      ¿…? and ¡…!. Say buenos días until about lunchtime, buenas tardes until
+      dark and buenas noches after dark, both to greet and to say good night.
+    words: [hola, adiós, buenos días, buenas tardes, buenas noches, buenos, buenas, días, tardes, noches, gracias, hasta luego, hasta, luego]
+    exercises:
+      - id: hello-01
+        type: choose
+        prompt: Hola
+        choices: [Hello, Thank you, Goodbye]
+        answer: Hello
+
+      - id: hello-02
+        type: choose
+        prompt: Gracias
+        choices: [Good night, Thank you, See you later]
+        answer: Thank you
+
+      - id: hello-03
+        type: match
+        pairs:
+          - [hola, hello]
+          - [adiós, goodbye]
+          - [gracias, thank you]
+          - [buenas noches, good night]
+
+      - id: hello-04
+        type: listen
+        mode: pick
+        text: Buenos días.
+        translation: Good morning.
+        choices: [Buenos días., Buenas noches., Buenas tardes.]
+
+      - id: hello-05
+        type: translate
+        from: es
+        prompt: Adiós.
+        answers: [Goodbye., Bye., Bye-bye.]
+
+      - id: hello-06
+        type: choose
+        from: en
+        prompt: Good night
+        choices: [Buenas noches, Buenos días, Hasta luego]
+        answer: Buenas noches
+
+      - id: hello-07
+        type: gap
+        text: Buenas ___.
+        translation: Good afternoon.
+        choices: [tardes, noches]
+        answers: [tardes]
+
+      - id: hello-08
+        type: build
+        from: en
+        prompt: Hello, good morning.
+        answer: Hola, buenos días.
+        distractors: [buenas, adiós]
+
+      - id: hello-09
+        type: translate
+        from: en
+        prompt: Thank you, see you later!
+        answers: ["¡Gracias, hasta luego!"]
+
+      - id: hello-10
+        type: speak
+        text: Hola, buenas tardes.
+        translation: Hello, good afternoon.
+
+  - id: names
+    title: What's your name?
+    tip: >-
+      Me llamo Ana literally means "I call myself Ana". Use tú, and te llamas,
+      with friends, family, children and people your age.
+    words: [me llamo, te llamas, me, te, llamo, llamas, llamar, cómo, yo, tú, y, mucho gusto, mucho, gusto]
+    exercises:
+      - id: names-01
+        type: choose
+        prompt: ¿Cómo te llamas?
+        choices: ["What's your name?", "How are you?", "Where are you from?"]
+        answer: What's your name?
+
+      - id: names-02
+        type: translate
+        from: es
+        prompt: Me llamo Ana.
+        answers:
+          - My name is Ana.
+          - I am called Ana.
+          - I am Ana.
+
+      - id: names-03
+        type: build
+        from: en
+        prompt: My name is Pablo.
+        answer: Me llamo Pablo.
+        distractors: [te, llamas]
+
+      - id: names-04
+        type: gap
+        text: Me ___ Lucía.
+        translation: My name is Lucía.
+        choices: [llamo, llamas]
+        answers: [llamo]
+
+      - id: names-05
+        type: match
+        pairs:
+          - [yo, I]
+          - [tú, you]
+          - ["y", and]
+          - [mucho gusto, nice to meet you]
+
+      - id: names-06
+        type: listen
+        mode: type
+        text: ¿Cómo te llamas?
+        translation: What's your name?
+
+      - id: names-07
+        type: translate
+        from: en
+        prompt: And you? What's your name?
+        answers:
+          - ¿Y tú? ¿Cómo te llamas?
+          - ¿Cómo te llamas tú?
+
+      - id: names-08
+        type: choose
+        from: en
+        prompt: Nice to meet you.
+        choices: [Mucho gusto., Hasta luego., Me llamo Ana.]
+        answer: Mucho gusto.
+
+      - id: names-09
+        type: build
+        from: es
+        prompt: Yo me llamo Carlos, ¿y tú?
+        answer: My name is Carlos, and you?
+        answers: ["And you? My name is Carlos."]
+        distractors: [are, your]
+
+      - id: names-10
+        type: speak
+        text: Hola, me llamo Ana. Mucho gusto.
+        translation: Hello, my name is Ana. Nice to meet you.
+
+  - id: from
+    title: Where are you from?
+    tip: >-
+      Ser is one of the two Spanish verbs for "to be". It says who someone is:
+      their name, where they're from, their nationality. Words for people
+      often change their ending for a woman: español, española; mexicano,
+      mexicana.
+    words: [soy, eres, es, ser, de, dónde, español, española, mexicano, mexicana, inglés, inglesa, sí, "no"]
+    exercises:
+      - id: from-01
+        type: choose
+        prompt: Soy de Madrid.
+        choices: [I'm from Madrid., I live in Madrid., You're from Madrid.]
+        answer: I'm from Madrid.
+
+      - id: from-02
+        type: match
+        pairs:
+          - [soy, I am]
+          - [eres, you are]
+          - [sí, "yes"]
+          - ["no", "no"]
+
+      - id: from-03
+        type: gap
+        text: ¿De dónde ___?
+        translation: Where are you from? (to a friend)
+        choices: [eres, soy]
+        answers: [eres]
+
+      - id: from-04
+        type: translate
+        from: es
+        prompt: Ana es española.
+        answers:
+          - Ana is Spanish.
+          - Ana is a Spaniard.
+          - Ana is from Spain.
+
+      - id: from-05
+        type: build
+        from: en
+        prompt: Pablo is Mexican.
+        answer: Pablo es mexicano.
+        distractors: [mexicana, soy]
+
+      - id: from-06
+        type: listen
+        mode: pick
+        text: No soy inglesa.
+        translation: I'm not English.
+        choices: [No soy inglesa., No soy española., "Sí, soy inglesa."]
+
+      - id: from-07
+        type: translate
+        from: en
+        prompt: Where are you from? (to a friend)
+        answers:
+          - ¿De dónde eres?
+          - ¿De dónde eres tú?
+          - ¿Tú de dónde eres?
+
+      - id: from-08
+        type: choose
+        from: en
+        prompt: Yes, I'm Spanish.
+        choices: ["Sí, soy español.", "No, soy español.", "Sí, eres español."]
+        answer: "Sí, soy español."
+
+      - id: from-09
+        type: translate
+        from: es
+        prompt: ¿Eres inglés?
+        answers: ["Are you English?"]
+
+      - id: from-10
+        type: speak
+        text: Soy de España.
+        translation: I'm from Spain.
+
+  - id: how
+    title: How are you?
+    tip: >-
+      Estar is the other verb for "to be": it says how someone is right now.
+      Estoy bien, "I'm fine", but soy español, "I'm Spanish". ¿Qué tal? is a
+      friendly "How's it going?" for anyone.
+    words: [qué tal, qué, tal, estoy, estás, está, estar, bien, muy, mal, más o menos, más, o, menos, también]
+    exercises:
+      - id: how-01
+        type: choose
+        prompt: ¿Qué tal?
+        choices: ["How's it going?", "What's your name?", "See you later."]
+        answer: How's it going?
+
+      - id: how-02
+        type: gap
+        text: Estoy muy ___, gracias.
+        translation: I'm very well, thanks.
+        choices: [bien, mal]
+        answers: [bien]
+
+      - id: how-03
+        type: translate
+        from: es
+        prompt: ¿Cómo estás?
+        answers: ["How are you?", "How are you doing?"]
+
+      - id: how-04
+        type: match
+        pairs:
+          - [bien, well]
+          - [mal, badly]
+          - [muy, very]
+          - [también, too]
+
+      - id: how-05
+        type: build
+        from: en
+        prompt: I'm fine, and you?
+        answer: Estoy bien, ¿y tú?
+        distractors: [estás, mal]
+
+      - id: how-06
+        type: listen
+        mode: type
+        text: Más o menos.
+        translation: So-so.
+
+      - id: how-07
+        type: translate
+        from: en
+        prompt: I'm very well too.
+        answers:
+          - Yo también estoy muy bien.
+          - También estoy muy bien.
+          - Estoy muy bien también.
+          - Yo estoy muy bien también.
+
+      - id: how-08
+        type: choose
+        from: en
+        prompt: I'm not well.
+        choices: [No estoy bien., No estás bien., No soy bien.]
+        answer: No estoy bien.
+
+      - id: how-09
+        type: translate
+        from: es
+        prompt: Hola, Marta, ¿qué tal?
+        answers:
+          - "[Hi|Hello], Marta, [how's it going|how are you|how are things|how are you doing]?"
+
+      - id: how-10
+        type: speak
+        text: Muy bien, gracias. ¿Y tú?
+        translation: Very well, thanks. And you?
+
+  - id: people
+    title: This is my friend
+    tip: >-
+      Use usted with people you address formally, with the same verb as él
+      and ella: usted es, usted está. When you talk about someone, señor and
+      señora take el and la: el señor López, la señora García.
+    words: [este, esta, mi, amigo, amiga, él, ella, usted, el, la, señor, señora, encantado, encantada, profesor, profesora]
+    exercises:
+      - id: people-01
+        type: choose
+        prompt: Este es mi amigo Carlos.
+        choices: [This is my friend Carlos., This is my teacher Carlos., My name is Carlos.]
+        answer: This is my friend Carlos.
+
+      - id: people-02
+        type: match
+        pairs:
+          - [él, he]
+          - [ella, she]
+          - [usted, you (formal)]
+          - [mi, my]
+
+      - id: people-03
+        type: gap
+        text: ___ es mi amiga Lucía.
+        translation: This is my friend Lucía.
+        choices: [Esta, Este]
+        answers: [Esta]
+
+      - id: people-04
+        type: translate
+        from: es
+        prompt: Encantada, señora García.
+        answers:
+          - "[Pleased|Nice|Delighted] to meet you, [Mrs|Ms] García."
+
+      - id: people-05
+        type: build
+        from: en
+        prompt: She is my teacher.
+        answer: Ella es mi profesora.
+        distractors: [profesor, él]
+
+      - id: people-06
+        type: listen
+        mode: pick
+        text: Usted es de Sevilla.
+        translation: You're from Seville. (formal)
+        choices: [Usted es de Sevilla., Usted es de Madrid., Él es de Sevilla.]
+
+      - id: people-07
+        type: translate
+        from: en
+        prompt: He is my friend Pablo.
+        answers:
+          - Él es mi amigo Pablo.
+          - Es mi amigo Pablo.
+
+      - id: people-08
+        type: choose
+        from: en
+        prompt: Pleased to meet you. (a woman speaking)
+        choices: [Encantada., Encantado., Hasta luego.]
+        answer: Encantada.
+
+      - id: people-09
+        type: translate
+        from: en
+        prompt: Mrs García is my teacher.
+        answers: [La señora García es mi profesora.]
+
+      - id: people-10
+        type: speak
+        text: Encantado. Yo soy Pablo.
+        translation: Pleased to meet you. I'm Pablo.
+
+# The unit's graded reading, opened in the reader once the lessons are done.
+# It uses only words the lessons taught, and the course's names.
+reading:
+  title: ¡Hola, Lucía!
+  text: |
+    Pablo: ¡Hola! Buenos días.
+    Lucía: Hola, buenos días. ¿Cómo te llamas?
+    Pablo: Me llamo Pablo. ¿Y tú?
+    Lucía: Yo me llamo Lucía. Mucho gusto.
+    Pablo: Encantado. ¿De dónde eres, Lucía?
+    Lucía: Soy de Sevilla. Soy española. ¿Y tú?
+    Pablo: Yo soy mexicano, de Monterrey.
+    Lucía: ¿Qué tal, Pablo? ¿Cómo estás?
+    Pablo: Muy bien, gracias. ¿Y tú?
+    Lucía: Yo también estoy bien. Esta es mi amiga Marta.
+    Marta: Hola, Pablo. Encantada.
+    Pablo: Encantado, Marta. ¿Eres de Sevilla también?
+    Marta: No, no soy de Sevilla. Soy de Madrid.
+    Lucía: Y el señor López es mi profesor. Él es de Madrid también.
+    Pablo: ¡Gracias! Hasta luego.
+    Lucía: ¡Adiós, Pablo!

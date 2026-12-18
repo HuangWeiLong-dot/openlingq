@@ -1,0 +1,30 @@
+# Spanish for complete beginners, taught from English.
+# The format is described in docs/contributing/writing-courses
+# (web/resources/docs/contributing/writing-courses.mdx). Check it with
+# `go run . courses:validate es-en` from web/.
+id: es-en
+language: es
+from: en
+title: Spanish
+description: From your first hola to everyday conversations. For complete beginners, up to A2.
+cefr: A1–A2
+
+# People and places that need no gloss: the validator skips them, and they
+# don't go into the learner's vocabulary.
+names:
+  - Ana
+  - Pablo
+  - Lucía
+  - Carlos
+  - Marta
+  - García
+  - López
+  - Madrid
+  - Sevilla
+  - Monterrey
+  - España
+  - México
+
+# The unit files in units/, in the order of the path.
+units:
+  - 01-first-words
