@@ -1,0 +1,647 @@
+id: routine
+title: My day
+description: Describe your day from waking up to going to bed, say where you go and how often you do things.
+cefr: A1
+
+words:
+    # Lesson wake
+    - { text: svegliarsi, gloss: to wake up }
+    - { text: sveglio, gloss: I wake up; awake, lemma: svegliarsi }
+    - { text: svegli, gloss: you wake up (to a friend), lemma: svegliarsi }
+    - { text: sveglia, gloss: he wakes up; she wakes up; you wake up (formal); alarm clock, lemma: svegliarsi }
+    - { text: svegliamo, gloss: we wake up (ci svegliamo), lemma: svegliarsi }
+    - { text: svegliano, gloss: they wake up (si svegliano), lemma: svegliarsi }
+    - { text: alzarsi, gloss: to get up }
+    - { text: alzo, gloss: I get up (mi alzo), lemma: alzarsi }
+    - { text: alzi, gloss: you get up (ti alzi; to a friend), lemma: alzarsi }
+    - { text: alza, gloss: he gets up; she gets up; you get up (formal; si alza), lemma: alzarsi }
+    - { text: alziamo, gloss: we get up (ci alziamo), lemma: alzarsi }
+    - { text: alzano, gloss: they get up (si alzano), lemma: alzarsi }
+    - { text: vi, gloss: you; to you; yourselves (two or more people) }
+    - { text: di solito, gloss: usually }
+    - { text: solito, gloss: usual }
+    - { text: subito, gloss: straight away; at once }
+
+    # Lesson ready
+    - { text: faccio, gloss: I do; I make, lemma: fare }
+    - { text: facciamo, gloss: we do; we make, lemma: fare }
+    - { text: fanno, gloss: they do; they make, lemma: fare }
+    - { text: colazione, gloss: breakfast }
+    - { text: fare colazione, gloss: to have breakfast }
+    - { text: doccia, gloss: shower }
+    - { text: lavarsi, gloss: to wash (yourself) }
+    - { text: lavo, gloss: I wash (mi lavo is I wash myself), lemma: lavarsi }
+    - { text: lava, gloss: he washes; she washes; you wash (formal), lemma: lavarsi }
+    - { text: denti, gloss: teeth }
+    - { text: vestirsi, gloss: to get dressed }
+    - { text: vesto, gloss: I get dressed (mi vesto), lemma: vestirsi }
+    - { text: veste, gloss: he gets dressed; she gets dressed (si veste), lemma: vestirsi }
+    - { text: prima, gloss: first; before; earlier }
+    - { text: insieme, gloss: together }
+
+    # Lesson go
+    - { text: andare, gloss: to go }
+    - { text: vado, gloss: I go; I'm going, lemma: andare }
+    - { text: vai, gloss: you go (to a friend), lemma: andare }
+    - { text: va, gloss: he goes; she goes; you go (formal), lemma: andare }
+    - { text: andiamo, gloss: we go; let's go, lemma: andare }
+    - { text: andate, gloss: you go (two or more people), lemma: andare }
+    - { text: vanno, gloss: they go, lemma: andare }
+    - { text: al, gloss: to the; at the (a + il) }
+    - { text: alla, gloss: to the; at the (a + la) }
+    - { text: palestra, gloss: gym }
+    - { text: università, gloss: university (the same in the plural) }
+    - { text: mercato, gloss: market }
+    - { text: bar, gloss: café; bar (for coffee and snacks) }
+    - { text: a piedi, gloss: on foot }
+    - { text: piedi, gloss: feet }
+
+    # Lesson often
+    - { text: sempre, gloss: always }
+    - { text: spesso, gloss: often }
+    - { text: a volte, gloss: sometimes }
+    - { text: volte, gloss: times (occasions), lemma: volta }
+    - { text: qualche volta, gloss: sometimes }
+    - { text: qualche, gloss: some; a few (with a singular noun) }
+    - { text: volta, gloss: time (an occasion) }
+    - { text: mai, gloss: never (non… mai); ever }
+    - { text: ogni, gloss: every; each }
+
+    # Lesson evening
+    - { text: guardare, gloss: to watch; to look at }
+    - { text: guardo, gloss: I watch, lemma: guardare }
+    - { text: guarda, gloss: he watches; she watches; you watch (formal); look!, lemma: guardare }
+    - { text: guardiamo, gloss: we watch, lemma: guardare }
+    - { text: televisione, gloss: television; TV }
+    - { text: leggere, gloss: to read }
+    - { text: leggo, gloss: I read, lemma: leggere }
+    - { text: leggi, gloss: you read (to a friend), lemma: leggere }
+    - { text: legge, gloss: he reads; she reads; you read (formal), lemma: leggere }
+    - { text: giornale, gloss: newspaper }
+    - { text: pranzo, gloss: lunch; I have lunch, lemma: pranzare }
+    - { text: pranzare, gloss: to have lunch }
+    - { text: pranza, gloss: he has lunch; she has lunch, lemma: pranzare }
+    - { text: cena, gloss: dinner; he has dinner; she has dinner, lemma: cenare }
+    - { text: cenare, gloss: to have dinner }
+    - { text: ceno, gloss: I have dinner, lemma: cenare }
+    - { text: ceniamo, gloss: we have dinner, lemma: cenare }
+    - { text: giornata, gloss: day (from morning to night) }
+    - { text: letto, gloss: bed; read (past of leggere) }
+    - { text: a letto, gloss: to bed; in bed }
+    - { text: film, gloss: film; movie (the same in the plural) }
+
+lessons:
+    - id: wake
+      title: I wake up, I get up
+      tip: >-
+          Reflexive verbs take a pronoun before the verb, as mi chiamo does: mi
+          sveglio, ti svegli, si sveglia, ci svegliamo, vi svegliate, si
+          svegliano. Non goes before the pronoun: non mi alzo. Di solito is
+          "usually".
+      words:
+          [
+              svegliarsi,
+              sveglio,
+              svegli,
+              sveglia,
+              svegliamo,
+              svegliano,
+              alzarsi,
+              alzo,
+              alzi,
+              alza,
+              alziamo,
+              alzano,
+              vi,
+              di solito,
+              solito,
+              subito,
+          ]
+      exercises:
+          - {
+                id: wake-01,
+                type: choose,
+                prompt: Mi sveglio alle sette.,
+                choices: [I wake up at seven., I get up at seven., I go to bed at seven.],
+                answer: I wake up at seven.,
+            }
+          - {
+                id: wake-02,
+                type: match,
+                pairs: [[mi sveglio, I wake up], [mi alzo, I get up], [di solito, usually], [subito, straight away]],
+            }
+          - {
+                id: wake-03,
+                type: gap,
+                text: Di solito Marco ___ sveglia alle sei.,
+                translation: Marco usually wakes up at six.,
+                choices: [si, mi, ti],
+                answers: [si],
+            }
+          - id: wake-04
+            type: translate
+            from: it
+            prompt: Ci alziamo presto.
+            answers: [We get up early.]
+          - {
+                id: wake-05,
+                type: build,
+                from: en,
+                prompt: "I don't get up straight away.",
+                answer: Non mi alzo subito.,
+                distractors: [si, alza],
+            }
+          - id: wake-06
+            type: listen
+            mode: pick
+            text: A che ora ti svegli?
+            translation: What time do you wake up?
+            choices: ['A che ora ti svegli?', 'A che ora ti alzi?', 'A che ora si sveglia?']
+          - id: wake-07
+            type: translate
+            from: en
+            prompt: What time do you get up? (to a friend)
+            answers: ['A che ora ti alzi?', 'Tu a che ora ti alzi?']
+          - {
+                id: wake-08,
+                type: gap,
+                text: I bambini si ___ alle sette.,
+                translation: The children wake up at seven.,
+                answers: [svegliano],
+            }
+          - id: wake-09
+            type: choose
+            from: en
+            prompt: She gets up at eight.
+            choices: [Si alza alle otto., Mi alzo alle otto., Si alzo alle otto.]
+            answer: Si alza alle otto.
+          - id: wake-10
+            type: translate
+            from: en
+            prompt: I usually wake up at half past six.
+            answers:
+                [
+                    'Di solito mi sveglio alle sei e mezza.',
+                    'Mi sveglio di solito alle sei e mezza.',
+                    'Di solito io mi sveglio alle sei e mezza.',
+                ]
+          - { id: wake-11, type: speak, text: Di solito mi alzo alle sette., translation: I usually get up at seven. }
+
+    - id: ready
+      title: Breakfast and a shower
+      tip: >-
+          Fare is irregular: faccio, fai, fa, facciamo, fate, fanno. Many daily
+          things use it: fare colazione, "to have breakfast", fare la doccia, "to
+          have a shower". With a reflexive verb a part of the body takes the
+          article, not "my": mi lavo i denti, "I brush my teeth".
+      words:
+          [
+              faccio,
+              facciamo,
+              fanno,
+              colazione,
+              fare colazione,
+              doccia,
+              lavarsi,
+              lavo,
+              lava,
+              denti,
+              vestirsi,
+              vesto,
+              veste,
+              prima,
+              insieme,
+          ]
+      exercises:
+          - {
+                id: ready-01,
+                type: choose,
+                prompt: Faccio colazione alle otto.,
+                choices: [I have breakfast at eight., I have a shower at eight., I have lunch at eight.],
+                answer: I have breakfast at eight.,
+            }
+          - {
+                id: ready-02,
+                type: match,
+                pairs: [[colazione, breakfast], [doccia, shower], [denti, teeth], [prima, first]],
+            }
+          - {
+                id: ready-03,
+                type: gap,
+                text: Noi ___ colazione insieme.,
+                translation: We have breakfast together.,
+                choices: [facciamo, fanno, faccio],
+                answers: [facciamo],
+            }
+          - id: ready-04
+            type: translate
+            from: it
+            prompt: Prima faccio la doccia e poi mi vesto.
+            answers: ['First I [have|take] a shower and then I get dressed.']
+          - {
+                id: ready-05,
+                type: build,
+                from: en,
+                prompt: I brush my teeth.,
+                answer: Mi lavo i denti.,
+                distractors: [miei, si],
+            }
+          - {
+                id: ready-06,
+                type: listen,
+                mode: type,
+                text: Mia figlia si veste in cinque minuti.,
+                translation: My daughter gets dressed in five minutes.,
+            }
+          - id: ready-07
+            type: translate
+            from: en
+            prompt: 'Do you have breakfast at home? (to a friend)'
+            answers: ['Fai colazione a casa?', 'Tu fai colazione a casa?']
+          - {
+                id: ready-08,
+                type: gap,
+                text: I miei genitori ___ colazione a casa.,
+                translation: My parents have breakfast at home.,
+                answers: [fanno],
+            }
+          - id: ready-09
+            type: choose
+            from: en
+            prompt: He has a shower.
+            choices: [Fa la doccia., Faccio la doccia., Fa il doccia.]
+            answer: Fa la doccia.
+          - {
+                id: ready-10,
+                type: translate,
+                from: it,
+                prompt: Luca si lava e si veste.,
+                answers: [Luca washes and gets dressed., Luca gets washed and dressed.],
+            }
+          - {
+                id: ready-11,
+                type: speak,
+                text: Prima faccio colazione e poi mi lavo i denti.,
+                translation: 'First I have breakfast and then I brush my teeth.',
+            }
+
+    - id: go
+      title: Where are you going?
+      tip: >-
+          Andare is irregular: vado, vai, va, andiamo, andate, vanno. "To" a town
+          is a: vado a Roma. With places it is a or in, and a joins the article:
+          a casa, a scuola, al mercato, alla banca, all'università; but in
+          ufficio, in palestra, in banca.
+      words:
+          [andare, vado, vai, va, andiamo, andate, vanno, al, alla, palestra, università, mercato, bar, a piedi, piedi]
+      exercises:
+          - {
+                id: go-01,
+                type: choose,
+                prompt: 'Dove vai?',
+                choices: ['Where are you going?', 'Where do you live?', 'Where are you from?'],
+                answer: 'Where are you going?',
+            }
+          - { id: go-02, type: match, pairs: [[vado, I go], [vai, you go], [andiamo, we go], [vanno, they go]] }
+          - {
+                id: go-03,
+                type: gap,
+                text: Il sabato vado ___ mercato.,
+                translation: On Saturdays I go to the market.,
+                choices: [al, alla, a],
+                answers: [al],
+            }
+          - id: go-04
+            type: translate
+            from: it
+            prompt: Mia sorella va all'università a piedi.
+            answers:
+                [
+                    'My sister [goes|walks] to university [on foot|].',
+                    'My sister goes to the university on foot.',
+                    'My sister walks to the university.',
+                ]
+          - {
+                id: go-05,
+                type: build,
+                from: en,
+                prompt: We go to the gym on Mondays.,
+                answer: Il lunedì andiamo in palestra.,
+                answers: [Andiamo in palestra il lunedì.],
+                distractors: [vanno, alla],
+            }
+          - id: go-06
+            type: listen
+            mode: pick
+            text: Vanno a scuola alle otto.
+            translation: They go to school at eight.
+            choices: [Vanno a scuola alle otto., Vado a scuola alle otto., Vanno a casa alle otto.]
+          - id: go-07
+            type: translate
+            from: en
+            prompt: I go to work on foot.
+            answers: [Vado al lavoro a piedi., Vado a lavorare a piedi., Vado in ufficio a piedi.]
+          - {
+                id: go-08,
+                type: gap,
+                text: 'Voi ___ a Napoli domani?',
+                translation: 'Are you going to Naples tomorrow? (to two or more people)',
+                answers: [andate],
+            }
+          - id: go-09
+            type: choose
+            from: en
+            prompt: He goes home at five.
+            choices: [Va a casa alle cinque., Va alla casa alle cinque., Vai a casa alle cinque.]
+            answer: Va a casa alle cinque.
+          - {
+                id: go-10,
+                type: translate,
+                from: en,
+                prompt: "Let's go to the bank!",
+                answers: [Andiamo in banca!, Andiamo alla banca!],
+            }
+          - {
+                id: go-11,
+                type: speak,
+                text: Oggi vado in palestra e poi al mercato.,
+                translation: "Today I'm going to the gym and then to the market.",
+            }
+
+    - id: often
+      title: Always, often, never
+      tip: >-
+          Non… mai is "never": non bevo mai caffè, with non before the verb and
+          mai after it. Sempre is "always", spesso "often", a volte or qualche
+          volta "sometimes". Ogni, "every", never changes: ogni giorno, ogni
+          settimana.
+      words: [sempre, spesso, a volte, volte, qualche volta, qualche, volta, mai, ogni]
+      exercises:
+          - {
+                id: often-01,
+                type: choose,
+                prompt: Non bevo mai caffè.,
+                choices: [I never drink coffee., I always drink coffee., I often drink coffee.],
+                answer: I never drink coffee.,
+            }
+          - { id: often-02, type: match, pairs: [[sempre, always], [spesso, often], [mai, never], [ogni, every]] }
+          - {
+                id: often-03,
+                type: gap,
+                text: Non mangio ___ carne.,
+                translation: I never eat meat.,
+                choices: [mai, sempre, spesso],
+                answers: [mai],
+            }
+          - id: often-04
+            type: translate
+            from: it
+            prompt: Vado spesso al mercato.
+            answers: [I often go to the market., I go to the market often.]
+          - {
+                id: often-05,
+                type: build,
+                from: en,
+                prompt: 'She never gets up early.',
+                answer: Non si alza mai presto.,
+                distractors: [sempre, mi],
+            }
+          - id: often-06
+            type: listen
+            mode: type
+            text: Faccio la doccia ogni mattina.
+            translation: I have a shower every morning.
+          - id: often-07
+            type: translate
+            from: en
+            prompt: I always have breakfast at home.
+            answers: [Faccio sempre colazione a casa., Faccio colazione sempre a casa.]
+          - {
+                id: often-08,
+                type: gap,
+                text: A ___ vado in palestra.,
+                translation: Sometimes I go to the gym.,
+                choices: [volte, volta],
+                answers: [volte],
+            }
+          - id: often-09
+            type: choose
+            from: en
+            prompt: We never go to the gym.
+            choices: [Non andiamo mai in palestra., Andiamo mai in palestra., Non andiamo sempre in palestra.]
+            answer: Non andiamo mai in palestra.
+          - id: often-10
+            type: translate
+            from: en
+            prompt: Sometimes I work on Saturdays.
+            answers:
+                [
+                    '[A volte|Qualche volta] lavoro il sabato.',
+                    'Lavoro [a volte|qualche volta] il sabato.',
+                    'Il sabato [a volte|qualche volta] lavoro.',
+                ]
+          - {
+                id: often-11,
+                type: speak,
+                text: Non bevo mai caffè la sera.,
+                translation: I never drink coffee in the evening.,
+            }
+
+    - id: evening
+      title: In the evening
+      tip: >-
+          Pranzo and cena are "lunch" and "dinner", and pranzare and cenare are
+          the verbs: ceno alle otto. Leggere has a hard g in leggo and leggono and
+          a soft one in leggi and legge. Andare a letto is "to go to bed".
+      words:
+          [
+              guardare,
+              guardo,
+              guarda,
+              guardiamo,
+              televisione,
+              leggere,
+              leggo,
+              leggi,
+              legge,
+              giornale,
+              pranzo,
+              pranzare,
+              pranza,
+              cena,
+              cenare,
+              ceno,
+              letto,
+              a letto,
+              film,
+              ceniamo,
+              giornata,
+          ]
+      exercises:
+          - {
+                id: evening-01,
+                type: choose,
+                prompt: La sera guardo la televisione.,
+                choices:
+                    [
+                        In the evening I watch television.,
+                        In the morning I watch television.,
+                        In the evening I read the paper.,
+                    ],
+                answer: In the evening I watch television.,
+            }
+          - {
+                id: evening-02,
+                type: match,
+                pairs: [[pranzo, lunch], [cena, dinner], [giornale, newspaper], [letto, bed]],
+            }
+          - {
+                id: evening-03,
+                type: gap,
+                text: Mio padre ___ il giornale ogni mattina.,
+                translation: My father reads the paper every morning.,
+                choices: [legge, leggo, leggi],
+                answers: [legge],
+            }
+          - id: evening-04
+            type: translate
+            from: it
+            prompt: Ceniamo insieme alle otto.
+            answers:
+                [
+                    'We have dinner together at eight.',
+                    'We eat dinner together at eight.',
+                    'We have supper together at eight.',
+                ]
+          - {
+                id: evening-05,
+                type: build,
+                from: en,
+                prompt: 'What time do you go to bed? (to a friend)',
+                answer: 'A che ora vai a letto?',
+                distractors: [va, al],
+            }
+          - id: evening-06
+            type: listen
+            mode: pick
+            text: Leggo un libro a letto.
+            translation: I read a book in bed.
+            choices: [Leggo un libro a letto., Leggi un libro a letto., Leggo il giornale a letto.]
+          - id: evening-07
+            type: translate
+            from: en
+            prompt: I have dinner at home.
+            answers: [Ceno a casa., Io ceno a casa.]
+          - {
+                id: evening-08,
+                type: gap,
+                text: Sara ___ in ufficio a mezzogiorno.,
+                translation: Sara has lunch in the office at midday.,
+                answers: [pranza],
+            }
+          - id: evening-09
+            type: choose
+            from: en
+            prompt: We watch a film together.
+            choices: [Guardiamo un film insieme., Guardo un film insieme., Guardiamo un film sempre.]
+            answer: Guardiamo un film insieme.
+          - {
+                id: evening-10,
+                type: translate,
+                from: en,
+                prompt: 'My children go to bed at nine.',
+                answers: [I miei figli vanno a letto alle nove.],
+            }
+          - {
+                id: evening-11,
+                type: speak,
+                text: La sera leggo e poi vado a letto.,
+                translation: In the evening I read and then I go to bed.,
+            }
+
+reading:
+    title: La giornata di Luca
+    text: |
+        Luca è uno studente di Bologna. Di solito si sveglia alle sette, ma non si alza subito.
+        Alle sette e mezza fa la doccia, si lava i denti e si veste. Poi fa colazione: un caffè e un cornetto.
+        Va all'università a piedi. Le lezioni sono dalle nove all'una.
+        A mezzogiorno pranza con gli amici. Il pomeriggio va spesso in palestra, ma il venerdì va al mercato con sua madre.
+        La sera cena a casa alle otto. Dopo cena guarda la televisione o legge un libro. Non guarda mai la televisione a letto!
+        Il sabato Luca non si sveglia mai presto.
+        Va a letto a mezzanotte. E tu? A che ora vai a letto?
+
+test:
+    - {
+          id: routine-test-01,
+          type: choose,
+          prompt: Non mi alzo mai tardi.,
+          choices: [I never get up late., I always get up late., I never go to bed late.],
+          answer: I never get up late.,
+      }
+    - {
+          id: routine-test-02,
+          type: gap,
+          text: Loro ___ al mercato il sabato.,
+          translation: They go to the market on Saturdays.,
+          choices: [vanno, vado, andate],
+          answers: [vanno],
+      }
+    - {
+          id: routine-test-03,
+          type: translate,
+          from: en,
+          prompt: I wake up at six.,
+          answers: ['[Io |]mi sveglio alle sei.'],
+      }
+    - {
+          id: routine-test-04,
+          type: build,
+          from: en,
+          prompt: We have breakfast at the café.,
+          answer: Facciamo colazione al bar.,
+          distractors: [fanno, alla],
+      }
+    - {
+          id: routine-test-05,
+          type: translate,
+          from: it,
+          prompt: Spesso leggo il giornale a colazione.,
+          answers: ['I often read the [newspaper|paper] at breakfast.'],
+      }
+    - {
+          id: routine-test-06,
+          type: listen,
+          mode: pick,
+          text: Si alzano presto.,
+          translation: They get up early.,
+          choices: [Si alzano presto., Ci alziamo presto., Si alza presto.],
+      }
+    - {
+          id: routine-test-07,
+          type: gap,
+          text: Il pomeriggio Anna va ___ palestra.,
+          translation: In the afternoon Anna goes to the gym.,
+          answers: [in],
+      }
+    - {
+          id: routine-test-08,
+          type: choose,
+          from: en,
+          prompt: every day,
+          choices: [ogni giorno, ogni giorni, tutti giorno],
+          answer: ogni giorno,
+      }
+    - {
+          id: routine-test-09,
+          type: translate,
+          from: en,
+          prompt: 'Where are you going? (to two or more people)',
+          answers: ['Dove andate?', 'Voi dove andate?'],
+      }
+    - {
+          id: routine-test-10,
+          type: listen,
+          mode: type,
+          text: Mi vesto e vado al lavoro.,
+          translation: I get dressed and go to work.,
+      }
