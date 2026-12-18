@@ -14,7 +14,8 @@ final class GuidedTests: XCTestCase {
         guard let server = env["OLQ_E2E_SERVER"], let email = env["OLQ_E2E_EMAIL"], let password = env["OLQ_E2E_PASSWORD"] else {
             throw XCTSkip("No test server configured")
         }
-        account = ["-OLQServer", server, "-OLQEmail", email, "-OLQPassword", password]
+        // Signed out first, so the app signs in to this server, not one it knew.
+        account = ["-OLQReset", "YES", "-OLQServer", server, "-OLQEmail", email, "-OLQPassword", password]
         course = env["OLQ_GUIDED_COURSE"] ?? course
     }
 

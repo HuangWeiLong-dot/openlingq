@@ -26,7 +26,8 @@ final class PhononTests: XCTestCase {
         else {
             throw XCTSkip("No server with an English Phonon bundle configured")
         }
-        account = ["-OLQServer", server, "-OLQEmail", email, "-OLQPassword", password]
+        // Signed out first, so the app signs in to this server, not one it knew.
+        account = ["-OLQReset", "YES", "-OLQServer", server, "-OLQEmail", email, "-OLQPassword", password]
         (self.course, self.lesson, self.word) = (course, lesson, word)
     }
 
