@@ -7,7 +7,7 @@ words:
     # Lesson read
     - { text: legō, gloss: I read, lemma: legere }
     - { text: legis, gloss: you read (one person), lemma: legere }
-    - { text: legit, gloss: he reads; she reads, lemma: legere }
+    - { text: legit, gloss: he reads; she reads; (lēgit) he read; she has read, lemma: legere }
     - { text: legimus, gloss: we read, lemma: legere }
     - { text: legitis, gloss: you read (several people), lemma: legere }
     - { text: legunt, gloss: they read, lemma: legere }
@@ -25,7 +25,7 @@ words:
     - { text: epistulās, gloss: letters (as object), lemma: epistula }
 
     # Lesson learn
-    - { text: lūdus, gloss: school (for children); game }
+    - { text: lūdus, gloss: school (for children); game; (in the plural) public games }
     - { text: lūdō, gloss: '(in, at) school; to the school', lemma: lūdus }
     - { text: lūdum, gloss: 'school (as object; in lūdum = to school, into school)', lemma: lūdus }
     - { text: magistrum, gloss: teacher (as object), lemma: magister }
@@ -57,7 +57,7 @@ words:
     - { text: audīre, gloss: to hear; to listen to }
     - { text: veniō, gloss: I come, lemma: venīre }
     - { text: venīs, gloss: you come (one person), lemma: venīre }
-    - { text: venit, gloss: he comes; she comes, lemma: venīre }
+    - { text: venit, gloss: he comes; she comes; (vēnit) he came; she has come, lemma: venīre }
     - { text: veniunt, gloss: they come, lemma: venīre }
     - { text: venīre, gloss: to come }
     - { text: dormit, gloss: he sleeps; she is asleep, lemma: dormīre }

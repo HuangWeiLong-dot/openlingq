@@ -81,7 +81,7 @@ words:
     - { text: dextra, gloss: right hand; the right }
     - { text: sinistram, gloss: 'left (ad sinistram = to the left)', lemma: sinistra }
     - { text: sinistra, gloss: left hand; the left }
-    - { text: venīmus, gloss: we come, lemma: venīre }
+    - { text: venīmus, gloss: we come; (vēnimus) we came, lemma: venīre }
     - { text: discēdimus, gloss: we leave, lemma: discēdere }
     - { text: noster, gloss: our }
     - { text: nostra, gloss: our (with feminine words), lemma: noster }

@@ -1,0 +1,748 @@
+id: yesterday
+title: What happened yesterday
+description: Tell what you did and what happened, at the games, the theatre and the baths, with the perfect tense, and tell a story with the perfect and the imperfect together.
+cefr: A2
+
+words:
+    # Lesson walked
+    - { text: ambulāvī, gloss: I walked; I have walked, lemma: ambulāre }
+    - { text: ambulāvistī, gloss: you walked (one person), lemma: ambulāre }
+    - { text: ambulāvit, gloss: he walked; she has walked, lemma: ambulāre }
+    - { text: ambulāvimus, gloss: we walked, lemma: ambulāre }
+    - { text: ambulāvērunt, gloss: they walked, lemma: ambulāre }
+    - { text: labōrāvī, gloss: I worked; I have worked, lemma: labōrāre }
+    - { text: labōrāvistī, gloss: you worked (one person), lemma: labōrāre }
+    - { text: spectāvit, gloss: he watched; she looked at, lemma: spectāre }
+    - { text: spectāvimus, gloss: we watched, lemma: spectāre }
+    - { text: parāvit, gloss: he prepared; she has prepared, lemma: parāre }
+    - { text: parāvērunt, gloss: they prepared, lemma: parāre }
+    - { text: clāmāvit, gloss: he shouted; she shouted, lemma: clāmāre }
+    - { text: nūper, gloss: recently; lately }
+    - { text: nēmō, gloss: nobody; no one }
+    - { text: fābulam, gloss: story (as object), lemma: fābula }
+    - { text: longam, gloss: long (with feminine words; as object), lemma: longus }
+    - { text: nārrāvit, gloss: he told; she told (a story), lemma: nārrāre }
+
+    # Lesson saw
+    - { text: fuī, gloss: I was; I have been, lemma: esse }
+    - { text: fuistī, gloss: you were; you have been (one person), lemma: esse }
+    - { text: fuit, gloss: he was; she was; it was; there was, lemma: esse }
+    - { text: fuimus, gloss: we were; we have been, lemma: esse }
+    - { text: fuērunt, gloss: they were; there were, lemma: esse }
+    - { text: vīdī, gloss: I saw; I have seen, lemma: vidēre }
+    - { text: vīdistī, gloss: you saw (one person), lemma: vidēre }
+    - { text: vīdit, gloss: he saw; she saw, lemma: vidēre }
+    - { text: vīdimus, gloss: we saw, lemma: vidēre }
+    - { text: fēcī, gloss: I did; I made, lemma: facere }
+    - { text: fēcistī, gloss: you did; you made (one person), lemma: facere }
+    - { text: fēcit, gloss: he did; she made, lemma: facere }
+    - { text: dīxit, gloss: he said; she said, lemma: dīcere }
+    - { text: dīxērunt, gloss: they said, lemma: dīcere }
+    - { text: vīdistis, gloss: you saw (several people), lemma: vidēre }
+    - { text: nihil, gloss: nothing }
+
+    # Lesson games
+    - { text: lūdī, gloss: the games (public shows); schools, lemma: lūdus }
+    - { text: lūdōs, gloss: the games (as object), lemma: lūdus }
+    - { text: circus, gloss: circus (a racecourse for chariots) }
+    - { text: circō, gloss: '(in) the circus', lemma: circus }
+    - { text: theātrum, gloss: theatre; theater }
+    - { text: theātrō, gloss: '(in) the theatre', lemma: theātrum }
+    - { text: aurīga, gloss: charioteer }
+    - { text: aurīgae, gloss: 'charioteers; (of, to) the charioteer', lemma: aurīga }
+    - { text: vīcit, gloss: he won; she won, lemma: vincere }
+    - { text: vincere, gloss: to win; to conquer }
+    - { text: cucurrērunt, gloss: they ran, lemma: currere }
+    - { text: rīsērunt, gloss: they laughed, lemma: rīdēre }
+    - { text: lūsimus, gloss: we played, lemma: lūdere }
+    - { text: prasinī, gloss: the Greens (a chariot-racing team) }
+    - { text: venetī, gloss: the Blues (a chariot-racing team) }
+    - { text: rīsit, gloss: he laughed; she smiled, lemma: rīdēre }
+    - { text: vīcērunt, gloss: they won, lemma: vincere }
+    - { text: vincit, gloss: he wins; she wins, lemma: vincere }
+    - { text: prasinus, gloss: green; of the Greens (a racing team) }
+    - { text: venetus, gloss: blue; of the Blues (a racing team) }
+    - { text: prasinōs, gloss: the Greens (as object), lemma: prasinus }
+    - { text: venetōs, gloss: the Blues (as object), lemma: venetus }
+
+    # Lesson came
+    - { text: vēnērunt, gloss: they came; they have come, lemma: venīre }
+    - { text: discessit, gloss: he left; she went away, lemma: discēdere }
+    - { text: discessimus, gloss: we left, lemma: discēdere }
+    - { text: intrāvērunt, gloss: they came in; they entered, lemma: intrāre }
+    - { text: mānsit, gloss: he stayed; she stayed, lemma: manēre }
+    - { text: mānsī, gloss: I stayed, lemma: manēre }
+    - { text: respondit, gloss: he answered; she answered, lemma: respondēre }
+    - { text: audīvī, gloss: I heard, lemma: audīre }
+    - { text: audīvit, gloss: he heard; she heard, lemma: audīre }
+    - { text: scrīpsī, gloss: I wrote, lemma: scrībere }
+    - { text: scrīpsit, gloss: he wrote; she wrote, lemma: scrībere }
+    - { text: lēgī, gloss: I read (in the past), lemma: legere }
+    - { text: pluēbat, gloss: it was raining, lemma: pluere }
+    - { text: pluere, gloss: to rain }
+    - { text: rogāvit, gloss: he asked; she asked, lemma: rogāre }
+    - { text: rogāre, gloss: to ask }
+    - { text: tuam, gloss: your (one person's; with feminine words; as object), lemma: tuus }
+    - { text: respondī, gloss: I answered, lemma: respondēre }
+    - { text: nūntius, gloss: messenger; news }
+    - { text: nūntium, gloss: news; message (as object), lemma: nūntius }
+    - { text: audīvistī, gloss: you heard (one person), lemma: audīre }
+
+    # Lesson story
+    - { text: subitō, gloss: suddenly }
+    - { text: tandem, gloss: at last; finally }
+    - { text: postquam, gloss: after (joining two sentences) }
+    - { text: fūr, gloss: thief }
+    - { text: fūrem, gloss: thief (as object), lemma: fūr }
+    - { text: cēpit, gloss: he took; she caught, lemma: capere }
+    - { text: invēnit, gloss: he found; she found, lemma: invenīre }
+    - { text: invēnī, gloss: I found, lemma: invenīre }
+    - { text: invenīre, gloss: to find }
+    - { text: dormiēbam, gloss: I was sleeping, lemma: dormīre }
+    - { text: cucurrī, gloss: I ran, lemma: currere }
+    - { text: meam, gloss: my (with feminine words; as object), lemma: meus }
+    - { text: intrāvit, gloss: he came in; she entered, lemma: intrāre }
+    - { text: intrābat, gloss: he was coming in; she used to come in, lemma: intrāre }
+    - { text: cēnābāmus, gloss: we were having dinner, lemma: cēnāre }
+    - { text: cēnāvimus, gloss: we had dinner, lemma: cēnāre }
+    - { text: cēnāvērunt, gloss: they had dinner, lemma: cēnāre }
+    - { text: clāmābant, gloss: they were shouting, lemma: clāmāre }
+    - { text: currēbant, gloss: they were running, lemma: currere }
+    - { text: gaudēbat, gloss: he was glad; she was happy, lemma: gaudēre }
+    - { text: cecidit, gloss: he fell; she fell, lemma: cadere }
+    - { text: cadere, gloss: to fall }
+    - { text: vīcimus, gloss: we won; we have won, lemma: vincere }
+    - { text: vincēbant, gloss: they used to win; they were winning, lemma: vincere }
+    - { text: circum, gloss: the circus (as object), lemma: circus }
+
+lessons:
+    - id: walked
+      title: I walked, we worked
+      tip: >-
+          The perfect tells what happened, once and done. First-conjugation
+          verbs add -v- and their own endings: ambulāvī, I walked; ambulāvistī,
+          ambulāvit, ambulāvimus, ambulāvistis, ambulāvērunt. Ambulāvī can also
+          mean I have walked.
+      words:
+          [
+              fābulam,
+              ambulāvī,
+              ambulāvistī,
+              ambulāvit,
+              ambulāvimus,
+              ambulāvērunt,
+              labōrāvī,
+              labōrāvistī,
+              spectāvit,
+              spectāvimus,
+              parāvit,
+              parāvērunt,
+              clāmāvit,
+              nūper,
+              nēmō,
+              longam,
+              nārrāvit,
+          ]
+      exercises:
+          - id: walked-01
+            type: choose
+            prompt: Heri ad forum ambulāvī.
+            choices:
+                [
+                    Yesterday I walked to the forum.,
+                    Every day I walk to the forum.,
+                    Yesterday I was walking to the forum.,
+                ]
+            answer: Yesterday I walked to the forum.
+
+          - id: walked-02
+            type: match
+            pairs:
+                - [ambulāvī, I walked]
+                - [ambulāvistī, you walked]
+                - [ambulāvit, she walked]
+                - [ambulāvērunt, they walked]
+
+          - id: walked-03
+            type: gap
+            text: Māter cēnam ___.
+            translation: Mother has made dinner.
+            choices: [parāvit, parāvērunt, parat]
+            answers: [parāvit]
+
+          - id: walked-04
+            type: gap
+            text: Heri tōtum diem ___, Sexte?
+            translation: Did you work all day yesterday, Sextus?
+            choices: [labōrāvistī, labōrāvī]
+            answers: [labōrāvistī]
+
+          - id: walked-05
+            type: translate
+            from: la
+            prompt: Nūper puellae cēnam parāvērunt.
+            answers:
+                [
+                    'Recently the girls prepared dinner.',
+                    'The girls made dinner recently.',
+                    'Recently the girls made dinner.',
+                    'The girls prepared dinner recently.',
+                    'The girls have recently made dinner.',
+                    'The girls have recently prepared dinner.',
+                ]
+
+          - id: walked-06
+            type: listen
+            mode: pick
+            text: Equōs spectāvimus.
+            translation: We watched the horses.
+            choices: [Equōs spectāvimus., Equōs spectāvit., Equum spectāvit.]
+
+          - id: walked-07
+            type: build
+            from: en
+            prompt: Marcus shouted, but nobody came.
+            answer: Marcus clāmāvit, sed nēmō vēnit.
+            answers: ['Clāmāvit Marcus, sed nēmō vēnit.']
+            distractors: [clāmat, intrat]
+
+          - id: walked-08
+            type: translate
+            from: en
+            prompt: Yesterday I worked at home.
+            answers:
+                [
+                    'Heri domī labōrāvī.',
+                    'Heri labōrāvī domī.',
+                    'Domī heri labōrāvī.',
+                    'Domī labōrāvī heri.',
+                    'Labōrāvī heri domī.',
+                    'Labōrāvī domī heri.',
+                    'Ego heri domī labōrāvī.',
+                    'Ego heri labōrāvī domī.',
+                    'Ego domī heri labōrāvī.',
+                    'Ego domī labōrāvī heri.',
+                    'Ego labōrāvī heri domī.',
+                    'Ego labōrāvī domī heri.',
+                    'Heri ego domī labōrāvī.',
+                    'Heri ego labōrāvī domī.',
+                    'Heri domī ego labōrāvī.',
+                    'Heri domī labōrāvī ego.',
+                    'Heri labōrāvī ego domī.',
+                    'Heri labōrāvī domī ego.',
+                    'Domī ego heri labōrāvī.',
+                    'Domī ego labōrāvī heri.',
+                    'Domī heri ego labōrāvī.',
+                    'Domī heri labōrāvī ego.',
+                    'Domī labōrāvī ego heri.',
+                    'Domī labōrāvī heri ego.',
+                    'Labōrāvī ego heri domī.',
+                    'Labōrāvī ego domī heri.',
+                    'Labōrāvī heri ego domī.',
+                    'Labōrāvī heri domī ego.',
+                    'Labōrāvī domī ego heri.',
+                    'Labōrāvī domī heri ego.',
+                ]
+
+          - id: walked-09
+            type: choose
+            from: en
+            prompt: They walked to the temple.
+            choices: [Ad templum ambulāvērunt., Ad templum ambulant., Ad templum ambulāvimus.]
+            answer: Ad templum ambulāvērunt.
+
+          - id: walked-10
+            type: translate
+            from: la
+            prompt: Avus fābulam longam nārrāvit.
+            answers:
+                [
+                    'Grandfather told a long story.',
+                    'Grandpa told a long story.',
+                    'The grandfather told a long story.',
+                    'Grandfather has told a long story.',
+                ]
+
+    - id: saw
+      title: I saw, I did, I said
+      tip: >-
+          Many verbs make their perfect from a new stem, learnt with the verb:
+          esse, fuī; vidēre, vīdī; facere, fēcī; dīcere, dīxī. The endings are
+          always -ī, -istī, -it, -imus, -istis, -ērunt. Fuit, there was, begins
+          many stories.
+      words:
+          [
+              fuī,
+              fuistī,
+              fuit,
+              fuimus,
+              fuērunt,
+              vīdī,
+              vīdistī,
+              vīdit,
+              vīdimus,
+              fēcī,
+              fēcistī,
+              fēcit,
+              dīxit,
+              dīxērunt,
+              vīdistis,
+              nihil,
+          ]
+      exercises:
+          - id: saw-01
+            type: match
+            pairs:
+                - [fuī, I was]
+                - [vīdī, I saw]
+                - [fēcī, I did]
+                - [dīxit, she said]
+
+          - id: saw-02
+            type: choose
+            prompt: Quid fēcistī heri?
+            choices: ['What did you do yesterday?', 'What are you doing today?', 'What did they do yesterday?']
+            answer: What did you do yesterday?
+
+          - id: saw-03
+            type: gap
+            text: Heri Rōmae ___.
+            translation: Yesterday we were in Rome.
+            choices: [fuimus, fuērunt, fuit]
+            answers: [fuimus]
+
+          - id: saw-04
+            type: gap
+            text: ___ Iūliam in forō?
+            translation: Did you see Julia in the forum?
+            choices: [Vīdistī, Vīdit, Vidēs]
+            answers: [Vīdistī]
+
+          - id: saw-05
+            type: translate
+            from: la
+            prompt: Fuit ōlim puella pulchra.
+            answers:
+                [
+                    'Once upon a time there was a beautiful girl.',
+                    'Once there was a beautiful girl.',
+                    'There was once a beautiful girl.',
+                    'Long ago there was a beautiful girl.',
+                ]
+
+          - id: saw-06
+            type: listen
+            mode: pick
+            text: Pēnsum fēcī.
+            translation: I did my homework.
+            choices: [Pēnsum fēcī., Pēnsum faciō., Pēnsum fēcit.]
+
+          - id: saw-07
+            type: build
+            from: en
+            prompt: The friends said, "We saw the temple."
+            answer: 'Amīcī dīxērunt: "Templum vīdimus."'
+            answers: ['Amīcī dīxērunt: "Vīdimus templum."']
+            distractors: [dīxit, vīdit]
+
+          - id: saw-08
+            type: translate
+            from: en
+            prompt: Where were you, Marcus?
+            answers: ['Ubi fuistī, Marce?', 'Marce, ubi fuistī?', 'Ubi erās, Marce?', 'Marce, ubi erās?']
+
+          - id: saw-09
+            type: choose
+            from: en
+            prompt: The teacher said, "Very good!"
+            choices: ['Magister dīxit: "Optimē!"', 'Magister dīcit: "Optimē!"', 'Magistra dīxērunt: "Optimē!"']
+            answer: 'Magister dīxit: "Optimē!"'
+
+          - id: saw-10
+            type: translate
+            from: la
+            prompt: Quid vīdistis? Nihil vīdimus.
+            answers:
+                [
+                    'What did you see? We saw nothing.',
+                    "What did you see? We didn't see anything.",
+                    'What have you seen? We have seen nothing.',
+                ]
+
+    - id: games
+      title: At the games
+      tip: >-
+          Lūdī, games, were the great public shows of Rome: chariot races in
+          the Circus Maximus, plays in the theatre. Romans backed racing teams
+          by colour, the Greens (prasinī) and the Blues (venetī) above all.
+          Some perfects double their first sound: currere, cucurrī, to run.
+      words:
+          [
+              rīsit,
+              lūdī,
+              lūdōs,
+              circus,
+              circō,
+              theātrum,
+              theātrō,
+              aurīga,
+              aurīgae,
+              vīcit,
+              vincere,
+              cucurrērunt,
+              rīsērunt,
+              lūsimus,
+              prasinī,
+              venetī,
+              vīcērunt,
+              vincit,
+              prasinus,
+              venetus,
+              prasinōs,
+              venetōs,
+          ]
+      exercises:
+          - id: games-01
+            type: match
+            pairs:
+                - [circus, racecourse]
+                - [theātrum, theatre]
+                - [aurīga, charioteer]
+                - [vīcit, he won]
+
+          - id: games-02
+            type: choose
+            prompt: Heri ad lūdōs ambulāvimus.
+            choices: [Yesterday we walked to the games., Yesterday we walked to school., Yesterday we played games.]
+            answer: Yesterday we walked to the games.
+
+          - id: games-03
+            type: gap
+            text: In circō equī ___.
+            translation: The horses ran in the circus.
+            choices: [cucurrērunt, currunt]
+            answers: [cucurrērunt]
+
+          - id: games-04
+            type: gap
+            text: Prasinī ___, venetī nōn vīcērunt!
+            translation: The Greens won, the Blues didn't win!
+            choices: [vīcērunt, vīcit]
+            answers: [vīcērunt]
+
+          - id: games-05
+            type: translate
+            from: la
+            prompt: In theātrō omnēs rīsērunt.
+            answers:
+                [
+                    'In the theatre everyone laughed.',
+                    'Everyone laughed in the theatre.',
+                    'In the theater everyone laughed.',
+                    'Everyone laughed in the theater.',
+                    'In the theatre they all laughed.',
+                    'In the theater they all laughed.',
+                ]
+
+          - id: games-06
+            type: listen
+            mode: pick
+            text: Aurīga prasinus vīcit.
+            translation: The Green charioteer won.
+            choices: [Aurīga prasinus vīcit., Aurīga venetus vīcit., Aurīgae prasinī vīcērunt.]
+
+          - id: games-07
+            type: build
+            from: en
+            prompt: After the games we played in the garden.
+            answer: Post lūdōs in hortō lūsimus.
+            answers: ['Post lūdōs lūsimus in hortō.', 'In hortō post lūdōs lūsimus.']
+            distractors: [lūdī, lūdunt]
+
+          - id: games-08
+            type: translate
+            from: en
+            prompt: The Blues won.
+            answers: ['Venetī vīcērunt.', 'Vīcērunt venetī.']
+
+          - id: games-09
+            type: choose
+            from: en
+            prompt: Who won?
+            choices: ['Quis vīcit?', 'Quis vincit?', 'Quid vīcit?']
+            answer: Quis vīcit?
+
+          - id: games-10
+            type: translate
+            from: la
+            prompt: Marcus prasinōs amat, sed Sextus venetōs.
+            answers:
+                [
+                    'Marcus loves the Greens, but Sextus the Blues.',
+                    'Marcus likes the Greens, but Sextus likes the Blues.',
+                    'Marcus loves the Greens, but Sextus loves the Blues.',
+                    'Marcus supports the Greens, but Sextus the Blues.',
+                    'Marcus supports the Greens, but Sextus supports the Blues.',
+                    'Marcus likes the Greens, but Sextus the Blues.',
+                ]
+
+    - id: came
+      title: They came, we left
+      tip: >-
+          Some perfects only lengthen a vowel: venit, he comes, and vēnit, he
+          came; legit, he reads, and lēgit, he read. Written without macrons,
+          as Romans did, they look the same, and the story tells which is meant.
+          Others change more: manēre, mānsī; discēdere, discessī.
+      words:
+          [
+              vēnērunt,
+              discessit,
+              discessimus,
+              intrāvērunt,
+              mānsit,
+              mānsī,
+              respondit,
+              audīvī,
+              audīvit,
+              scrīpsī,
+              scrīpsit,
+              lēgī,
+              pluēbat,
+              pluere,
+              rogāvit,
+              rogāre,
+              tuam,
+              respondī,
+              nūntius,
+              nūntium,
+              audīvistī,
+          ]
+      exercises:
+          - id: came-01
+            type: match
+            pairs:
+                - [vēnērunt, they came]
+                - [discessit, he left]
+                - [mānsī, I stayed]
+                - [respondit, she answered]
+
+          - id: came-02
+            type: choose
+            prompt: Amīcī vēnērunt et intrāvērunt.
+            choices:
+                [The friends came and went in., The friends are coming and going in., The friends left and went home.]
+            answer: The friends came and went in.
+
+          - id: came-03
+            type: gap
+            text: Heri domī ___, quia pluēbat.
+            translation: Yesterday I stayed at home, because it was raining.
+            choices: [mānsī, mānsit, manet]
+            answers: [mānsī]
+
+          - id: came-04
+            type: gap
+            text: Magister rogāvit, sed Sextus nōn ___.
+            translation: The teacher asked, but Sextus didn't answer.
+            choices: [respondit, respondet]
+            answers: [respondit]
+
+          - id: came-05
+            type: translate
+            from: la
+            prompt: Epistulam tuam lēgī et statim respondī.
+            answers:
+                [
+                    'I read your letter and answered at once.',
+                    'I read your letter and replied at once.',
+                    'I read your letter and answered immediately.',
+                    'I read your letter and replied right away.',
+                    'I have read your letter and answered at once.',
+                    'I read your letter and answered right away.',
+                    'I read your letter and replied immediately.',
+                ]
+
+          - id: came-06
+            type: listen
+            mode: pick
+            text: Post cēnam discessimus.
+            translation: We left after dinner.
+            choices: [Post cēnam discessimus., Post cēnam discēdimus., Ante cēnam discessimus.]
+
+          - id: came-07
+            type: build
+            from: en
+            prompt: Julia heard the news and wrote a letter.
+            answer: Iūlia nūntium audīvit et epistulam scrīpsit.
+            answers: ['Iūlia nūntium audīvit et scrīpsit epistulam.', 'Nūntium Iūlia audīvit et epistulam scrīpsit.']
+            distractors: [audit, scrībit]
+
+          - id: came-08
+            type: translate
+            from: en
+            prompt: I wrote a letter to my mother.
+            answers:
+                [
+                    'Mātrī epistulam scrīpsī.',
+                    'Epistulam mātrī scrīpsī.',
+                    'Mātrī meae epistulam scrīpsī.',
+                    'Epistulam mātrī meae scrīpsī.',
+                    'Ego mātrī epistulam scrīpsī.',
+                    'Scrīpsī epistulam mātrī.',
+                    'Scrīpsī mātrī epistulam.',
+                ]
+
+          - id: came-09
+            type: choose
+            from: en
+            prompt: Grandfather came to Rome by carriage.
+            choices: [Avus raedā Rōmam vēnit., Avus raedā Rōmae vēnit., Avus raedam Rōmā vēnit.]
+            answer: Avus raedā Rōmam vēnit.
+
+          - id: came-10
+            type: translate
+            from: la
+            prompt: Quid audīvistī? Nihil audīvī.
+            answers:
+                [
+                    'What did you hear? I heard nothing.',
+                    "What did you hear? I didn't hear anything.",
+                    'What have you heard? I have heard nothing.',
+                ]
+
+    - id: story
+      title: Suddenly, a thief!
+      tip: >-
+          A story needs both pasts: the imperfect sets the scene, what was going
+          on, and the perfect tells what happened. Dum dormiēbam, fūr intrāvit:
+          while I was sleeping, a thief came in. Subitō, suddenly, and tandem,
+          at last, move a story on.
+      words:
+          [
+              meam,
+              subitō,
+              tandem,
+              postquam,
+              fūr,
+              fūrem,
+              cēpit,
+              invēnit,
+              invēnī,
+              invenīre,
+              dormiēbam,
+              cucurrī,
+              intrāvit,
+              intrābat,
+              cēnābāmus,
+              cēnāvimus,
+              cēnāvērunt,
+              clāmābant,
+              currēbant,
+              gaudēbat,
+              cecidit,
+              cadere,
+              vīcimus,
+              vincēbant,
+              circum,
+          ]
+      exercises:
+          - id: story-01
+            type: choose
+            prompt: Dum dormiēbam, fūr intrāvit.
+            choices:
+                [
+                    'While I was sleeping, a thief came in.',
+                    'While a thief was coming in, I slept.',
+                    'When I slept, a thief comes in.',
+                ]
+            answer: While I was sleeping, a thief came in.
+
+          - id: story-02
+            type: match
+            pairs:
+                - [subitō, suddenly]
+                - [tandem, at last]
+                - [postquam, after]
+                - [fūr, thief]
+
+          - id: story-03
+            type: gap
+            text: Subitō pater fūrem ___.
+            translation: Suddenly father caught the thief.
+            choices: [cēpit, capit]
+            answers: [cēpit]
+
+          - id: story-04
+            type: gap
+            text: Dum Marcus ___, Iūlia pecūniam invēnit.
+            translation: While Marcus was reading, Julia found the money.
+            choices: [legēbat, lēgit]
+            answers: [legēbat]
+
+          - id: story-05
+            type: translate
+            from: la
+            prompt: Tandem pecūniam meam invēnī!
+            answers:
+                [
+                    'At last I found my money!',
+                    'I found my money at last!',
+                    'Finally I found my money!',
+                    'I finally found my money!',
+                    'At last I have found my money!',
+                ]
+
+          - id: story-06
+            type: listen
+            mode: type
+            text: Subitō ad forum cucurrī.
+            translation: Suddenly I ran to the forum.
+
+          - id: story-07
+            type: build
+            from: en
+            prompt: After the thief left, we came home.
+            answer: Postquam fūr discessit, domum vēnimus.
+            answers: ['Postquam fūr discessit, vēnimus domum.']
+            distractors: [fūrem, discēdit]
+
+          - id: story-08
+            type: translate
+            from: en
+            prompt: The thief took the money.
+            answers:
+                [
+                    'Fūr pecūniam cēpit.',
+                    'Fūr cēpit pecūniam.',
+                    'Pecūniam fūr cēpit.',
+                    'Pecūniam cēpit fūr.',
+                    'Cēpit fūr pecūniam.',
+                    'Cēpit pecūniam fūr.',
+                ]
+
+          - id: story-09
+            type: choose
+            from: en
+            prompt: While we were having dinner, grandfather came in.
+            choices: ['Dum cēnābāmus, avus intrāvit.', 'Dum cēnāvimus, avus intrābat.', 'Dum cēnāmus, avus intrat.']
+            answer: Dum cēnābāmus, avus intrāvit.
+
+          - id: story-10
+            type: translate
+            from: la
+            prompt: Puer stilum nōn invēnit, itaque pēnsum nōn fēcit.
+            answers:
+                [
+                    'The boy did not find his stylus, so he did not do his homework.',
+                    'The boy could not find his stylus, so he did not do his homework.',
+                    'The boy did not find the stylus, and so he did not do the homework.',
+                ]
+
+reading:
+    title: Ad lūdōs
+    text: |
+        Heri Marcus et Sextus cum patre ad lūdōs ambulāvērunt. In circō multī virī et fēminae erant, et omnēs clāmābant.
+        Marcus prasinōs amat, sed Sextus venetōs. Aurīgae in circum vēnērunt, et equī cucurrērunt. Dum equī currēbant, omnēs clāmābant: "Prasinī!" "Venetī!"
+        Subitō equus venetus cecidit! Sextus nōn rīsit. Tandem aurīga prasinus vīcit. Marcus gaudēbat et clāmāvit: "Vīcimus!"
+        Post lūdōs ad tabernam ambulāvērunt. Ibi cēnāvērunt, et pater fābulam nārrāvit: ōlim, dum puer erat, venetī semper vincēbant.
+        Vesperī domum vēnērunt. Sextus fessus erat, sed laetus: "Crās venetī vincere possunt!"
