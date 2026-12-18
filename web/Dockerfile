@@ -39,5 +39,6 @@ ENV APP_ENV=production APP_DEBUG=false SERVER_HOST=0.0.0.0 SERVER_PORT=8000 LOG_
 EXPOSE 8000
 VOLUME /app/storage
 
+# The guided courses ship in the binary: importing them again only changes what changed.
 # The SSR server runs next to the app; if it stops, pages render in the browser.
-CMD ["sh", "-c", "./openlingq migrate --force && { node bootstrap/ssr/app.js & } && exec ./openlingq"]
+CMD ["sh", "-c", "./openlingq migrate --force && ./openlingq courses:import && { node bootstrap/ssr/app.js & } && exec ./openlingq"]

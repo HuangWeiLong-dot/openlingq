@@ -27,12 +27,12 @@ x-after-migrate: &after-migrate
             condition: service_healthy
 
 services:
-    # Runs the migrations once, before the app and the worker start.
+    # Runs the migrations and imports the guided courses once, before the app and the worker start.
     migrate:
         <<: *app
         build: .
         restart: 'no'
-        command: ['./openlingq', 'migrate', '--force']
+        command: ['sh', '-c', './openlingq migrate --force && ./openlingq courses:import']
         depends_on:
             db:
                 condition: service_healthy

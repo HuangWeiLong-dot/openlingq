@@ -9,7 +9,7 @@ The repository ships a `Dockerfile` and a `compose.yaml`. Together they build th
 
 | Service | Image | What it does |
 | --- | --- | --- |
-| `migrate` | `openlingq:local`, built from the `Dockerfile` | Runs `./openlingq migrate --force` once, then exits. |
+| `migrate` | `openlingq:local`, built from the `Dockerfile` | Runs `./openlingq migrate --force` and `./openlingq courses:import` once, then exits. |
 | `app` | `openlingq:local` | Serves the app on port `8000`. |
 | `worker` | `openlingq:local` | Runs `./openlingq queue:work`: article, YouTube and audio imports, and Stripe syncs. |
 | `db` | `postgres:18-alpine` | The database, with user, password and database all named `openlingq`. |
@@ -46,7 +46,7 @@ The image is Debian bookworm with:
 
 It runs as an unprivileged `openlingq` user, with `APP_ENV=production`, `APP_DEBUG=false`, `SERVER_HOST=0.0.0.0`, `SERVER_PORT=8000` and `LOG_CHANNEL=stderr` set. Values in your `.env` file override these, except `APP_ENV` and `APP_DEBUG`, which `compose.yaml` forces.
 
-Its default command runs `./openlingq migrate --force`, then serves, so the image also works on its own with `docker run`.
+Its default command runs `./openlingq migrate --force` and `./openlingq courses:import`, then serves, so the image also works on its own with `docker run`.
 
 ## First run
 

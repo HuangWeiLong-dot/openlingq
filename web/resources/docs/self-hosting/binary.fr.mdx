@@ -69,9 +69,10 @@ cd /srv/openlingq
 
 ```bash
 ./openlingq migrate --force
+./openlingq courses:import
 ```
 
-En production, `migrate` demande une confirmation, sauf si vous passez `--force`. Lancez-la après chaque mise à jour, avant de redémarrer le serveur.
+En production, `migrate` demande une confirmation, sauf si vous passez `--force`. `courses:import` charge les [cours guidés](/docs/courses) fournis avec l’exécutable ; il ne change que ce qui a changé, et garde la progression de chacun. Lancez les deux après chaque mise à jour, avant de redémarrer le serveur.
 
 ## Lancer le serveur et le worker
 

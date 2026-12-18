@@ -69,9 +69,10 @@ cd /srv/openlingq
 
 ```bash
 ./openlingq migrate --force
+./openlingq courses:import
 ```
 
-In production, `migrate` asks for confirmation unless you pass `--force`. Run it after every upgrade, before you restart the server.
+In production, `migrate` asks for confirmation unless you pass `--force`. `courses:import` loads the [guided courses](/docs/courses) that ship in the binary; it only changes what changed, and keeps everyone's progress. Run both after every upgrade, before you restart the server.
 
 ## Run the server and the worker
 
