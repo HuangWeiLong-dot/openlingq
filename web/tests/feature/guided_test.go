@@ -43,6 +43,15 @@ func importCourses(t *testing.T, client *laraveltest.Client) guided.Course {
 	return guided.Course{}
 }
 
+func lessonsCount(course guided.Course) int {
+	n := 0
+	for _, unit := range course.Units {
+		n += len(unit.Lessons)
+	}
+
+	return n
+}
+
 func rightAnswer(e guided.Exercise) map[string]any {
 	switch {
 	case e.Type == guided.Match:
@@ -75,9 +84,21 @@ func contentExercises(course guided.Course) map[string]guided.Exercise {
 	return all
 }
 
+// spanishCourse is the Spanish course in the database: lesson and unit slugs
+// are unique in a course, not across courses.
+func spanishCourse(t *testing.T, client *laraveltest.Client) models.GuidedCourse {
+	t.Helper()
+	course, err := model.Query[models.GuidedCourse]().WhereEq("slug", "es-en").First(client.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	return course
+}
+
 func guidedLesson(t *testing.T, client *laraveltest.Client, slug string) models.GuidedLesson {
 	t.Helper()
-	lesson, err := model.Query[models.GuidedLesson]().WhereEq("slug", slug).First(client.Context())
+	lesson, err := model.Query[models.GuidedLesson]().WhereEq("guided_course_id", spanishCourse(t, client).ID).WhereEq("slug", slug).First(client.Context())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -87,7 +108,7 @@ func guidedLesson(t *testing.T, client *laraveltest.Client, slug string) models.
 
 func guidedUnit(t *testing.T, client *laraveltest.Client, slug string) models.GuidedUnit {
 	t.Helper()
-	unit, err := model.Query[models.GuidedUnit]().WhereEq("slug", slug).First(client.Context())
+	unit, err := model.Query[models.GuidedUnit]().WhereEq("guided_course_id", spanishCourse(t, client).ID).WhereEq("slug", slug).First(client.Context())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -197,20 +218,21 @@ func TestReimportingKeepsProgressAndDropsRemovedLessons(t *testing.T) {
 
 	client.AssertDatabaseHas("guided_lessons", db.Values{"id": hello.ID, "title": "Hi and bye"})
 	client.AssertDatabaseHas("guided_lesson_completions", db.Values{"guided_lesson_id": hello.ID})
-	client.AssertDatabaseMissing("guided_lessons", db.Values{"slug": "people"})
-	client.AssertDatabaseMissing("guided_exercises", db.Values{"slug": "people-01"})
+	spanish := spanishCourse(t, client)
+	client.AssertDatabaseMissing("guided_lessons", db.Values{"slug": "people", "guided_course_id": spanish.ID})
+	client.AssertDatabaseMissing("guided_exercises", db.Values{"slug": "people-01", "guided_course_id": spanish.ID})
 }
 
 func TestThePickerListsTheCoursesWithTheStreak(t *testing.T) {
 	client := tests.New(t)
-	importCourses(t, client)
+	course := importCourses(t, client)
 	user := client.Create(factories.User.State(factories.StudyingSpanish))
 
 	client.ActingAs(&user).Get("/guided").
 		AssertOK().
 		AssertInertia("Guided/Index").
 		AssertProp("courses.0.slug", "es-en").
-		AssertProp("courses.0.lessons_count", 5).
+		AssertProp("courses.0.lessons_count", lessonsCount(course)).
 		AssertProp("courses.0.completed_count", 0).
 		AssertProp("stats.streak", 0).
 		AssertProp("stats.daily_goal", 20)
@@ -433,8 +455,11 @@ func TestPassingAUnitTestSkipsTheUnit(t *testing.T) {
 
 	completion := play(t, api, course, attempt, map[string]bool{attempt.Exercises[0].Key: true})
 
-	if !completion.Passed || completion.XP != actions.TestPassedXP || !completion.UnitCompleted || completion.Next != nil {
+	if !completion.Passed || completion.XP != actions.TestPassedXP || !completion.UnitCompleted {
 		t.Errorf("completion = %+v", completion)
+	}
+	if next := course.Units[1].Lessons[0].ID; completion.Next == nil || completion.Next.Slug != next {
+		t.Errorf("next = %+v, want the next unit's %s", completion.Next, next)
 	}
 	client.AssertDatabaseCount("guided_lesson_completions", 5)
 	client.AssertDatabaseHas("guided_lesson_completions", db.Values{"user_id": user.ID, "tested_out": true})
