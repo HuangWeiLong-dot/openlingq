@@ -1,0 +1,636 @@
+id: family-and-numbers
+title: Family and numbers
+description: 'Count to a hundred, talk about your family with έχω, "I have", and say how old people are.'
+cefr: A1
+
+words:
+    # Lesson one-to-ten
+    - { text: τρία, gloss: three (with neuter words) }
+    - { text: τρεις, gloss: three (with masculine and feminine words) }
+    - { text: τέσσερα, gloss: four (with neuter words) }
+    - { text: τέσσερις, gloss: four (with masculine and feminine words) }
+    - { text: εφτά, gloss: seven }
+    - { text: επτά, gloss: seven (more formal) }
+    - { text: οχτώ, gloss: eight }
+    - { text: οκτώ, gloss: eight (more formal) }
+    - { text: εννιά, gloss: nine }
+    - { text: εννέα, gloss: nine (more formal) }
+    - { text: πόσα, gloss: how many (with neuter words) }
+
+    # Lesson have
+    - { text: έχω, gloss: I have; to have }
+    - { text: έχεις, gloss: you have (to a friend), lemma: έχω }
+    - { text: έχει, gloss: he has; she has; it has; there is; there are, lemma: έχω }
+    - { text: έχουμε, gloss: we have, lemma: έχω }
+    - { text: έχετε, gloss: 'you have (polite, or to several people)', lemma: έχω }
+    - { text: έχουν, gloss: they have, lemma: έχω }
+    - { text: έναν, gloss: 'a, an; one (masculine, after a verb)' }
+    - { text: φίλο, gloss: friend (after a verb or a preposition), lemma: φίλος }
+    - { text: σκύλο, gloss: dog (after a verb or a preposition), lemma: σκύλος }
+    - { text: υπολογιστή, gloss: computer (after a verb or a preposition), lemma: υπολογιστής }
+    - { text: τον, gloss: 'the; him (masculine, after a verb or a preposition)' }
+
+    # Lesson family
+    - { text: οικογένειά, gloss: 'family (οικογένεια, with a second tonos before μου, σου...)', lemma: οικογένεια }
+    - { text: μητέρα, gloss: mother }
+    - { text: πατέρας, gloss: father }
+    - { text: πατέρα, gloss: father (after a verb or a preposition), lemma: πατέρας }
+    - { text: αδερφός, gloss: brother }
+    - { text: αδερφό, gloss: brother (after a verb or a preposition), lemma: αδερφός }
+    - { text: αδερφή, gloss: sister }
+    - { text: αδέρφια, gloss: brothers and sisters; siblings, lemma: αδερφός }
+    - { text: γιος, gloss: son }
+    - { text: γιο, gloss: son (after a verb or a preposition), lemma: γιος }
+    - { text: κόρη, gloss: daughter }
+    - { text: γονείς, gloss: parents }
+    - { text: παππούς, gloss: grandfather; grandpa }
+
+    # Lesson to-a-hundred
+    - { text: έντεκα, gloss: eleven }
+    - { text: δώδεκα, gloss: twelve }
+    - { text: δεκαπέντε, gloss: fifteen }
+    - { text: δεκαοχτώ, gloss: eighteen }
+    - { text: είκοσι, gloss: twenty }
+    - { text: τριάντα, gloss: thirty }
+    - { text: σαράντα, gloss: forty }
+    - { text: πενήντα, gloss: fifty }
+    - { text: εξήντα, gloss: sixty }
+    - { text: εβδομήντα, gloss: seventy }
+    - { text: ογδόντα, gloss: eighty }
+    - { text: ενενήντα, gloss: ninety }
+    - { text: εκατό, gloss: a hundred; one hundred }
+
+    # Lesson age
+    - { text: πόσων χρονών, gloss: how old (literally of how many years) }
+    - { text: πόσων, gloss: of how many }
+    - { text: χρονών, gloss: years old (literally of years) }
+    - { text: χρόνια, gloss: years }
+    - { text: παντρεμένος, gloss: married (of a man) }
+    - { text: παντρεμένη, gloss: married (of a woman), lemma: παντρεμένος }
+    - { text: ακόμα, gloss: still; yet; more }
+
+lessons:
+    - id: one-to-ten
+      title: One to ten
+      tip: >-
+          One, three and four change with the noun: ένας φίλος, μια φίλη, ένα παιδί;
+          τρεις φίλοι, τρεις γάτες, but τρία παιδιά; τέσσερις γάτες, τέσσερα βιβλία.
+          The others never change. Seven, eight and nine have two spellings each, both
+          right: εφτά or επτά, οχτώ or οκτώ, εννιά or εννέα.
+      words: [τρία, τρεις, τέσσερα, τέσσερις, εφτά, επτά, οχτώ, οκτώ, εννιά, εννέα, πόσα]
+      exercises:
+          - id: one-to-ten-01
+            type: match
+            pairs:
+                - [τρία, three]
+                - [τέσσερα, four]
+                - [εφτά, seven]
+                - [οχτώ, eight]
+                - [εννιά, nine]
+
+          - id: one-to-ten-02
+            type: choose
+            prompt: Πέντε
+            choices: [Five, Four, Seven]
+            answer: Five
+
+          - id: one-to-ten-03
+            type: choose
+            from: en
+            prompt: three cats
+            choices: [τρεις γάτες, τρία γάτες, τρεις γάτα]
+            answer: τρεις γάτες
+
+          - id: one-to-ten-04
+            type: gap
+            text: ___ παιδιά
+            translation: three children
+            choices: [τρία, τρεις]
+            answers: [τρία]
+
+          - id: one-to-ten-05
+            type: gap
+            text: ___ γυναίκες
+            translation: four women
+            choices: [τέσσερις, τέσσερα]
+            answers: [τέσσερις]
+
+          - id: one-to-ten-06
+            type: translate
+            from: en
+            prompt: seven
+            answers: [εφτά, επτά]
+
+          - id: one-to-ten-07
+            type: translate
+            from: en
+            prompt: eight books
+            answers: [οχτώ βιβλία, οκτώ βιβλία]
+
+          - id: one-to-ten-08
+            type: listen
+            mode: pick
+            text: 'Ένα, δύο, τρία, τέσσερα.'
+            translation: 'One, two, three, four.'
+            choices: ['Ένα, δύο, τρία, τέσσερα.', 'Ένα, δύο, τρία, πέντε.', 'Δύο, τρία, τέσσερα, πέντε.']
+
+          - id: one-to-ten-09
+            type: listen
+            mode: type
+            text: 'Έξι, εφτά, οχτώ.'
+            translation: 'Six, seven, eight.'
+            answers: ['Έξι, επτά, οκτώ.', 'Έξι, εφτά, οκτώ.', 'Έξι, επτά, οχτώ.']
+
+          - id: one-to-ten-10
+            type: translate
+            prompt: Πόσα παιδιά; Τρία.
+            answers: ['How many children? Three.', 'How many kids? Three.']
+
+          - id: one-to-ten-11
+            type: build
+            from: en
+            prompt: Nine books and three pens.
+            answer: Εννιά βιβλία και τρία στυλό.
+            distractors: [τρεις, βιβλίο]
+
+          - id: one-to-ten-12
+            type: choose
+            prompt: Δέκα
+            choices: [Ten, Nine, Six]
+            answer: Ten
+
+          - id: one-to-ten-13
+            type: speak
+            text: 'Ένα, δύο, τρία, τέσσερα, πέντε.'
+            translation: 'One, two, three, four, five.'
+
+    - id: have
+      title: I have
+      tip: >-
+          Έχω, "I have", shows the endings of most Greek verbs: έχω, έχεις, έχει,
+          έχουμε, έχετε, έχουν. Έχει also means "there is": εδώ έχει ένα φαρμακείο.
+          The thing you have is the object, and masculine nouns drop their -ς there,
+          with έναν for "a": έχω έναν φίλο, έχω έναν σκύλο. Feminine and neuter nouns
+          don't change: έχω μια γάτα, ένα σπίτι.
+      words: [έχω, έχεις, έχει, έχουμε, έχετε, έχουν, έναν, φίλο, σκύλο, υπολογιστή, τον]
+      exercises:
+          - id: have-01
+            type: match
+            pairs:
+                - [έχω, I have]
+                - [έχεις, you have]
+                - [έχει, she has]
+                - [έχουμε, we have]
+                - [έχουν, they have]
+
+          - id: have-02
+            type: gap
+            text: Εγώ ___ μια γάτα.
+            translation: I have a cat.
+            choices: [έχω, έχει, έχουμε]
+            answers: [έχω]
+
+          - id: have-03
+            type: gap
+            text: Εσείς ___ σκύλο;
+            translation: 'Do you have a dog? (polite)'
+            choices: [έχετε, έχεις, έχουν]
+            answers: [έχετε]
+
+          - id: have-04
+            type: choose
+            prompt: Έχεις αυτοκίνητο;
+            choices: ['Do you have a car?', 'Is it your car?', 'Where is the car?']
+            answer: 'Do you have a car?'
+
+          - id: have-05
+            type: translate
+            prompt: Έχω έναν σκύλο και δύο γάτες.
+            answers: [I have a dog and two cats., I have one dog and two cats., "I've got a dog and two cats."]
+
+          - id: have-06
+            type: translate
+            from: en
+            prompt: 'Do you have a computer? (to a friend)'
+            answers: [Έχεις υπολογιστή;, Έχεις έναν υπολογιστή;]
+
+          - id: have-07
+            type: listen
+            mode: pick
+            text: Δεν έχουμε αυτοκίνητο.
+            translation: "We don't have a car."
+            choices: [Δεν έχουμε αυτοκίνητο., Δεν έχετε αυτοκίνητο., Δεν έχουν αυτοκίνητο.]
+
+          - id: have-08
+            type: build
+            from: en
+            prompt: She has a friend from Crete.
+            answer: Έχει έναν φίλο από την Κρήτη.
+            distractors: [ένας, φίλος]
+
+          - id: have-09
+            type: gap
+            text: Εδώ ___ ένα φαρμακείο.
+            translation: There is a pharmacy here.
+            choices: [έχει, είναι]
+            answers: [έχει]
+
+          - id: have-10
+            type: listen
+            mode: type
+            text: Έχουν τρία παιδιά.
+            translation: They have three children.
+
+          - id: have-11
+            type: gap
+            text: Έχεις ___ υπολογιστή μου;
+            translation: 'Do you have my computer?'
+            choices: [τον, ο]
+            answers: [τον]
+
+          - id: have-12
+            type: translate
+            from: en
+            prompt: "I don't have an umbrella."
+            answers: [Δεν έχω ομπρέλα., Δεν έχω μια ομπρέλα.]
+
+          - id: have-13
+            type: choose
+            from: en
+            prompt: I have a dog.
+            choices: [Έχω έναν σκύλο., Έχω ένας σκύλος., Έχω έναν σκύλος.]
+            answer: Έχω έναν σκύλο.
+
+          - id: have-14
+            type: speak
+            text: Έχεις κινητό;
+            translation: 'Do you have a mobile phone?'
+
+    - id: family
+      title: My family
+      tip: >-
+          Οικογένεια is stressed on its third syllable from the end, so it takes a
+          second tonos before μου: η οικογένειά μου. Masculine nouns in -ας lose their
+          -ς as objects too: ο πατέρας, but έχω πατέρα. Αδέρφια is brothers and
+          sisters together; to ask about them, say έχεις αδέρφια;
+      words: [οικογένειά, μητέρα, πατέρας, πατέρα, αδερφός, αδερφό, αδερφή, αδέρφια, γιος, γιο, κόρη, γονείς, παππούς]
+      exercises:
+          - id: family-01
+            type: match
+            pairs:
+                - [μητέρα, mother]
+                - [πατέρας, father]
+                - [αδερφός, brother]
+                - [αδερφή, sister]
+                - [παππούς, grandfather]
+
+          - id: family-02
+            type: choose
+            prompt: Ο γιος μου
+            choices: [My son, My daughter, My father]
+            answer: My son
+
+          - id: family-03
+            type: choose
+            from: en
+            prompt: my daughter
+            choices: [η κόρη μου, ο γιος μου, η αδερφή μου]
+            answer: η κόρη μου
+
+          - id: family-04
+            type: gap
+            text: Έχω έναν ___.
+            translation: I have a brother.
+            choices: [αδερφό, αδερφός]
+            answers: [αδερφό]
+
+          - id: family-05
+            type: translate
+            prompt: Έχεις αδέρφια;
+            answers:
+                [
+                    'Do you have [brothers and sisters|siblings|any brothers or sisters|any siblings]?',
+                    'Have you got [brothers and sisters|siblings|any brothers or sisters|any siblings]?',
+                ]
+
+          - id: family-06
+            type: translate
+            from: en
+            prompt: I have a son and a daughter.
+            answers: [Έχω έναν γιο και μια κόρη., Έχω μια κόρη και έναν γιο.]
+
+          - id: family-07
+            type: listen
+            mode: pick
+            text: Οι γονείς μου είναι από την Κρήτη.
+            translation: My parents are from Crete.
+            choices:
+                [
+                    Οι γονείς μου είναι από την Κρήτη.,
+                    Οι γονείς της είναι από την Κρήτη.,
+                    Οι γονείς μας είναι από την Κρήτη.,
+                ]
+
+          - id: family-08
+            type: build
+            from: en
+            prompt: My family is big.
+            answer: Η οικογένειά μου είναι μεγάλη.
+            distractors: [οικογένεια, μεγάλος]
+
+          - id: family-09
+            type: listen
+            mode: type
+            text: Ο πατέρας μου είναι Έλληνας.
+            translation: My father is Greek.
+
+          - id: family-10
+            type: translate
+            prompt: Η μητέρα του είναι Αγγλίδα.
+            answers: [His mother is English., His mother is an Englishwoman.]
+
+          - id: family-11
+            type: translate
+            from: en
+            prompt: 'Where is Grandpa?'
+            answers: [Πού είναι ο παππούς;]
+
+          - id: family-12
+            type: gap
+            text: Η γιαγιά και ο ___ είναι εδώ.
+            translation: Grandma and Grandpa are here.
+            choices: [παππούς, πατέρα]
+            answers: [παππούς]
+
+          - id: family-13
+            type: speak
+            text: Αυτή είναι η οικογένειά μου.
+            translation: This is my family.
+
+    - id: to-a-hundred
+      title: Eleven to a hundred
+      tip: >-
+          Eleven and twelve are έντεκα and δώδεκα; from thirteen on, numbers are built
+          from δεκα-: δεκατρία, δεκαπέντε, δεκαοχτώ. Tens are είκοσι, τριάντα,
+          σαράντα, πενήντα, εξήντα, εβδομήντα, ογδόντα, ενενήντα, and a hundred is
+          εκατό. Then just add the unit, with no "and": είκοσι ένα, τριάντα πέντε.
+      words:
+          [
+              έντεκα,
+              δώδεκα,
+              δεκαπέντε,
+              δεκαοχτώ,
+              είκοσι,
+              τριάντα,
+              σαράντα,
+              πενήντα,
+              εξήντα,
+              εβδομήντα,
+              ογδόντα,
+              ενενήντα,
+              εκατό,
+          ]
+      exercises:
+          - id: to-a-hundred-01
+            type: match
+            pairs:
+                - [είκοσι, twenty]
+                - [τριάντα, thirty]
+                - [σαράντα, forty]
+                - [πενήντα, fifty]
+                - [εκατό, a hundred]
+
+          - id: to-a-hundred-02
+            type: choose
+            prompt: Δώδεκα
+            choices: [Twelve, Eleven, Twenty]
+            answer: Twelve
+
+          - id: to-a-hundred-03
+            type: choose
+            from: en
+            prompt: sixty
+            choices: [εξήντα, έξι, εβδομήντα]
+            answer: εξήντα
+
+          - id: to-a-hundred-04
+            type: gap
+            text: 'Είκοσι, τριάντα, ___.'
+            translation: 'Twenty, thirty, forty.'
+            choices: [σαράντα, τέσσερα]
+            answers: [σαράντα]
+
+          - id: to-a-hundred-05
+            type: listen
+            mode: pick
+            text: Εβδομήντα πέντε ευρώ.
+            translation: Seventy-five euros.
+            choices: [Εβδομήντα πέντε ευρώ., Εβδομήντα ένα ευρώ., Ογδόντα πέντε ευρώ.]
+
+          - id: to-a-hundred-06
+            type: translate
+            from: en
+            prompt: thirty-five
+            answers: [τριάντα πέντε, '35']
+
+          - id: to-a-hundred-07
+            type: translate
+            prompt: Ενενήντα εννιά ευρώ.
+            answers: ['[Ninety nine|99] euros.']
+
+          - id: to-a-hundred-08
+            type: listen
+            mode: type
+            text: Δεκαπέντε.
+            translation: Fifteen.
+            answers: ['15']
+
+          - id: to-a-hundred-09
+            type: translate
+            from: en
+            prompt: twenty-one euros
+            answers: [είκοσι ένα ευρώ, 21 ευρώ]
+
+          - id: to-a-hundred-10
+            type: build
+            from: en
+            prompt: Eighty-eight books
+            answer: Ογδόντα οχτώ βιβλία
+            distractors: [οκτώ, βιβλίο]
+
+          - id: to-a-hundred-11
+            type: choose
+            from: en
+            prompt: eighteen
+            choices: [δεκαοχτώ, ογδόντα, οχτώ]
+            answer: δεκαοχτώ
+
+          - id: to-a-hundred-12
+            type: speak
+            text: 'Έντεκα, δώδεκα, είκοσι, εκατό.'
+            translation: 'Eleven, twelve, twenty, a hundred.'
+
+    - id: age
+      title: 'How old are you?'
+      tip: >-
+          To give an age, say είμαι τριάντα χρονών, literally "I am of thirty years".
+          The question is πόσων χρονών είσαι;, or πόσων χρονών είστε; to someone you
+          call εσείς. Παντρεμένος, "married", changes for a woman like other
+          adjectives: παντρεμένη.
+      words: [πόσων χρονών, πόσων, χρονών, χρόνια, παντρεμένος, παντρεμένη, ακόμα]
+      exercises:
+          - id: age-01
+            type: choose
+            prompt: Πόσων χρονών είσαι;
+            choices: ['How old are you?', 'How many children do you have?', 'Where are you from?']
+            answer: 'How old are you?'
+
+          - id: age-02
+            type: gap
+            text: Είμαι είκοσι πέντε ___.
+            translation: "I'm twenty-five."
+            choices: [χρονών, χρόνια]
+            answers: [χρονών]
+
+          - id: age-03
+            type: translate
+            prompt: Η κόρη μου είναι έξι χρονών.
+            answers: ['My daughter is [six|6] years old.', 'My daughter is [six|6].']
+
+          - id: age-04
+            type: translate
+            from: en
+            prompt: 'How old are you? (polite)'
+            answers: [Πόσων χρονών είστε;, Εσείς πόσων χρονών είστε;]
+
+          - id: age-05
+            type: listen
+            mode: pick
+            text: Ο παππούς μου είναι ογδόντα χρονών.
+            translation: My grandfather is eighty.
+            choices:
+                [
+                    Ο παππούς μου είναι ογδόντα χρονών.,
+                    Ο παππούς μου είναι οχτώ χρονών.,
+                    Ο παππούς μου είναι ενενήντα χρονών.,
+                ]
+
+          - id: age-06
+            type: match
+            pairs:
+                - [πόσων χρονών, how old]
+                - [χρόνια, years]
+                - [ακόμα, still]
+                - [παντρεμένος, married]
+                - [πόσα, how many]
+
+          - id: age-07
+            type: build
+            from: en
+            prompt: 'Is she married?'
+            answer: Είναι παντρεμένη;
+            distractors: [παντρεμένος, είσαι]
+
+          - id: age-08
+            type: translate
+            prompt: Δεν είμαι παντρεμένος ακόμα.
+            answers: [I am not married yet., I am still not married.]
+
+          - id: age-09
+            type: choose
+            from: en
+            prompt: "I'm thirty."
+            choices: [Είμαι τριάντα χρονών., Έχω τριάντα χρονών., Είμαι τρία χρονών.]
+            answer: Είμαι τριάντα χρονών.
+
+          - id: age-10
+            type: listen
+            mode: type
+            text: Πόσων χρονών είναι ο γιος σας;
+            translation: 'How old is your son?'
+
+          - id: age-11
+            type: translate
+            from: en
+            prompt: My brother is forty years old.
+            answers: [Ο αδερφός μου είναι σαράντα χρονών., Ο αδερφός μου είναι 40 χρονών.]
+
+          - id: age-12
+            type: speak
+            text: Είμαι τριάντα πέντε χρονών και είμαι παντρεμένη.
+            translation: "I'm thirty-five and I'm married."
+
+# The unit's graded reading: only words the course has taught so far.
+reading:
+    title: Η οικογένειά μου
+    text: |
+        Με λένε Γιώργο και είμαι σαράντα δύο χρονών. Είμαι από την Αθήνα.
+        Είμαι παντρεμένος. Η γυναίκα μου, η Κατερίνα, είναι από την Κρήτη. Είναι τριάντα εννιά χρονών.
+        Έχουμε δύο παιδιά, έναν γιο και μια κόρη. Ο γιος μας, ο Νίκος, είναι δώδεκα χρονών. Η κόρη μας, η Σοφία, είναι μόνο έξι.
+        Έχω και έναν αδερφό, τον Κώστα. Ο Κώστας δεν είναι παντρεμένος ακόμα. Έχει μια γάτα και έναν σκύλο!
+        Οι γονείς μου είναι εβδομήντα και εβδομήντα πέντε χρονών. Ο παππούς μου είναι ενενήντα πέντε!
+        Η οικογένειά μου είναι μεγάλη, αλλά είναι μια πολύ καλή οικογένεια.
+
+# The unit test: new sentences from the whole unit.
+test:
+    - id: family-and-numbers-test-01
+      type: choose
+      prompt: Η αδερφή της
+      choices: [Her sister, His sister, Her brother]
+      answer: Her sister
+
+    - id: family-and-numbers-test-02
+      type: choose
+      from: en
+      prompt: my parents
+      choices: [οι γονείς μου, οι γονείς σου, ο πατέρας μου]
+      answer: οι γονείς μου
+
+    - id: family-and-numbers-test-03
+      type: gap
+      text: Πόσα ___ έχεις;
+      translation: 'How many children do you have?'
+      choices: [παιδιά, παιδί]
+      answers: [παιδιά]
+
+    - id: family-and-numbers-test-04
+      type: listen
+      mode: pick
+      text: Έχουμε τέσσερα παιδιά.
+      translation: We have four children.
+      choices: [Έχουμε τέσσερα παιδιά., Έχουμε τρία παιδιά., Έχουν τέσσερα παιδιά.]
+
+    - id: family-and-numbers-test-05
+      type: listen
+      mode: type
+      text: Είμαι πενήντα χρονών.
+      translation: "I'm fifty."
+
+    - id: family-and-numbers-test-06
+      type: translate
+      prompt: Ο αδερφός μου έχει δύο παιδιά.
+      answers: ['My brother has two [children|kids].', 'My brother has got two [children|kids].']
+
+    - id: family-and-numbers-test-07
+      type: translate
+      from: en
+      prompt: 'Do you have a brother? (to a friend)'
+      answers: [Έχεις αδερφό;, Έχεις έναν αδερφό;]
+
+    - id: family-and-numbers-test-08
+      type: build
+      from: en
+      prompt: My father is sixty years old.
+      answer: Ο πατέρας μου είναι εξήντα χρονών.
+      distractors: [έξι, έχει]
+
+    - id: family-and-numbers-test-09
+      type: translate
+      prompt: Είναι είκοσι οχτώ χρονών.
+      answers: ['[He|She] is [twenty eight|28] years old.', '[He|She] is [twenty eight|28].']
+
+    - id: family-and-numbers-test-10
+      type: translate
+      from: en
+      prompt: There are twelve books here.
+      answers: [Εδώ έχει δώδεκα βιβλία., Έχει δώδεκα βιβλία εδώ., Εδώ είναι δώδεκα βιβλία.]
