@@ -1,0 +1,703 @@
+id: shopping
+title: Shopping
+description: Buy clothes, talk about colours and sizes, ask what things cost and pay.
+cefr: A1
+
+words:
+    # Lesson clothes
+    - { text: ropa, gloss: clothes; clothing }
+    - { text: camisa, gloss: shirt }
+    - { text: camiseta, gloss: T-shirt }
+    - { text: camisetas, gloss: T-shirts, lemma: camiseta }
+    - { text: pantalones, gloss: trousers; pants }
+    - { text: falda, gloss: skirt }
+    - { text: vestido, gloss: dress }
+    - { text: zapatos, gloss: shoes }
+    - { text: chaqueta, gloss: jacket }
+    - { text: llevar, gloss: to wear; to carry; to take }
+    - { text: llevo, gloss: I wear; I carry; I take, lemma: llevar }
+    - { text: llevas, gloss: you wear; you carry (to a friend), lemma: llevar }
+    - { text: lleva, gloss: he wears; she wears; you wear (formal), lemma: llevar }
+
+    # Lesson colours
+    - { text: color, gloss: colour }
+    - { text: de qué color, gloss: what colour }
+    - { text: rojo, gloss: red }
+    - { text: roja, gloss: red (with feminine words), lemma: rojo }
+    - { text: negro, gloss: black }
+    - { text: negra, gloss: black (with feminine words), lemma: negro }
+    - { text: negros, gloss: black (with masculine plural words), lemma: negro }
+    - { text: blanco, gloss: white }
+    - { text: blanca, gloss: white (with feminine words), lemma: blanco }
+    - { text: blancos, gloss: white (with masculine plural words), lemma: blanco }
+    - { text: blancas, gloss: white (with feminine plural words), lemma: blanco }
+    - { text: azul, gloss: blue }
+    - { text: azules, gloss: blue (plural), lemma: azul }
+    - { text: verde, gloss: green }
+    - { text: verdes, gloss: green (plural), lemma: verde }
+    - { text: gris, gloss: grey; gray }
+    - { text: grises, gloss: grey; gray (plural), lemma: gris }
+    - { text: amarillo, gloss: yellow }
+    - { text: amarilla, gloss: yellow (with feminine words), lemma: amarillo }
+    - { text: amarillas, gloss: yellow (with feminine plural words), lemma: amarillo }
+
+    # Lesson prices
+    - { text: cuánto, gloss: how much }
+    - { text: cuánto cuesta, gloss: 'how much is it?; how much does it cost?' }
+    - { text: costar, gloss: to cost }
+    - { text: cuesta, gloss: it costs, lemma: costar }
+    - { text: cuestan, gloss: they cost, lemma: costar }
+    - { text: euro, gloss: euro }
+    - { text: euros, gloss: euros, lemma: euro }
+    - { text: peso, gloss: peso (money in Mexico and other countries); weight }
+    - { text: pesos, gloss: pesos, lemma: peso }
+    - { text: dólares, gloss: dollars }
+    - { text: caro, gloss: expensive; dear }
+    - { text: cara, gloss: expensive (with feminine words); face, lemma: caro }
+    - { text: caros, gloss: expensive (with masculine plural words), lemma: caro }
+    - { text: barato, gloss: cheap; inexpensive }
+    - { text: barata, gloss: cheap (with feminine words), lemma: barato }
+    - { text: baratos, gloss: cheap (with masculine plural words), lemma: barato }
+    - { text: baratas, gloss: cheap (with feminine plural words), lemma: barato }
+    - { text: demasiado, gloss: too; too much }
+    - { text: ciento, gloss: a hundred (in 101 to 199) }
+    - { text: doscientos, gloss: two hundred }
+    - { text: quinientos, gloss: five hundred }
+    - { text: mil, gloss: a thousand; one thousand }
+
+    # Lesson this-that
+    - { text: estos, gloss: these (with masculine words), lemma: este }
+    - { text: estas, gloss: these (with feminine words), lemma: esta }
+    - { text: ese, gloss: that (with masculine words) }
+    - { text: esa, gloss: that (with feminine words), lemma: ese }
+    - { text: esos, gloss: those (with masculine words), lemma: ese }
+    - { text: esas, gloss: those (with feminine words), lemma: ese }
+    - { text: preferir, gloss: to prefer }
+    - { text: prefiero, gloss: I prefer, lemma: preferir }
+    - { text: prefieres, gloss: you prefer (to a friend), lemma: preferir }
+    - { text: prefiere, gloss: he prefers; she prefers; you prefer (formal), lemma: preferir }
+    - { text: otro, gloss: another; other }
+    - { text: otra, gloss: another; other (with feminine words), lemma: otro }
+    - { text: talla, gloss: size (of clothes) }
+
+    # Lesson pay
+    - { text: lo, gloss: it; him (as object) }
+    - { text: me lo llevo, gloss: I'll take it }
+    - { text: lo siento, gloss: I'm sorry }
+    - { text: siento, gloss: I feel; I'm sorry (in lo siento), lemma: sentir }
+    - { text: sentir, gloss: to feel; to be sorry }
+    - { text: compro, gloss: I buy, lemma: comprar }
+    - { text: compras, gloss: you buy (to a friend); shopping, lemma: comprar }
+    - { text: compra, gloss: he buys; she buys; you buy (formal), lemma: comprar }
+    - { text: pagar, gloss: to pay }
+    - { text: pago, gloss: I pay; payment, lemma: pagar }
+    - { text: paga, gloss: he pays; she pays; you pay (formal), lemma: pagar }
+    - { text: tarjeta, gloss: card }
+    - { text: efectivo, gloss: cash }
+    - { text: en efectivo, gloss: in cash }
+    - { text: necesitar, gloss: to need }
+    - { text: necesito, gloss: I need, lemma: necesitar }
+    - { text: necesitas, gloss: you need (to a friend), lemma: necesitar }
+    - { text: necesita, gloss: he needs; she needs; you need (formal), lemma: necesitar }
+    - { text: poder, gloss: to be able to; can }
+    - { text: puedo, gloss: I can; may I, lemma: poder }
+
+lessons:
+    - id: clothes
+      title: What are you wearing?
+      tip: >-
+          Llevar means "to wear" as well as "to carry": hoy llevo una camisa blanca. Pantalones is plural, like
+          "trousers": los pantalones.
+      words:
+          [
+              ropa,
+              camisa,
+              camiseta,
+              camisetas,
+              pantalones,
+              falda,
+              vestido,
+              zapatos,
+              chaqueta,
+              llevar,
+              llevo,
+              llevas,
+              lleva,
+          ]
+      exercises:
+          - id: clothes-01
+            type: choose
+            prompt: Llevo una camiseta.
+            choices: [I'm wearing a T-shirt., I'm buying a T-shirt., I have a shirt.]
+            answer: I'm wearing a T-shirt.
+
+          - id: clothes-02
+            type: match
+            pairs:
+                - [camisa, shirt]
+                - [falda, skirt]
+                - [vestido, dress]
+                - [zapatos, shoes]
+                - [chaqueta, jacket]
+
+          - id: clothes-03
+            type: gap
+            text: Hoy Ana ___ un vestido.
+            translation: Today Ana is wearing a dress.
+            choices: [lleva, llevo, llevas]
+            answers: [lleva]
+
+          - id: clothes-04
+            type: translate
+            from: es
+            prompt: Mi hermano lleva pantalones y una camisa.
+            answers: ['My brother [is wearing|wears] [trousers|pants] and a shirt.']
+
+          - id: clothes-05
+            type: build
+            from: en
+            prompt: I'm wearing a jacket.
+            answer: Llevo una chaqueta.
+            distractors: [lleva, un]
+
+          - id: clothes-06
+            type: listen
+            mode: type
+            text: No me gusta esta ropa.
+            translation: I don't like these clothes.
+
+          - id: clothes-07
+            type: translate
+            from: en
+            prompt: What are you wearing? (to a friend)
+            answers: ['¿Qué llevas[ tú|]?']
+
+          - id: clothes-08
+            type: choose
+            from: en
+            prompt: a skirt and a T-shirt
+            choices: [una falda y una camiseta, un falda y una camiseta, una falda y un camiseta]
+            answer: una falda y una camiseta
+
+          - id: clothes-09
+            type: translate
+            from: en
+            prompt: She's wearing a dress.
+            answers: ['[Ella |]lleva un vestido.']
+
+          - id: clothes-10
+            type: gap
+            text: Me gusta tu ___.
+            translation: I like your dress.
+            answers: [vestido]
+
+          - id: clothes-11
+            type: translate
+            from: es
+            prompt: La ropa de esta tienda es bonita.
+            answers: ['The [clothes|clothing] in this [shop|store] [are|is] [nice|pretty|lovely|beautiful].']
+
+          - id: clothes-12
+            type: speak
+            text: Llevo pantalones, una camisa y una chaqueta.
+            translation: I'm wearing trousers, a shirt and a jacket.
+
+    - id: colours
+      title: Colours
+      tip: >-
+          Colours go after the noun and agree with it like other adjectives: una falda roja, zapatos negros.
+          Colours ending in -e or a consonant (verde, azul, gris) change only in the plural: verdes, azules,
+          grises.
+      words:
+          [
+              color,
+              de qué color,
+              rojo,
+              roja,
+              negro,
+              negra,
+              negros,
+              blanco,
+              blanca,
+              blancos,
+              blancas,
+              azul,
+              azules,
+              verde,
+              verdes,
+              gris,
+              grises,
+              amarillo,
+              amarilla,
+              amarillas,
+          ]
+      exercises:
+          - id: colours-01
+            type: choose
+            prompt: una camisa blanca
+            choices: [a white shirt, a black shirt, a white skirt]
+            answer: a white shirt
+
+          - id: colours-02
+            type: match
+            pairs:
+                - [rojo, red]
+                - [negro, black]
+                - [blanco, white]
+                - [azul, blue]
+                - [verde, green]
+                - [amarillo, yellow]
+
+          - id: colours-03
+            type: gap
+            text: Tengo una falda ___.
+            translation: I have a red skirt.
+            choices: [roja, rojo]
+            answers: [roja]
+
+          - id: colours-04
+            type: gap
+            text: Me gustan los zapatos ___.
+            translation: I like the black shoes.
+            choices: [negros, negro, negra]
+            answers: [negros]
+
+          - id: colours-05
+            type: translate
+            from: es
+            prompt: ¿De qué color es tu carro?
+            answers: ['What [colour|color] is your car?']
+
+          - id: colours-06
+            type: build
+            from: en
+            prompt: My jacket is blue.
+            answer: Mi chaqueta es azul.
+            distractors: [azules, está]
+
+          - id: colours-07
+            type: listen
+            mode: pick
+            text: Llevo pantalones grises.
+            translation: I'm wearing grey trousers.
+            choices: [Llevo pantalones grises., Llevo pantalones verdes., Llevo pantalones azules.]
+
+          - id: colours-08
+            type: translate
+            from: en
+            prompt: I like the green dress.
+            answers: [Me gusta el vestido verde.]
+
+          - id: colours-09
+            type: choose
+            from: en
+            prompt: white shoes
+            choices: [zapatos blancos, zapatos blancas, blancos zapatos]
+            answer: zapatos blancos
+
+          - id: colours-10
+            type: translate
+            from: en
+            prompt: My car is red.
+            answers: ['Mi [carro|coche|auto] es rojo.']
+
+          - id: colours-11
+            type: gap
+            text: Las camisetas son ___.
+            translation: The T-shirts are yellow.
+            answers: [amarillas]
+
+          - id: colours-12
+            type: speak
+            text: Me gusta mucho el color verde.
+            translation: I really like the colour green.
+
+    - id: prices
+      title: How much is it?
+      tip: >-
+          Ask ¿Cuánto cuesta? for one thing and ¿Cuánto cuestan? for several: costar changes o to ue like volver.
+          After cien come ciento uno, ciento veinte…; then doscientos, quinientos, and mil for a thousand.
+      words:
+          [
+              cuánto,
+              cuánto cuesta,
+              costar,
+              cuesta,
+              cuestan,
+              euro,
+              euros,
+              peso,
+              pesos,
+              dólares,
+              caro,
+              cara,
+              caros,
+              barato,
+              barata,
+              baratos,
+              baratas,
+              demasiado,
+              ciento,
+              doscientos,
+              quinientos,
+              mil,
+          ]
+      exercises:
+          - id: prices-01
+            type: choose
+            prompt: ¿Cuánto cuesta?
+            choices: ['How much is it?', 'How many are there?', 'What time is it?']
+            answer: How much is it?
+
+          - id: prices-02
+            type: match
+            pairs:
+                - [caro, expensive]
+                - [barato, cheap]
+                - [demasiado, too much]
+                - [mil, a thousand]
+                - [quinientos, five hundred]
+
+          - id: prices-03
+            type: gap
+            text: ¿Cuánto ___ los zapatos?
+            translation: How much are the shoes?
+            choices: [cuestan, cuesta]
+            answers: [cuestan]
+
+          - id: prices-04
+            type: translate
+            from: es
+            prompt: La camisa cuesta veinte euros.
+            answers: ['The shirt [costs|is] [twenty|20] euros.']
+
+          - id: prices-05
+            type: build
+            from: en
+            prompt: This dress is too expensive.
+            answer: Este vestido es demasiado caro.
+            distractors: [cara, esta]
+
+          - id: prices-06
+            type: listen
+            mode: type
+            text: Cuesta ciento cincuenta pesos.
+            translation: It costs a hundred and fifty pesos.
+            answers: [Cuesta 150 pesos.]
+
+          - id: prices-07
+            type: translate
+            from: en
+            prompt: How much is the jacket?
+            answers: ['¿Cuánto cuesta la chaqueta?']
+
+          - id: prices-08
+            type: choose
+            from: en
+            prompt: a thousand euros
+            choices: [mil euros, un mil euros, cien euros]
+            answer: mil euros
+
+          - id: prices-09
+            type: translate
+            from: en
+            prompt: It's very cheap.
+            answers: ['[Es|Está] muy [barato|barata].']
+
+          - id: prices-10
+            type: gap
+            text: Las camisetas son muy ___.
+            translation: The T-shirts are very cheap.
+            answers: [baratas]
+
+          - id: prices-11
+            type: translate
+            from: es
+            prompt: Doscientos dólares es demasiado.
+            answers: ['[Two hundred|200] dollars is too much.']
+
+          - id: prices-12
+            type: speak
+            text: ¿Cuánto cuesta la falda roja?
+            translation: How much is the red skirt?
+
+    - id: this-that
+      title: This one or that one?
+      tip: >-
+          Este and esta mean "this", for something near you; ese and esa mean "that", for something nearer the
+          other person. In the plural: estos, estas, esos, esas. Preferir changes e to ie like empezar: prefiero.
+      words: [estos, estas, ese, esa, esos, esas, preferir, prefiero, prefieres, prefiere, otro, otra, talla]
+      exercises:
+          - id: this-that-01
+            type: choose
+            prompt: Prefiero esa camisa.
+            choices: [I prefer that shirt., I prefer this shirt., I'd like that skirt.]
+            answer: I prefer that shirt.
+
+          - id: this-that-02
+            type: match
+            pairs:
+                - [estos, these]
+                - [esos, those]
+                - [otro, another]
+                - [talla, size]
+                - [prefiero, I prefer]
+
+          - id: this-that-03
+            type: gap
+            text: ¿Te gustan ___ zapatos?
+            translation: Do you like these shoes?
+            choices: [estos, estas, este]
+            answers: [estos]
+
+          - id: this-that-04
+            type: gap
+            text: ___ falda es muy bonita.
+            translation: That skirt is very pretty.
+            choices: [Esa, Ese, Esos]
+            answers: [Esa]
+
+          - id: this-that-05
+            type: translate
+            from: es
+            prompt: ¿Tiene otra talla?
+            answers: ['[Do you have|Have you got] [another|a different] size?']
+
+          - id: this-that-06
+            type: build
+            from: en
+            prompt: I prefer the blue shirt.
+            answer: Prefiero la camisa azul.
+            distractors: [prefiere, el]
+
+          - id: this-that-07
+            type: listen
+            mode: pick
+            text: Estas camisetas son baratas.
+            translation: These T-shirts are cheap.
+            choices: [Estas camisetas son baratas., Esas camisetas son baratas., Estos zapatos son baratos.]
+
+          - id: this-that-08
+            type: translate
+            from: en
+            prompt: I prefer those trousers.
+            answers: ['[Yo |]prefiero esos pantalones.']
+
+          - id: this-that-09
+            type: choose
+            from: en
+            prompt: Which one do you prefer? (to a friend)
+            choices: ['¿Cuál prefieres?', '¿Cuál prefiero?', '¿Cuál prefiere ella?']
+            answer: ¿Cuál prefieres?
+
+          - id: this-that-10
+            type: translate
+            from: en
+            prompt: Do you have a bigger size? (formal)
+            answers: ['¿Tiene [usted |]una talla más grande?', '¿Usted tiene una talla más grande?']
+
+          - id: this-that-11
+            type: gap
+            text: Quiero ___ camiseta, por favor.
+            translation: I'd like another T-shirt, please.
+            answers: [otra]
+
+          - id: this-that-12
+            type: speak
+            text: Esta camisa es bonita, pero prefiero esa.
+            translation: This shirt is nice, but I prefer that one.
+
+    - id: pay
+      title: I'll take it
+      tip: >-
+          Lo and la stand for a thing already named and go before the verb: ¿El vestido? Lo compro. ¿La camisa?
+          La compro. In a shop, Me lo llevo or Me la llevo means "I'll take it".
+      words:
+          [
+              lo,
+              me lo llevo,
+              lo siento,
+              siento,
+              sentir,
+              compro,
+              compras,
+              compra,
+              pagar,
+              pago,
+              paga,
+              tarjeta,
+              efectivo,
+              en efectivo,
+              necesitar,
+              necesito,
+              necesitas,
+              necesita,
+              poder,
+              puedo,
+          ]
+      exercises:
+          - id: pay-01
+            type: choose
+            prompt: Me lo llevo.
+            choices: [I'll take it., I'm wearing it., I don't like it.]
+            answer: I'll take it.
+
+          - id: pay-02
+            type: match
+            pairs:
+                - [compro, I buy]
+                - [pago, I pay]
+                - [tarjeta, card]
+                - [efectivo, cash]
+                - [necesito, I need]
+
+          - id: pay-03
+            type: gap
+            text: ¿La falda? ___ compro.
+            translation: The skirt? I'll buy it.
+            choices: [La, Lo]
+            answers: [La]
+
+          - id: pay-04
+            type: translate
+            from: es
+            prompt: ¿Puedo pagar con tarjeta?
+            answers: ['[Can|May|Could] I pay [by|with] card?']
+
+          - id: pay-05
+            type: build
+            from: en
+            prompt: I need new shoes.
+            answer: Necesito zapatos nuevos.
+            distractors: [nuevas, necesita]
+
+          - id: pay-06
+            type: listen
+            mode: type
+            text: Pago en efectivo.
+            translation: I'll pay in cash.
+
+          - id: pay-07
+            type: translate
+            from: en
+            prompt: The jacket? I'll take it.
+            answers: ['¿La chaqueta? [Me la llevo|La compro].']
+
+          - id: pay-08
+            type: choose
+            from: en
+            prompt: The dress? I don't want it.
+            choices: ['¿El vestido? No lo quiero.', '¿El vestido? Lo no quiero.', '¿El vestido? No la quiero.']
+            answer: ¿El vestido? No lo quiero.
+
+          - id: pay-09
+            type: translate
+            from: en
+            prompt: What do you need? (to a friend)
+            answers: ['¿Qué necesitas[ tú|]?']
+
+          - id: pay-10
+            type: gap
+            text: ¿Paga usted en ___ o con tarjeta?
+            translation: Are you paying in cash or by card?
+            answers: [efectivo]
+
+          - id: pay-11
+            type: translate
+            from: es
+            prompt: Mi madre compra la ropa en el mercado.
+            answers: ['My mother buys [the |][clothes|clothing] [at|in] the market.']
+
+          - id: pay-12
+            type: translate
+            from: es
+            prompt: Lo siento, no tenemos otra talla.
+            answers: ['[I am sorry|Sorry], we [do not have|have not got] [another|a different|any other] size.']
+
+          - id: pay-13
+            type: speak
+            text: ¿Puedo pagar con tarjeta?
+            translation: Can I pay by card?
+
+reading:
+    title: Una chaqueta para el trabajo
+    text: |
+        Elena: Buenos días. Necesito una chaqueta para el trabajo.
+        Señor: Claro. ¿De qué color la quiere?
+        Elena: Negra o azul. ¿Cuánto cuesta esta chaqueta negra?
+        Señor: Esa cuesta ciento veinte euros.
+        Elena: ¡Es demasiado cara! ¿Tiene otra más barata?
+        Señor: Sí, esta chaqueta azul cuesta sesenta euros. Es muy bonita y cómoda.
+        Elena: Me gusta. ¿Tiene una talla más pequeña?
+        Señor: Sí, aquí tiene.
+        Elena: Me gusta mucho. Me la llevo. ¿Puedo pagar con tarjeta?
+        Señor: Claro. ¿Algo más?
+        Elena: Sí, también necesito zapatos negros.
+        Señor: Lo siento, no tenemos zapatos.
+        Elena: Gracias. ¡Hasta luego!
+
+test:
+    - id: shopping-test-01
+      type: choose
+      prompt: ¿Cuánto cuestan estas camisetas?
+      choices: ['How much are these T-shirts?', 'How much is this T-shirt?', 'What colour are these T-shirts?']
+      answer: How much are these T-shirts?
+
+    - id: shopping-test-02
+      type: gap
+      text: Llevo una chaqueta ___.
+      translation: I'm wearing a black jacket.
+      choices: [negra, negro, negros]
+      answers: [negra]
+
+    - id: shopping-test-03
+      type: translate
+      from: en
+      prompt: I need a white shirt.
+      answers: ['[Yo |]necesito una camisa blanca.']
+
+    - id: shopping-test-04
+      type: translate
+      from: es
+      prompt: Esos zapatos son demasiado caros.
+      answers: ['Those shoes are too expensive.']
+
+    - id: shopping-test-05
+      type: build
+      from: en
+      prompt: I prefer this skirt.
+      answer: Prefiero esta falda.
+      distractors: [este, prefiere]
+
+    - id: shopping-test-06
+      type: listen
+      mode: type
+      text: Cuesta quinientos pesos.
+      translation: It costs five hundred pesos.
+      answers: [Cuesta 500 pesos.]
+
+    - id: shopping-test-07
+      type: choose
+      from: en
+      prompt: The shirt? I'll take it.
+      choices: ['¿La camisa? Me la llevo.', '¿La camisa? Me lo llevo.', '¿La camisa? La me llevo.']
+      answer: ¿La camisa? Me la llevo.
+
+    - id: shopping-test-08
+      type: gap
+      text: ¿Cuánto ___ el vestido verde?
+      translation: How much is the green dress?
+      choices: [cuesta, cuestan]
+      answers: [cuesta]
+
+    - id: shopping-test-09
+      type: translate
+      from: en
+      prompt: Can I pay in cash?
+      answers: ['¿Puedo pagar en efectivo?']
+
+    - id: shopping-test-10
+      type: translate
+      from: es
+      prompt: ¿De qué color es la falda?
+      answers: ['What [colour|color] is the skirt?']
