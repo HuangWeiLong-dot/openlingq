@@ -1,0 +1,213 @@
+{
+  "id": 3,
+  "kind": "test",
+  "course": {
+    "id": 1,
+    "slug": "es-en",
+    "language": "es",
+    "source_language": "en",
+    "title": "Spanish",
+    "description": "From your first hola to everyday conversations. For complete beginners, up to A2.",
+    "cefr": "A1–A2"
+  },
+  "unit": {
+    "id": 1,
+    "title": "First words"
+  },
+  "lesson": null,
+  "new_words": [],
+  "exercises": [
+    {
+      "id": 49,
+      "key": "people-09",
+      "type": "translate",
+      "prompt": "Mrs García is my teacher.",
+      "prompt_language": "en",
+      "answer_language": "es",
+      "words": []
+    },
+    {
+      "id": 32,
+      "key": "how-02",
+      "type": "gap",
+      "prompt_language": "es",
+      "answer_language": "es",
+      "choices": [
+        "mal",
+        "bien"
+      ],
+      "text": "Estoy muy ___, gracias.",
+      "translation": "I'm very well, thanks.",
+      "words": [
+        {
+          "text": "estoy",
+          "gloss": "I am",
+          "new": false
+        },
+        {
+          "text": "muy",
+          "gloss": "very",
+          "new": false
+        },
+        {
+          "text": "gracias",
+          "gloss": "thank you; thanks",
+          "new": false
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "key": "names-04",
+      "type": "gap",
+      "prompt_language": "es",
+      "answer_language": "es",
+      "choices": [
+        "llamas",
+        "llamo"
+      ],
+      "text": "Me ___ Lucía.",
+      "translation": "My name is Lucía.",
+      "words": [
+        {
+          "text": "me",
+          "gloss": "me; myself",
+          "new": false
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "key": "from-03",
+      "type": "gap",
+      "prompt_language": "es",
+      "answer_language": "es",
+      "choices": [
+        "eres",
+        "soy"
+      ],
+      "text": "¿De dónde ___?",
+      "translation": "Where are you from? (to a friend)",
+      "words": [
+        {
+          "text": "de",
+          "gloss": "from; of",
+          "new": false
+        },
+        {
+          "text": "dónde",
+          "gloss": "where",
+          "new": false
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "key": "how-08",
+      "type": "choose",
+      "prompt": "I'm not well.",
+      "prompt_language": "en",
+      "answer_language": "es",
+      "choices": [
+        "No soy bien.",
+        "No estás bien.",
+        "No estoy bien."
+      ],
+      "words": []
+    },
+    {
+      "id": 24,
+      "key": "from-04",
+      "type": "translate",
+      "prompt": "Ana es española.",
+      "prompt_language": "es",
+      "answer_language": "en",
+      "words": [
+        {
+          "text": "es",
+          "gloss": "he is; she is; it is; you are (formal)",
+          "new": false
+        },
+        {
+          "text": "española",
+          "gloss": "Spanish (of a woman); Spanish woman",
+          "new": false
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "key": "names-08",
+      "type": "choose",
+      "prompt": "Nice to meet you.",
+      "prompt_language": "en",
+      "answer_language": "es",
+      "choices": [
+        "Mucho gusto.",
+        "Me llamo Ana.",
+        "Hasta luego."
+      ],
+      "words": []
+    },
+    {
+      "id": 16,
+      "key": "names-06",
+      "type": "listen",
+      "prompt_language": "es",
+      "answer_language": "es",
+      "text": "¿Cómo te llamas?",
+      "translation": "What's your name?",
+      "mode": "type",
+      "words": []
+    },
+    {
+      "id": 4,
+      "key": "hello-04",
+      "type": "listen",
+      "prompt_language": "es",
+      "answer_language": "es",
+      "choices": [
+        "Buenos días.",
+        "Buenas tardes.",
+        "Buenas noches."
+      ],
+      "text": "Buenos días.",
+      "translation": "Good morning.",
+      "mode": "pick",
+      "words": []
+    },
+    {
+      "id": 6,
+      "key": "hello-06",
+      "type": "choose",
+      "prompt": "Good night",
+      "prompt_language": "en",
+      "answer_language": "es",
+      "choices": [
+        "Hasta luego",
+        "Buenas noches",
+        "Buenos días"
+      ],
+      "words": []
+    },
+    {
+      "id": 47,
+      "key": "people-07",
+      "type": "translate",
+      "prompt": "He is my friend Pablo.",
+      "prompt_language": "en",
+      "answer_language": "es",
+      "words": []
+    },
+    {
+      "id": 9,
+      "key": "hello-09",
+      "type": "translate",
+      "prompt": "Thank you, see you later!",
+      "prompt_language": "en",
+      "answer_language": "es",
+      "words": []
+    }
+  ],
+  "pass_mark": 0.8
+}

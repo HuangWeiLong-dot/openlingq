@@ -1,0 +1,113 @@
+{
+  "attempt_id": 2,
+  "unit_id": 1,
+  "kind": "lesson",
+  "score": 4,
+  "total": 9,
+  "passed": true,
+  "xp": 10,
+  "words_added": 13,
+  "mistakes": [
+    {
+      "exercise_id": 13,
+      "type": "build",
+      "prompt": "My name is Pablo.",
+      "given": "Pablo me llamo",
+      "expected": "Me llamo Pablo."
+    },
+    {
+      "exercise_id": 16,
+      "type": "listen",
+      "prompt": "¿Cómo te llamas?",
+      "given": "llamo",
+      "expected": "¿Cómo te llamas?"
+    },
+    {
+      "exercise_id": 17,
+      "type": "translate",
+      "prompt": "And you? What's your name?",
+      "given": "llamo",
+      "expected": "¿Y tú? ¿Cómo te llamas?"
+    },
+    {
+      "exercise_id": 18,
+      "type": "choose",
+      "prompt": "Nice to meet you.",
+      "given": "llamo",
+      "expected": "Mucho gusto."
+    },
+    {
+      "exercise_id": 19,
+      "type": "build",
+      "prompt": "Yo me llamo Carlos, ¿y tú?",
+      "given": "llamo",
+      "expected": "My name is Carlos, and you?"
+    }
+  ],
+  "unit_completed": false,
+  "next": {
+    "id": 3,
+    "slug": "from",
+    "title": "Where are you from?",
+    "position": 3,
+    "state": "available",
+    "tested_out": false,
+    "times": 0,
+    "exercises_count": 10
+  },
+  "course_slug": "es-en",
+  "stats": {
+    "streak": 1,
+    "longest": 1,
+    "freezes": 1,
+    "studied_today": true,
+    "today_xp": 20,
+    "daily_goal": 20,
+    "goal_met": true,
+    "total_xp": 20,
+    "week": [
+      {
+        "day": "2026-12-12",
+        "xp": 0,
+        "frozen": false,
+        "goal_met": false
+      },
+      {
+        "day": "2026-12-13",
+        "xp": 0,
+        "frozen": false,
+        "goal_met": false
+      },
+      {
+        "day": "2026-12-14",
+        "xp": 0,
+        "frozen": false,
+        "goal_met": false
+      },
+      {
+        "day": "2026-12-15",
+        "xp": 0,
+        "frozen": false,
+        "goal_met": false
+      },
+      {
+        "day": "2026-12-16",
+        "xp": 0,
+        "frozen": false,
+        "goal_met": false
+      },
+      {
+        "day": "2026-12-17",
+        "xp": 0,
+        "frozen": false,
+        "goal_met": false
+      },
+      {
+        "day": "2026-12-18",
+        "xp": 20,
+        "frozen": false,
+        "goal_met": true
+      }
+    ]
+  }
+}

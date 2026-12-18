@@ -1,0 +1,204 @@
+{
+  "stats": {
+    "known": 0,
+    "learning": 26,
+    "due": 26,
+    "lessons": 1,
+    "completed": 0,
+    "reviewed_today": 0,
+    "history": [
+      {
+        "day": "2026-11-19",
+        "total": 0
+      },
+      {
+        "day": "2026-11-20",
+        "total": 0
+      },
+      {
+        "day": "2026-11-21",
+        "total": 0
+      },
+      {
+        "day": "2026-11-22",
+        "total": 0
+      },
+      {
+        "day": "2026-11-23",
+        "total": 0
+      },
+      {
+        "day": "2026-11-24",
+        "total": 0
+      },
+      {
+        "day": "2026-11-25",
+        "total": 0
+      },
+      {
+        "day": "2026-11-26",
+        "total": 0
+      },
+      {
+        "day": "2026-11-27",
+        "total": 0
+      },
+      {
+        "day": "2026-11-28",
+        "total": 0
+      },
+      {
+        "day": "2026-11-29",
+        "total": 0
+      },
+      {
+        "day": "2026-11-30",
+        "total": 0
+      },
+      {
+        "day": "2026-12-01",
+        "total": 0
+      },
+      {
+        "day": "2026-12-02",
+        "total": 0
+      },
+      {
+        "day": "2026-12-03",
+        "total": 0
+      },
+      {
+        "day": "2026-12-04",
+        "total": 0
+      },
+      {
+        "day": "2026-12-05",
+        "total": 0
+      },
+      {
+        "day": "2026-12-06",
+        "total": 0
+      },
+      {
+        "day": "2026-12-07",
+        "total": 0
+      },
+      {
+        "day": "2026-12-08",
+        "total": 0
+      },
+      {
+        "day": "2026-12-09",
+        "total": 0
+      },
+      {
+        "day": "2026-12-10",
+        "total": 0
+      },
+      {
+        "day": "2026-12-11",
+        "total": 0
+      },
+      {
+        "day": "2026-12-12",
+        "total": 0
+      },
+      {
+        "day": "2026-12-13",
+        "total": 0
+      },
+      {
+        "day": "2026-12-14",
+        "total": 0
+      },
+      {
+        "day": "2026-12-15",
+        "total": 0
+      },
+      {
+        "day": "2026-12-16",
+        "total": 0
+      },
+      {
+        "day": "2026-12-17",
+        "total": 0
+      },
+      {
+        "day": "2026-12-18",
+        "total": 0
+      }
+    ]
+  },
+  "recent": [],
+  "study": {
+    "streak": 1,
+    "longest": 1,
+    "freezes": 1,
+    "studied_today": true,
+    "today_xp": 20,
+    "daily_goal": 20,
+    "goal_met": true,
+    "total_xp": 20,
+    "week": [
+      {
+        "day": "2026-12-12",
+        "xp": 0,
+        "frozen": false,
+        "goal_met": false
+      },
+      {
+        "day": "2026-12-13",
+        "xp": 0,
+        "frozen": false,
+        "goal_met": false
+      },
+      {
+        "day": "2026-12-14",
+        "xp": 0,
+        "frozen": false,
+        "goal_met": false
+      },
+      {
+        "day": "2026-12-15",
+        "xp": 0,
+        "frozen": false,
+        "goal_met": false
+      },
+      {
+        "day": "2026-12-16",
+        "xp": 0,
+        "frozen": false,
+        "goal_met": false
+      },
+      {
+        "day": "2026-12-17",
+        "xp": 0,
+        "frozen": false,
+        "goal_met": false
+      },
+      {
+        "day": "2026-12-18",
+        "xp": 20,
+        "frozen": false,
+        "goal_met": true
+      }
+    ]
+  },
+  "guided": {
+    "slug": "es-en",
+    "title": "Spanish",
+    "language": "es",
+    "lessons_count": 5,
+    "completed_count": 2,
+    "next": {
+      "id": 3,
+      "slug": "from",
+      "title": "Where are you from?",
+      "position": 3,
+      "state": "available",
+      "tested_out": false,
+      "times": 0,
+      "exercises_count": 10
+    }
+  }
+}

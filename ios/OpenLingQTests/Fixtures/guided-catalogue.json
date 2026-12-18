@@ -1,0 +1,77 @@
+{
+  "courses": [
+    {
+      "id": 1,
+      "slug": "es-en",
+      "language": "es",
+      "source_language": "en",
+      "title": "Spanish",
+      "description": "From your first hola to everyday conversations. For complete beginners, up to A2.",
+      "cefr": "A1–A2",
+      "units_count": 1,
+      "lessons_count": 5,
+      "completed_count": 2,
+      "enrolled": true
+    }
+  ],
+  "stats": {
+    "streak": 1,
+    "longest": 1,
+    "freezes": 1,
+    "studied_today": true,
+    "today_xp": 20,
+    "daily_goal": 20,
+    "goal_met": true,
+    "total_xp": 20,
+    "week": [
+      {
+        "day": "2026-12-12",
+        "xp": 0,
+        "frozen": false,
+        "goal_met": false
+      },
+      {
+        "day": "2026-12-13",
+        "xp": 0,
+        "frozen": false,
+        "goal_met": false
+      },
+      {
+        "day": "2026-12-14",
+        "xp": 0,
+        "frozen": false,
+        "goal_met": false
+      },
+      {
+        "day": "2026-12-15",
+        "xp": 0,
+        "frozen": false,
+        "goal_met": false
+      },
+      {
+        "day": "2026-12-16",
+        "xp": 0,
+        "frozen": false,
+        "goal_met": false
+      },
+      {
+        "day": "2026-12-17",
+        "xp": 0,
+        "frozen": false,
+        "goal_met": false
+      },
+      {
+        "day": "2026-12-18",
+        "xp": 20,
+        "frozen": false,
+        "goal_met": true
+      }
+    ]
+  },
+  "goals": [
+    10,
+    20,
+    30,
+    50
+  ]
+}

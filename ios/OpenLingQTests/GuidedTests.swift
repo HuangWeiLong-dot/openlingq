@@ -1,0 +1,408 @@
+import Foundation
+import Testing
+@testable import OpenLingQ
+
+private final class GuidedFixtures {
+    static func decode<T: Decodable>(_ name: String, as type: T.Type = T.self) throws -> T {
+        let url = try #require(Bundle(for: GuidedFixtures.self).url(forResource: name, withExtension: "json"))
+        return try JSON.decoder.decode(T.self, from: Data(contentsOf: url))
+    }
+}
+
+/// Stands in for the server: answers each exercise from a script, in order.
+@MainActor private final class FakeBackend: GuidedBackend {
+    var progress: AttemptProgress
+    var verdicts: [Int: [AnswerResult]] = [:]
+    var completion: GuidedCompletion?
+    var offline = false
+    var failAnswers = false
+    private(set) var sent: [(exercise: Int, draft: AnswerDraft)] = []
+    private(set) var completed = 0
+    private(set) var forgotten: [PlayRequest] = []
+
+    init(progress: AttemptProgress, completion: GuidedCompletion?) {
+        self.progress = progress
+        self.completion = completion
+    }
+
+    func startAttempt(_ start: PlayRequest) async throws(APIError) -> AttemptProgress { progress }
+
+    func answer(attempt: Int, exercise: Int, _ draft: AnswerDraft) async throws(APIError) -> AnswerResult {
+        if failAnswers { throw .offline }
+        sent.append((exercise, draft))
+        if var list = verdicts[exercise], !list.isEmpty {
+            let next = list.removeFirst()
+            verdicts[exercise] = list
+            return next
+        }
+        return AnswerResult(verdict: .correct, expected: "", note: .none, retry: false)
+    }
+
+    func complete(attempt: Int) async throws(APIError) -> GuidedCompletion? {
+        completed += 1
+        return offline ? nil : completion
+    }
+
+    func forgetAttempt(_ start: PlayRequest) { forgotten.append(start) }
+}
+
+private let wrong = AnswerResult(verdict: .wrong, expected: "Me llamo Pablo.", note: .none, retry: true)
+private let wrongAgain = AnswerResult(verdict: .wrong, expected: "Me llamo Pablo.", note: .none, retry: false)
+
+struct GuidedDecodingTests {
+    @Test func decodesTheCatalogue() throws {
+        let catalogue: GuidedCatalogue = try GuidedFixtures.decode("guided-catalogue")
+        let course = try #require(catalogue.courses.first)
+        #expect(course.slug == "es-en")
+        #expect(course.sourceLanguage == "en")
+        #expect(course.started)
+        #expect(catalogue.goals == [10, 20, 30, 50])
+        #expect(catalogue.stats.week.count == 7)
+        #expect(catalogue.stats.week.last?.date != nil)
+    }
+
+    @Test func decodesThePath() throws {
+        let path: GuidedPath = try GuidedFixtures.decode("guided-path")
+        let unit = try #require(path.units.first)
+        #expect(unit.lessons.count == 5)
+        #expect(unit.readingLessonId == nil)
+        #expect(path.next?.state == .available)
+        #expect(path.completedCount == unit.lessons.count { $0.state == .completed })
+        #expect(path.stats != nil)
+    }
+
+    @Test func decodesEveryExerciseTypeOfALesson() throws {
+        let attempt: Attempt = try GuidedFixtures.decode("guided-attempt")
+        #expect(attempt.kind == .lesson)
+        #expect(attempt.lesson?.tip?.isEmpty == false)
+        #expect(attempt.newWords?.isEmpty == false)
+        let types = Set(attempt.exercises.map(\.type))
+        #expect(types == [.choose, .translate, .build, .gap, .match, .listen, .speak])
+        let match = try #require(attempt.exercises.first { $0.type == .match })
+        #expect(match.pairs?.allSatisfy { $0.count == 2 } == true)
+        let listen = try #require(attempt.exercises.first { $0.type == .listen })
+        #expect(listen.text?.isEmpty == false)
+        #expect(listen.translation?.isEmpty == false)
+        #expect(listen.skippable)
+    }
+
+    @Test func decodesAUnitTest() throws {
+        let test: Attempt = try GuidedFixtures.decode("guided-test")
+        #expect(test.kind == .test)
+        #expect(test.lesson == nil)
+        #expect(test.passMark == 0.8)
+        #expect(!test.exercises.contains { $0.type == .match || $0.type == .speak })
+    }
+
+    @Test func decodesACompletion() throws {
+        let completion: GuidedCompletion = try GuidedFixtures.decode("guided-completion")
+        #expect(completion.kind == .lesson)
+        #expect(completion.passed)
+        #expect(completion.xp == 10)
+        #expect(completion.mistakes?.isEmpty == false)
+        #expect(completion.next?.id == 3)
+        #expect(completion.stats.goalMet)
+    }
+
+    @Test func decodesTheVerdicts() throws {
+        let nearMiss = try JSON.decoder.decode(AnswerResult.self, from: Data(#"{"verdict":"near_miss","expected":"My name is Ana.","note":"typo","retry":false}"#.utf8))
+        #expect(nearMiss.verdict.isRight)
+        #expect(nearMiss.note == .typo)
+        #expect(nearMiss.showsExpected)
+        let correct = try JSON.decoder.decode(AnswerResult.self, from: Data(#"{"verdict":"correct","expected":"Hola.","note":"","retry":false}"#.utf8))
+        #expect(!correct.showsExpected)
+        let match = try JSON.decoder.decode(AnswerResult.self, from: Data(#"{"verdict":"near_miss","expected":"","note":"match","retry":false}"#.utf8))
+        #expect(!match.showsExpected)
+    }
+
+    @Test func theDashboardCarriesTheStreakAndTheCourse() throws {
+        let dashboard: Dashboard = try GuidedFixtures.decode("dashboard-guided")
+        #expect(dashboard.study?.dailyGoal == 20)
+        #expect(dashboard.guided?.slug == "es-en")
+        // An older server or cache, without either, still decodes.
+        let old = try JSON.decoder.decode(Dashboard.self, from: Data(#"{"stats":null,"recent":[]}"#.utf8))
+        #expect(old.study == nil && old.guided == nil)
+    }
+
+    @Test func readsThePhononLanguagesButNeedsACoreMLBundleOnIOS() throws {
+        let entry = #"{"language":"en","model":"gradium/phonon-31m-en","revision":"0a16","license":"apache-2.0","sample_rate":24000,"files":{"config":"https://hf.co/c.json","tokenizer":"https://hf.co/t.json","weights_q8":"https://hf.co/m.q8.gguf"%@},"voice":{"name":"Hadley","url":"https://hf.co/v.safetensors"}}"#
+        func instance(_ extra: String) throws -> Instance {
+            let json = #"{"name":"OpenLingQ","registration":true,"languages":[],"speech":{"phonon":["#
+                + entry.replacingOccurrences(of: "%@", with: extra) + "]}}"
+            return try JSON.decoder.decode(Instance.self, from: Data(json.utf8))
+        }
+        let raw = try instance("")
+        #expect(raw.speech?.phonon.first?.files.weightsQ8.lastPathComponent == "m.q8.gguf")
+        #expect(raw.phononModels.isEmpty)
+        let bundled = try instance(#","coreml":"https://example.com/phonon-31m-en-coreml/""#)
+        #expect(bundled.phononModels["en"]?.absoluteString == "https://example.com/phonon-31m-en-coreml/")
+        // Older servers send no speech settings at all.
+        let old = try JSON.decoder.decode(Instance.self, from: Data(#"{"name":"OpenLingQ","registration":true,"languages":[]}"#.utf8))
+        #expect(old.phononModels.isEmpty)
+    }
+
+    @Test func answersAreSentInSnakeCaseWithoutEmptyFields() throws {
+        struct Body: Encodable {
+            let exerciseId: Int
+            let answer: String?
+            let pairs: [[String]]?
+            let skipped: Bool?
+        }
+        let data = try JSON.encoder.encode(Body(exerciseId: 3, answer: "hola", pairs: nil, skipped: nil))
+        let object = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        #expect(object["exercise_id"] as? Int == 3)
+        #expect(object.keys.sorted() == ["answer", "exercise_id"])
+    }
+}
+
+@MainActor
+struct PlayQueueTests {
+    @Test func aFreshLessonPlaysEveryExercise() throws {
+        let attempt: Attempt = try GuidedFixtures.decode("guided-attempt")
+        let queue = PlayQueue(attempt, answers: [])
+        #expect(queue.exercises.map(\.id) == attempt.exercises.map(\.id))
+        #expect(queue.done == 0)
+        #expect(queue.retryFrom == attempt.exercises.count)
+    }
+
+    /// The server marks an answer `retry` only when it was given in the retry
+    /// round, so a first wrong answer alone means the exercise comes back.
+    @Test func carryingOnBringsBackFirstMistakesAtTheEnd() throws {
+        let attempt: Attempt = try GuidedFixtures.decode("guided-attempt")
+        let ids = attempt.exercises.map(\.id)
+        let answers = [
+            GivenAnswer(id: 1, exerciseId: ids[0], given: "a", verdict: .correct, retry: false),
+            GivenAnswer(id: 2, exerciseId: ids[1], given: "b", verdict: .wrong, retry: false),
+            GivenAnswer(id: 3, exerciseId: ids[2], given: "c", verdict: .wrong, retry: false),
+            GivenAnswer(id: 4, exerciseId: ids[2], given: "d", verdict: .correct, retry: true),
+        ]
+        let queue = PlayQueue(attempt, answers: answers)
+        #expect(queue.done == 3)
+        #expect(queue.exercises.map(\.id) == Array(ids.dropFirst(3)) + [ids[1]])
+        #expect(queue.retryFrom == ids.count - 3)
+    }
+
+    @Test func aUnitTestHasNoRetryRound() throws {
+        let test: Attempt = try GuidedFixtures.decode("guided-test")
+        let first = try #require(test.exercises.first)
+        let queue = PlayQueue(test, answers: [GivenAnswer(id: 1, exerciseId: first.id, given: "x", verdict: .wrong, retry: false)])
+        #expect(queue.exercises.count == test.exercises.count - 1)
+        #expect(!queue.exercises.contains { $0.id == first.id })
+    }
+
+    @Test func progressFromTheGivenAnswers() throws {
+        let progress: AttemptProgress = try GuidedFixtures.decode("guided-progress")
+        let queue = PlayQueue(progress.attempt, answers: progress.answers)
+        #expect(queue.done == progress.attempt.exercises.count)
+        // Every exercise answered: only first mistakes are left, for the retry round.
+        #expect(queue.retryFrom == 0)
+        #expect(queue.exercises.allSatisfy { exercise in progress.answers.contains { $0.exerciseId == exercise.id && $0.verdict == .wrong } })
+    }
+}
+
+@MainActor
+struct PlayerModelTests {
+    private func model(answers: [GivenAnswer] = [], finished: Bool = false) throws -> (PlayerModel, FakeBackend) {
+        let attempt: Attempt = try GuidedFixtures.decode("guided-attempt")
+        let completion: GuidedCompletion = try GuidedFixtures.decode("guided-completion")
+        let backend = FakeBackend(progress: AttemptProgress(attempt: attempt, answers: answers, finished: finished), completion: completion)
+        return (PlayerModel(.lesson(attempt.lesson!.id), backend: backend), backend)
+    }
+
+    @Test func aNewLessonOpensOnItsIntro() async throws {
+        let (model, _) = try model()
+        await model.load()
+        #expect(model.phase == .intro)
+        #expect(model.title == "What's your name?")
+        model.begin()
+        #expect(model.phase == .playing)
+        #expect(model.number == 1)
+        #expect(model.current?.type == .choose)
+    }
+
+    @Test func playsEveryExerciseThenShowsTheResults() async throws {
+        let (model, backend) = try model()
+        await model.load()
+        model.begin()
+        let total = model.total
+        for _ in 0..<total {
+            await model.submit(.text("hola"))
+            #expect(model.result?.verdict == .correct)
+            await model.next()
+        }
+        #expect(backend.sent.count == total)
+        #expect(backend.completed == 1)
+        guard case .results(let completion) = model.phase else { Issue.record("No results: \(model.phase)"); return }
+        #expect(completion.xp == 10)
+        #expect(backend.forgotten == [.lesson(2)])
+    }
+
+    @Test func aFirstMistakeComesBackOnceAtTheEnd() async throws {
+        let (model, backend) = try model()
+        await model.load()
+        model.begin()
+        let first = try #require(model.current)
+        backend.verdicts[first.id] = [wrong, wrongAgain]
+        let total = model.total
+
+        await model.submit(.text("Pablo me llamo"))
+        #expect(model.result?.retry == true)
+        #expect(model.total == total + 1)
+        #expect(!model.inRetryRound)
+        await model.next()
+        for _ in 1..<total {
+            await model.submit(.text("ok"))
+            await model.next()
+        }
+        #expect(model.current?.id == first.id)
+        #expect(model.inRetryRound)
+        await model.submit(.text("still wrong"))
+        // A mistake in the retry round doesn't come back again.
+        #expect(model.result?.retry == false)
+        #expect(model.total == total + 1)
+        await model.next()
+        #expect(backend.completed == 1)
+    }
+
+    @Test func checkingTwiceSendsOneAnswer() async throws {
+        let (model, backend) = try model()
+        await model.load()
+        model.begin()
+        await model.submit(.text("a"))
+        await model.submit(.text("b"))
+        #expect(backend.sent.count == 1)
+    }
+
+    @Test func aFailedAnswerCanBeCheckedAgain() async throws {
+        let (model, backend) = try model()
+        await model.load()
+        model.begin()
+        backend.failAnswers = true
+        await model.submit(.text("a"))
+        #expect(model.result == nil)
+        #expect(model.error != nil)
+        backend.failAnswers = false
+        await model.submit(.text("a"))
+        #expect(model.result != nil)
+        #expect(model.error == nil)
+    }
+
+    @Test func listeningAndSpeakingCanBeSkipped() async throws {
+        let (model, backend) = try model()
+        await model.load()
+        model.begin()
+        while let exercise = model.current, !exercise.skippable {
+            await model.submit(.text("x"))
+            await model.next()
+        }
+        let skippable = try #require(model.current)
+        backend.verdicts[skippable.id] = [AnswerResult(verdict: .skipped, expected: "¿Cómo te llamas?", note: .none, retry: false)]
+        await model.submit(.skip)
+        #expect(backend.sent.last?.draft == AnswerDraft(skipped: true))
+        #expect(model.result?.verdict == .skipped)
+    }
+
+    @Test func carryingOnSkipsTheIntro() async throws {
+        let attempt: Attempt = try GuidedFixtures.decode("guided-attempt")
+        let (model, _) = try model(answers: [GivenAnswer(id: 1, exerciseId: attempt.exercises[0].id, given: "x", verdict: .correct, retry: false)])
+        await model.load()
+        #expect(model.phase == .playing)
+        #expect(model.number == 2)
+        #expect(model.total == attempt.exercises.count)
+    }
+
+    @Test func aFinishedAttemptGoesStraightToTheResults() async throws {
+        let (model, backend) = try model(finished: true)
+        await model.load()
+        #expect(backend.completed == 1)
+        if case .results = model.phase {} else { Issue.record("Expected results, got \(model.phase)") }
+    }
+
+    @Test func finishingOfflineIsSavedForLater() async throws {
+        let (model, backend) = try model()
+        backend.offline = true
+        await model.load()
+        model.begin()
+        for _ in 0..<model.total {
+            await model.submit(.text("x"))
+            await model.next()
+        }
+        #expect(model.phase == .savedOffline)
+    }
+}
+
+struct ExerciseHelperTests {
+    @Test func matchingCountsWrongPairsAndFinishes() {
+        var board = MatchBoard(pairs: [["yo", "I"], ["tú", "you"], ["y", "and"]], seed: 15)
+        #expect(Set(board.words) == ["yo", "tú", "y"])
+        #expect(Set(board.meanings) == ["I", "you", "and"])
+        board.choose(.word, "yo")
+        board.choose(.meaning, "you")
+        #expect(board.mistakes == 1)
+        #expect(board.miss?.word == "yo")
+        // Meaning first works too.
+        board.choose(.meaning, "I")
+        board.choose(.word, "yo")
+        #expect(board.isMatched(.word, "yo"))
+        #expect(board.miss == nil)
+        // Picking the same side twice changes the pick, it isn't a mistake.
+        board.choose(.word, "tú")
+        board.choose(.word, "y")
+        board.choose(.meaning, "and")
+        board.choose(.word, "tú")
+        board.choose(.meaning, "you")
+        #expect(board.isComplete)
+        #expect(board.answer == AnswerDraft(pairs: [["yo", "I"], ["y", "and"], ["tú", "you"]], mistakes: 1))
+    }
+
+    @Test func aMatchedWordCannotBePickedAgain() {
+        var board = MatchBoard(pairs: [["yo", "I"], ["tú", "you"]], seed: 1)
+        board.choose(.word, "yo")
+        board.choose(.meaning, "I")
+        board.choose(.word, "yo")
+        #expect(board.selected == nil)
+    }
+
+    @Test func theShuffleIsStableAndKeepsEveryItem() {
+        let items = Array(1...8)
+        #expect(stableShuffle(items, seed: 42) == stableShuffle(items, seed: 42))
+        #expect(stableShuffle(items, seed: 42).sorted() == items)
+        #expect(stableShuffle(items, seed: 42) != stableShuffle(items, seed: 43))
+    }
+
+    @Test func buildingJoinsTilesInOrder() {
+        var bank = WordBank(tiles: ["Pablo", "te", "llamo", "Me", "llamas"])
+        #expect(bank.answer == nil)
+        bank.add(3)
+        bank.add(2)
+        bank.add(2)
+        bank.add(0)
+        #expect(bank.sentence == "Me llamo Pablo")
+        #expect(bank.isUsed(2))
+        bank.remove(at: 1)
+        #expect(bank.sentence == "Me Pablo")
+        #expect(!bank.isUsed(2))
+        #expect(bank.answer == .text("Me Pablo"))
+    }
+
+    @Test func aGapSplitsAroundItsMarker() {
+        let gap = GapText("Me ___ Lucía.")
+        #expect(gap.before == "Me ")
+        #expect(gap.after == " Lucía.")
+        #expect(gap.filled(with: "llamo") == "Me llamo Lucía.")
+        #expect(gap.filled(with: nil) == "Me … Lucía.")
+    }
+
+    @Test func todaysGoalProgressIsCapped() throws {
+        var stats: StudyStats = try GuidedFixtures.decode("guided-completion", as: GuidedCompletion.self).stats
+        stats.todayXp = 45
+        stats.dailyGoal = 30
+        #expect(stats.goalProgress == 1)
+        stats.todayXp = 15
+        #expect(stats.goalProgress == 0.5)
+    }
+
+    @Test func attemptsAreRememberedPerLessonAndTest() {
+        #expect(PlayRequest.lesson(4).cacheKey != PlayRequest.test(unit: 4).cacheKey)
+    }
+}
