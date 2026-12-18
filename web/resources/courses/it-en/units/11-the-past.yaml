@@ -1,0 +1,680 @@
+id: the-past
+title: What did you do?
+description: Say what you did yesterday and last week with the passato prossimo, with avere and with essere, and tell the story of a weekend.
+cefr: A2
+
+words:
+    # Lesson with-avere
+    - { text: mangiato, gloss: eaten; ate (past of mangiare), lemma: mangiare }
+    - { text: parlato, gloss: spoken; spoke (past of parlare), lemma: parlare }
+    - { text: lavorato, gloss: worked (past of lavorare), lemma: lavorare }
+    - { text: comprato, gloss: bought (past of comprare), lemma: comprare }
+    - { text: guardato, gloss: watched; looked at (past of guardare), lemma: guardare }
+    - { text: giocato, gloss: played (past of giocare), lemma: giocare }
+    - { text: cucinato, gloss: cooked (past of cucinare), lemma: cucinare }
+    - { text: ieri, gloss: yesterday }
+    - { text: ieri sera, gloss: last night; yesterday evening }
+    - { text: scorso, gloss: last (the one before this) }
+    - { text: scorsa, gloss: last (feminine), lemma: scorso }
+    - { text: già, gloss: already }
+
+    # Lesson irregular
+    - { text: avuto, gloss: had (past of avere), lemma: avere }
+    - { text: dormito, gloss: slept (past of dormire), lemma: dormire }
+    - { text: finito, gloss: finished (past of finire), lemma: finire }
+    - { text: bevuto, gloss: drunk; drank (past of bere), lemma: bere }
+    - { text: fatto, gloss: done; made; did (past of fare), lemma: fare }
+    - { text: preso, gloss: taken; took; had (past of prendere), lemma: prendere }
+    - { text: vedere, gloss: to see }
+    - { text: visto, gloss: seen; saw (past of vedere), lemma: vedere }
+    - { text: scrivere, gloss: to write }
+    - { text: scritto, gloss: written; wrote (past of scrivere), lemma: scrivere }
+    - { text: scrivo, gloss: I write, lemma: scrivere }
+    - { text: dire, gloss: to say; to tell }
+    - { text: detto, gloss: said; told (past of dire), lemma: dire }
+    - { text: chiuso, gloss: closed; shut (past of chiudere), lemma: chiudere }
+    - { text: lettera, gloss: letter }
+    - { text: email, gloss: email }
+    - { text: stanotte, gloss: last night; tonight }
+    - { text: problema, gloss: problem (masculine; il problema) }
+    - { text: chi, gloss: who }
+    - { text: mie, gloss: my; mine (feminine plural), lemma: mio }
+
+    # Lesson with-essere
+    - { text: andato, gloss: gone; went (past of andare), lemma: andare }
+    - { text: andati, gloss: gone; went (masculine plural), lemma: andare }
+    - { text: arrivato, gloss: arrived (past of arrivare), lemma: arrivare }
+    - { text: arrivata, gloss: arrived (feminine), lemma: arrivare }
+    - { text: arrivati, gloss: arrived (masculine plural), lemma: arrivare }
+    - { text: partito, gloss: left (past of partire), lemma: partire }
+    - { text: partita, gloss: left (feminine); match; game, lemma: partire }
+    - { text: partiti, gloss: left (masculine plural), lemma: partire }
+    - { text: tornare, gloss: to come back; to go back; to return }
+    - { text: tornato, gloss: come back; came back (past of tornare), lemma: tornare }
+    - { text: tornata, gloss: come back; came back (feminine), lemma: tornare }
+    - { text: tornati, gloss: come back; came back (masculine plural), lemma: tornare }
+    - { text: tornate, gloss: come back; came back (feminine plural), lemma: tornare }
+    - { text: uscire, gloss: to go out; to leave (a place) }
+    - { text: uscito, gloss: gone out; went out (past of uscire), lemma: uscire }
+    - { text: uscita, gloss: gone out; went out (feminine); exit, lemma: uscire }
+    - { text: usciti, gloss: gone out; went out (masculine plural), lemma: uscire }
+    - { text: stato, gloss: been; was (past of essere and stare), lemma: essere }
+    - { text: stata, gloss: been; was (feminine), lemma: essere }
+    - { text: stati, gloss: been; were (masculine plural), lemma: essere }
+    - { text: venuto, gloss: come; came (past of venire), lemma: venire }
+    - { text: venuta, gloss: come; came (feminine), lemma: venire }
+    - { text: nato, gloss: born }
+    - { text: nata, gloss: born (feminine), lemma: nato }
+
+    # Lesson ago
+    - { text: svegliato, gloss: woken up; woke up (past of svegliarsi), lemma: svegliarsi }
+    - { text: svegliata, gloss: woken up; woke up (feminine), lemma: svegliarsi }
+    - { text: svegliati, gloss: woken up; woke up (masculine plural), lemma: svegliarsi }
+    - { text: alzato, gloss: got up (past of alzarsi), lemma: alzarsi }
+    - { text: alzata, gloss: got up (feminine), lemma: alzarsi }
+    - { text: alzati, gloss: got up (masculine plural), lemma: alzarsi }
+    - { text: lavato, gloss: washed (past of lavarsi), lemma: lavarsi }
+    - { text: stamattina, gloss: this morning }
+    - { text: finalmente, gloss: at last; finally }
+
+    # Lesson story
+    - { text: ed, gloss: and (before a vowel; mostly before e) }
+    - { text: alla fine, gloss: in the end; at the end }
+    - { text: com'è, gloss: 'how is?; what is … like?' }
+    - { text: com'è andata, gloss: 'how did it go?' }
+    - { text: divertirsi, gloss: to have fun; to enjoy yourself }
+    - { text: divertito, gloss: had fun; enjoyed myself (past of divertirsi), lemma: divertirsi }
+    - { text: divertita, gloss: had fun (feminine), lemma: divertirsi }
+    - { text: divertiti, gloss: had fun (masculine plural), lemma: divertirsi }
+    - { text: piaciuto, gloss: 'liked (mi è piaciuto: I liked it)', lemma: piacere }
+    - { text: piaciuta, gloss: liked (feminine), lemma: piacere }
+    - { text: piaciuti, gloss: liked (masculine plural), lemma: piacere }
+    - { text: bellissimo, gloss: wonderful; really beautiful, lemma: bello }
+    - { text: bellissima, gloss: wonderful; really beautiful (feminine), lemma: bello }
+    - { text: noioso, gloss: boring }
+    - { text: viaggio, gloss: trip; journey }
+    - { text: visitare, gloss: to visit }
+    - { text: visitato, gloss: visited (past of visitare), lemma: visitare }
+    - { text: musei, gloss: museums, lemma: museo }
+    - { text: benissimo, gloss: very well; great, lemma: bene }
+    - { text: buonissimo, gloss: delicious; very good, lemma: buono }
+    - { text: suoi, gloss: his; her; your (formal) (masculine plural), lemma: suo }
+
+lessons:
+    - id: with-avere
+      title: Yesterday I ate pasta
+      tip: >-
+          The passato prossimo is the everyday past: avere and a past participle.
+          -are verbs make the participle in -ato: ho mangiato, hai parlato,
+          abbiamo lavorato. It means "I ate" as well as "I have eaten". Non goes
+          before avere: non ho mangiato.
+      words: [mangiato, parlato, lavorato, comprato, guardato, giocato, cucinato, ieri, ieri sera, scorso, scorsa, già]
+      exercises:
+          - {
+                id: with-avere-01,
+                type: choose,
+                prompt: Ieri ho mangiato la pizza.,
+                choices: [Yesterday I ate pizza., Today I am eating pizza., Tomorrow I will eat pizza.],
+                answer: Yesterday I ate pizza.,
+            }
+          - {
+                id: with-avere-02,
+                type: match,
+                pairs: [[mangiato, eaten], [comprato, bought], [ieri, yesterday], [già, already]],
+            }
+          - {
+                id: with-avere-03,
+                type: gap,
+                text: Ieri sera ___ guardato un film.,
+                translation: Last night we watched a film.,
+                choices: [abbiamo, siamo, avete],
+                answers: [abbiamo],
+            }
+          - id: with-avere-04
+            type: translate
+            from: it
+            prompt: 'Hai già mangiato?'
+            answers:
+                ['Have you already eaten?', 'Have you eaten yet?', 'Did you eat already?', 'Have you eaten already?']
+          - {
+                id: with-avere-05,
+                type: build,
+                from: en,
+                prompt: I worked a lot last week.,
+                answer: La settimana scorsa ho lavorato molto.,
+                answers: [Ho lavorato molto la settimana scorsa.],
+                distractors: [scorso, lavoro],
+            }
+          - id: with-avere-06
+            type: listen
+            mode: pick
+            text: Marco ha comprato una macchina nuova.
+            translation: Marco has bought a new car.
+            choices:
+                [
+                    Marco ha comprato una macchina nuova.,
+                    Marco compra una macchina nuova.,
+                    Marco ha guardato una macchina nuova.,
+                ]
+          - id: with-avere-07
+            type: translate
+            from: en
+            prompt: Yesterday I spoke with my mother.
+            answers: [Ieri ho parlato con mia madre., Ho parlato con mia madre ieri.]
+          - {
+                id: with-avere-08,
+                type: gap,
+                text: I ragazzi hanno ___ a calcio tutto il pomeriggio.,
+                translation: The boys played football all afternoon.,
+                answers: [giocato],
+            }
+          - id: with-avere-09
+            type: choose
+            from: en
+            prompt: "We didn't cook."
+            choices: [Non abbiamo cucinato., Abbiamo non cucinato., Non siamo cucinato.]
+            answer: Non abbiamo cucinato.
+          - id: with-avere-10
+            type: translate
+            from: en
+            prompt: 'What did you buy? (to a friend)'
+            answers: ['[Che cosa|Cosa|Che] hai comprato?']
+          - {
+                id: with-avere-11,
+                type: speak,
+                text: Ieri sera ho cucinato per i miei amici.,
+                translation: Last night I cooked for my friends.,
+            }
+
+    - id: irregular
+      title: I did, I saw, I wrote
+      tip: >-
+          -ere verbs often make -uto (avere, avuto; bere, bevuto) and -ire verbs
+          -ito (dormire, dormito; finire, finito). Many everyday verbs are
+          irregular, so learn them by heart: fare, fatto; prendere, preso;
+          leggere, letto; vedere, visto; scrivere, scritto; dire, detto; chiudere,
+          chiuso.
+      words:
+          [
+              avuto,
+              dormito,
+              finito,
+              bevuto,
+              fatto,
+              preso,
+              vedere,
+              visto,
+              scrivere,
+              scritto,
+              scrivo,
+              dire,
+              detto,
+              chiuso,
+              lettera,
+              email,
+              stanotte,
+              problema,
+              chi,
+              mie,
+          ]
+      exercises:
+          - {
+                id: irregular-01,
+                type: choose,
+                prompt: 'Che cosa hai fatto ieri?',
+                choices: ['What did you do yesterday?', 'What are you doing today?', 'Where did you go yesterday?'],
+                answer: 'What did you do yesterday?',
+            }
+          - { id: irregular-02, type: match, pairs: [[fatto, done], [visto, seen], [scritto, written], [detto, said]] }
+          - {
+                id: irregular-03,
+                type: gap,
+                text: Ho ___ un bel film.,
+                translation: I saw a good film.,
+                choices: [visto, fatto, preso],
+                answers: [visto],
+            }
+          - id: irregular-04
+            type: translate
+            from: it
+            prompt: Stanotte non ho dormito.
+            answers: ['I [did not sleep|have not slept] last night.', 'Last night I [did not sleep|have not slept].']
+          - {
+                id: irregular-05,
+                type: build,
+                from: en,
+                prompt: I wrote an email to Paolo.,
+                answer: "Ho scritto un'email a Paolo.",
+                distractors: [scrivo, letto],
+            }
+          - id: irregular-06
+            type: listen
+            mode: type
+            text: Abbiamo preso il treno delle otto.
+            translation: "We took the eight o'clock train."
+          - id: irregular-07
+            type: translate
+            from: en
+            prompt: 'Have you read the newspaper? (to a friend)'
+            answers: ['Hai letto il giornale?']
+          - {
+                id: irregular-08,
+                type: gap,
+                text: 'Che cosa ti ha ___ Marco?',
+                translation: 'What did Marco tell you?',
+                answers: [detto],
+            }
+          - id: irregular-09
+            type: choose
+            from: en
+            prompt: They had a problem.
+            choices: [Hanno avuto un problema., Sono avuto un problema., Hanno avere un problema.]
+            answer: Hanno avuto un problema.
+          - {
+                id: irregular-10,
+                type: translate,
+                from: en,
+                prompt: 'Who closed the window?',
+                answers: ['Chi ha chiuso la finestra?'],
+            }
+          - {
+                id: irregular-11,
+                type: speak,
+                text: Ho finito il lavoro e ho bevuto un caffè.,
+                translation: I finished work and had a coffee.,
+            }
+
+    - id: with-essere
+      title: I went, she arrived
+      tip: >-
+          Verbs of going, coming and becoming take essere: andare, venire,
+          arrivare, partire, tornare, uscire, and essere itself. The participle
+          then agrees with the subject: Marco è andato, Giulia è andata, siamo
+          andati, le ragazze sono tornate. Sono nato is "I was born".
+      words:
+          [
+              andato,
+              andati,
+              arrivato,
+              arrivata,
+              arrivati,
+              partito,
+              partita,
+              partiti,
+              tornare,
+              tornato,
+              tornata,
+              tornati,
+              tornate,
+              uscire,
+              uscito,
+              uscita,
+              usciti,
+              stato,
+              stata,
+              stati,
+              venuto,
+              venuta,
+              nato,
+              nata,
+          ]
+      exercises:
+          - {
+                id: with-essere-01,
+                type: choose,
+                prompt: Sono andato a Roma.,
+                choices: [I went to Rome., I go to Rome., I was in Rome.],
+                answer: I went to Rome.,
+            }
+          - {
+                id: with-essere-02,
+                type: match,
+                pairs: [[andato, gone], [tornato, come back], [nato, born], [uscito, gone out]],
+            }
+          - {
+                id: with-essere-03,
+                type: gap,
+                text: Giulia è ___ ieri sera.,
+                translation: Giulia arrived last night.,
+                choices: [arrivata, arrivato, arrivati],
+                answers: [arrivata],
+            }
+          - {
+                id: with-essere-04,
+                type: gap,
+                text: Ieri ___ usciti con gli amici.,
+                translation: Yesterday we went out with friends.,
+                choices: [siamo, abbiamo],
+                answers: [siamo],
+            }
+          - id: with-essere-05
+            type: translate
+            from: it
+            prompt: Mia sorella è nata a Napoli.
+            answers: [My sister was born in Naples.]
+          - {
+                id: with-essere-06,
+                type: build,
+                from: en,
+                prompt: The train left at nine.,
+                answer: Il treno è partito alle nove.,
+                distractors: [ha, partita],
+            }
+          - id: with-essere-07
+            type: listen
+            mode: pick
+            text: 'Siete stati in Italia?'
+            translation: 'Have you been to Italy? (to two or more people)'
+            choices: ['Siete stati in Italia?', 'Sei stato in Italia?', 'Siamo stati in Italia.']
+          - id: with-essere-08
+            type: translate
+            from: en
+            prompt: Anna came to the party.
+            answers: [Anna è venuta alla festa.]
+          - {
+                id: with-essere-09,
+                type: gap,
+                text: Le ragazze sono ___ a casa tardi.,
+                translation: The girls came home late.,
+                answers: [tornate],
+            }
+          - id: with-essere-10
+            type: choose
+            from: en
+            prompt: 'Where did you go? (to a man you call Lei)'
+            choices: ["Dov'è andato?", 'Dove ha andato?', "Dov'è andata?"]
+            answer: "Dov'è andato?"
+          - id: with-essere-11
+            type: translate
+            from: en
+            prompt: We went to the cinema. (two men)
+            answers: ['[Noi |]siamo andati al cinema.']
+          - {
+                id: with-essere-12,
+                type: speak,
+                text: 'Sono stata a Firenze la settimana scorsa.',
+                translation: I was in Florence last week.,
+            }
+
+    - id: ago
+      title: This morning, two days ago
+      tip: >-
+          Reflexive verbs take essere too, with the pronoun first: mi sono
+          alzato, "I got up", ci siamo svegliati. "Ago" is fa, after the time:
+          due giorni fa, un anno fa. Scorso agrees with its noun: la settimana
+          scorsa, l'anno scorso.
+      words: [svegliato, svegliata, svegliati, alzato, alzata, alzati, lavato, stamattina, finalmente]
+      exercises:
+          - {
+                id: ago-01,
+                type: choose,
+                prompt: Mi sono svegliato tardi.,
+                choices: [I woke up late., I wake up late., I went to bed late.],
+                answer: I woke up late.,
+            }
+          - {
+                id: ago-02,
+                type: match,
+                pairs: [[stamattina, this morning], [finalmente, at last], [ieri, yesterday], [fa, ago]],
+            }
+          - {
+                id: ago-03,
+                type: gap,
+                text: Stamattina Sara si è ___ alle sei.,
+                translation: This morning Sara got up at six.,
+                choices: [alzata, alzato, alzati],
+                answers: [alzata],
+            }
+          - id: ago-04
+            type: translate
+            from: it
+            prompt: Sono arrivato due giorni fa.
+            answers: [I arrived two days ago.]
+          - {
+                id: ago-05,
+                type: build,
+                from: en,
+                prompt: We got up early this morning.,
+                answer: Stamattina ci siamo alzati presto.,
+                answers: [Ci siamo alzati presto stamattina.],
+                distractors: [abbiamo, alzato],
+            }
+          - id: ago-06
+            type: listen
+            mode: type
+            text: "L'anno scorso sono andata in Inghilterra."
+            translation: Last year I went to England.
+          - id: ago-07
+            type: translate
+            from: en
+            prompt: At last the train has arrived!
+            answers:
+                [
+                    'Finalmente il treno è arrivato!',
+                    'Il treno è finalmente arrivato!',
+                    'Il treno è arrivato, finalmente!',
+                ]
+          - {
+                id: ago-08,
+                type: gap,
+                text: Mi sono ___ e sono uscito.,
+                translation: I got washed and went out.,
+                answers: [lavato],
+            }
+          - id: ago-09
+            type: choose
+            from: en
+            prompt: a week ago
+            choices: [una settimana fa, fa una settimana, una settimana scorsa]
+            answer: una settimana fa
+          - id: ago-10
+            type: translate
+            from: en
+            prompt: 'What time did you wake up this morning? (to a friend)'
+            answers:
+                [
+                    'A che ora ti sei [svegliato|svegliata] stamattina?',
+                    'Stamattina a che ora ti sei [svegliato|svegliata]?',
+                ]
+          - {
+                id: ago-11,
+                type: speak,
+                text: Stamattina mi sono alzata alle sette.,
+                translation: This morning I got up at seven.,
+            }
+
+    - id: story
+      title: How did it go?
+      tip: >-
+          Link a story with prima, poi, dopo and alla fine. Mi è piaciuto, "I
+          liked it", agrees with what was liked, as piacere always does: mi è
+          piaciuta la città, mi sono piaciuti i musei. Com'è andata? asks "how did
+          it go?". Before a vowel, e often becomes ed: ed è arrivato.
+      words:
+          [
+              ed,
+              alla fine,
+              com'è,
+              com'è andata,
+              divertirsi,
+              divertito,
+              divertita,
+              divertiti,
+              piaciuto,
+              piaciuta,
+              piaciuti,
+              bellissimo,
+              bellissima,
+              noioso,
+              viaggio,
+              visitare,
+              visitato,
+              musei,
+              benissimo,
+              buonissimo,
+              suoi,
+          ]
+      exercises:
+          - {
+                id: story-01,
+                type: choose,
+                prompt: "Com'è andata la festa?",
+                choices: ['How did the party go?', 'Where was the party?', 'When is the party?'],
+                answer: 'How did the party go?',
+            }
+          - {
+                id: story-02,
+                type: match,
+                pairs: [[viaggio, trip], [noioso, boring], [bellissimo, wonderful], [alla fine, in the end]],
+            }
+          - {
+                id: story-03,
+                type: gap,
+                text: Mi è ___ molto la città.,
+                translation: I really liked the city.,
+                choices: [piaciuta, piaciuto],
+                answers: [piaciuta],
+            }
+          - id: story-04
+            type: translate
+            from: it
+            prompt: Ci siamo divertiti molto.
+            answers:
+                [
+                    We had a lot of fun.,
+                    We had great fun.,
+                    We really enjoyed ourselves.,
+                    We enjoyed ourselves a lot.,
+                    We had a great time.,
+                ]
+          - {
+                id: story-05,
+                type: build,
+                from: en,
+                prompt: 'First we visited a museum, then we ate.',
+                answer: 'Prima abbiamo visitato un museo, poi abbiamo mangiato.',
+                distractors: [siamo, visitare],
+            }
+          - id: story-06
+            type: listen
+            mode: pick
+            text: È stato un viaggio bellissimo.
+            translation: It was a wonderful trip.
+            choices: [È stato un viaggio bellissimo., È stato un viaggio noioso., È stata una festa bellissima.]
+          - id: story-07
+            type: translate
+            from: en
+            prompt: 'Did you enjoy yourself? (to a woman you know well)'
+            answers: ['Ti sei divertita?']
+          - {
+                id: story-08,
+                type: gap,
+                text: "Il film è stato un po' ___.",
+                translation: The film was a bit boring.,
+                answers: [noioso],
+            }
+          - id: story-09
+            type: choose
+            from: en
+            prompt: 'Did you like the museums? (to a friend)'
+            choices: ['Ti sono piaciuti i musei?', 'Ti è piaciuto i musei?', 'Ti piaciuti i musei?']
+            answer: 'Ti sono piaciuti i musei?'
+          - id: story-10
+            type: translate
+            from: en
+            prompt: In the end we went home.
+            answers: ['Alla fine siamo [andati|andate|tornati|tornate] a casa.']
+          - {
+                id: story-11,
+                type: speak,
+                text: "Com'è andata? Benissimo, grazie!",
+                translation: 'How did it go? Very well, thanks!',
+            }
+
+reading:
+    title: Un fine settimana a Venezia
+    text: |
+        Sabato mattina mi sono svegliata presto, alle sei. Ho fatto colazione e sono uscita di casa alle sette.
+        Il treno per Venezia è partito alle sette e mezza ed è arrivato alle dieci.
+        A Venezia ho visitato due musei e ho mangiato in un piccolo ristorante vicino a una chiesa. Il pesce è stato buonissimo!
+        Il pomeriggio ho comprato una maglietta per mio fratello e ho scritto un messaggio a mia madre.
+        La sera sono andata a un concerto con un'amica, Chiara. Ci è piaciuto molto!
+        Domenica abbiamo preso il treno insieme e siamo tornate a Bologna.
+        È stato un fine settimana bellissimo e mi sono divertita molto.
+        E tu? Che cosa hai fatto il fine settimana scorso?
+
+test:
+    - {
+          id: the-past-test-01,
+          type: choose,
+          prompt: Siamo arrivati ieri.,
+          choices: [We arrived yesterday., We arrive tomorrow., They arrived yesterday.],
+          answer: We arrived yesterday.,
+      }
+    - {
+          id: the-past-test-02,
+          type: gap,
+          text: Mia madre ___ andata al mercato.,
+          translation: My mother went to the market.,
+          choices: [è, ha],
+          answers: [è],
+      }
+    - {
+          id: the-past-test-03,
+          type: translate,
+          from: en,
+          prompt: I ate at the restaurant yesterday.,
+          answers: [Ieri ho mangiato al ristorante., Ho mangiato al ristorante ieri.],
+      }
+    - {
+          id: the-past-test-04,
+          type: build,
+          from: en,
+          prompt: 'Have you seen my keys? (to a friend)',
+          answer: 'Hai visto le mie chiavi?',
+          distractors: [sono, sei],
+      }
+    - {
+          id: the-past-test-05,
+          type: translate,
+          from: it,
+          prompt: Luca è uscito con i suoi amici.,
+          answers: [Luca went out with his friends., Luca has gone out with his friends.],
+      }
+    - {
+          id: the-past-test-06,
+          type: listen,
+          mode: pick,
+          text: Ho fatto la doccia.,
+          translation: I had a shower.,
+          choices: [Ho fatto la doccia., Faccio la doccia., Ho fatto colazione.],
+      }
+    - {
+          id: the-past-test-07,
+          type: gap,
+          text: Le mie amiche sono ___ a Londra.,
+          translation: My friends (women) went to London.,
+          answers: [andate],
+      }
+    - {
+          id: the-past-test-08,
+          type: choose,
+          from: en,
+          prompt: I was born in 1990. (a man speaking),
+          choices: [Sono nato nel 1990., Ho nato nel 1990., Sono nato in 1990.],
+          answer: Sono nato nel 1990.,
+      }
+    - {
+          id: the-past-test-09,
+          type: translate,
+          from: en,
+          prompt: Two years ago I went to Milan.,
+          answers: ['Due anni fa sono [andato|andata] a Milano.', 'Sono [andato|andata] a Milano due anni fa.'],
+      }
+    - {
+          id: the-past-test-10,
+          type: listen,
+          mode: type,
+          text: 'Ti è piaciuto il viaggio?',
+          translation: 'Did you like the trip?',
+      }
