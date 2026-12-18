@@ -29,6 +29,7 @@ final class Session {
         self.server = server
         self.instance = instance
         self.user = user
+        Speaker.shared.configure(models: instance.phononModels)
         let client = APIClient(server: server, token: token)
         self.client = client
         let account = DiskCache.accountDirectory(server: server, user: user.id)
@@ -132,6 +133,7 @@ final class Session {
     func refreshInstance() async {
         guard let instance = try? await client.instance() else { return }
         self.instance = instance
+        Speaker.shared.configure(models: instance.phononModels)
         AppModel.saveInstance(instance)
     }
 

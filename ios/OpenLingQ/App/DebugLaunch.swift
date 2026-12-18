@@ -19,6 +19,13 @@ enum DebugLaunch {
     static var reveal: Bool { defaults.bool(forKey: "OLQReveal") }
     static var sheet: String? { defaults.string(forKey: "OLQSheet") }
     static var pickLanguage: Bool { defaults.bool(forKey: "OLQPickLanguage") }
+    /// `courses`, or a course's slug to open its path from Home.
+    static var guided: String? { defaults.string(forKey: "OLQGuided") }
+    /// A guided lesson (or a unit's test) to play once the path opens.
+    static var guidedLesson: Int? { defaults.object(forKey: "OLQGuidedLesson") == nil ? nil : defaults.integer(forKey: "OLQGuidedLesson") }
+    static var guidedTest: Int? { defaults.object(forKey: "OLQGuidedTest") == nil ? nil : defaults.integer(forKey: "OLQGuidedTest") }
+    /// Pretend no voice can read the course's language, to see the meaning instead.
+    static var noVoice: Bool { defaults.bool(forKey: "OLQNoVoice") }
 }
 
 extension AppModel {
