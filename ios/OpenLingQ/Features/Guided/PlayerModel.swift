@@ -3,7 +3,9 @@ import Observation
 
 /// The exercises still to play: those not answered yet, then the ones missed
 /// on the first try in a lesson, which come back once at the end. Starting
-/// from the answers already given lets a lesson carry on after a restart.
+/// from the answers already given lets a lesson carry on after a restart: the
+/// server's `due_again` says which come back, and for an older server without
+/// it, a lesson's exercises with one answer so far, and that one wrong.
 struct PlayQueue: Equatable, Sendable {
     var exercises: [Exercise]
     /// Exercises answered before this queue was made.
@@ -11,12 +13,16 @@ struct PlayQueue: Equatable, Sendable {
     /// Where the retry round starts in `exercises`.
     var retryFrom: Int
 
-    init(_ attempt: Attempt, answers: [GivenAnswer]) {
+    init(_ attempt: Attempt, answers: [GivenAnswer], dueAgain: [Int]? = nil) {
         let given = Dictionary(grouping: answers, by: \.exerciseId)
         let fresh = attempt.exercises.filter { given[$0.id] == nil }
-        let again = attempt.kind == .lesson
-            ? attempt.exercises.filter { given[$0.id]?.count == 1 && given[$0.id]?.first?.verdict == .wrong }
-            : []
+        let again: [Exercise] = if let dueAgain {
+            dueAgain.compactMap { id in attempt.exercises.first { $0.id == id } }
+        } else if attempt.kind == .lesson {
+            attempt.exercises.filter { given[$0.id]?.count == 1 && given[$0.id]?.first?.verdict == .wrong }
+        } else {
+            []
+        }
         exercises = fresh + again
         done = attempt.exercises.count - fresh.count
         retryFrom = fresh.count
@@ -91,7 +97,7 @@ final class PlayerModel {
         do {
             let progress = try await backend.startAttempt(request)
             attempt = progress.attempt
-            let queue = PlayQueue(progress.attempt, answers: progress.answers)
+            let queue = PlayQueue(progress.attempt, answers: progress.answers, dueAgain: progress.dueAgain)
             self.queue = queue.exercises
             initialDone = queue.done
             retryFrom = queue.retryFrom

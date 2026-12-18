@@ -208,11 +208,16 @@ struct GivenAnswer: Codable, Sendable {
     let verdict: Verdict
     /// Given in the retry round.
     let retry: Bool?
+    /// This answer sent its exercise back for a second try. Missing from older servers.
+    var comesBack: Bool? = nil
 }
 
 struct AttemptProgress: Codable, Sendable {
     let attempt: Attempt
     let answers: [GivenAnswer]
+    /// The exercises waiting for their second try, in order. Older servers leave
+    /// it out: the app works it out from the answers then.
+    var dueAgain: [Int]? = nil
     let finished: Bool
 }
 

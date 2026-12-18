@@ -133,6 +133,23 @@ struct GuidedDecodingTests {
         #expect(later.showsExpected)
     }
 
+    @Test func decodesTheExercisesDueAgain() throws {
+        let url = try #require(Bundle(for: GuidedFixtures.self).url(forResource: "guided-progress", withExtension: "json"))
+        var object = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        var answers = try #require(object["answers"] as? [[String: Any]])
+        for index in answers.indices { answers[index]["comes_back"] = answers[index]["verdict"] as? String == "wrong" }
+        object["answers"] = answers
+        object["due_again"] = [16, 13]
+        let progress = try JSON.decoder.decode(AttemptProgress.self, from: JSONSerialization.data(withJSONObject: object))
+        #expect(progress.dueAgain == [16, 13])
+        #expect(progress.answers.first { $0.exerciseId == 13 }?.comesBack == true)
+        #expect(progress.answers.first { $0.exerciseId == 11 }?.comesBack == false)
+        // An older server sends neither.
+        let old: AttemptProgress = try GuidedFixtures.decode("guided-progress")
+        #expect(old.dueAgain == nil)
+        #expect(old.answers.allSatisfy { $0.comesBack == nil })
+    }
+
     @Test func theDashboardCarriesTheStreakAndTheCourse() throws {
         let dashboard: Dashboard = try GuidedFixtures.decode("dashboard-guided")
         #expect(dashboard.study?.dailyGoal == 20)
@@ -216,6 +233,27 @@ struct PlayQueueTests {
         #expect(!queue.exercises.contains { $0.id == first.id })
     }
 
+    /// A newer server says which exercises come back: its list wins over the
+    /// answers, in its order.
+    @Test func theServersDueAgainBuildsTheRetryRound() throws {
+        let attempt: Attempt = try GuidedFixtures.decode("guided-attempt")
+        let ids = attempt.exercises.map(\.id)
+        let answers = [
+            GivenAnswer(id: 1, exerciseId: ids[0], given: "a", verdict: .wrong, retry: false, comesBack: true),
+            GivenAnswer(id: 2, exerciseId: ids[1], given: "b", verdict: .wrong, retry: false, comesBack: true),
+            GivenAnswer(id: 3, exerciseId: ids[2], given: "c", verdict: .wrong, retry: false, comesBack: true),
+            GivenAnswer(id: 4, exerciseId: ids[2], given: "d", verdict: .wrong, retry: true, comesBack: false),
+        ]
+        let queue = PlayQueue(attempt, answers: answers, dueAgain: [ids[1], ids[0]])
+        #expect(queue.done == 3)
+        #expect(queue.exercises.map(\.id) == Array(ids.dropFirst(3)) + [ids[1], ids[0]])
+        #expect(queue.retryFrom == ids.count - 3)
+        // Nothing due again: no retry round, whatever the answers look like.
+        #expect(PlayQueue(attempt, answers: answers, dueAgain: []).exercises.map(\.id) == Array(ids.dropFirst(3)))
+        // An id the attempt doesn't have is left out.
+        #expect(PlayQueue(attempt, answers: answers, dueAgain: [999]).exercises.count == ids.count - 3)
+    }
+
     @Test func progressFromTheGivenAnswers() throws {
         let progress: AttemptProgress = try GuidedFixtures.decode("guided-progress")
         let queue = PlayQueue(progress.attempt, answers: progress.answers)
@@ -228,10 +266,10 @@ struct PlayQueueTests {
 
 @MainActor
 struct PlayerModelTests {
-    private func model(answers: [GivenAnswer] = [], finished: Bool = false) throws -> (PlayerModel, FakeBackend) {
+    private func model(answers: [GivenAnswer] = [], dueAgain: [Int]? = nil, finished: Bool = false) throws -> (PlayerModel, FakeBackend) {
         let attempt: Attempt = try GuidedFixtures.decode("guided-attempt")
         let completion: GuidedCompletion = try GuidedFixtures.decode("guided-completion")
-        let backend = FakeBackend(progress: AttemptProgress(attempt: attempt, answers: answers, finished: finished), completion: completion)
+        let backend = FakeBackend(progress: AttemptProgress(attempt: attempt, answers: answers, dueAgain: dueAgain, finished: finished), completion: completion)
         return (PlayerModel(.lesson(attempt.lesson!.id), backend: backend), backend)
     }
 
@@ -335,6 +373,24 @@ struct PlayerModelTests {
         #expect(model.phase == .playing)
         #expect(model.number == 2)
         #expect(model.total == attempt.exercises.count)
+    }
+
+    @Test func resumingPlaysTheServersRetryRound() async throws {
+        let attempt: Attempt = try GuidedFixtures.decode("guided-attempt")
+        let ids = attempt.exercises.map(\.id)
+        let answers = ids.enumerated().map { index, id in
+            GivenAnswer(id: index + 1, exerciseId: id, given: "x", verdict: index < 2 ? .wrong : .correct, retry: false, comesBack: index < 2)
+        }
+        let (model, backend) = try model(answers: answers, dueAgain: [ids[1]])
+        await model.load()
+        #expect(model.phase == .playing)
+        #expect(model.inRetryRound)
+        #expect(model.current?.id == ids[1])
+        #expect(model.total == ids.count + 1)
+        await model.submit(.text("ok"))
+        await model.next()
+        #expect(backend.sent.map(\.exercise) == [ids[1]])
+        #expect(backend.completed == 1)
     }
 
     @Test func aFinishedAttemptGoesStraightToTheResults() async throws {
