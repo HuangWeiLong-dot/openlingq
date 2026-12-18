@@ -49,7 +49,7 @@ words:
     - { text: studieren, gloss: 'to study (at university); (wir, sie, Sie) study' }
     - { text: studiere, gloss: (ich) study, lemma: studieren }
     - { text: studierst, gloss: (du) study, lemma: studieren }
-    - { text: studiert, gloss: '(er, sie, es) studies', lemma: studieren }
+    - { text: studiert, gloss: '(er, sie, es) studies; studied', lemma: studieren }
     - { text: verstehen, gloss: 'to understand; (wir, sie, Sie) understand' }
     - { text: verstehe, gloss: (ich) understand, lemma: verstehen }
     - { text: ein bisschen, gloss: a bit; a little }
