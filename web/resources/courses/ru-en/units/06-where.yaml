@@ -1,0 +1,633 @@
+id: where
+title: 'Where? In the city'
+description: 'Say where people and things are, where you live and work, and what you talk about: the prepositional case.'
+cefr: A1
+
+words:
+    # Lesson in-the-park
+    - { text: в па́рке, gloss: in the park }
+    - { text: па́рке, gloss: park (after в or на), lemma: парк }
+    - { text: шко́ле, gloss: school (after в or на), lemma: шко́ла }
+    - { text: ко́мнате, gloss: room (after в or на), lemma: ко́мната }
+    - { text: кварти́ре, gloss: flat (after в or на), lemma: кварти́ра }
+    - { text: Москве́, gloss: Moscow (after в or о), lemma: Москва́ }
+    - { text: магази́н, gloss: shop; store }
+    - { text: магази́не, gloss: shop (after в), lemma: магази́н }
+    - { text: рестора́не, gloss: restaurant (after в), lemma: рестора́н }
+    - { text: кафе́, gloss: café }
+    - { text: библиоте́ка, gloss: library }
+    - { text: библиоте́ке, gloss: library (after в), lemma: библиоте́ка }
+
+    # Lesson at-work
+    - { text: рабо́та, gloss: work; job }
+    - { text: рабо́те, gloss: work (after на or о), lemma: рабо́та }
+    - { text: на, gloss: on; at }
+    - { text: по́чта, gloss: post office; post }
+    - { text: по́чте, gloss: post office (after на), lemma: по́чта }
+    - { text: у́лице, gloss: 'street (after на); на у́лице: outside', lemma: у́лица }
+    - { text: ку́хне, gloss: kitchen (after на), lemma: ку́хня }
+    - { text: вокза́л, gloss: railway station }
+    - { text: вокза́ле, gloss: station (after на), lemma: вокза́л }
+    - { text: ры́нок, gloss: market }
+    - { text: ры́нке, gloss: market (after на), lemma: ры́нок }
+
+    # Lesson live
+    - { text: жить, gloss: to live }
+    - { text: живу́, gloss: I live, lemma: жить }
+    - { text: живёшь, gloss: you live (to a friend), lemma: жить }
+    - { text: живёт, gloss: he lives; she lives, lemma: жить }
+    - { text: живём, gloss: we live, lemma: жить }
+    - { text: живёте, gloss: you live (polite or plural), lemma: жить }
+    - { text: живу́т, gloss: they live, lemma: жить }
+    - { text: го́род, gloss: town; city }
+    - { text: го́роде, gloss: town; city (after в), lemma: го́род }
+    - { text: дере́вня, gloss: village; the countryside }
+    - { text: дере́вне, gloss: village (after в), lemma: дере́вня }
+    - { text: центр, gloss: centre; center }
+    - { text: в це́нтре, gloss: in the centre }
+    - { text: це́нтре, gloss: centre (after в), lemma: центр }
+    - { text: Ло́ндоне, gloss: London (after в), lemma: Ло́ндон }
+
+    # Lesson about
+    - { text: о, gloss: about }
+    - { text: об, gloss: about (before a vowel) }
+    - { text: о чём, gloss: about what }
+    - { text: о ком, gloss: about whom; who about }
+    - { text: ду́мать, gloss: to think }
+    - { text: ду́маю, gloss: I think, lemma: ду́мать }
+    - { text: ду́маешь, gloss: you think (to a friend), lemma: ду́мать }
+    - { text: ду́мает, gloss: he thinks; she thinks, lemma: ду́мать }
+    - { text: ду́маем, gloss: we think, lemma: ду́мать }
+    - { text: ду́маете, gloss: you think (polite or plural), lemma: ду́мать }
+    - { text: ма́ме, gloss: 'Mum (after о; and to Mum: звони́ть ма́ме)', lemma: ма́ма }
+    - { text: бра́те, gloss: brother (after о), lemma: брат }
+    - { text: семье́, gloss: family (after в or о), lemma: семья́ }
+    - { text: кни́ге, gloss: 'book (after в, на or о)', lemma: кни́га }
+    - { text: фи́льме, gloss: film (after в or о), lemma: фильм }
+
+    # Lesson on-the-table
+    - { text: столе́, gloss: table (after на or в), lemma: стол }
+    - { text: шкафу́, gloss: wardrobe (after в), lemma: шкаф }
+    - { text: дива́не, gloss: sofa (after на), lemma: дива́н }
+    - { text: крова́ти, gloss: bed (after на or в), lemma: крова́ть }
+    - { text: спа́льне, gloss: bedroom (after в), lemma: спа́льня }
+    - { text: до́ме, gloss: house; building (after в or о), lemma: дом }
+    - { text: большо́м, gloss: 'big (masculine or neuter, after в, на or о)', lemma: большо́й }
+    - { text: ма́ленькой, gloss: 'small (feminine, after в, на or о)', lemma: ма́ленький }
+    - { text: моём, gloss: 'my (masculine or neuter, after в, на or о)', lemma: мой }
+    - { text: мое́й, gloss: 'my (feminine, after в, на or о)', lemma: моя́ }
+    - { text: на́шем, gloss: 'our (masculine or neuter, after в, на or о)', lemma: наш }
+    - { text: на́шей, gloss: 'our (feminine, after в, на or о)', lemma: на́ша }
+    - { text: э́та, gloss: this (with a feminine word) }
+
+lessons:
+    - id: in-the-park
+      title: 'In the park, at school'
+      tip: >-
+          Russian nouns change their ending with their role in the sentence: these
+          forms are called cases. After в, "in", a place takes the prepositional case.
+          Most nouns simply end in -е: парк, в па́рке; шко́ла, в шко́ле. Nouns in -ия
+          end in -ии: Росси́я, в Росси́и. Words from other languages like кафе́ and
+          метро́ never change.
+      words:
+          [в па́рке, па́рке, шко́ле, ко́мнате, кварти́ре, Москве́, магази́н, магази́не, рестора́не, кафе́, библиоте́ка, библиоте́ке]
+      exercises:
+          - id: in-the-park-01
+            type: match
+            pairs:
+                - [в па́рке, in the park]
+                - [в шко́ле, at school]
+                - [в магази́не, in the shop]
+                - [в кафе́, in the café]
+                - [в библиоте́ке, in the library]
+
+          - id: in-the-park-02
+            type: choose
+            prompt: Мы в рестора́не.
+            choices: ["We're in a restaurant.", "We're at home.", "Here's a restaurant."]
+            answer: "We're in a restaurant."
+
+          - id: in-the-park-03
+            type: gap
+            text: Де́ти в ___.
+            translation: The children are at school.
+            choices: [шко́ле, шко́ла]
+            answers: [шко́ле]
+
+          - id: in-the-park-04
+            type: gap
+            text: Па́па в ___.
+            translation: Dad is in the shop.
+            choices: [магази́не, магази́н]
+            answers: [магази́не]
+
+          - id: in-the-park-05
+            type: gap
+            text: Ба́бушка в ___.
+            translation: Granny is in the room.
+            choices: [ко́мнате, ко́мната]
+            answers: [ко́мнате]
+
+          - id: in-the-park-06
+            type: translate
+            prompt: Мой брат сейча́с в библиоте́ке.
+            answers:
+                [
+                    My brother is in the library now.,
+                    My brother is at the library now.,
+                    Now my brother is in the library.,
+                    My brother is in the library right now.,
+                    My brother is at the library right now.,
+                ]
+
+          - id: in-the-park-07
+            type: translate
+            from: en
+            prompt: "Where are you? I'm in the café. (to a friend)"
+            answers: ['Ты где? Я в кафе́.', 'Где ты? Я в кафе́.']
+
+          - id: in-the-park-08
+            type: build
+            from: en
+            prompt: "We're in the shop now."
+            answer: Мы сейча́с в магази́не.
+            answers: [Сейча́с мы в магази́не.]
+            distractors: [магази́н, шко́ле]
+
+          - id: in-the-park-09
+            type: listen
+            mode: pick
+            text: Они́ в па́рке.
+            translation: "They're in the park."
+            choices: [Они́ в па́рке., Они́ в шко́ле., Они́ в кафе́.]
+
+          - id: in-the-park-10
+            type: listen
+            mode: type
+            text: Я в кварти́ре.
+            translation: "I'm in the flat."
+
+          - id: in-the-park-11
+            type: choose
+            from: en
+            prompt: In Russia
+            choices: [в Росси́и, в Росси́я, из Росси́и]
+            answer: в Росси́и
+
+          - id: in-the-park-12
+            type: speak
+            text: Мы сейча́с в Москве́.
+            translation: "We're in Moscow now."
+
+    - id: at-work
+      title: 'At work, at the station'
+      tip: >-
+          Some places take на, "on", instead of в: на рабо́те, "at work", на по́чте,
+          "at the post office", на у́лице, "outside", на вокза́ле, "at the station",
+          на ры́нке, "at the market". The noun takes the same ending as after в. Learn
+          which preposition goes with each place.
+      words: [рабо́та, рабо́те, на, по́чта, по́чте, у́лице, ку́хне, вокза́л, вокза́ле, ры́нок, ры́нке]
+      exercises:
+          - id: at-work-01
+            type: match
+            pairs:
+                - [рабо́та, work]
+                - [по́чта, post office]
+                - [вокза́л, station]
+                - [ры́нок, market]
+
+          - id: at-work-02
+            type: choose
+            prompt: Ма́ма на рабо́те.
+            choices: [Mum is at work., Mum is at home., Mum works.]
+            answer: Mum is at work.
+
+          - id: at-work-03
+            type: gap
+            text: Де́ти на ___.
+            translation: The children are outside.
+            choices: [у́лице, у́лица]
+            answers: [у́лице]
+
+          - id: at-work-04
+            type: gap
+            text: Я на ___.
+            translation: "I'm in the kitchen."
+            choices: [ку́хне, ку́хня]
+            answers: [ку́хне]
+
+          - id: at-work-05
+            type: gap
+            text: Он ___ вокза́ле.
+            translation: "He's at the station."
+            choices: [на, в]
+            answers: [на]
+
+          - id: at-work-06
+            type: translate
+            prompt: 'Ба́бушка на ры́нке, а де́душка на по́чте.'
+            answers:
+                [
+                    'Granny is at the market, and Grandpa is at the post office.',
+                    'Grandma is at the market, and Grandpa is at the post office.',
+                    '[My |]grandmother is at the market, and [my |]grandfather is at the post office.',
+                    'Granny is at the market, while Grandpa is at the post office.',
+                ]
+
+          - id: at-work-07
+            type: translate
+            from: en
+            prompt: My husband is at work.
+            answers: [Мой муж на рабо́те.]
+
+          - id: at-work-08
+            type: build
+            from: en
+            prompt: 'Are you at the station? (polite)'
+            answer: 'Вы на вокза́ле?'
+            distractors: [в, вокза́л]
+
+          - id: at-work-09
+            type: listen
+            mode: pick
+            text: Сейча́с она́ на рабо́те.
+            translation: "She's at work now."
+            choices: [Сейча́с она́ на рабо́те., Сейча́с она́ на у́лице., Сейча́с она́ на ку́хне.]
+
+          - id: at-work-10
+            type: listen
+            mode: type
+            text: Мы на ры́нке.
+            translation: "We're at the market."
+
+          - id: at-work-11
+            type: choose
+            from: en
+            prompt: At the post office
+            choices: [на по́чте, в по́чте, на по́чта]
+            answer: на по́чте
+
+          - id: at-work-12
+            type: speak
+            text: Я на рабо́те.
+            translation: "I'm at work."
+
+    - id: live
+      title: 'Where do you live?'
+      tip: >-
+          Жить, "to live", adds a в: я живу́, ты живёшь, он живёт, мы живём, вы
+          живёте, они́ живу́т. Its ё forms are often printed with е: живе́шь. Places
+          follow the rule you know: го́род, в го́роде; Ло́ндон, в Ло́ндоне.
+      words:
+          [
+              жить,
+              живу́,
+              живёшь,
+              живёт,
+              живём,
+              живёте,
+              живу́т,
+              го́род,
+              го́роде,
+              дере́вня,
+              дере́вне,
+              центр,
+              в це́нтре,
+              це́нтре,
+              Ло́ндоне,
+          ]
+      exercises:
+          - id: live-01
+            type: match
+            pairs:
+                - [живу́, I live]
+                - [го́род, city]
+                - [дере́вня, village]
+                - [центр, centre]
+
+          - id: live-02
+            type: choose
+            prompt: 'Где вы живёте?'
+            choices: ['Where do you live?', 'Where do you work?', 'Where are you from?']
+            answer: 'Where do you live?'
+
+          - id: live-03
+            type: gap
+            text: Мы ___ в Ло́ндоне.
+            translation: We live in London.
+            choices: [живём, живёт, живу́т]
+            answers: [живём]
+
+          - id: live-04
+            type: gap
+            text: 'Ты ___ в це́нтре?'
+            translation: 'Do you live in the centre?'
+            choices: [живёшь, живёте, живу́]
+            answers: [живёшь]
+
+          - id: live-05
+            type: translate
+            prompt: Мои́ роди́тели живу́т в дере́вне.
+            answers:
+                [My parents live in a village., My parents live in the countryside., My parents live in the village.]
+
+          - id: live-06
+            type: translate
+            from: en
+            prompt: I live in Moscow.
+            answers: [Я живу́ в Москве́.]
+
+          - id: live-07
+            type: build
+            from: en
+            prompt: She lives in a village.
+            answer: Она́ живёт в дере́вне.
+            distractors: [дере́вня, живу́т]
+
+          - id: live-08
+            type: listen
+            mode: pick
+            text: Он живёт в Росси́и.
+            translation: He lives in Russia.
+            choices: [Он живёт в Росси́и., Он живёт в Москве́., Он рабо́тает в Росси́и.]
+
+          - id: live-09
+            type: listen
+            mode: type
+            text: 'Где ты живёшь?'
+            translation: 'Where do you live?'
+
+          - id: live-10
+            type: translate
+            prompt: Кейт живёт и рабо́тает в Ло́ндоне.
+            answers: [Kate lives and works in London.]
+
+          - id: live-11
+            type: choose
+            from: en
+            prompt: They live in the centre.
+            choices: [Они́ живу́т в це́нтре., Они́ живёт в це́нтре., Они́ живу́т в центр.]
+            answer: Они́ живу́т в це́нтре.
+
+          - id: live-12
+            type: speak
+            text: Я живу́ в го́роде.
+            translation: I live in a town.
+
+    - id: about
+      title: 'What are you talking about?'
+      tip: >-
+          О, "about", also takes the prepositional: о рабо́те, о фи́льме. Before a
+          vowel it becomes об: об А́нне. Ask о чём?, "about what?", for things, and о
+          ком?, "about whom?", for people.
+      words: [о, об, о чём, о ком, ду́мать, ду́маю, ду́маешь, ду́мает, ду́маем, ду́маете, ма́ме, бра́те, семье́, кни́ге, фи́льме]
+      exercises:
+          - id: about-01
+            type: match
+            pairs:
+                - [о чём, about what]
+                - [о ком, about whom]
+                - [ду́маю, I think]
+                - [о семье́, about the family]
+
+          - id: about-02
+            type: choose
+            prompt: 'О чём ты ду́маешь?'
+            choices: ['What are you thinking about?', 'Who are you thinking about?', 'What do you think?']
+            answer: 'What are you thinking about?'
+
+          - id: about-03
+            type: gap
+            text: Мы говори́м о ___.
+            translation: "We're talking about the film."
+            choices: [фи́льме, фильм]
+            answers: [фи́льме]
+
+          - id: about-04
+            type: gap
+            text: Я ду́маю ___ А́нне.
+            translation: "I'm thinking about Anna."
+            choices: [об, о]
+            answers: [об]
+
+          - id: about-05
+            type: gap
+            text: Он пи́шет о ___.
+            translation: He writes about his family.
+            choices: [семье́, семья́]
+            answers: [семье́]
+
+          - id: about-06
+            type: translate
+            prompt: Ма́ма ду́мает о рабо́те.
+            answers:
+                [
+                    Mum is thinking about work.,
+                    Mum thinks about work.,
+                    '[Mom|Mother] is thinking about work.',
+                    My mum is thinking about work.,
+                ]
+
+          - id: about-07
+            type: translate
+            from: en
+            prompt: 'Who are you talking about? (polite)'
+            answers: ['О ком вы говори́те?']
+
+          - id: about-08
+            type: build
+            from: en
+            prompt: "I'm thinking about my brother."
+            answer: Я ду́маю о бра́те.
+            distractors: [брат, ду́мает]
+
+          - id: about-09
+            type: listen
+            mode: pick
+            text: Мы говори́м о ма́ме.
+            translation: "We're talking about Mum."
+            choices: [Мы говори́м о ма́ме., Мы говори́м о бра́те., Мы ду́маем о ма́ме.]
+
+          - id: about-10
+            type: listen
+            mode: type
+            text: Мы говори́м о рабо́те.
+            translation: "We're talking about work."
+
+          - id: about-11
+            type: choose
+            from: en
+            prompt: 'What is the book about?'
+            choices: ['О чём кни́га?', 'О ком кни́га?', 'Что кни́га?']
+            answer: 'О чём кни́га?'
+
+          - id: about-12
+            type: speak
+            text: 'О чём вы ду́маете?'
+            translation: 'What are you thinking about?'
+
+    - id: on-the-table
+      title: 'On the table, in the wardrobe'
+      tip: >-
+          Adjectives and my, your, our change too: в большо́м го́роде, в ма́ленькой
+          кварти́ре, в моём до́ме, в на́шей ко́мнате. A few short nouns take a
+          stressed -у́ after в and на: в шкафу́, "in the wardrobe". Feminine nouns in
+          -ь end in -и: на крова́ти.
+      words: [столе́, шкафу́, дива́не, крова́ти, спа́льне, до́ме, большо́м, ма́ленькой, моём, мое́й, на́шем, на́шей, э́та]
+      exercises:
+          - id: on-the-table-01
+            type: match
+            pairs:
+                - [на столе́, on the table]
+                - [в шкафу́, in the wardrobe]
+                - [на дива́не, on the sofa]
+                - [на крова́ти, on the bed]
+
+          - id: on-the-table-02
+            type: choose
+            prompt: Ключи́ на столе́.
+            choices: [The keys are on the table., The keys are in the table., The keys are on the sofa.]
+            answer: The keys are on the table.
+
+          - id: on-the-table-03
+            type: gap
+            text: Кот спит на ___.
+            translation: The cat is asleep on the bed.
+            choices: [крова́ти, крова́ть]
+            answers: [крова́ти]
+
+          - id: on-the-table-04
+            type: gap
+            text: Твоя́ кни́га в ___.
+            translation: Your book is in the wardrobe.
+            choices: [шкафу́, шкаф]
+            answers: [шкафу́]
+
+          - id: on-the-table-05
+            type: gap
+            text: Мы живём в ___ до́ме.
+            translation: We live in a big building.
+            choices: [большо́м, большо́й, больша́я]
+            answers: [большо́м]
+
+          - id: on-the-table-06
+            type: translate
+            prompt: 'Телефо́н в мое́й спа́льне, на крова́ти.'
+            answers: ['The phone is in my bedroom, on the bed.', '[My|The] phone is in my bedroom, on the bed.']
+
+          - id: on-the-table-07
+            type: translate
+            from: en
+            prompt: They live in a small flat.
+            answers: [Они́ живу́т в ма́ленькой кварти́ре.]
+
+          - id: on-the-table-08
+            type: build
+            from: en
+            prompt: The children are in our house.
+            answer: Де́ти в на́шем до́ме.
+            distractors: [на́шей, наш]
+
+          - id: on-the-table-09
+            type: listen
+            mode: pick
+            text: Ко́шка на дива́не.
+            translation: The cat is on the sofa.
+            choices: [Ко́шка на дива́не., Ко́шка на столе́., Ко́шка в шкафу́.]
+
+          - id: on-the-table-10
+            type: listen
+            mode: type
+            text: В моём го́роде есть метро́.
+            translation: "There's a metro in my city."
+
+          - id: on-the-table-11
+            type: translate
+            prompt: В на́шей ко́мнате большо́е окно́.
+            answers:
+                [Our room has a big window., There is a big window in our room., In our room there is a big window.]
+
+          - id: on-the-table-12
+            type: choose
+            from: en
+            prompt: This flat is in the centre.
+            choices: [Э́та кварти́ра в це́нтре., Э́та кварти́ра в дере́вне., Э́та ко́мната в це́нтре.]
+            answer: Э́та кварти́ра в це́нтре.
+
+          - id: on-the-table-13
+            type: speak
+            text: 'Где мои́ ключи́? В шкафу́?'
+            translation: 'Where are my keys? In the wardrobe?'
+
+# The unit's graded reading: only words the course has taught so far.
+reading:
+    title: 'Кто где?'
+    text: |
+        Сейча́с у́тро. Я до́ма, на ку́хне. Я пишу́ письмо́.
+        А где моя́ семья́? Па́па на рабо́те. Он врач, он рабо́тает в це́нтре.
+        Ма́ма на ры́нке. Мой брат в шко́ле, а сестра́ в библиоте́ке. Она́ студе́нтка.
+        Ба́бушка и де́душка живу́т в дере́вне. Там о́чень хорошо́.
+        А где кот? Кот спит на дива́не.
+        Где мои́ ключи́? Не на столе́, не в шкафу́… А, вот они́, на крова́ти!
+        Ве́чер. Па́па, ма́ма, брат и сестра́ до́ма. Мы на ку́хне и говори́м о рабо́те, о шко́ле и о фи́льме.
+        Мы живём в большо́м го́роде, в ма́ленькой кварти́ре. Но на́ша кварти́ра в це́нтре, и э́то хорошо́!
+
+# The unit test: new sentences from the whole unit.
+test:
+    - id: where-test-01
+      type: choose
+      prompt: Она́ на ры́нке.
+      choices: ["She's at the market.", "She's in the shop.", "She's at the station."]
+      answer: "She's at the market."
+
+    - id: where-test-02
+      type: choose
+      from: en
+      prompt: In the city
+      choices: [в го́роде, в го́род, на го́роде]
+      answer: в го́роде
+
+    - id: where-test-03
+      type: gap
+      text: Па́па на ___.
+      translation: "Dad's at work."
+      choices: [рабо́те, рабо́та]
+      answers: [рабо́те]
+
+    - id: where-test-04
+      type: listen
+      mode: pick
+      text: 'Вы живёте в це́нтре?'
+      translation: 'Do you live in the centre?'
+      choices: ['Вы живёте в це́нтре?', 'Вы рабо́таете в це́нтре?', 'Ты живёшь в це́нтре?']
+
+    - id: where-test-05
+      type: translate
+      prompt: Мой брат живёт и рабо́тает в Ло́ндоне.
+      answers: [My brother lives and works in London.]
+
+    - id: where-test-06
+      type: build
+      from: en
+      prompt: My keys are on the table.
+      answer: Мои́ ключи́ на столе́.
+      distractors: [в, стол]
+
+    - id: where-test-07
+      type: translate
+      from: en
+      prompt: "We're talking about Moscow."
+      answers: [Мы говори́м о Москве́.]
+
+    - id: where-test-08
+      type: listen
+      mode: type
+      text: Мы живём в ма́ленькой дере́вне.
+      translation: We live in a small village.
+
+    - id: where-test-09
+      type: gap
+      text: 'Где кни́га? Она́ ___ шкафу́.'
+      translation: "Where's the book? It's in the wardrobe."
+      choices: [в, на]
+      answers: [в]
