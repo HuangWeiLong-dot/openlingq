@@ -70,8 +70,8 @@ func Store(r *web.Request) *web.Response {
 	return web.RedirectRoute("guided.attempts.show", "attempt", view.ID)
 }
 
-// Show opens an attempt in the player, with the answers given so far so a
-// reload carries on where it was.
+// Show opens an attempt in the player, with the answers given so far and the
+// exercises due again in the retry round, so a reload carries on where it was.
 func Show(r *web.Request) *web.Response {
 	attempt, err := Find(r)
 	if err != nil {
@@ -87,11 +87,13 @@ func Show(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	given, dueAgain := actions.GivenAnswers(attempt, answers), actions.DueAgain(attempt, answers)
+
 	if r.WantsJSON() {
-		return web.JSON(map[string]any{"attempt": view, "answers": answers, "finished": attempt.FinishedAt != nil})
+		return web.JSON(map[string]any{"attempt": view, "answers": given, "due_again": dueAgain, "finished": attempt.FinishedAt != nil})
 	}
 
-	return inertia.Render("Guided/Play", inertia.Props{"attempt": view, "answers": answers, "finished": attempt.FinishedAt != nil})
+	return inertia.Render("Guided/Play", inertia.Props{"attempt": view, "answers": given, "due_again": dueAgain, "finished": attempt.FinishedAt != nil})
 }
 
 // Find returns the attempt in the route, or a 404 when it is someone else's.

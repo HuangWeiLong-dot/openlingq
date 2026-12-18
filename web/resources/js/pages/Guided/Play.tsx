@@ -33,27 +33,27 @@ import type { Answer, AnswerResult, AttemptView, Completion, ExerciseView, Given
 interface Props {
     attempt: AttemptView;
     answers: GivenAnswer[];
+    /** The exercises waiting for their second try, in order. */
+    due_again: number[];
     finished: boolean;
 }
 
 /**
  * The exercises still to play: those not answered yet, then the ones missed
- * on the first try, which come back once at the end. A reload carries on.
+ * on the first try of a lesson, which come back once at the end. The server
+ * says which are due again, so a reload carries on with the retry round.
  */
-function remainingQueue(attempt: AttemptView, answers: GivenAnswer[]) {
-    const given = (id: number) => answers.filter((answer) => answer.exercise_id === id);
-    const fresh = attempt.exercises.filter((view) => given(view.id).length === 0);
-    const again = attempt.exercises.filter((view) => {
-        const list = given(view.id);
-        return list.length === 1 && list[0].retry;
-    });
+function remainingQueue(attempt: AttemptView, answers: GivenAnswer[], dueAgain: number[]) {
+    const answered = new Set(answers.map((answer) => answer.exercise_id));
+    const fresh = attempt.exercises.filter((view) => !answered.has(view.id));
+    const again = dueAgain.flatMap((id) => attempt.exercises.filter((view) => view.id === id));
 
     return { queue: [...fresh, ...again], done: attempt.exercises.length - fresh.length, retryFrom: fresh.length };
 }
 
-export default function Play({ attempt, answers, finished }: Props) {
+export default function Play({ attempt, answers, due_again: dueAgain, finished }: Props) {
     const { t, format } = useI18n();
-    const initial = useMemo(() => remainingQueue(attempt, answers), [attempt, answers]);
+    const initial = useMemo(() => remainingQueue(attempt, answers, dueAgain), [attempt, answers, dueAgain]);
     const [queue, setQueue] = useState(initial.queue);
     const [position, setPosition] = useState(0);
     const [intro, setIntro] = useState(attempt.kind === 'lesson' && answers.length === 0);

@@ -120,7 +120,10 @@ export interface GivenAnswer {
     exercise_id: number;
     given: string;
     verdict: Verdict;
+    /** Given in the retry round: a second answer to its exercise. */
     retry: boolean;
+    /** This answer sent its exercise back for a second try at the end of the lesson. */
+    comes_back: boolean;
 }
 
 export type Verdict = 'correct' | 'near_miss' | 'wrong' | 'skipped';

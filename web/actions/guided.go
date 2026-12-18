@@ -584,6 +584,52 @@ func AnswerExercise(ctx context.Context, attempt models.GuidedAttempt, exerciseI
 	}, nil
 }
 
+// GivenAnswer is a stored answer as the player reads it back. Retry says the
+// answer was given in the retry round (a second answer to its exercise);
+// ComesBack says this answer sent its exercise back for that second try, as
+// the retry of the answer's result did.
+type GivenAnswer struct {
+	models.GuidedAnswer
+	ComesBack bool `json:"comes_back"`
+}
+
+// GivenAnswers reads back an attempt's answers, in the order given.
+func GivenAnswers(attempt models.GuidedAttempt, answers []models.GuidedAnswer) []GivenAnswer {
+	out := make([]GivenAnswer, len(answers))
+	for i, answer := range answers {
+		out[i] = GivenAnswer{GuidedAnswer: answer, ComesBack: comesBack(attempt, answer)}
+	}
+
+	return out
+}
+
+// comesBack reports whether an answer sends its exercise back for a second
+// try: a wrong first answer in a lesson. A unit test gives no second try.
+func comesBack(attempt models.GuidedAttempt, answer models.GuidedAnswer) bool {
+	return attempt.Kind == models.LessonAttempt && !answer.Retry && answer.Verdict == guided.Wrong
+}
+
+// DueAgain lists the exercises of a lesson waiting for their second try, in
+// the attempt's order: those with one answer so far, and that one wrong. A
+// unit test gives no second try.
+func DueAgain(attempt models.GuidedAttempt, answers []models.GuidedAnswer) []int64 {
+	due := []int64{}
+	if attempt.Kind != models.LessonAttempt {
+		return due
+	}
+	given := map[int64][]models.GuidedAnswer{}
+	for _, answer := range answers {
+		given[answer.GuidedExerciseID] = append(given[answer.GuidedExerciseID], answer)
+	}
+	for _, id := range attempt.ExerciseIDs.V {
+		if list := given[id]; len(list) == 1 && comesBack(attempt, list[0]) {
+			due = append(due, id)
+		}
+	}
+
+	return due
+}
+
 // Completion is what finishing a lesson or test earned.
 type Completion struct {
 	AttemptID     int64              `json:"attempt_id"`

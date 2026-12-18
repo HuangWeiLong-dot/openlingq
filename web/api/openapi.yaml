@@ -644,6 +644,16 @@ paths:
                                     answers:
                                         type: array
                                         items: { $ref: '#/components/schemas/GivenAnswer' }
+                                    due_again:
+                                        description: >-
+                                            The ids of the exercises waiting for their second try in the retry round,
+                                            in the attempt's order. Resume by playing the exercises without an answer
+                                            first, then these. It is exactly the rule clients may apply themselves to
+                                            the answers: in a lesson, an exercise with one answer so far, and that one
+                                            wrong (a unit test has no retry round, so it is empty there). Older servers
+                                            leave it out; derive it from the answers then.
+                                        type: array
+                                        items: { type: integer }
                                     finished: { type: boolean }
                 '404': { description: No such attempt, or someone else's }
 
@@ -656,7 +666,9 @@ paths:
                 as matched and the number of wrong `mistakes` on the way. `skipped` is
                 only for `listen` and `speak`, when the learner can't listen or speak
                 now; it isn't counted. In a lesson, a wrong first answer has `retry`:
-                play the exercise once more at the end, and answer it again.
+                play the exercise once more at the end, and answer it again. A
+                skipped exercise doesn't come back. After a restart, GET the attempt:
+                its `due_again` lists the exercises still waiting for that second try.
             parameters:
                 - { name: attempt, in: path, required: true, schema: { type: integer } }
             requestBody:
@@ -1220,7 +1232,17 @@ components:
                 exercise_id: { type: integer }
                 given: { type: string }
                 verdict: { type: string, enum: [correct, near_miss, wrong, skipped] }
-                retry: { type: boolean }
+                retry:
+                    type: boolean
+                    description: >-
+                        True on an answer given in the retry round (a second answer to the same exercise). It does
+                        not say the exercise is due again: use the attempt's `due_again` for that.
+                comes_back:
+                    type: boolean
+                    description: >-
+                        True when this answer sends its exercise back for a second try: a wrong first answer in a
+                        lesson (never in a unit test, never a skip). It is the `retry` that POST .../answers returned
+                        for this answer. Once the second answer is stored, the exercise leaves `due_again`.
         AnswerResult:
             type: object
             required: [verdict, expected, note, retry]

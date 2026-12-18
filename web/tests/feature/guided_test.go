@@ -660,3 +660,60 @@ func TestTheDashboardShowsTheStreakAndTheCourse(t *testing.T) {
 		AssertJSONPath("study.today_xp", 15.0).
 		AssertJSONPath("guided.lessons_count", 5.0)
 }
+
+func TestALessonResumesItsRetryRoundAfterARestart(t *testing.T) {
+	client := tests.New(t)
+	course := importCourses(t, client)
+	user := client.Create(factories.User.State(factories.StudyingSpanish))
+	api := client.WithToken(appToken(t, client, user))
+	attempt := start(t, api, map[string]any{"lesson_id": guidedLesson(t, client, "hello").ID})
+	id := map[string]int64{}
+	for _, e := range attempt.Exercises {
+		id[e.Key] = e.ID
+	}
+	answer := func(key, text string) {
+		api.PostJSON(fmt.Sprintf("/api/v1/guided/attempts/%d/answers", attempt.ID), map[string]any{"exercise_id": id[key], "answer": text}).AssertOK()
+	}
+
+	answer("hello-01", "Goodbye")
+	answer("hello-02", "zzz")
+	right := rightAnswer(contentExercises(course)["hello-03"])
+	right["exercise_id"] = id["hello-03"]
+	api.PostJSON(fmt.Sprintf("/api/v1/guided/attempts/%d/answers", attempt.ID), right).AssertOK().AssertJSONPath("verdict", "correct")
+	answer("hello-02", "zzz")
+	api.PostJSON(fmt.Sprintf("/api/v1/guided/attempts/%d/answers", attempt.ID), map[string]any{"exercise_id": id["hello-10"], "skipped": true}).AssertOK()
+
+	api.GetJSON(fmt.Sprintf("/api/v1/guided/attempts/%d", attempt.ID)).
+		AssertOK().
+		AssertJSONPath("due_again", []any{float64(id["hello-01"])}).
+		AssertJSONPath("answers.0.exercise_id", float64(id["hello-01"])).
+		AssertJSONPath("answers.0.retry", false).
+		AssertJSONPath("answers.0.comes_back", true).
+		AssertJSONPath("answers.1.comes_back", true).
+		AssertJSONPath("answers.3.retry", true).
+		AssertJSONPath("answers.3.comes_back", false).
+		AssertJSONPath("answers.4.verdict", "skipped").
+		AssertJSONPath("answers.4.comes_back", false)
+
+	client.ActingAs(&user).Get(fmt.Sprintf("/guided/attempts/%d", attempt.ID)).
+		AssertOK().
+		AssertProp("due_again", []any{float64(id["hello-01"])}).
+		AssertProp("answers.0.comes_back", true)
+
+	answer("hello-01", "Hello")
+	api.GetJSON(fmt.Sprintf("/api/v1/guided/attempts/%d", attempt.ID)).
+		AssertOK().
+		AssertJSONCount("due_again", 0).
+		AssertJSONPath("answers.0.comes_back", true).
+		AssertJSONPath("answers.5.retry", true).
+		AssertJSONPath("answers.5.comes_back", false)
+
+	test := start(t, api, map[string]any{"unit_id": guidedUnit(t, client, "first-words").ID})
+	api.PostJSON(fmt.Sprintf("/api/v1/guided/attempts/%d/answers", test.ID), map[string]any{"exercise_id": test.Exercises[0].ID, "answer": "zzz"}).
+		AssertOK().
+		AssertJSONPath("retry", false)
+	api.GetJSON(fmt.Sprintf("/api/v1/guided/attempts/%d", test.ID)).
+		AssertOK().
+		AssertJSONCount("due_again", 0).
+		AssertJSONPath("answers.0.comes_back", false)
+}
