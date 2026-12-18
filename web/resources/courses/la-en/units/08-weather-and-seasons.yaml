@@ -1,0 +1,676 @@
+id: weather-and-seasons
+title: Weather and seasons
+description: Talk about the weather and the seasons, meet the third declension properly, and describe things with adjectives like omnis and ingēns.
+cefr: A2
+
+words:
+    # Lesson weather
+    - { text: caelum, gloss: sky; weather }
+    - { text: sōl, gloss: sun }
+    - { text: ventus, gloss: wind }
+    - { text: nūbēs, gloss: cloud; clouds }
+    - { text: pluit, gloss: it is raining; it rains }
+    - { text: ningit, gloss: it is snowing; it snows }
+    - { text: serēnum, gloss: clear; fine (with neuter words), lemma: serēnus }
+    - { text: serēnus, gloss: clear; fine; cloudless }
+    - { text: calidum, gloss: hot; warm (with neuter words), lemma: calidus }
+    - { text: calidus, gloss: hot; warm }
+    - { text: frīgidum, gloss: cold (with neuter words), lemma: frīgidus }
+    - { text: frīgidus, gloss: cold }
+    - {
+          text: quāle,
+          gloss: "what kind of (with neuter words: quāle est caelum? = what's the weather like?)",
+          lemma: quālis,
+      }
+    - { text: quālis, gloss: what kind of; what … like }
+    - { text: multae, gloss: many (with feminine words), lemma: multus }
+
+    # Lesson seasons
+    - { text: annus, gloss: year }
+    - { text: annī, gloss: '(of) the year; years', lemma: annus }
+    - { text: tempus, gloss: time; season }
+    - { text: tempora, gloss: times; seasons, lemma: tempus }
+    - { text: vēr, gloss: spring }
+    - { text: vēre, gloss: in spring, lemma: vēr }
+    - { text: aestās, gloss: summer }
+    - { text: aestāte, gloss: in summer, lemma: aestās }
+    - { text: autumnus, gloss: autumn; fall }
+    - { text: autumnō, gloss: in autumn; in the fall, lemma: autumnus }
+    - { text: hiems, gloss: winter }
+    - { text: hieme, gloss: in winter, lemma: hiems }
+    - { text: frīgida, gloss: cold (with feminine words), lemma: frīgidus }
+    - { text: calida, gloss: hot; warm (with feminine words), lemma: calidus }
+    - { text: quod, gloss: which; what (with neuter words); because }
+
+    # Lesson nature
+    - { text: arbor, gloss: tree }
+    - { text: arborēs, gloss: trees, lemma: arbor }
+    - { text: flōs, gloss: flower }
+    - { text: flōrēs, gloss: flowers, lemma: flōs }
+    - { text: flūmen, gloss: river }
+    - { text: flūmina, gloss: rivers, lemma: flūmen }
+    - { text: tempestās, gloss: storm; weather }
+    - { text: tempestātem, gloss: storm (as object), lemma: tempestās }
+    - { text: imber, gloss: rain; shower }
+    - { text: campus, gloss: field; plain (the Campus Martius in Rome) }
+    - { text: campō, gloss: '(in) the field', lemma: campus }
+    - { text: timent, gloss: they fear; they are afraid of, lemma: timēre }
+    - { text: timēre, gloss: to fear; to be afraid of }
+    - { text: sub, gloss: under; below (with the ablative) }
+    - { text: arboribus, gloss: '(under, with) the trees', lemma: arbor }
+    - { text: arbore, gloss: '(under, from) the tree', lemma: arbor }
+    - { text: magnum, gloss: big; great (with neuter words), lemma: magnus }
+    - { text: imbrem, gloss: rain (as object), lemma: imber }
+
+    # Lesson all
+    - { text: omnis, gloss: all; every }
+    - { text: omnēs, gloss: all; everyone (masculine and feminine), lemma: omnis }
+    - { text: omnia, gloss: everything; all things, lemma: omnis }
+    - { text: ingēns, gloss: huge; enormous }
+    - { text: ingentēs, gloss: huge (in the plural), lemma: ingēns }
+    - { text: brevis, gloss: short; brief }
+    - { text: longa, gloss: long (with feminine words), lemma: longus }
+    - { text: longus, gloss: long }
+    - { text: fortis, gloss: strong; brave }
+    - { text: fortēs, gloss: strong; brave (in the plural), lemma: fortis }
+    - { text: pulchra, gloss: beautiful (with feminine words; with neuter plurals), lemma: pulcher }
+    - { text: pulcher, gloss: beautiful; handsome }
+    - { text: longī, gloss: long (in the masculine plural), lemma: longus }
+    - { text: longae, gloss: long (in the feminine plural), lemma: longus }
+    - { text: brevēs, gloss: short (in the plural), lemma: brevis }
+    - { text: noctēs, gloss: nights, lemma: nox }
+
+    # Lesson outdoors
+    - { text: sī, gloss: if }
+    - { text: manet, gloss: he stays; she stays, lemma: manēre }
+    - { text: manēmus, gloss: we stay, lemma: manēre }
+    - { text: manent, gloss: they stay, lemma: manēre }
+    - { text: manēre, gloss: to stay; to remain }
+    - { text: natat, gloss: he swims; she swims, lemma: natāre }
+    - { text: natant, gloss: they swim, lemma: natāre }
+    - { text: natāmus, gloss: we swim, lemma: natāre }
+    - { text: natāre, gloss: to swim }
+    - { text: umbra, gloss: shade; shadow }
+    - { text: gaudet, gloss: he is glad; she rejoices, lemma: gaudēre }
+    - { text: gaudent, gloss: they are glad; they rejoice, lemma: gaudēre }
+    - { text: gaudēre, gloss: to be glad; to rejoice }
+    - { text: sōle, gloss: '(in, with) the sun', lemma: sōl }
+    - { text: flūmine, gloss: (in) the river, lemma: flūmen }
+    - { text: hortīs, gloss: (in) the gardens, lemma: hortus }
+    - { text: Rōmānī, gloss: Romans; Roman (in the masculine plural), lemma: Rōmānus }
+    - { text: agricola, gloss: farmer }
+    - { text: agricolae, gloss: farmers; (of) the farmer, lemma: agricola }
+
+lessons:
+    - id: weather
+      title: What's the weather like?
+      tip: >-
+          Latin asks quāle est caelum?, "what kind is the sky?", for what's
+          the weather like. Caelum is neuter, so its adjectives end in -um:
+          caelum serēnum, a clear sky. Weather verbs have no subject at all:
+          pluit, it's raining; ningit, it's snowing.
+      words:
+          [
+              caelum,
+              sōl,
+              ventus,
+              nūbēs,
+              pluit,
+              ningit,
+              serēnum,
+              serēnus,
+              calidum,
+              calidus,
+              frīgidum,
+              frīgidus,
+              quāle,
+              quālis,
+              multae,
+          ]
+      exercises:
+          - id: weather-01
+            type: choose
+            prompt: Quāle est caelum hodiē?
+            choices: ["What's the weather like today?", 'Where is the sky today?', 'Is it cold today?']
+            answer: What's the weather like today?
+
+          - id: weather-02
+            type: match
+            pairs:
+                - [sōl, sun]
+                - [ventus, wind]
+                - [nūbēs, cloud]
+                - [pluit, it is raining]
+                - [ningit, it is snowing]
+
+          - id: weather-03
+            type: gap
+            text: Hodiē caelum ___ est.
+            translation: Today the sky is clear.
+            choices: [serēnum, serēnus]
+            answers: [serēnum]
+
+          - id: weather-04
+            type: gap
+            text: Ventus ___ est.
+            translation: The wind is cold.
+            choices: [frīgidus, frīgidum]
+            answers: [frīgidus]
+
+          - id: weather-05
+            type: translate
+            from: la
+            prompt: Pluit, et caelum frīgidum est.
+            answers:
+                [
+                    'It is raining, and the weather is cold.',
+                    "It's raining and the sky is cold.",
+                    'It is raining, and it is cold.',
+                ]
+
+          - id: weather-06
+            type: listen
+            mode: pick
+            text: Sōl calidus est.
+            translation: The sun is hot.
+            choices: [Sōl calidus est., Sōl calidum est., Ventus calidus est.]
+
+          - id: weather-07
+            type: build
+            from: en
+            prompt: Today it isn't raining, and the weather is warm.
+            answer: Hodiē nōn pluit, et caelum calidum est.
+            answers: ['Hodiē nōn pluit, et caelum est calidum.', 'Nōn pluit hodiē, et caelum calidum est.']
+            distractors: [ningit, calidus]
+
+          - id: weather-08
+            type: translate
+            from: en
+            prompt: It is snowing.
+            answers: ['Ningit.']
+
+          - id: weather-09
+            type: choose
+            from: en
+            prompt: There are many clouds.
+            choices: [Multae nūbēs sunt., Multī virī sunt., Multum caelum est.]
+            answer: Multae nūbēs sunt.
+
+          - id: weather-10
+            type: translate
+            from: la
+            prompt: Hodiē ventus nōn est, et caelum serēnum est.
+            answers:
+                [
+                    'Today there is no wind, and the sky is clear.',
+                    'There is no wind today, and the sky is clear.',
+                    'Today it is not windy, and the sky is clear.',
+                ]
+
+    - id: seasons
+      title: The four seasons
+      tip: >-
+          Many third-declension nouns change their stem after the nominative:
+          aestās, summer, aestātis, of summer; hiems, winter, hiemis; tempus,
+          time, temporis, and in the plural tempora. Their ablative ends in -e
+          and says when: aestāte, in summer; hieme, in winter.
+      words:
+          [
+              annus,
+              annī,
+              tempus,
+              tempora,
+              vēr,
+              vēre,
+              aestās,
+              aestāte,
+              autumnus,
+              autumnō,
+              hiems,
+              hieme,
+              frīgida,
+              calida,
+              quod,
+          ]
+      exercises:
+          - id: seasons-01
+            type: match
+            pairs:
+                - [vēr, spring]
+                - [aestās, summer]
+                - [autumnus, autumn]
+                - [hiems, winter]
+
+          - id: seasons-02
+            type: choose
+            prompt: Aestāte caelum calidum est.
+            choices: [In summer the weather is hot., In winter the weather is hot., In summer the weather is cold.]
+            answer: In summer the weather is hot.
+
+          - id: seasons-03
+            type: gap
+            text: ___ saepe ningit.
+            translation: In winter it often snows.
+            choices: [Hieme, Hiems]
+            answers: [Hieme]
+
+          - id: seasons-04
+            type: gap
+            text: Quattuor tempora ___ sunt.
+            translation: There are four seasons of the year.
+            choices: [annī, annus]
+            answers: [annī]
+
+          - id: seasons-05
+            type: translate
+            from: la
+            prompt: Vēre sōl mihi placet.
+            answers: ['In spring I like the sun.', 'I like the sun in spring.']
+
+          - id: seasons-06
+            type: listen
+            mode: type
+            text: Autumnō saepe pluit.
+            translation: In autumn it often rains.
+
+          - id: seasons-07
+            type: build
+            from: en
+            prompt: Winter is cold, but summer is hot.
+            answer: Hiems frīgida est, sed aestās calida est.
+            answers:
+                [
+                    'Hiems est frīgida, sed aestās est calida.',
+                    'Hiems frīgida est, sed aestās est calida.',
+                    'Hiems est frīgida, sed aestās calida est.',
+                ]
+            distractors: [frīgidus, hieme]
+
+          - id: seasons-08
+            type: translate
+            from: en
+            prompt: What time of year is it?
+            answers: ['Quod tempus annī est?', 'Quod est tempus annī?']
+
+          - id: seasons-09
+            type: choose
+            from: en
+            prompt: In autumn we are in Rome.
+            choices: [Autumnō Rōmae sumus., Autumnus Rōmae sumus., Aestāte Rōmae sumus.]
+            answer: Autumnō Rōmae sumus.
+
+          - id: seasons-10
+            type: translate
+            from: la
+            prompt: Hic annus bonus erat.
+            answers:
+                [
+                    'This year was good.',
+                    'This was a good year.',
+                    'This year has been good.',
+                    'This has been a good year.',
+                ]
+
+    - id: nature
+      title: Trees, flowers and rivers
+      tip: >-
+          The third declension, all together: arbor, tree, arborem (object),
+          arboris (of), arborī (to), arbore (by, in); plural arborēs,
+          arborum, arboribus. Neuter nouns like flūmen, river, keep their
+          object the same and make their plural in -a: flūmina.
+      words:
+          [
+              arbor,
+              arborēs,
+              flōs,
+              flōrēs,
+              flūmen,
+              flūmina,
+              tempestās,
+              tempestātem,
+              imber,
+              campus,
+              campō,
+              timent,
+              timēre,
+              sub,
+              arboribus,
+              arbore,
+              magnum,
+              imbrem,
+          ]
+      exercises:
+          - id: nature-01
+            type: match
+            pairs:
+                - [arbor, tree]
+                - [flōs, flower]
+                - [flūmen, river]
+                - [tempestās, storm]
+                - [imber, rain]
+
+          - id: nature-02
+            type: choose
+            prompt: In campō multae arborēs sunt.
+            choices:
+                [
+                    There are many trees in the field.,
+                    There are many flowers in the field.,
+                    There is a big tree in the field.,
+                ]
+            answer: There are many trees in the field.
+
+          - id: nature-03
+            type: gap
+            text: Puella ___ amat.
+            translation: The girl loves flowers.
+            choices: [flōrēs, flōs]
+            answers: [flōrēs]
+
+          - id: nature-04
+            type: gap
+            text: Nautae ___ timent.
+            translation: Sailors fear the storm.
+            choices: [tempestātem, tempestās]
+            answers: [tempestātem]
+
+          - id: nature-05
+            type: translate
+            from: la
+            prompt: Flūmina Ītaliae magna sunt.
+            answers:
+                [
+                    'The rivers of Italy are [big|large|great].',
+                    "Italy's rivers are [big|large|great].",
+                    'The rivers in Italy are [big|large|great].',
+                ]
+
+          - id: nature-06
+            type: listen
+            mode: pick
+            text: Imber in campō est.
+            translation: There is rain on the plain.
+            choices: [Imber in campō est., Imber in hortō est., Arbor in campō est.]
+
+          - id: nature-07
+            type: build
+            from: en
+            prompt: The boys are sitting under the trees.
+            answer: Puerī sub arboribus sedent.
+            answers: ['Sub arboribus puerī sedent.', 'Puerī sedent sub arboribus.']
+            distractors: [arbor, sedet]
+
+          - id: nature-08
+            type: translate
+            from: en
+            prompt: The river is big.
+            answers:
+                [
+                    'Flūmen magnum est.',
+                    'Flūmen est magnum.',
+                    'Magnum flūmen est.',
+                    'Magnum est flūmen.',
+                    'Est flūmen magnum.',
+                    'Est magnum flūmen.',
+                ]
+
+          - id: nature-09
+            type: choose
+            from: en
+            prompt: The storm is big.
+            choices: [Tempestās magna est., Tempestātem magna est., Tempestās parva est.]
+            answer: Tempestās magna est.
+
+          - id: nature-10
+            type: translate
+            from: la
+            prompt: Post imbrem flōrēs laetī sunt.
+            answers:
+                [
+                    'After the rain the flowers are happy.',
+                    'After a shower the flowers are happy.',
+                    'The flowers are happy after the rain.',
+                ]
+
+    - id: all
+      title: Everyone, everything
+      tip: >-
+          Third-declension adjectives end in -is for masculine and feminine and
+          -e for neuter: omnis, omne. Their plural is -ēs, neuter -ia: omnēs,
+          everyone; omnia, everything. Ingēns, huge, has one form for all
+          three: flūmen ingēns, arbor ingēns.
+      words:
+          [
+              omnis,
+              omnēs,
+              omnia,
+              ingēns,
+              ingentēs,
+              brevis,
+              longa,
+              longus,
+              fortis,
+              fortēs,
+              pulchra,
+              pulcher,
+              longī,
+              longae,
+              brevēs,
+              noctēs,
+          ]
+      exercises:
+          - id: all-01
+            type: match
+            pairs:
+                - [omnēs, everyone]
+                - [omnia, everything]
+                - [ingēns, huge]
+                - [brevis, short]
+                - [fortis, brave]
+
+          - id: all-02
+            type: choose
+            prompt: Omnēs domī sunt.
+            choices: [Everyone is at home., Everything is at home., No one is at home.]
+            answer: Everyone is at home.
+
+          - id: all-03
+            type: gap
+            text: Hieme diēs ___ est.
+            translation: In winter the day is short.
+            choices: [brevis, longus]
+            answers: [brevis]
+
+          - id: all-04
+            type: gap
+            text: Nautae ___ sunt.
+            translation: Sailors are brave.
+            choices: [fortēs, fortis]
+            answers: [fortēs]
+
+          - id: all-05
+            type: translate
+            from: la
+            prompt: Omnia in hortō pulchra sunt.
+            answers:
+                [
+                    'Everything in the garden is beautiful.',
+                    'Everything is beautiful in the garden.',
+                    'All things in the garden are beautiful.',
+                ]
+
+          - id: all-06
+            type: listen
+            mode: pick
+            text: Arborēs ingentēs sunt.
+            translation: The trees are huge.
+            choices: [Arborēs ingentēs sunt., Arbor ingēns est., Flōrēs ingentēs sunt.]
+
+          - id: all-07
+            type: build
+            from: en
+            prompt: In summer the night is short, but the day is long.
+            answer: Aestāte nox brevis est, sed diēs longus est.
+            answers: ['Aestāte nox est brevis, sed diēs est longus.', 'Aestāte nox brevis est, sed diēs est longus.']
+            distractors: [hieme, longa]
+
+          - id: all-08
+            type: translate
+            from: en
+            prompt: Everyone is listening.
+            answers: ['Omnēs audiunt.', 'Audiunt omnēs.']
+
+          - id: all-09
+            type: choose
+            from: en
+            prompt: The road is long.
+            choices: [Via longa est., Via longus est., Via brevis est.]
+            answer: Via longa est.
+
+          - id: all-10
+            type: translate
+            from: la
+            prompt: Omnis puer et omnis puella hodiē laetī sunt.
+            answers:
+                [
+                    'Every boy and every girl is happy today.',
+                    'Today every boy and every girl is happy.',
+                    'Every boy and every girl are happy today.',
+                    'Today every boy and every girl are happy.',
+                ]
+
+    - id: outdoors
+      title: Rain or shine
+      tip: >-
+          Sī, if, joins two statements: sī pluit, domī manēmus, if it rains,
+          we stay at home. Gaudēre, to be glad, takes what you are glad of in
+          the ablative: sōle gaudēmus, we enjoy the sun. In summer Romans who
+          could left the city for the sea and the hills.
+      words:
+          [
+              sī,
+              manet,
+              manēmus,
+              manent,
+              manēre,
+              natat,
+              natant,
+              natāmus,
+              natāre,
+              umbra,
+              gaudet,
+              gaudent,
+              gaudēre,
+              sōle,
+              flūmine,
+              hortīs,
+              Rōmānī,
+              agricola,
+              agricolae,
+          ]
+      exercises:
+          - id: outdoors-01
+            type: choose
+            prompt: Sī pluit, domī manēmus.
+            choices: ['If it rains, we stay at home.', 'When it snows, we go home.', 'If it rains, we go out.']
+            answer: If it rains, we stay at home.
+
+          - id: outdoors-02
+            type: match
+            pairs:
+                - [sī, if]
+                - [manet, she stays]
+                - [natāre, to swim]
+                - [umbra, shade]
+                - [gaudent, they are glad]
+
+          - id: outdoors-03
+            type: gap
+            text: Aestāte puerī in flūmine ___.
+            translation: In summer the boys swim in the river.
+            choices: [natant, natat, natāmus]
+            answers: [natant]
+
+          - id: outdoors-04
+            type: gap
+            text: Avus in umbrā ___.
+            translation: Grandfather stays in the shade.
+            choices: [manet, manent]
+            answers: [manet]
+
+          - id: outdoors-05
+            type: translate
+            from: la
+            prompt: Omnēs sōle gaudent.
+            answers:
+                [
+                    'Everyone enjoys the sun.',
+                    'Everyone is glad of the sun.',
+                    'Everybody enjoys the sun.',
+                    'They all enjoy the sun.',
+                    'All enjoy the sun.',
+                ]
+
+          - id: outdoors-06
+            type: listen
+            mode: pick
+            text: Sī calidum est, natāmus.
+            translation: If it's hot, we swim.
+            choices: ['Sī calidum est, natāmus.', 'Sī frīgidum est, natāmus.', 'Sī calidum est, manēmus.']
+
+          - id: outdoors-07
+            type: build
+            from: en
+            prompt: If it snows, the boys stay at home.
+            answer: Sī ningit, puerī domī manent.
+            answers: ['Sī ningit, puerī manent domī.', 'Sī ningit, domī manent puerī.', 'Sī ningit, domī puerī manent.']
+            distractors: [manet, pluit]
+
+          - id: outdoors-08
+            type: translate
+            from: en
+            prompt: We stay in the shade.
+            answers:
+                [
+                    'In umbrā manēmus.',
+                    'Manēmus in umbrā.',
+                    'Nōs in umbrā manēmus.',
+                    'Nōs manēmus in umbrā.',
+                    'In umbrā nōs manēmus.',
+                    'In umbrā manēmus nōs.',
+                    'Manēmus nōs in umbrā.',
+                    'Manēmus in umbrā nōs.',
+                ]
+
+          - id: outdoors-09
+            type: choose
+            from: en
+            prompt: Julia is glad, because the sky is clear.
+            choices:
+                [
+                    'Iūlia gaudet, quia caelum serēnum est.',
+                    'Iūlia gaudet, quia pluit.',
+                    'Iūlia manet, quia caelum serēnum est.',
+                ]
+            answer: Iūlia gaudet, quia caelum serēnum est.
+
+          - id: outdoors-10
+            type: translate
+            from: la
+            prompt: Sī tempestās est, nautae domī manent.
+            answers:
+                [
+                    'If there is a storm, [the|] sailors stay at home.',
+                    'If there is a storm, [the|] sailors stay home.',
+                    'When there is a storm, [the|] sailors stay at home.',
+                ]
+
+reading:
+    title: Tempora annī
+    text: |
+        In Ītaliā quattuor tempora annī sunt: vēr, aestās, autumnus, hiems.
+        Vēre caelum serēnum est, et in hortīs multī flōrēs sunt. Iūlia flōrēs amat et saepe rosās mātrī dat.
+        Aestāte sōl calidus est, et diēs longī sunt. Puerī in flūmine natant. Avus in umbrā sub arbore sedet et dormit. Multī Rōmānī ex urbe discēdunt, quia urbs calida est.
+        Autumnō saepe pluit, et ventus frīgidus est. Tum agricolae labōrant. Omnēs gaudent.
+        Hieme diēs brevēs sunt et noctēs longae. Rōmae nōn saepe ningit. Sī tempestās est, domī manēmus et fābulās audīmus.
+        Quod tempus annī tibi placet?

@@ -45,7 +45,7 @@ words:
 
     # Lesson describe
     - { text: magnus, gloss: big; great; tall }
-    - { text: magna, gloss: big; great; tall (with feminine words), lemma: magnus }
+    - { text: magna, gloss: big; great; tall (with feminine words; with neuter plurals), lemma: magnus }
     - { text: parvus, gloss: small; little }
     - { text: parva, gloss: small; little (with feminine words; with neuter plurals), lemma: parvus }
     - { text: bonus, gloss: good }
