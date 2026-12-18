@@ -25,6 +25,7 @@ The same docs are built into the app, at `/docs` on any OpenLingQ server, in Eng
 
 - [ ] Native iOS and Android apps on the stores (they work today from source, in [`ios/`](ios) and [`android/`](android))
 - [ ] Hosted version for people who don't want to self-host
+- [ ] Find a better name for the project
 
 Ideas and requests are welcome on [Discord](https://discord.gg/G7SZgjTDQr) or in the [issues](https://github.com/alexisbcz/openlingq/issues).
 
