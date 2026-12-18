@@ -1,0 +1,672 @@
+id: free-time
+title: Weather and free time
+description: Talk about the weather and the seasons, say what you like, play sports and music, and invite a friend out.
+cefr: A2
+
+words:
+    # Lesson weather
+    - { text: che tempo fa, gloss: "what's the weather like?" }
+    - { text: bel, gloss: beautiful; nice (before a masculine noun), lemma: bello }
+    - { text: brutto, gloss: ugly; bad (of weather) }
+    - { text: piovere, gloss: to rain }
+    - { text: piove, gloss: "it's raining; it rains", lemma: piovere }
+    - { text: nevicare, gloss: to snow }
+    - { text: nevica, gloss: "it's snowing; it snows", lemma: nevicare }
+    - { text: sole, gloss: sun }
+    - { text: vento, gloss: wind }
+    - { text: nuvoloso, gloss: cloudy }
+    - { text: gradi, gloss: degrees }
+
+    # Lesson seasons
+    - { text: primavera, gloss: spring }
+    - { text: estate, gloss: summer }
+    - { text: autunno, gloss: autumn; fall }
+    - { text: inverno, gloss: winter }
+    - { text: stagione, gloss: season }
+    - { text: stagioni, gloss: seasons, lemma: stagione }
+    - { text: preferito, gloss: favourite }
+    - { text: preferita, gloss: favourite (feminine), lemma: preferito }
+    - { text: fresco, gloss: cool; fresh }
+    - { text: neve, gloss: snow }
+    - { text: pioggia, gloss: rain }
+
+    # Lesson likes
+    - { text: piace, gloss: 'is liked (mi piace: I like it)', lemma: piacere }
+    - { text: piacciono, gloss: 'are liked (mi piacciono: I like them)', lemma: piacere }
+    - { text: mi piace, gloss: I like (one thing; or doing something) }
+    - { text: ti piace, gloss: 'do you like?; you like (to a friend)' }
+    - { text: musica, gloss: music }
+    - { text: cucinare, gloss: to cook }
+    - { text: viaggiare, gloss: to travel }
+    - { text: ballare, gloss: to dance }
+    - { text: abbastanza, gloss: quite; enough }
+    - { text: per niente, gloss: not at all }
+    - { text: niente, gloss: nothing }
+    - { text: te, gloss: you (after a preposition; to a friend) }
+
+    # Lesson play
+    - { text: giocare, gloss: to play (a game or a sport) }
+    - { text: gioco, gloss: I play; game, lemma: giocare }
+    - { text: giochi, gloss: you play (to a friend); games, lemma: giocare }
+    - { text: gioca, gloss: he plays; she plays; you play (formal), lemma: giocare }
+    - { text: giochiamo, gloss: we play, lemma: giocare }
+    - { text: giocano, gloss: they play, lemma: giocare }
+    - { text: calcio, gloss: football; soccer }
+    - { text: tennis, gloss: tennis }
+    - { text: sport, gloss: sport; sports (the same in the plural) }
+    - { text: suonare, gloss: to play (an instrument); to ring }
+    - { text: suono, gloss: I play (an instrument); sound, lemma: suonare }
+    - { text: suoni, gloss: you play (an instrument; to a friend), lemma: suonare }
+    - { text: suona, gloss: he plays; she plays (an instrument), lemma: suonare }
+    - { text: chitarra, gloss: guitar }
+    - { text: pianoforte, gloss: piano }
+    - { text: nuotare, gloss: to swim }
+    - { text: nuoto, gloss: I swim; swimming, lemma: nuotare }
+    - { text: correre, gloss: to run }
+    - { text: corro, gloss: I run, lemma: correre }
+
+    # Lesson invite
+    - { text: venire, gloss: to come }
+    - { text: vengo, gloss: I come; I'm coming, lemma: venire }
+    - { text: vieni, gloss: you come (to a friend); come!, lemma: venire }
+    - { text: viene, gloss: he comes; she comes; you come (formal), lemma: venire }
+    - { text: veniamo, gloss: we come, lemma: venire }
+    - { text: vengono, gloss: they come, lemma: venire }
+    - { text: possiamo, gloss: we can, lemma: potere }
+    - { text: cinema, gloss: cinema (the same in the plural) }
+    - { text: stasera, gloss: this evening; tonight }
+    - { text: perché, gloss: why; because }
+    - { text: volentieri, gloss: gladly; I'd love to }
+    - { text: mi dispiace, gloss: "I'm sorry" }
+    - { text: dispiace, gloss: "is sorry (mi dispiace: I'm sorry)", lemma: dispiacere }
+    - { text: dispiacere, gloss: to be sorry; to mind }
+    - { text: preferire, gloss: to prefer }
+    - { text: preferisco, gloss: I prefer, lemma: preferire }
+    - { text: preferisci, gloss: you prefer (to a friend), lemma: preferire }
+    - { text: preferisce, gloss: he prefers; she prefers; you prefer (formal), lemma: preferire }
+    - { text: festa, gloss: party; holiday }
+    - { text: concerto, gloss: concert }
+    - { text: concerti, gloss: concerts, lemma: concerto }
+    - { text: se, gloss: if }
+    - { text: messaggio, gloss: message; text message }
+
+lessons:
+    - id: weather
+      title: "What's the weather like?"
+      tip: >-
+          Weather mostly uses fare: Che tempo fa? Fa caldo, fa freddo, fa bel
+          tempo. Bello becomes bel before most masculine nouns: un bel giorno.
+          Piove, "it's raining", and nevica, "it's snowing", need no subject. C'è
+          il sole and c'è vento say there is sun or wind.
+      words: [che tempo fa, bel, brutto, piovere, piove, nevicare, nevica, sole, vento, nuvoloso, gradi]
+      exercises:
+          - {
+                id: weather-01,
+                type: choose,
+                prompt: Oggi fa freddo.,
+                choices: ["It's cold today.", "It's hot today.", "It's raining today."],
+                answer: "It's cold today.",
+            }
+          - {
+                id: weather-02,
+                type: match,
+                pairs: [[sole, sun], [vento, wind], [piove, "it's raining"], [nevica, "it's snowing"]],
+            }
+          - {
+                id: weather-03,
+                type: gap,
+                text: 'Che tempo ___ a Roma?',
+                translation: "What's the weather like in Rome?",
+                choices: [fa, è, ha],
+                answers: [fa],
+            }
+          - id: weather-04
+            type: translate
+            from: it
+            prompt: Fa bel tempo e c'è il sole.
+            answers:
+                [
+                    'The weather is [nice|good|lovely|fine] and it is sunny.',
+                    'It is [nice|lovely|fine] weather and the sun is shining.',
+                    'The weather is [nice|good|lovely|fine] and the sun is shining.',
+                ]
+          - {
+                id: weather-05,
+                type: build,
+                from: en,
+                prompt: "It's raining in Milan.",
+                answer: Piove a Milano.,
+                distractors: [nevica, in],
+            }
+          - id: weather-06
+            type: listen
+            mode: pick
+            text: Oggi è nuvoloso e c'è vento.
+            translation: "Today it's cloudy and windy."
+            choices: ["Oggi è nuvoloso e c'è vento.", "Oggi è nuvoloso e c'è il sole.", "Oggi fa caldo e c'è vento."]
+          - id: weather-07
+            type: translate
+            from: en
+            prompt: "It's very hot today."
+            answers: [Oggi fa molto caldo., Fa molto caldo oggi.]
+          - {
+                id: weather-08,
+                type: gap,
+                text: Fa ___ tempo e piove.,
+                translation: "The weather's bad and it's raining.",
+                choices: [brutto, bel],
+                answers: [brutto],
+            }
+          - id: weather-09
+            type: choose
+            from: en
+            prompt: "It's thirty degrees."
+            choices: [Ci sono trenta gradi., Sono trenta gradi., Ha trenta gradi.]
+            answer: Ci sono trenta gradi.
+          - {
+                id: weather-10,
+                type: translate,
+                from: en,
+                prompt: 'Is it snowing in Turin?',
+                answers: ['Nevica a Torino?', 'A Torino nevica?'],
+            }
+          - {
+                id: weather-11,
+                type: speak,
+                text: 'Che tempo fa oggi? Fa bel tempo.',
+                translation: "What's the weather like today? It's nice.",
+            }
+
+    - id: seasons
+      title: Spring, summer, autumn, winter
+      tip: >-
+          "In summer" is in estate or d'estate; the same goes for the other
+          seasons: in inverno, d'inverno. Estate and stagione end in -e but are
+          feminine: l'estate, la stagione. Preferito, "favourite", follows the
+          noun: la mia stagione preferita.
+      words: [primavera, estate, autunno, inverno, stagione, stagioni, preferito, preferita, fresco, neve, pioggia]
+      exercises:
+          - {
+                id: seasons-01,
+                type: choose,
+                prompt: In inverno fa freddo.,
+                choices: ["In winter it's cold.", "In summer it's cold.", "In autumn it's hot."],
+                answer: "In winter it's cold.",
+            }
+          - {
+                id: seasons-02,
+                type: match,
+                pairs: [[primavera, spring], [estate, summer], [autunno, autumn], [inverno, winter]],
+            }
+          - id: seasons-03
+            type: gap
+            text: Qual è la tua stagione ___?
+            translation: "What's your favourite season?"
+            choices: [preferita, preferito]
+            answers: [preferita]
+          - id: seasons-04
+            type: translate
+            from: it
+            prompt: "D'estate fa caldo, ma la sera è fresco."
+            answers:
+                [
+                    'In [the |]summer it is hot, but in the evening it is cool.',
+                    'In [the |]summer it is hot, but the evenings are cool.',
+                    'In [the |]summer it is hot, but it is cool in the evening.',
+                ]
+          - {
+                id: seasons-05,
+                type: build,
+                from: en,
+                prompt: There is a lot of snow in winter.,
+                answer: "In inverno c'è molta neve.",
+                answers: ["C'è molta neve in inverno."],
+                distractors: [molto, estate],
+            }
+          - id: seasons-06
+            type: listen
+            mode: type
+            text: 'La primavera è la mia stagione preferita.'
+            translation: Spring is my favourite season.
+          - id: seasons-07
+            type: translate
+            from: en
+            prompt: In autumn it rains a lot.
+            answers: ['In autunno piove molto.', "D'autunno piove molto.", 'Piove molto in autunno.']
+          - {
+                id: seasons-08,
+                type: gap,
+                text: Ci sono quattro ___.,
+                translation: There are four seasons.,
+                answers: [stagioni],
+            }
+          - id: seasons-09
+            type: choose
+            from: en
+            prompt: the summer
+            choices: ["l'estate", 'il estate', 'lo estate']
+            answer: "l'estate"
+          - {
+                id: seasons-10,
+                type: translate,
+                from: en,
+                prompt: There is a lot of rain in spring.,
+                answers: ["In primavera c'è molta pioggia.", "C'è molta pioggia in primavera."],
+            }
+          - {
+                id: seasons-11,
+                type: speak,
+                text: "In estate fa caldo e c'è il sole.",
+                translation: "In summer it's hot and sunny.",
+            }
+
+    - id: likes
+      title: I like it
+      tip: >-
+          Mi piace is literally "it pleases me": what you like is the subject. So
+          it's mi piace il caffè, but mi piacciono i gatti for more than one.
+          Before a verb use piace: mi piace leggere. Ask a friend Ti piace? and
+          answer someone's mi piace with e a te?. Le piace means "she likes" or,
+          to someone you call Lei, "you like"; gli piace is "he likes".
+      words:
+          [
+              piace,
+              piacciono,
+              mi piace,
+              ti piace,
+              musica,
+              cucinare,
+              viaggiare,
+              ballare,
+              abbastanza,
+              per niente,
+              niente,
+              te,
+          ]
+      exercises:
+          - {
+                id: likes-01,
+                type: choose,
+                prompt: Mi piace la musica.,
+                choices: [I like music., I like dancing., I play music.],
+                answer: I like music.,
+            }
+          - {
+                id: likes-02,
+                type: match,
+                pairs: [[cucinare, to cook], [viaggiare, to travel], [ballare, to dance], [abbastanza, quite]],
+            }
+          - {
+                id: likes-03,
+                type: gap,
+                text: Mi ___ i cani.,
+                translation: I like dogs.,
+                choices: [piacciono, piace],
+                answers: [piacciono],
+            }
+          - {
+                id: likes-04,
+                type: gap,
+                text: 'Ti ___ cucinare?',
+                translation: 'Do you like cooking?',
+                choices: [piace, piacciono],
+                answers: [piace],
+            }
+          - id: likes-05
+            type: translate
+            from: it
+            prompt: Non mi piace per niente il freddo.
+            answers:
+                [
+                    'I [do not like|hate] the cold at all.',
+                    'I do not like cold weather at all.',
+                    'I do not like the cold one bit.',
+                ]
+          - {
+                id: likes-06,
+                type: build,
+                from: en,
+                prompt: 'Do you like Italian food? (to a friend)',
+                answer: 'Ti piace la cucina italiana?',
+                distractors: [piacciono, mi],
+            }
+          - id: likes-07
+            type: listen
+            mode: pick
+            text: Le piace viaggiare?
+            translation: Do you like travelling? (formal)
+            choices: ['Le piace viaggiare?', 'Ti piace viaggiare?', 'Le piace ballare?']
+          - id: likes-08
+            type: translate
+            from: en
+            prompt: I like apples.
+            answers: [Mi piacciono le mele.]
+          - id: likes-09
+            type: choose
+            from: en
+            prompt: I quite like dancing.
+            choices: [Mi piace abbastanza ballare., Mi piacciono abbastanza ballare., Ti piace abbastanza ballare.]
+            answer: Mi piace abbastanza ballare.
+          - id: likes-10
+            type: translate
+            from: en
+            prompt: My mother likes cooking.
+            answers: [A mia madre piace cucinare.]
+          - {
+                id: likes-11,
+                type: speak,
+                text: 'Mi piace molto viaggiare. E a te?',
+                translation: 'I really like travelling. Do you?',
+            }
+
+    - id: play
+      title: Football and guitar
+      tip: >-
+          Giocare a is "to play" a game or a sport: gioco a calcio, a tennis.
+          Suonare is "to play" an instrument: suono la chitarra, il pianoforte.
+          Giocare adds an h to keep the c hard: giochi, giochiamo.
+      words:
+          [
+              giocare,
+              gioco,
+              giochi,
+              gioca,
+              giochiamo,
+              giocano,
+              calcio,
+              tennis,
+              sport,
+              suonare,
+              suono,
+              suoni,
+              suona,
+              chitarra,
+              pianoforte,
+              nuotare,
+              nuoto,
+              correre,
+              corro,
+          ]
+      exercises:
+          - {
+                id: play-01,
+                type: choose,
+                prompt: Gioco a calcio il sabato.,
+                choices: [I play football on Saturdays., I watch football on Saturdays., I play tennis on Saturdays.],
+                answer: I play football on Saturdays.,
+            }
+          - {
+                id: play-02,
+                type: match,
+                pairs: [[chitarra, guitar], [pianoforte, piano], [calcio, football], [nuotare, to swim]],
+            }
+          - {
+                id: play-03,
+                type: gap,
+                text: Mia figlia ___ il pianoforte.,
+                translation: My daughter plays the piano.,
+                choices: [suona, gioca],
+                answers: [suona],
+            }
+          - {
+                id: play-04,
+                type: gap,
+                text: I ragazzi ___ a calcio in piazza.,
+                translation: The boys play football in the square.,
+                choices: [giocano, gioca, giochiamo],
+                answers: [giocano],
+            }
+          - id: play-05
+            type: translate
+            from: it
+            prompt: Suoni la chitarra?
+            answers: ['Do you play the guitar?', 'Do you play guitar?', 'Can you play the guitar?']
+          - {
+                id: play-06,
+                type: build,
+                from: en,
+                prompt: We play tennis together.,
+                answer: Giochiamo a tennis insieme.,
+                distractors: [suona, giocano],
+            }
+          - id: play-07
+            type: listen
+            mode: type
+            text: La mattina corro e la sera nuoto.
+            translation: In the morning I run and in the evening I swim.
+          - id: play-08
+            type: translate
+            from: en
+            prompt: 'What sports do you play? (to a friend)'
+            answers: ['Che sport fai?', 'Quali sport fai?', 'A che sport giochi?']
+          - id: play-09
+            type: choose
+            from: en
+            prompt: You play football very well. (to a friend)
+            choices: [Giochi a calcio molto bene., Gioca a calcio molto bene., Suoni a calcio molto bene.]
+            answer: Giochi a calcio molto bene.
+          - {
+                id: play-10,
+                type: translate,
+                from: en,
+                prompt: I like swimming in the summer.,
+                answers:
+                    [
+                        'Mi piace nuotare in estate.',
+                        "Mi piace nuotare d'estate.",
+                        'In estate mi piace nuotare.',
+                        "D'estate mi piace nuotare.",
+                    ],
+            }
+          - {
+                id: play-11,
+                type: speak,
+                text: Mio fratello suona la chitarra e gioca a tennis.,
+                translation: My brother plays the guitar and plays tennis.,
+            }
+
+    - id: invite
+      title: Do you want to come?
+      tip: >-
+          Vuoi venire…? invites a friend. Say yes with volentieri!, "I'd love
+          to!", or no with mi dispiace, non posso, "sorry, I can't". Venire is
+          irregular: vengo, vieni, viene, veniamo, venite, vengono. Perché, always
+          with é, is both "why?" and "because".
+      words:
+          [
+              venire,
+              vengo,
+              vieni,
+              viene,
+              veniamo,
+              vengono,
+              possiamo,
+              cinema,
+              stasera,
+              perché,
+              volentieri,
+              mi dispiace,
+              dispiace,
+              dispiacere,
+              preferire,
+              preferisco,
+              preferisci,
+              preferisce,
+              festa,
+              concerto,
+              concerti,
+              se,
+              messaggio,
+          ]
+      exercises:
+          - {
+                id: invite-01,
+                type: choose,
+                prompt: 'Vuoi venire al cinema stasera?',
+                choices:
+                    [
+                        'Do you want to come to the cinema tonight?',
+                        'Are you going to the cinema tonight?',
+                        'Do you like the cinema?',
+                    ],
+                answer: 'Do you want to come to the cinema tonight?',
+            }
+          - {
+                id: invite-02,
+                type: match,
+                pairs: [[stasera, tonight], [volentieri, "I'd love to"], [festa, party], [perché, why]],
+            }
+          - {
+                id: invite-03,
+                type: gap,
+                text: 'Mi ___, non posso.',
+                translation: "I'm sorry, I can't.",
+                choices: [dispiace, piace],
+                answers: [dispiace],
+            }
+          - id: invite-04
+            type: translate
+            from: it
+            prompt: 'Perché non vieni alla festa?'
+            answers:
+                [
+                    'Why [are you not coming|do you not come] to the party?',
+                    "Why aren't you coming to the party?",
+                    "Why don't you come to the party?",
+                    'Why not come to the party?',
+                ]
+          - {
+                id: invite-05,
+                type: build,
+                from: en,
+                prompt: "I prefer the cinema, because I don't like dancing.",
+                answer: 'Preferisco il cinema, perché non mi piace ballare.',
+                distractors: [preferisce, piacciono],
+            }
+          - id: invite-06
+            type: listen
+            mode: pick
+            text: 'Sì, volentieri! A che ora?'
+            translation: "Yes, I'd love to! What time?"
+            choices: ['Sì, volentieri! A che ora?', 'Mi dispiace, non posso.', 'Sì, vengo! Dove?']
+          - id: invite-07
+            type: translate
+            from: en
+            prompt: 'Are you coming to the concert tonight? (to a friend)'
+            answers: ['[Tu |]vieni al concerto stasera?', 'Stasera vieni al concerto?']
+          - {
+                id: invite-08,
+                type: gap,
+                text: 'Se fa bel tempo, ___ andare a correre.',
+                translation: "If the weather's nice, we can go running.",
+                answers: [possiamo],
+            }
+          - id: invite-09
+            type: choose
+            from: en
+            prompt: Are your friends coming too?
+            choices: ['Vengono anche i tuoi amici?', 'Viene anche i tuoi amici?', 'Vieni anche i tuoi amici?']
+            answer: Vengono anche i tuoi amici?
+          - id: invite-10
+            type: translate
+            from: en
+            prompt: 'What do you prefer, pizza or pasta? (to a friend)'
+            answers:
+                [
+                    'Che cosa preferisci, la pizza o la pasta?',
+                    'Cosa preferisci, la pizza o la pasta?',
+                    'Preferisci la pizza o la pasta?',
+                ]
+          - {
+                id: invite-11,
+                type: speak,
+                text: "Stasera c'è una festa. Vieni?",
+                translation: "There's a party tonight. Are you coming?",
+            }
+
+reading:
+    title: Un messaggio da Torino
+    text: |
+        Ciao Anna!
+        Come stai? Qui a Torino oggi fa freddo e piove. Non mi piace l'inverno: preferisco l'estate, quando fa caldo e c'è il sole.
+        Il fine settimana di solito gioco a tennis con mio fratello, ma con questo tempo non giochiamo. Allora suono la chitarra a casa o leggo un libro.
+        Sabato sera c'è un concerto in centro. Ti piacciono i concerti? Vuoi venire con me? Il concerto è alle nove. Dopo possiamo mangiare una pizza insieme: mi piace molto la pizza di quel ristorante vicino alla stazione!
+        E domenica? Se fa bel tempo, andiamo a correre insieme? Perché no?
+        Ciao e a presto,
+        Sara
+
+test:
+    - {
+          id: free-time-test-01,
+          type: choose,
+          prompt: 'Che tempo fa?',
+          choices: ["What's the weather like?", 'What time is it?', 'What do you do?'],
+          answer: "What's the weather like?",
+      }
+    - {
+          id: free-time-test-02,
+          type: gap,
+          text: Mi ___ i film italiani.,
+          translation: I like Italian films.,
+          choices: [piacciono, piace],
+          answers: [piacciono],
+      }
+    - {
+          id: free-time-test-03,
+          type: translate,
+          from: en,
+          prompt: "It's snowing today.",
+          answers: [Oggi nevica., Nevica oggi.],
+      }
+    - {
+          id: free-time-test-04,
+          type: build,
+          from: en,
+          prompt: My son plays football.,
+          answer: Mio figlio gioca a calcio.,
+          distractors: [suona, giocano],
+      }
+    - {
+          id: free-time-test-05,
+          type: translate,
+          from: it,
+          prompt: 'Vieni anche tu?',
+          answers: ['Are you coming too?', 'Will you come too?'],
+      }
+    - {
+          id: free-time-test-06,
+          type: listen,
+          mode: pick,
+          text: In primavera fa fresco.,
+          translation: "In spring it's cool.",
+          choices: [In primavera fa fresco., In estate fa caldo., In inverno fa freddo.],
+      }
+    - {
+          id: free-time-test-07,
+          type: gap,
+          text: 'Che cosa ___ fare stasera?',
+          translation: 'What do you prefer to do tonight? (to a friend)',
+          answers: [preferisci],
+      }
+    - {
+          id: free-time-test-08,
+          type: choose,
+          from: en,
+          prompt: "Why? Because it's raining.",
+          choices: ['Perché? Perché piove.', 'Quando? Perché piove.', 'Perché? Quando piove.'],
+          answer: 'Perché? Perché piove.',
+      }
+    - {
+          id: free-time-test-09,
+          type: translate,
+          from: en,
+          prompt: "I'm sorry, I can't come.",
+          answers: ['Mi dispiace, non posso venire.'],
+      }
+    - {
+          id: free-time-test-10,
+          type: listen,
+          mode: type,
+          text: Gli piace molto suonare il pianoforte.,
+          translation: He really likes playing the piano.,
+      }
