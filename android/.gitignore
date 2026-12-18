@@ -8,3 +8,5 @@ keystore.properties
 .idea/
 *.iml
 captures/
+# Phonon's native library, built by scripts/phonon.sh.
+app/src/main/jniLibs/

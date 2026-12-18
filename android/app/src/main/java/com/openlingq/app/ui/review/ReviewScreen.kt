@@ -185,7 +185,7 @@ private fun Session(
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(card.text, style = MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
-                        if (speaker != null) {
+                        if (speaker.speaks(card.language)) {
                             IconButton(onClick = { speaker.speak(card.text, card.language) }) {
                                 Icon(Icons.AutoMirrored.Outlined.VolumeUp, stringResource(R.string.listen))
                             }

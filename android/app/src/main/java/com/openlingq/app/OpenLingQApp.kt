@@ -7,6 +7,7 @@ import com.openlingq.app.data.Api
 import com.openlingq.app.data.AppDatabase
 import com.openlingq.app.data.Connectivity
 import com.openlingq.app.data.Delivery
+import com.openlingq.app.data.GuidedRepository
 import com.openlingq.app.data.LearningRepository
 import com.openlingq.app.data.Outbox
 import com.openlingq.app.data.OutboxWorker
@@ -15,6 +16,9 @@ import com.openlingq.app.data.ServerAddress
 import com.openlingq.app.data.SessionState
 import com.openlingq.app.data.SessionStore
 import com.openlingq.app.ondevice.OnDeviceModels
+import com.openlingq.app.speech.PhononVoice
+import com.openlingq.app.speech.SystemVoice
+import com.openlingq.app.speech.Voices
 import java.io.IOException
 import java.util.Locale
 import java.util.concurrent.TimeUnit
@@ -23,7 +27,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -79,7 +85,18 @@ class AppContainer(val context: Context) {
     val authCallback = MutableStateFlow<String?>(null)
     val account = AccountRepository(this)
     val learning = LearningRepository(this)
+    val guided = GuidedRepository(this)
     val onDevice = OnDeviceModels(context)
+
+    /** The voices guided courses listen with. */
+    val voices: Voices by lazy {
+        lateinit var voices: Voices
+        voices = Voices(listOf(phonon, SystemVoice(context) { voices.changed() }))
+        voices
+    }
+
+    /** Phonon, where the server offers a language's model; the system voice everywhere else. */
+    val phonon by lazy { PhononVoice(context, http, scope) { voices.changed() } }
 
     fun start() {
         scope.launch {
@@ -88,6 +105,12 @@ class AppContainer(val context: Context) {
         }
         scope.launch {
             connectivity.online.filter { it }.collect { OutboxWorker.schedule(context) }
+        }
+        scope.launch(Dispatchers.IO) {
+            session.state.filterIsInstance<SessionState.SignedIn>()
+                .map { it.session.instance?.speech?.phonon.orEmpty() }
+                .distinctUntilChanged()
+                .collect { phonon.offer(it) }
         }
     }
 

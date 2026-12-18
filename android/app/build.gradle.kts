@@ -105,6 +105,10 @@ dependencies {
     implementation(platform(libs.desertant.bom))
     implementation(libs.desertant.voz)
     implementation(libs.desertant.tongue)
+    // Gradium's Phonon speaks the guided courses' sentences on the device. Its native library,
+    // libptts_ffi.so, is built from source by scripts/phonon.sh into src/main/jniLibs; without it the
+    // app speaks with the system's TextToSpeech. JNA calls it.
+    implementation(libs.jna) { artifact { type = "aar" } }
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 

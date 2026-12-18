@@ -121,7 +121,7 @@ fun WordSheet(
                 Column(Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(text, style = MaterialTheme.typography.headlineSmall)
-                        if (speaker != null) {
+                        if (speaker != null && speaker.speaks(language)) {
                             IconButton(onClick = { speaker.speak(text, language) }) {
                                 Icon(Icons.AutoMirrored.Outlined.VolumeUp, stringResource(R.string.listen))
                             }
