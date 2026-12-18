@@ -34,7 +34,7 @@ words:
     - { text: οικογένειά, gloss: 'family (οικογένεια, with a second tonos before μου, σου...)', lemma: οικογένεια }
     - { text: μητέρα, gloss: mother }
     - { text: πατέρας, gloss: father }
-    - { text: πατέρα, gloss: father (after a verb or a preposition), lemma: πατέρας }
+    - { text: πατέρα, gloss: father (after a verb or a preposition); of the father, lemma: πατέρας }
     - { text: αδερφός, gloss: brother }
     - { text: αδερφό, gloss: brother (after a verb or a preposition), lemma: αδερφός }
     - { text: αδερφή, gloss: sister }
