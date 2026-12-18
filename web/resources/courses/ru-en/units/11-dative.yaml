@@ -1,0 +1,669 @@
+id: weather-health
+title: 'Likes, weather and health'
+description: 'Say what you like, call and help people, talk about the weather and the seasons, and tell a doctor what hurts: the dative case.'
+cefr: A2
+
+words:
+    # Lesson i-like
+    - { text: нра́виться, gloss: 'to please (мне нра́вится: I like)' }
+    - { text: нра́вится, gloss: 'pleases (мне нра́вится: I like)', lemma: нра́виться }
+    - { text: нра́вятся, gloss: 'please (with a plural word: мне нра́вятся: I like)', lemma: нра́виться }
+    - { text: нам, gloss: to us; for us }
+    - { text: им, gloss: to them; for them }
+    - { text: кра́сное, gloss: red (with a neuter word), lemma: кра́сный }
+
+    # Lesson to-mum
+    - { text: звони́ть, gloss: to phone; to call; to ring }
+    - { text: звоню́, gloss: I phone, lemma: звони́ть }
+    - { text: звони́шь, gloss: you phone (to a friend), lemma: звони́ть }
+    - { text: звони́т, gloss: he phones; she phones, lemma: звони́ть }
+    - { text: помога́ть, gloss: to help }
+    - { text: помога́ю, gloss: I help, lemma: помога́ть }
+    - { text: помога́ет, gloss: he helps; she helps, lemma: помога́ть }
+    - { text: дава́ть, gloss: to give }
+    - { text: даю́, gloss: I give, lemma: дава́ть }
+    - { text: даёт, gloss: he gives; she gives, lemma: дава́ть }
+    - { text: бра́ту, gloss: 'brother (to: дать бра́ту)', lemma: брат }
+    - { text: дру́гу, gloss: friend (to), lemma: друг }
+    - { text: сестре́, gloss: sister (to), lemma: сестра́ }
+    - { text: па́пе, gloss: Dad (to), lemma: па́па }
+    - { text: ба́бушке, gloss: grandmother (to), lemma: ба́бушка }
+    - { text: подру́ге, gloss: friend (a woman; to), lemma: подру́га }
+    - { text: к, gloss: to; towards (a person or place) }
+    - { text: врачу́, gloss: 'doctor (to: к врачу́)', lemma: врач }
+
+    # Lesson weather
+    - { text: пого́да, gloss: weather }
+    - { text: хо́лодно, gloss: "it's cold; cold" }
+    - { text: тепло́, gloss: "it's warm; warm" }
+    - { text: жа́рко, gloss: "it's hot; hot" }
+    - { text: дождь, gloss: rain }
+    - { text: снег, gloss: snow }
+    - { text: идёт дождь, gloss: "it's raining" }
+    - { text: идёт снег, gloss: "it's snowing" }
+    - { text: со́лнце, gloss: sun }
+    - { text: ве́тер, gloss: wind }
+    - { text: си́льный, gloss: 'strong; heavy (rain, wind)' }
+
+    # Lesson seasons
+    - { text: зима́, gloss: winter }
+    - { text: весна́, gloss: spring }
+    - { text: ле́то, gloss: summer }
+    - { text: о́сень, gloss: autumn; fall }
+    - { text: зимо́й, gloss: in winter }
+    - { text: весно́й, gloss: in spring }
+    - { text: ле́том, gloss: in summer }
+    - { text: о́сенью, gloss: in autumn; in the fall }
+    - { text: сне́га, gloss: snow (after нет or мно́го), lemma: снег }
+    - { text: вре́мя го́да, gloss: season (literally time of year) }
+    - { text: дожде́й, gloss: rains (after мно́го), lemma: дождь }
+
+    # Lesson health
+    - { text: боли́т, gloss: hurts; aches, lemma: боле́ть }
+    - { text: боле́ть, gloss: to hurt; to be ill }
+    - { text: голова́, gloss: head }
+    - { text: го́рло, gloss: throat }
+    - { text: живо́т, gloss: stomach; tummy }
+    - { text: зуб, gloss: tooth }
+    - { text: температу́ра, gloss: temperature; a fever }
+    - { text: на́до, gloss: must; need to; have to }
+    - { text: отдыха́ть, gloss: to rest; to relax; to be on holiday }
+    - { text: лека́рство, gloss: medicine }
+    - { text: как вы себя́ чу́вствуете, gloss: 'how do you feel? (polite)' }
+    - { text: себя́, gloss: yourself; oneself }
+    - { text: чу́вствуете, gloss: you feel (polite), lemma: чу́вствовать }
+    - { text: чу́вствовать, gloss: to feel }
+    - { text: бо́лен, gloss: ill (a man) }
+    - { text: больна́, gloss: ill (a woman), lemma: бо́лен }
+    - { text: до́ктор, gloss: doctor (also when you speak to one) }
+
+lessons:
+    - id: i-like
+      title: I like Moscow
+      tip: >-
+          "I like" is Мне нра́вится, literally "it pleases me": the person who likes
+          is in the dative (мне, тебе́, ему́, ей, нам, вам, им), and the thing liked
+          is the subject. With a plural thing the verb is plural: Мне нра́вятся
+          фи́льмы.
+      words: [нра́виться, нра́вится, нра́вятся, нам, им, кра́сное]
+      exercises:
+          - id: i-like-01
+            type: match
+            pairs:
+                - [нам, to us]
+                - [им, to them]
+                - [мне, to me]
+                - [тебе́, to you (to a friend)]
+                - [ему́, to him]
+
+          - id: i-like-02
+            type: choose
+            prompt: Мне нра́вится Москва́.
+            choices: [I like Moscow., Moscow likes me., I live in Moscow.]
+            answer: I like Moscow.
+
+          - id: i-like-03
+            type: gap
+            text: 'Тебе́ ___ э́та кни́га?'
+            translation: 'Do you like this book?'
+            choices: [нра́вится, нра́вятся]
+            answers: [нра́вится]
+
+          - id: i-like-04
+            type: gap
+            text: Нам ___ э́ти фи́льмы.
+            translation: We like these films.
+            choices: [нра́вятся, нра́вится]
+            answers: [нра́вятся]
+
+          - id: i-like-05
+            type: gap
+            text: ___ нра́вится футбо́л.
+            translation: He likes football.
+            choices: [Ему́, Он, Его́]
+            answers: [Ему́]
+
+          - id: i-like-06
+            type: translate
+            prompt: Им о́чень нра́вится на́ша кварти́ра.
+            answers:
+                [
+                    'They [really |]like our flat [very much|a lot|].',
+                    'They [really |]like our apartment [very much|a lot|].',
+                    They love our flat.,
+                    They love our apartment.,
+                ]
+
+          - id: i-like-07
+            type: translate
+            from: en
+            prompt: 'Do you like borshch? (polite)'
+            answers: ['Вам нра́вится борщ?']
+
+          - id: i-like-08
+            type: build
+            from: en
+            prompt: She likes the red dress.
+            answer: Ей нра́вится кра́сное пла́тье.
+            distractors: [она́, нра́вятся]
+
+          - id: i-like-09
+            type: listen
+            mode: pick
+            text: Мне не нра́вится э́тот фильм.
+            translation: "I don't like this film."
+            choices: [Мне не нра́вится э́тот фильм., Мне нра́вится э́тот фильм., Ему́ не нра́вится э́тот фильм.]
+
+          - id: i-like-10
+            type: listen
+            mode: type
+            text: 'Вам нра́вится Москва́?'
+            translation: 'Do you like Moscow?'
+
+          - id: i-like-11
+            type: choose
+            from: en
+            prompt: 'Do you like it? (to a friend)'
+            choices: ['Тебе́ нра́вится?', 'Ты нра́вится?', 'Тебя́ нра́вится?']
+            answer: 'Тебе́ нра́вится?'
+
+          - id: i-like-12
+            type: speak
+            text: Мне о́чень нра́вится ру́сский язы́к.
+            translation: I really like the Russian language.
+
+    - id: to-mum
+      title: "I'm calling Mum"
+      tip: >-
+          The dative is the person you give, write or phone to, or help: Я звоню́
+          ма́ме, "I'm phoning Mum". Masculine nouns end in -у (бра́ту), feminine ones
+          in -е (сестре́). К, "to (a person)", takes the dative too: Я иду́ к врачу́,
+          "I'm going to the doctor's".
+      words:
+          [
+              звони́ть,
+              звоню́,
+              звони́шь,
+              звони́т,
+              помога́ть,
+              помога́ю,
+              помога́ет,
+              дава́ть,
+              даю́,
+              даёт,
+              бра́ту,
+              дру́гу,
+              сестре́,
+              па́пе,
+              ба́бушке,
+              подру́ге,
+              к,
+              врачу́,
+          ]
+      exercises:
+          - id: to-mum-01
+            type: match
+            pairs:
+                - [звоню́, I phone]
+                - [помога́ю, I help]
+                - [даю́, I give]
+                - [к врачу́, "to the doctor's"]
+
+          - id: to-mum-02
+            type: choose
+            prompt: Я звоню́ ма́ме.
+            choices: ["I'm phoning Mum.", Mum is phoning me., "I'm thinking about Mum."]
+            answer: "I'm phoning Mum."
+
+          - id: to-mum-03
+            type: gap
+            text: 'Ты ча́сто ___ ба́бушке?'
+            translation: 'Do you often phone Granny?'
+            choices: [звони́шь, звоню́, звони́т]
+            answers: [звони́шь]
+
+          - id: to-mum-04
+            type: gap
+            text: Я помога́ю ___.
+            translation: I help my brother.
+            choices: [бра́ту, бра́та, брат]
+            answers: [бра́ту]
+
+          - id: to-mum-05
+            type: gap
+            text: Ма́ма даёт кни́гу ___.
+            translation: Mum gives the book to my sister.
+            choices: [сестре́, сестру́, сестра́]
+            answers: [сестре́]
+
+          - id: to-mum-06
+            type: translate
+            prompt: Сын помога́ет па́пе на ку́хне.
+            answers:
+                [
+                    The son is helping his dad in the kitchen.,
+                    The son helps his dad in the kitchen.,
+                    '[My|Our] son is helping [his|my] dad in the kitchen.',
+                    The son is helping Dad in the kitchen.,
+                    The son helps Dad in the kitchen.,
+                    '[My|Our] son helps Dad in the kitchen.',
+                    '[My|Our] son is helping Dad in the kitchen.',
+                ]
+
+          - id: to-mum-07
+            type: translate
+            from: en
+            prompt: "I'm going to the doctor's."
+            answers: [Я иду́ к врачу́.]
+
+          - id: to-mum-08
+            type: build
+            from: en
+            prompt: "I'm writing to my friend."
+            answer: Я пишу́ дру́гу.
+            distractors: [друг, пи́шет]
+
+          - id: to-mum-09
+            type: listen
+            mode: pick
+            text: Она́ звони́т подру́ге.
+            translation: "She's phoning her friend."
+            choices: [Она́ звони́т подру́ге., Она́ звони́т ма́ме., Она́ помога́ет подру́ге.]
+
+          - id: to-mum-10
+            type: listen
+            mode: type
+            text: За́втра я е́ду к ба́бушке.
+            translation: "Tomorrow I'm going to Granny's."
+
+          - id: to-mum-11
+            type: translate
+            prompt: Я ча́сто звоню́ сестре́.
+            answers: [I often phone my sister., I often call my sister., I often ring my sister.]
+
+          - id: to-mum-12
+            type: speak
+            text: Я звоню́ па́пе ка́ждый день.
+            translation: I phone Dad every day.
+
+    - id: weather
+      title: "What's the weather like?"
+      tip: >-
+          Weather sentences have no subject: Хо́лодно, "It's cold". To say how you
+          feel, put the person in the dative: Мне хо́лодно, "I'm cold". Rain and snow
+          "go": Идёт дождь, "It's raining".
+      words: [пого́да, хо́лодно, тепло́, жа́рко, дождь, снег, идёт дождь, идёт снег, со́лнце, ве́тер, си́льный]
+      exercises:
+          - id: weather-01
+            type: match
+            pairs:
+                - [хо́лодно, "it's cold"]
+                - [тепло́, "it's warm"]
+                - [жа́рко, "it's hot"]
+                - [дождь, rain]
+                - [снег, snow]
+
+          - id: weather-02
+            type: choose
+            prompt: 'Кака́я сего́дня пого́да?'
+            choices: ["What's the weather like today?", 'What day is it today?', 'Is it cold today?']
+            answer: "What's the weather like today?"
+
+          - id: weather-03
+            type: gap
+            text: Сего́дня идёт ___.
+            translation: "It's snowing today."
+            choices: [снег, дождь, ве́тер]
+            answers: [снег]
+
+          - id: weather-04
+            type: gap
+            text: ___ хо́лодно.
+            translation: "I'm cold."
+            choices: [Мне, Я, Меня́]
+            answers: [Мне]
+
+          - id: weather-05
+            type: gap
+            text: На у́лице ___.
+            translation: "It's warm outside."
+            choices: [тепло́, дождь]
+            answers: [тепло́]
+
+          - id: weather-06
+            type: translate
+            prompt: В Москве́ сейча́с хо́лодно и идёт снег.
+            answers:
+                [
+                    'It is cold in Moscow now, and it is snowing.',
+                    It is cold and snowing in Moscow now.,
+                    In Moscow it is cold now and it is snowing.,
+                    It is cold in Moscow right now and it is snowing.,
+                    Now it is cold in Moscow and it is snowing.,
+                ]
+
+          - id: weather-07
+            type: translate
+            from: en
+            prompt: "It's raining."
+            answers: [Идёт дождь.]
+
+          - id: weather-08
+            type: build
+            from: en
+            prompt: "Today it's cold and it's raining."
+            answer: 'Сего́дня хо́лодно, и идёт дождь.'
+            answers: ['Сего́дня идёт дождь, и хо́лодно.']
+            distractors: [тепло́, снег]
+
+          - id: weather-09
+            type: listen
+            mode: pick
+            text: Сего́дня си́льный ве́тер.
+            translation: "There's a strong wind today."
+            choices: [Сего́дня си́льный ве́тер., Сего́дня си́льный дождь., Вчера́ был си́льный ве́тер.]
+
+          - id: weather-10
+            type: listen
+            mode: type
+            text: Ему́ жа́рко.
+            translation: "He's hot."
+
+          - id: weather-11
+            type: choose
+            from: en
+            prompt: The weather is good today.
+            choices: [Сего́дня хоро́шая пого́да., Сего́дня хоро́ший пого́да., Вчера́ была́ хоро́шая пого́да.]
+            answer: Сего́дня хоро́шая пого́да.
+
+          - id: weather-12
+            type: speak
+            text: 'Како́й си́льный дождь!'
+            translation: 'What heavy rain!'
+
+    - id: seasons
+      title: Winter and summer
+      tip: >-
+          The seasons are зима́, весна́, ле́то and о́сень. "In winter" is one word:
+          зимо́й, and so are весно́й, ле́том and о́сенью. Russian winters are long:
+          Зимо́й у нас мно́го сне́га.
+      words: [зима́, весна́, ле́то, о́сень, зимо́й, весно́й, ле́том, о́сенью, сне́га, вре́мя го́да, дожде́й]
+      exercises:
+          - id: seasons-01
+            type: match
+            pairs:
+                - [зима́, winter]
+                - [весна́, spring]
+                - [ле́то, summer]
+                - [о́сень, autumn]
+                - [ле́том, in summer]
+
+          - id: seasons-02
+            type: choose
+            prompt: Я люблю́ о́сень.
+            choices: [I love autumn., I love spring., I love summer.]
+            answer: I love autumn.
+
+          - id: seasons-03
+            type: gap
+            text: ___ у нас жа́рко.
+            translation: "In summer it's hot here."
+            choices: [Ле́том, Ле́то, Зимо́й]
+            answers: [Ле́том]
+
+          - id: seasons-04
+            type: gap
+            text: Зимо́й в Москве́ мно́го ___.
+            translation: "In winter there's a lot of snow in Moscow."
+            choices: [сне́га, снег]
+            answers: [сне́га]
+
+          - id: seasons-05
+            type: gap
+            text: Мне не нра́вится ___.
+            translation: "I don't like winter."
+            choices: [зима́, зимо́й]
+            answers: [зима́]
+
+          - id: seasons-06
+            type: translate
+            prompt: 'Весно́й тепло́, а о́сенью ча́сто идёт дождь.'
+            answers:
+                [
+                    'In spring it is warm, and in autumn it often rains.',
+                    'In spring it is warm, but in autumn it often rains.',
+                    'It is warm in spring, and in autumn it often rains.',
+                    'It is warm in spring, but it often rains in autumn.',
+                    'In spring it is warm, and in the fall it often rains.',
+                    'In spring it is warm, but in the fall it often rains.',
+                    It is warm in spring and it often rains in autumn.,
+                ]
+
+          - id: seasons-07
+            type: translate
+            from: en
+            prompt: 'Which season do you like? (to a friend)'
+            answers: ['Како́е вре́мя го́да ты лю́бишь?', 'Како́е вре́мя го́да тебе́ нра́вится?']
+
+          - id: seasons-08
+            type: build
+            from: en
+            prompt: In summer we go to the sea.
+            answer: Ле́том мы е́здим на мо́ре.
+            distractors: [ле́то, е́дем]
+
+          - id: seasons-09
+            type: listen
+            mode: pick
+            text: Зимо́й хо́лодно.
+            translation: "It's cold in winter."
+            choices: [Зимо́й хо́лодно., Ле́том хо́лодно., Зимо́й тепло́.]
+
+          - id: seasons-10
+            type: listen
+            mode: type
+            text: О́сенью мно́го дожде́й.
+            translation: "There's a lot of rain in autumn."
+
+          - id: seasons-11
+            type: speak
+            text: Ле́том я люблю́ гуля́ть в па́рке.
+            translation: In summer I like to walk in the park.
+
+    - id: health
+      title: "At the doctor's"
+      tip: >-
+          "My head hurts" is У меня́ боли́т голова́: the part that hurts is the
+          subject. Как вы себя́ чу́вствуете? is "How do you feel?". На́до, "must",
+          "need to", takes the person in the dative: Вам на́до отдыха́ть, "You need to
+          rest".
+      words:
+          [
+              боли́т,
+              боле́ть,
+              голова́,
+              го́рло,
+              живо́т,
+              зуб,
+              температу́ра,
+              на́до,
+              отдыха́ть,
+              лека́рство,
+              как вы себя́ чу́вствуете,
+              себя́,
+              чу́вствуете,
+              чу́вствовать,
+              бо́лен,
+              больна́,
+              до́ктор,
+          ]
+      exercises:
+          - id: health-01
+            type: match
+            pairs:
+                - [голова́, head]
+                - [го́рло, throat]
+                - [живо́т, stomach]
+                - [зуб, tooth]
+                - [лека́рство, medicine]
+
+          - id: health-02
+            type: choose
+            prompt: У меня́ боли́т голова́.
+            choices: [I have a headache., My head is big., I have a fever.]
+            answer: I have a headache.
+
+          - id: health-03
+            type: gap
+            text: У него́ боли́т ___.
+            translation: He has a sore throat.
+            choices: [го́рло, живо́т, зуб]
+            answers: [го́рло]
+
+          - id: health-04
+            type: gap
+            text: ___ на́до отдыха́ть.
+            translation: You need to rest. (polite)
+            choices: [Вам, Вы, Вас]
+            answers: [Вам]
+
+          - id: health-05
+            type: gap
+            text: Сего́дня я ___.
+            translation: "I'm ill today. (a woman speaking)"
+            choices: [больна́, бо́лен]
+            answers: [больна́]
+
+          - id: health-06
+            type: translate
+            prompt: 'Как вы себя́ чу́вствуете? Пло́хо, у меня́ температу́ра.'
+            answers:
+                [
+                    'How do you feel? Bad, I have a temperature.',
+                    'How do you feel? Not well, I have a fever.',
+                    'How are you feeling? Bad, I have a temperature.',
+                    'How are you feeling? Not well, I have a temperature.',
+                    'How are you feeling? Badly, I have a fever.',
+                    'How do you feel? Bad, I have a fever.',
+                    'How are you feeling? Bad, I have a fever.',
+                    'How do you feel? Not well, I have a temperature.',
+                    'How are you feeling? Not well, I have a fever.',
+                ]
+
+          - id: health-07
+            type: translate
+            from: en
+            prompt: I have a stomach ache.
+            answers: [У меня́ боли́т живо́т.]
+
+          - id: health-08
+            type: build
+            from: en
+            prompt: You need to take medicine. (to a friend)
+            answer: Тебе́ на́до пить лека́рство.
+            distractors: [ты, вам]
+
+          - id: health-09
+            type: listen
+            mode: pick
+            text: У меня́ боли́т зуб.
+            translation: I have toothache.
+            choices: [У меня́ боли́т зуб., У меня́ боли́т живо́т., У него́ боли́т зуб.]
+
+          - id: health-10
+            type: listen
+            mode: type
+            text: Мне на́до к врачу́.
+            translation: I need to see a doctor.
+
+          - id: health-11
+            type: choose
+            from: en
+            prompt: "He's ill."
+            choices: [Он бо́лен., Она́ больна́., Он больна́.]
+            answer: Он бо́лен.
+
+          - id: health-12
+            type: speak
+            text: 'До́ктор, у меня́ боли́т го́рло.'
+            translation: 'Doctor, I have a sore throat.'
+
+# The unit's graded reading: only words the course has taught so far.
+reading:
+    title: Зимо́й в Москве́
+    text: |
+        Сейча́с зима́. В Москве́ хо́лодно, и ча́сто идёт снег.
+        Мне нра́вится зима́, но сего́дня я бо́лен. У меня́ боли́т го́рло и голова́, у меня́ температу́ра.
+        Я звоню́ ма́ме. Ма́ма говори́т: «Тебе́ на́до к врачу́!»
+        Я иду́ к врачу́. Врач говори́т: «Как вы себя́ чу́вствуете?»
+        «Пло́хо, до́ктор. Мне хо́лодно, и у меня́ боли́т го́рло».
+        «Вам на́до отдыха́ть и пить чай. Вот лека́рство».
+        Ве́чером моя́ сестра́ помога́ет мне: она́ даёт мне чай и лека́рство.
+        Я люблю́ ле́то. Ле́том тепло́, и мы е́здим на мо́ре.
+        А сейча́с мне на́до спать.
+
+# The unit test: new sentences from the whole unit.
+test:
+    - id: weather-health-test-01
+      type: choose
+      prompt: 'Вам нра́вится зима́?'
+      choices: ['Do you like winter?', 'Are you cold in winter?', 'Do you like summer?']
+      answer: 'Do you like winter?'
+
+    - id: weather-health-test-02
+      type: choose
+      from: en
+      prompt: "I'm phoning my brother."
+      choices: [Я звоню́ бра́ту., Я звоню́ бра́та., Я звоню́ брат.]
+      answer: Я звоню́ бра́ту.
+
+    - id: weather-health-test-03
+      type: gap
+      text: ___ жа́рко.
+      translation: "We're hot."
+      choices: [Нам, Мы, Нас]
+      answers: [Нам]
+
+    - id: weather-health-test-04
+      type: listen
+      mode: pick
+      text: Ле́том у нас тепло́.
+      translation: "It's warm here in summer."
+      choices: [Ле́том у нас тепло́., Зимо́й у нас тепло́., Ле́том у нас жа́рко.]
+
+    - id: weather-health-test-05
+      type: translate
+      prompt: Мне на́до помога́ть ма́ме.
+      answers: ['I [need to|have to|must] help [Mum|Mom|my mum|my mom|my mother].']
+
+    - id: weather-health-test-06
+      type: build
+      from: en
+      prompt: My head aches.
+      answer: У меня́ боли́т голова́.
+      distractors: [я, го́рло]
+
+    - id: weather-health-test-07
+      type: translate
+      from: en
+      prompt: They like this city.
+      answers: [Им нра́вится э́тот го́род., Э́тот го́род им нра́вится.]
+
+    - id: weather-health-test-08
+      type: listen
+      mode: type
+      text: Идёт снег.
+      translation: "It's snowing."
+
+    - id: weather-health-test-09
+      type: translate
+      prompt: 'Ле́том у нас жа́рко, а зимо́й хо́лодно.'
+      answers:
+          [
+              'In summer it is hot here, and in winter it is cold.',
+              'In summer it is hot here, but in winter it is cold.',
+              Here it is hot in summer and cold in winter.,
+              It is hot here in summer and cold in winter.,
+              'In summer it is hot, and in winter it is cold.',
+              'In summer it is hot, but in winter it is cold.',
+          ]
