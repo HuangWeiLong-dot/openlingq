@@ -150,7 +150,13 @@ fun Player(
                     IconButton(onClick = onClose) {
                         Icon(
                             Icons.Outlined.Close,
-                            stringResource(if (state.finished) R.string.guided_back_to_course else R.string.guided_quit),
+                            stringResource(
+                                when {
+                                    state.finished -> R.string.guided_back_to_course
+                                    attempt?.kind == AttemptKind.Test -> R.string.guided_quit_test
+                                    else -> R.string.guided_quit
+                                },
+                            ),
                         )
                     }
                 },

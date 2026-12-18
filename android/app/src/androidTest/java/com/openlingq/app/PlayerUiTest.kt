@@ -33,6 +33,7 @@ import com.openlingq.app.ui.guided.PlayerViewModel
 import com.openlingq.app.ui.theme.OpenLingQTheme
 import java.time.OffsetDateTime
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -80,6 +81,36 @@ private class FakeServer : GuidedSource {
         AttemptResult(attemptId, kind = AttemptKind.Lesson, score = 5, total = 6, passed = true, xp = 35, wordsAdded = 2, stats = StudyStats(streak = 3, todayXp = 35, dailyGoal = 20, goalMet = true))
 }
 
+/** A unit test of two translations, one with a slip of spelling, one with a note this app doesn't know. */
+private val unitTest = Attempt(
+    id = 2,
+    kind = AttemptKind.Test,
+    course = GuidedCourse(2, "it-en", "it", "en", "Italian"),
+    unit = AttemptUnit(1, "First words"),
+    exercises = listOf(
+        Exercise(1, type = ExerciseType.Translate, prompt = "A little.", promptLanguage = "en", answerLanguage = "it"),
+        Exercise(2, type = ExerciseType.Translate, prompt = "Good evening.", promptLanguage = "en", answerLanguage = "it"),
+    ),
+)
+
+private class FakeTestServer : GuidedSource {
+    var finishedAt: OffsetDateTime? = null
+
+    override suspend fun play(start: StartAttempt) = AttemptProgress(unitTest)
+
+    override suspend fun progress(attemptId: Long) = AttemptProgress(unitTest)
+
+    override suspend fun answer(attemptId: Long, answer: GuidedAnswer) = when (answer.exerciseId) {
+        1L -> AnswerResult(Verdict.NearMiss, expected = "Un po'.", note = "spelling")
+        else -> AnswerResult(Verdict.NearMiss, expected = "Buonasera.", note = "some_new_note")
+    }
+
+    override suspend fun complete(attemptId: Long, start: StartAttempt?, finishedAt: OffsetDateTime): AttemptResult {
+        this.finishedAt = finishedAt
+        return AttemptResult(attemptId, kind = AttemptKind.Test, score = 2, total = 2, passed = true, xp = 20, unitCompleted = true)
+    }
+}
+
 /** A device without a voice for Spanish: listening shows the meaning instead. */
 private object Silent : Voice {
     override fun speaks(language: String) = false
@@ -106,6 +137,7 @@ class PlayerUiTest {
             OpenLingQTheme { Player(model, Silent, onClose = {}, onCourse = { _, _ -> }, onPlayNext = {}, onReview = {}) }
         }
 
+        compose.onNodeWithContentDescription("Leave the lesson").assertIsDisplayed()
         // The tip and the new words first.
         compose.onNodeWithText("Hola is hello at any time of day.").assertIsDisplayed()
         compose.onNodeWithText("my name is").assertIsDisplayed()
@@ -191,5 +223,38 @@ class PlayerUiTest {
             ),
             server.answers,
         )
+    }
+
+    @Test
+    fun aUnitTestSaysSoAndShowsItsNotes() {
+        val server = FakeTestServer()
+        val model = PlayerViewModel(server, StartAttempt(unitId = 1), SavedStateHandle())
+        compose.setContent {
+            OpenLingQTheme { Player(model, Silent, onClose = {}, onCourse = { _, _ -> }, onPlayNext = {}, onReview = {}) }
+        }
+
+        // Its own wording to leave, not the lesson's.
+        compose.onNodeWithContentDescription("Leave the test").assertIsDisplayed()
+        compose.onNodeWithText("Unit test: First words").assertIsDisplayed()
+
+        // A slip of spelling passes, with its note and the answer as written.
+        compose.onNodeWithTag("answer").performTextInput("Un po.")
+        check()
+        compose.onNodeWithText("Correct!").assertIsDisplayed()
+        compose.onNodeWithText("Watch the spelling:").assertIsDisplayed()
+        compose.onNodeWithText("Un po'.").assertIsDisplayed()
+        next()
+
+        // A note this app doesn't know reads as no note: the right answer, plainly.
+        compose.onNodeWithTag("answer").performTextInput("Buona sera.")
+        check()
+        compose.onNodeWithText("Correct!").assertIsDisplayed()
+        compose.onNodeWithText("Right answer:").assertIsDisplayed()
+        compose.onNodeWithText("Buonasera.").assertIsDisplayed()
+        compose.onNodeWithText("some_new_note", substring = true).assertDoesNotExist()
+        next()
+
+        compose.waitUntil(5_000) { model.state.value.completion != null }
+        assertNotNull(server.finishedAt)
     }
 }

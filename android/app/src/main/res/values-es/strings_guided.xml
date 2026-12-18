@@ -41,6 +41,7 @@
     <string name="guided_goal_short">%1$d XP</string>
     <string name="guided_goal_hint">Cuentan las lecciones guiadas, los repasos de tarjetas y las lecturas terminadas.</string>
     <string name="guided_quit">Salir de la lección</string>
+    <string name="guided_quit_test">Salir del test</string>
     <string name="guided_position">Ejercicio %1$d de %2$d</string>
     <string name="guided_retry_round">Tus errores, una vez más</string>
     <string name="guided_test_title">Test de la unidad: %1$s</string>
