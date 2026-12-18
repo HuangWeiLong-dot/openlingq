@@ -479,9 +479,9 @@ lessons:
 
           - id: having-11
             type: speak
-            text: У ме́не є брат і дві се́стри.
-            answers: [У ме́не брат і дві се́стри.]
-            translation: I have a brother and two sisters.
+            text: У ме́не є два брати́ і сестра́.
+            answers: [У ме́не два брати́ і сестра́.]
+            translation: I have two brothers and a sister.
 
 reading:
     title: Скі́льки тобі́ ро́ків?

@@ -405,9 +405,9 @@ lessons:
     - id: going
       title: Going and going again
       tip: >-
-          Ukrainian has two verbs for each kind of going. Іти́ and ї́хати are one trip, happening now: Я іду́ в парк, "I'm
+          Ukrainian has two verbs for each kind of going. Іти́ and ї́хати are one trip, happening now: Я йду в парк, "I'm
           going to the park". Ходи́ти and ї́здити are trips made again and again: Я ча́сто ходжу́ в парк. After a vowel,
-          іду́ often becomes йду. Куди́? asks "where to?".
+          іду́ becomes йду, as in я йду. Куди́? asks "where to?".
       words:
           [
               куди́,
@@ -447,8 +447,8 @@ lessons:
             type: gap
             text: Зара́з я ___ в магази́н.
             translation: "I'm going to the shop now."
-            choices: [іду́, ходжу́]
-            answers: [іду́]
+            choices: [йду, ходжу́]
+            answers: [йду]
 
           - id: going-04
             type: gap

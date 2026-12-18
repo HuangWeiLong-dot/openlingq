@@ -304,9 +304,9 @@ lessons:
           - id: languages-06
             type: listen
             mode: pick
-            text: Ти розумі́єш украї́нською?
+            text: Ти розумі́єш украї́нську?
             translation: Do you understand Ukrainian?
-            choices: ['Ти розумі́єш украї́нською?', 'Ти розмовля́єш украї́нською?', 'Ти розумі́єш англі́йською?']
+            choices: ['Ти розумі́єш украї́нську?', 'Ти розмовля́єш украї́нською?', 'Ти розумі́єш англі́йську?']
 
           - id: languages-07
             type: build
@@ -337,7 +337,7 @@ lessons:
           - id: languages-11
             type: listen
             mode: type
-            text: Я вже до́бре розумі́ю украї́нською.
+            text: Я вже до́бре розумі́ю украї́нську.
             translation: I already understand Ukrainian well.
 
           - id: languages-12
@@ -510,8 +510,8 @@ lessons:
             type: gap
             text: Ми ча́сто гра́ємо ___ те́ніс.
             translation: We often play tennis.
-            choices: [у, на]
-            answers: [у]
+            choices: [в, на]
+            answers: [в]
 
           - id: hobbies-04
             type: gap

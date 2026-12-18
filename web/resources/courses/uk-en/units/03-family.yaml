@@ -542,8 +542,8 @@ test:
     - id: family-test-03
       type: translate
       from: uk
-      prompt: Мій діду́сь стари́й, а бабу́ся молода́.
-      answers: ['My grandpa is old, [and|but|while] [my |]grandma is young.']
+      prompt: Мій телефо́н стари́й, а її́ телефо́н нови́й.
+      answers: ['My phone is old, [and|but|while] her phone is new.', 'My phone is old, [and|but|while] hers is new.']
 
     - id: family-test-04
       type: build
