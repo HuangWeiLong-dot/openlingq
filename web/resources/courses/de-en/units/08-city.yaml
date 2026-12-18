@@ -1,0 +1,682 @@
+id: city
+title: Getting around
+description: Find your way in town, ask for directions, travel by bus and train, and say what you can and must do.
+cefr: A1
+
+words:
+    # Lesson places
+    - { text: Bahnhof, gloss: 'der Bahnhof: station' }
+    - { text: Post, gloss: 'die Post: post office; post' }
+    - { text: Bank, gloss: 'die Bank: bank; bench' }
+    - { text: Apotheke, gloss: "die Apotheke: chemist's; pharmacy" }
+    - { text: Museum, gloss: 'das Museum: museum' }
+    - { text: Hotel, gloss: 'das Hotel: hotel' }
+    - { text: Restaurant, gloss: 'das Restaurant: restaurant' }
+    - { text: Park, gloss: 'der Park: park' }
+    - { text: Kirche, gloss: 'die Kirche: church' }
+    - { text: Straße, gloss: 'die Straße: street; road' }
+    - { text: in der Nähe, gloss: nearby; near here }
+    - { text: Nähe, gloss: 'die Nähe: nearness (in der Nähe: nearby)' }
+    - { text: weit, gloss: far }
+
+    # Lesson directions
+    - { text: links, gloss: left; on the left }
+    - { text: rechts, gloss: right; on the right }
+    - { text: geradeaus, gloss: straight on; straight ahead }
+    - { text: erste, gloss: first }
+    - { text: zweite, gloss: second }
+    - { text: Ecke, gloss: 'die Ecke: corner' }
+    - { text: Ampel, gloss: 'die Ampel: traffic lights' }
+    - { text: zum, gloss: to the (zu dem) }
+    - { text: zur, gloss: to the (zu der) }
+    - { text: über, gloss: over; across; about }
+    - { text: gegenüber, gloss: opposite }
+
+    # Lesson transport
+    - { text: fahren, gloss: 'to go (by vehicle); to drive; (wir, sie, Sie) go' }
+    - { text: fahre, gloss: (ich) go; drive, lemma: fahren }
+    - { text: fährst, gloss: (du) go; drive, lemma: fahren }
+    - { text: fährt, gloss: '(er, sie, es) goes; drives; leaves', lemma: fahren }
+    - { text: Bus, gloss: 'der Bus: bus' }
+    - { text: Zug, gloss: 'der Zug: train' }
+    - { text: U-Bahn, gloss: 'die U-Bahn: underground; subway' }
+    - { text: Straßenbahn, gloss: 'die Straßenbahn: tram' }
+    - { text: Auto, gloss: 'das Auto: car' }
+    - { text: Fahrrad, gloss: 'das Fahrrad: bicycle; bike' }
+    - { text: Taxi, gloss: 'das Taxi: taxi' }
+    - { text: Flugzeug, gloss: 'das Flugzeug: plane' }
+    - { text: fliegen, gloss: to fly }
+    - { text: fliegt, gloss: '(er, sie, es) flies', lemma: fliegen }
+    - { text: zu Fuß, gloss: on foot }
+    - { text: Fuß, gloss: 'der Fuß: foot' }
+
+    # Lesson must
+    - { text: können, gloss: 'can; to be able to; (wir, sie, Sie) can' }
+    - { text: kann, gloss: '(ich, er, sie, es) can', lemma: können }
+    - { text: kannst, gloss: (du) can, lemma: können }
+    - { text: müssen, gloss: 'must; to have to; (wir, sie, Sie) must' }
+    - { text: muss, gloss: '(ich, er, sie, es) must; has to', lemma: müssen }
+    - { text: musst, gloss: (du) must; have to, lemma: müssen }
+    - { text: umsteigen, gloss: to change (trains or buses) }
+    - { text: einsteigen, gloss: to get on; to get in }
+    - { text: aussteigen, gloss: to get off; to get out }
+    - { text: Fahrkarte, gloss: 'die Fahrkarte: ticket (for a bus or train)' }
+    - { text: Haltestelle, gloss: 'die Haltestelle: stop (for a bus or tram)' }
+
+    # Lesson station
+    - { text: ankommen, gloss: to arrive (ich komme … an) }
+    - { text: abfahren, gloss: to leave; to depart (ich fahre … ab) }
+    - { text: ab, gloss: off; from (as a verb prefix) away }
+    - { text: Gleis, gloss: 'das Gleis: platform; track' }
+    - { text: Verspätung, gloss: 'die Verspätung: delay (Verspätung haben: to be late)' }
+    - { text: pünktlich, gloss: on time; punctual }
+    - { text: Minute, gloss: 'die Minute: minute' }
+    - { text: Minuten, gloss: minutes, lemma: Minute }
+    - { text: nächste, gloss: next }
+    - { text: einfach, gloss: simple; easy; single (ticket) }
+    - { text: hin und zurück, gloss: there and back; return (ticket) }
+    - { text: hin, gloss: there (going there) }
+    - { text: Reise, gloss: 'die Reise: journey; trip' }
+
+lessons:
+    - id: places
+      title: In town
+      tip: >-
+          To ask the way, start with Entschuldigung and say Sie: Entschuldigung, wo ist die
+          Post? In der Nähe means nearby, and weit means far. Places have genders like any noun:
+          der Bahnhof, die Post, das Museum.
+      words: [Bahnhof, Post, Bank, Apotheke, Museum, Hotel, Restaurant, Park, Kirche, Straße, in der Nähe, Nähe, weit]
+      exercises:
+          - id: places-01
+            type: match
+            pairs:
+                - [Bahnhof, station]
+                - [Post, post office]
+                - [Bank, bank]
+                - [Apotheke, pharmacy]
+                - [Kirche, church]
+
+          - id: places-02
+            type: choose
+            prompt: Entschuldigung, wo ist der Bahnhof?
+            choices:
+                ['Excuse me, where is the station?', 'Excuse me, where is the bank?', 'Excuse me, is the station far?']
+            answer: Excuse me, where is the station?
+
+          - id: places-03
+            type: gap
+            text: Gibt es hier ___ Apotheke?
+            translation: Is there a pharmacy here?
+            choices: [eine, einen, ein]
+            answers: [eine]
+
+          - id: places-04
+            type: translate
+            from: de
+            prompt: Das Hotel ist hier in der Nähe.
+            answers: ['The hotel is [near here|nearby|close by|around here|close to here].']
+
+          - id: places-05
+            type: build
+            from: en
+            prompt: Is the museum far?
+            answer: Ist das Museum weit?
+            distractors: [der, hier]
+
+          - id: places-06
+            type: listen
+            mode: pick
+            text: Das Restaurant ist neben der Post.
+            translation: The restaurant is next to the post office.
+            choices:
+                [
+                    Das Restaurant ist neben der Post.,
+                    Das Restaurant ist neben der Bank.,
+                    Das Restaurant ist hinter der Post.,
+                ]
+
+          - id: places-07
+            type: translate
+            from: en
+            prompt: Is there a park nearby?
+            answers:
+                - 'Gibt es [hier |]in der Nähe einen Park?'
+                - 'Gibt es einen Park [hier |]in der Nähe?'
+                - 'Ist [hier |]in der Nähe ein Park?'
+
+          - id: places-08
+            type: gap
+            text: Der Bahnhof ist nicht ___.
+            translation: The station isn't far.
+            answers: [weit]
+
+          - id: places-09
+            type: choose
+            from: en
+            prompt: the street
+            choices: [die Straße, der Straße, das Straße]
+            answer: die Straße
+
+          - id: places-10
+            type: translate
+            from: en
+            prompt: Excuse me, where is the post office?
+            answers: ['Entschuldigung, wo ist die Post?']
+
+          - id: places-11
+            type: translate
+            from: de
+            prompt: Ist die Bank weit von hier?
+            answers: ['Is the bank far [from here|away]?']
+
+          - id: places-12
+            type: speak
+            text: Entschuldigung, wo ist das Hotel?
+            translation: Excuse me, where is the hotel?
+
+    - id: directions
+      title: Left, right, straight on
+      tip: >-
+          Directions use the Sie form with the verb first: Gehen Sie geradeaus, dann links. Zu,
+          to, takes the dative and joins the article: zu dem is zum, zu der is zur. Wie komme ich
+          zum Bahnhof? is how do I get to the station?
+      words: [links, rechts, geradeaus, erste, zweite, Ecke, Ampel, zum, zur, über, gegenüber]
+      exercises:
+          - id: directions-01
+            type: match
+            pairs:
+                - [links, left]
+                - [rechts, right]
+                - [geradeaus, straight on]
+                - [Ecke, corner]
+                - [Ampel, traffic lights]
+
+          - id: directions-02
+            type: choose
+            prompt: Wie komme ich zum Bahnhof?
+            choices: ['How do I get to the station?', 'Where is the station?', 'Is the station far?']
+            answer: How do I get to the station?
+
+          - id: directions-03
+            type: gap
+            text: Wie komme ich ___ Post?
+            translation: How do I get to the post office?
+            choices: [zur, zum]
+            answers: [zur]
+
+          - id: directions-04
+            type: gap
+            text: Gehen Sie hier ___.
+            translation: Go straight on here.
+            choices: [geradeaus, gegenüber]
+            answers: [geradeaus]
+
+          - id: directions-05
+            type: translate
+            from: de
+            prompt: Gehen Sie geradeaus und dann die zweite Straße rechts.
+            answers: ['Go straight [on|ahead] and then [take |]the second [street|road|turning] [on the |]right.']
+
+          - id: directions-06
+            type: build
+            from: en
+            prompt: The bank is on the corner.
+            answer: Die Bank ist an der Ecke.
+            distractors: [dem, auf]
+
+          - id: directions-07
+            type: listen
+            mode: type
+            text: Das Museum ist gegenüber dem Bahnhof.
+            translation: The museum is opposite the station.
+
+          - id: directions-08
+            type: translate
+            from: en
+            prompt: How do I get to the museum?
+            answers: ['Wie komme ich zum Museum?']
+
+          - id: directions-09
+            type: gap
+            text: Die Post ist ___, nicht rechts.
+            translation: The post office is on the left, not on the right.
+            answers: [links]
+
+          - id: directions-10
+            type: choose
+            from: en
+            prompt: Turn left at the traffic lights.
+            choices: [Gehen Sie an der Ampel links., Gehen Sie an die Ampel links., Gehen Sie an dem Ampel links.]
+            answer: Gehen Sie an der Ampel links.
+
+          - id: directions-11
+            type: translate
+            from: en
+            prompt: Take the first street on the left.
+            answers: [Nehmen Sie die erste Straße links., Gehen Sie die erste Straße links.]
+
+          - id: directions-12
+            type: translate
+            from: de
+            prompt: Gehen Sie hier über die Straße.
+            answers: ['[Cross|Go across] the [street|road] here.']
+
+          - id: directions-13
+            type: speak
+            text: Gehen Sie geradeaus und dann an der Ampel rechts.
+            translation: Go straight on and then right at the traffic lights.
+
+    - id: transport
+      title: By bus, by train
+      tip: >-
+          Fahren is to go in any vehicle, gehen to go on foot. Fahren changes a to ä after du and
+          er: du fährst, er fährt. The vehicle takes mit and the dative: mit dem Bus, mit der
+          U-Bahn. On foot is zu Fuß.
+      words:
+          [
+              fahren,
+              fahre,
+              fährst,
+              fährt,
+              Bus,
+              Zug,
+              U-Bahn,
+              Straßenbahn,
+              Auto,
+              Fahrrad,
+              Taxi,
+              Flugzeug,
+              fliegen,
+              fliegt,
+              zu Fuß,
+              Fuß,
+          ]
+      exercises:
+          - id: transport-01
+            type: choose
+            prompt: Ich fahre mit dem Bus.
+            choices: [I go by bus., I go on foot., I go by train.]
+            answer: I go by bus.
+
+          - id: transport-02
+            type: match
+            pairs:
+                - [Zug, train]
+                - [Auto, car]
+                - [Fahrrad, bicycle]
+                - [Flugzeug, plane]
+                - [Straßenbahn, tram]
+
+          - id: transport-03
+            type: gap
+            text: Er ___ mit dem Auto zur Arbeit.
+            translation: He drives to work.
+            choices: [fährt, fahre, fährst]
+            answers: [fährt]
+
+          - id: transport-04
+            type: gap
+            text: Wir fahren mit ___ U-Bahn.
+            translation: We're going by underground.
+            choices: [der, dem, die]
+            answers: [der]
+
+          - id: transport-05
+            type: translate
+            from: de
+            prompt: Gehst du zu Fuß oder fährst du mit dem Fahrrad?
+            answers:
+                [
+                    '[Are you walking|Are you going on foot|Do you walk|Do you go on foot] or [are you going|do you go|going] by [bike|bicycle]?',
+                ]
+
+          - id: transport-06
+            type: build
+            from: en
+            prompt: I walk to work.
+            answer: Ich gehe zu Fuß zur Arbeit.
+            distractors: [fahre, zum]
+
+          - id: transport-07
+            type: listen
+            mode: pick
+            text: Fährst du mit dem Zug nach Wien?
+            translation: Are you going to Vienna by train?
+            choices:
+                [
+                    'Fährst du mit dem Zug nach Wien?',
+                    'Fährst du mit dem Auto nach Wien?',
+                    'Fahren Sie mit dem Zug nach Wien?',
+                ]
+
+          - id: transport-08
+            type: translate
+            from: en
+            prompt: We're taking a taxi.
+            answers: [Wir nehmen ein Taxi., Wir fahren mit dem Taxi.]
+
+          - id: transport-09
+            type: gap
+            text: Wie ___ du zur Schule?
+            translation: How do you get to school?
+            answers: [kommst, fährst]
+
+          - id: transport-10
+            type: choose
+            from: en
+            prompt: She's flying to London.
+            choices: [Sie fliegt nach London., Sie fährt nach London., Sie fliegen nach London.]
+            answer: Sie fliegt nach London.
+
+          - id: transport-11
+            type: translate
+            from: en
+            prompt: Do you go by tram? (polite)
+            answers: ['Fahren Sie mit der Straßenbahn?']
+
+          - id: transport-12
+            type: translate
+            from: de
+            prompt: Mein Vater fährt nie Auto.
+            answers: ['My father never [drives|drives a car|goes by car].']
+
+          - id: transport-13
+            type: speak
+            text: Ich fahre jeden Tag mit der U-Bahn zur Arbeit.
+            translation: I take the underground to work every day.
+
+    - id: must
+      title: Can and must
+      tip: >-
+          Können, can, and müssen, must or have to, take second place, and the main verb goes to
+          the end in the infinitive: Ich muss in Köln umsteigen. Ich kann hier eine Fahrkarte
+          kaufen. With ich and er they have no ending: ich kann, er muss.
+      words: [können, kann, kannst, müssen, muss, musst, umsteigen, einsteigen, aussteigen, Fahrkarte, Haltestelle]
+      exercises:
+          - id: must-01
+            type: choose
+            prompt: Wo kann ich eine Fahrkarte kaufen?
+            choices: ['Where can I buy a ticket?', 'Where do I have to buy a ticket?', 'Can I buy a ticket here?']
+            answer: Where can I buy a ticket?
+
+          - id: must-02
+            type: gap
+            text: Sie müssen in Köln ___.
+            translation: You have to change in Cologne.
+            choices: [umsteigen, einsteigen]
+            answers: [umsteigen]
+
+          - id: must-03
+            type: gap
+            text: Ich ___ heute arbeiten.
+            translation: I have to work today.
+            choices: [muss, müssen, musst]
+            answers: [muss]
+
+          - id: must-04
+            type: translate
+            from: de
+            prompt: Kannst du mich anrufen?
+            answers: ['[Can|Could] you [call|phone|ring] me?']
+
+          - id: must-05
+            type: build
+            from: en
+            prompt: We have to get off here.
+            answer: Wir müssen hier aussteigen.
+            distractors: [muss, einsteigen]
+
+          - id: must-06
+            type: listen
+            mode: type
+            text: Wo ist die Haltestelle?
+            translation: Where is the stop?
+
+          - id: must-07
+            type: match
+            pairs:
+                - [können, can]
+                - [müssen, must]
+                - [umsteigen, to change trains]
+                - [einsteigen, to get on]
+                - [aussteigen, to get off]
+
+          - id: must-08
+            type: translate
+            from: en
+            prompt: Where do I have to change?
+            answers: ['Wo muss ich umsteigen?']
+
+          - id: must-09
+            type: choose
+            from: en
+            prompt: I can't come today.
+            choices: [Ich kann heute nicht kommen., Ich kann heute nicht komme., Ich kann kommen heute nicht.]
+            answer: Ich kann heute nicht kommen.
+
+          - id: must-10
+            type: gap
+            text: Wann ___ wir einsteigen?
+            translation: When do we have to get on?
+            answers: [müssen]
+
+          - id: must-11
+            type: translate
+            from: en
+            prompt: You have to buy a ticket. (to a friend)
+            answers: [Du musst eine Fahrkarte kaufen.]
+
+          - id: must-12
+            type: translate
+            from: de
+            prompt: Kann ich hier mit Karte zahlen?
+            answers: ['Can I pay [by|with a|with] card[ here|]?']
+
+          - id: must-13
+            type: speak
+            text: Wir müssen in München umsteigen.
+            translation: We have to change in Munich.
+
+    - id: station
+      title: At the station
+      tip: >-
+          Ankommen and abfahren split like aufstehen: Der Zug fährt um zehn ab und kommt um zwölf
+          an. After a modal verb they stay whole: Wir müssen um sechs abfahren. At the ticket
+          office you'll hear Einfach oder hin und zurück?, single or return?
+      words:
+          [
+              ankommen,
+              abfahren,
+              ab,
+              Gleis,
+              Verspätung,
+              pünktlich,
+              Minute,
+              Minuten,
+              nächste,
+              einfach,
+              hin und zurück,
+              hin,
+              Reise,
+          ]
+      exercises:
+          - id: station-01
+            type: choose
+            prompt: Der Zug hat zehn Minuten Verspätung.
+            choices: [The train is ten minutes late., The train is ten minutes early., The train leaves in ten minutes.]
+            answer: The train is ten minutes late.
+
+          - id: station-02
+            type: match
+            pairs:
+                - [einfach, single]
+                - [pünktlich, on time]
+                - [Verspätung, delay]
+                - [Gleis, platform]
+                - [Reise, journey]
+
+          - id: station-03
+            type: gap
+            text: Der Zug fährt um acht Uhr ___.
+            translation: The train leaves at eight o'clock.
+            choices: [ab, an]
+            answers: [ab]
+
+          - id: station-04
+            type: gap
+            text: Wann kommen wir in Berlin ___?
+            translation: When do we arrive in Berlin?
+            choices: [an, ab]
+            answers: [an]
+
+          - id: station-05
+            type: translate
+            from: en
+            prompt: A ticket to Hamburg, please. Return.
+            answers: ['Eine Fahrkarte nach Hamburg, bitte. Hin und zurück.']
+
+          - id: station-06
+            type: build
+            from: en
+            prompt: The next train leaves from platform two.
+            answer: Der nächste Zug fährt von Gleis zwei ab.
+            distractors: [an, um]
+
+          - id: station-07
+            type: listen
+            mode: pick
+            text: Der Zug ist heute pünktlich.
+            translation: The train is on time today.
+            choices: [Der Zug ist heute pünktlich., Der Zug ist heute nicht pünktlich., Der Bus ist heute pünktlich.]
+
+          - id: station-08
+            type: translate
+            from: de
+            prompt: Einfach oder hin und zurück?
+            answers: ['[Single|One way] or [return|round trip]?']
+
+          - id: station-09
+            type: gap
+            text: Der Bus hat zwanzig Minuten ___.
+            translation: The bus is twenty minutes late.
+            answers: [Verspätung]
+
+          - id: station-10
+            type: choose
+            from: en
+            prompt: When does the train arrive?
+            choices: ['Wann kommt der Zug an?', 'Wann fährt der Zug ab?', 'Wann kommt an der Zug?']
+            answer: Wann kommt der Zug an?
+
+          - id: station-11
+            type: translate
+            from: en
+            prompt: Have a good trip!
+            answers: ['Gute Reise!']
+
+          - id: station-12
+            type: translate
+            from: de
+            prompt: Wir müssen um sechs Uhr abfahren.
+            answers: ["We [have to|must|need to] leave at [six|6][ o'clock|]."]
+
+          - id: station-13
+            type: speak
+            text: Eine Fahrkarte nach Wien, bitte. Einfach.
+            translation: A ticket to Vienna, please. Single.
+
+reading:
+    title: Tom in Berlin
+    text: |
+        Tom: Entschuldigung, wie komme ich zum Museum?
+        Frau: Das ist nicht weit. Gehen Sie hier geradeaus bis zur Ampel. Dann gehen Sie links. Das Museum ist gegenüber der Post.
+        Tom: Kann ich auch mit dem Bus fahren?
+        Frau: Ja, aber Sie müssen am Bahnhof umsteigen. Zu Fuß dauert es ungefähr zehn Minuten.
+        Tom: Danke! Morgen fahre ich mit dem Zug nach Leipzig. Wo kann ich eine Fahrkarte kaufen?
+        Frau: Am Bahnhof, oder mit dem Handy.
+        Am Morgen ist Tom am Bahnhof.
+        Tom: Eine Fahrkarte nach Leipzig, bitte.
+        Verkäufer: Einfach oder hin und zurück?
+        Tom: Hin und zurück, bitte. Wann fährt der nächste Zug ab?
+        Verkäufer: Um zehn nach neun, von Gleis vier. Er kommt um halb elf in Leipzig an.
+        Tom: Ist er heute pünktlich?
+        Verkäufer: Nein, leider hat er zehn Minuten Verspätung. Gute Reise!
+
+test:
+    - id: city-test-01
+      type: gap
+      text: Wie komme ich ___ Bahnhof?
+      translation: How do I get to the station?
+      choices: [zum, zur]
+      answers: [zum]
+
+    - id: city-test-02
+      type: translate
+      from: en
+      prompt: I go to work by bike.
+      answers: [Ich fahre mit dem Fahrrad zur Arbeit.]
+
+    - id: city-test-03
+      type: choose
+      prompt: Gehen Sie die erste Straße rechts.
+      choices:
+          [
+              Take the first street on the right.,
+              Take the first street on the left.,
+              Take the second street on the right.,
+          ]
+      answer: Take the first street on the right.
+
+    - id: city-test-04
+      type: build
+      from: en
+      prompt: I have to change in Hamburg.
+      answer: Ich muss in Hamburg umsteigen.
+      distractors: [müssen, aussteigen]
+
+    - id: city-test-05
+      type: translate
+      from: de
+      prompt: Der Zug kommt um zwölf Uhr an.
+      answers:
+          [
+              "The train arrives at [twelve|12][ o'clock|].",
+              "The train [gets in|is arriving|comes in] at [twelve|12][ o'clock|].",
+          ]
+
+    - id: city-test-06
+      type: gap
+      text: Du ___ mit dem Auto.
+      translation: You're going by car.
+      choices: [fährst, fahre, fährt]
+      answers: [fährst]
+
+    - id: city-test-07
+      type: listen
+      mode: type
+      text: Die Apotheke ist hier in der Nähe.
+      translation: The pharmacy is near here.
+
+    - id: city-test-08
+      type: translate
+      from: en
+      prompt: Can I buy a ticket here?
+      answers: ['Kann ich hier eine Fahrkarte kaufen?']
+
+    - id: city-test-09
+      type: choose
+      from: en
+      prompt: The station is opposite the park.
+      choices:
+          [
+              Der Bahnhof ist gegenüber dem Park.,
+              Der Bahnhof ist gegenüber den Park.,
+              Der Bahnhof ist gegenüber der Park.,
+          ]
+      answer: Der Bahnhof ist gegenüber dem Park.
+
+    - id: city-test-10
+      type: gap
+      text: Der Bus fährt um neun Uhr ___.
+      translation: The bus leaves at nine o'clock.
+      answers: [ab]
