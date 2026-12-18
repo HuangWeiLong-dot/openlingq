@@ -235,3 +235,45 @@ Every screen of OpenLingQ on the web, iOS and Android, captured on the project's
 | Sign in, with Continue with Google | Sign in with Google, dark |
 |---|---|
 | <img src="android/52-sign-in-google.png" alt="Sign in, with Continue with Google"> | <img src="android/53-sign-in-google-dark.png" alt="Sign in with Google, dark"> |
+
+### Guided courses
+
+| Home: streak, daily goal and the guided course | Guided courses | Guided courses: the week, streak freezes and the daily goal | A course's path of units and lessons |
+|---|---|---|---|
+| <img src="android/54-home-streak.png" alt="Home: streak, daily goal and the guided course"> | <img src="android/55-courses.png" alt="Guided courses"> | <img src="android/56-courses-goal.png" alt="Guided courses: the week, streak freezes and the daily goal"> | <img src="android/57-path.png" alt="A course's path of units and lessons"> |
+
+| Path: the unit test and the unit's reading, locked | Before a lesson: its tip and new words | Choose the right translation | Choose, checked |
+|---|---|---|---|
+| <img src="android/58-path-test-reading.png" alt="Path: the unit test and the unit's reading, locked"> | <img src="android/59-lesson-intro.png" alt="Before a lesson: its tip and new words"> | <img src="android/60-choose.png" alt="Choose the right translation"> | <img src="android/61-choose-correct.png" alt="Choose, checked"> |
+
+| Fill the gap | Translate | Match the pairs | Build the sentence with tiles |
+|---|---|---|---|
+| <img src="android/62-gap.png" alt="Fill the gap"> | <img src="android/63-translate.png" alt="Translate"> | <img src="android/64-match.png" alt="Match the pairs"> | <img src="android/65-build.png" alt="Build the sentence with tiles"> |
+
+| Write what you hear | Right, with a note on the accents | Say this sentence | Speaking, recorded on the device |
+|---|---|---|---|
+| <img src="android/66-listen-type.png" alt="Write what you hear"> | <img src="android/67-listen-accents.png" alt="Right, with a note on the accents"> | <img src="android/68-speak.png" alt="Say this sentence"> | <img src="android/69-speak-recording.png" alt="Speaking, recorded on the device"> |
+
+| The retry round: mistakes once more | Lesson complete, with what to look at again | Unit test | Unit test passed |
+|---|---|---|---|
+| <img src="android/70-retry-round.png" alt="The retry round: mistakes once more"> | <img src="android/71-results.png" alt="Lesson complete, with what to look at again"> | <img src="android/72-unit-test.png" alt="Unit test"> | <img src="android/73-test-passed.png" alt="Unit test passed"> |
+
+| Path: a unit complete | Path: the unit's reading open | The unit's reading in the reader | Settings: daily goal |
+|---|---|---|---|
+| <img src="android/74-path-unit-done.png" alt="Path: a unit complete"> | <img src="android/75-path-reading-open.png" alt="Path: the unit's reading open"> | <img src="android/76-unit-reading.png" alt="The unit's reading in the reader"> | <img src="android/77-settings-goal.png" alt="Settings: daily goal"> |
+
+| Home with the streak, dark | Guided courses, dark | Path, dark | Lesson intro, dark |
+|---|---|---|---|
+| <img src="android/78-home-dark.png" alt="Home with the streak, dark"> | <img src="android/79-courses-dark.png" alt="Guided courses, dark"> | <img src="android/80-path-dark.png" alt="Path, dark"> | <img src="android/81-intro-dark.png" alt="Lesson intro, dark"> |
+
+| Choose with word meanings, dark | Match, dark | A wrong answer, dark | Home with the streak in French |
+|---|---|---|---|
+| <img src="android/82-choose-dark.png" alt="Choose with word meanings, dark"> | <img src="android/83-match-dark.png" alt="Match, dark"> | <img src="android/84-wrong-dark.png" alt="A wrong answer, dark"> | <img src="android/85-home-fr.png" alt="Home with the streak in French"> |
+
+| Guided courses in French | A lesson in French | Latin: no voice, so no listen buttons | Listening without a voice: the meaning instead |
+|---|---|---|---|
+| <img src="android/86-courses-fr.png" alt="Guided courses in French"> | <img src="android/87-player-fr.png" alt="A lesson in French"> | <img src="android/88-latin-intro.png" alt="Latin: no voice, so no listen buttons"> | <img src="android/89-listen-no-voice.png" alt="Listening without a voice: the meaning instead"> |
+
+| Tablet: guided courses | Tablet: path | Tablet: a lesson |
+|---|---|---|
+| <img src="android/90-tablet-courses.png" alt="Tablet: guided courses"> | <img src="android/91-tablet-path.png" alt="Tablet: path"> | <img src="android/92-tablet-player.png" alt="Tablet: a lesson"> |
