@@ -152,7 +152,7 @@ lessons:
             type: translate
             from: en
             prompt: "at one o'clock"
-            answers: [στη μία, στη μία η ώρα]
+            answers: ['[στη|στην] μία', '[στη|στην] μία η ώρα']
 
           - id: time-11
             type: choose

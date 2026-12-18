@@ -126,8 +126,8 @@ lessons:
           - id: in-and-to-07
             type: translate
             from: en
-            prompt: They go to the market every day.
-            answers: [Πάνε στη λαϊκή κάθε μέρα., Κάθε μέρα πάνε στη λαϊκή.]
+            prompt: They are going to the street market.
+            answers: ['Πάνε [στη|στην] λαϊκή.']
 
           - id: in-and-to-08
             type: listen
@@ -404,7 +404,7 @@ lessons:
             type: translate
             from: en
             prompt: "We're taking the ferry to Naxos."
-            answers: [Παίρνουμε το πλοίο για τη Νάξο.]
+            answers: ['Παίρνουμε το πλοίο για [τη|την] Νάξο.']
 
           - id: transport-05
             type: listen
@@ -493,7 +493,7 @@ lessons:
             type: translate
             from: en
             prompt: "Grandma's house is near the sea."
-            answers: [Το σπίτι της γιαγιάς είναι κοντά στη θάλασσα.]
+            answers: ['Το σπίτι της γιαγιάς είναι κοντά [στη|στην] θάλασσα.']
 
           - id: genitive-06
             type: listen

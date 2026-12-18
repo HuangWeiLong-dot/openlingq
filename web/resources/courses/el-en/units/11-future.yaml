@@ -257,7 +257,7 @@ lessons:
             type: translate
             from: en
             prompt: The village is near the sea.
-            answers: [Το χωριό είναι κοντά στη θάλασσα.]
+            answers: ['Το χωριό είναι κοντά [στη|στην] θάλασσα.']
 
           - id: seasons-10
             type: choose

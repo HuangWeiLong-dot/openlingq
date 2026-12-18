@@ -50,6 +50,7 @@ words:
     - { text: την, gloss: 'the; her (feminine, after a verb or από, σε)' }
     - { text: τη, gloss: the; her (την before most consonants) }
     - { text: δεν, gloss: not (before a verb) }
+    - { text: δε, gloss: 'not (δεν, written without its ν before most consonants)', lemma: δεν }
     - { text: Έλληνας, gloss: Greek; Greek man }
     - { text: Ελληνίδα, gloss: Greek woman }
     - { text: Άγγλος, gloss: English; Englishman }
@@ -355,7 +356,7 @@ lessons:
           η becomes την, written τη before most consonants: τη Θεσσαλονίκη. Δεν before
           a verb makes it negative: δεν είμαι Άγγλος. Words for nationality change for
           a woman: Έλληνας, Ελληνίδα.
-      words: [από, την, τη, δεν, Έλληνας, Ελληνίδα, Άγγλος, Αγγλίδα, Αμερικανός, Αμερικανίδα, Αμερική, λίγα]
+      words: [από, την, τη, δεν, δε, Έλληνας, Ελληνίδα, Άγγλος, Αγγλίδα, Αμερικανός, Αμερικανίδα, Αμερική, λίγα]
       exercises:
           - id: from-01
             type: choose

@@ -243,7 +243,7 @@ lessons:
             type: translate
             from: en
             prompt: I went to the market.
-            answers: [Πήγα στη λαϊκή., Πήγα στην αγορά.]
+            answers: ['Πήγα [στη|στην] λαϊκή.', Πήγα στην αγορά.]
 
           - id: went-came-07
             type: listen

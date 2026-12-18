@@ -232,7 +232,7 @@ lessons:
             type: gap
             text: Εδώ ___ ένα φαρμακείο.
             translation: There is a pharmacy here.
-            choices: [έχει, είναι]
+            choices: [έχει, έχω]
             answers: [έχει]
 
           - id: have-10

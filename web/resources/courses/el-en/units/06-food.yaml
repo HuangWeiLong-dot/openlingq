@@ -243,6 +243,7 @@ lessons:
             mode: type
             text: Δεν θέλουμε κρέας.
             translation: "We don't want meat."
+            answers: ['[Δεν|Δε] θέλουμε κρέας.']
 
           - id: want-11
             type: gap
@@ -531,7 +532,7 @@ lessons:
             type: translate
             from: en
             prompt: "I don't like meat."
-            answers: [Δεν μου αρέσει το κρέας.]
+            answers: ['[Δεν|Δε] μου αρέσει το κρέας.']
 
           - id: likes-06
             type: listen

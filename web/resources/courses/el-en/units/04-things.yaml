@@ -75,7 +75,7 @@ lessons:
           nouns end in -ος, -ας or -ης and take ο: ο φίλος, ο άντρας. Feminine ones
           end in -α or -η and take η: η πόρτα, η πόλη. Neuter nouns end in -ο, -ι or
           -μα and take το: το βιβλίο, το σπίτι, το όνομα. Learn each noun with its
-          article.
+          article: a few feminine nouns end in -ος, like η έξοδος and η είσοδος.
       words: [άντρας, φίλη, βιβλίο, πόρτα, πόλη, σκύλος, γάτα, δωμάτιο, τραπέζι, καρέκλα]
       exercises:
           - id: genders-01
