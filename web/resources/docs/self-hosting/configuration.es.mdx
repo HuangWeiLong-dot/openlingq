@@ -305,6 +305,83 @@ La clave que los modelos necesitan en producción, gratis en [platform.desertant
 
 </TypeTable>
 
+## Voz
+
+Las páginas y las aplicaciones leen las frases en voz alta en el dispositivo: los ejercicios de escucha de los cursos guiados y cada botón de escuchar, también en el lector y los repasos. Para los idiomas de abajo hablan con los modelos Phonon de [Gradium](https://huggingface.co/gradium), voces naturales que se ejecutan en el navegador (con WebAssembly, o en la GPU con WebGPU) y en las aplicaciones, nunca en el servidor. Los demás idiomas, y los dispositivos que no pueden ejecutar Phonon, usan las voces del navegador o del teléfono; si no hay ninguna, un curso muestra el significado de la frase en su lugar.
+
+| Idioma | Modelo | Licencia | Voz |
+|---|---|---|---|
+| Inglés | `gradium/phonon-31m-en` | Apache 2.0 | Hadley |
+| Español | `gradium/phonon-40m-es` | CC BY-NC 4.0 | Nerea |
+| Italiano | `gradium/phonon-40m-it` | CC BY-NC 4.0 | Francesca |
+| Alemán | `gradium/phonon-40m-de` | CC BY-NC 4.0 | Nele |
+| Francés | `gradium/phonon-40m-fr` | CC BY-NC 4.0 | Lucien |
+| Portugués | `gradium/phonon-40m-multilingual` | CC BY-NC 4.0 | Flávia |
+
+No hay modelo para el ruso ni el ucraniano: siguen con las voces del dispositivo. Las voces vienen de `gradium/phonon-voices` (Apache 2.0).
+
+**El inglés funciona desde el principio.** Mientras no lo descargues, los navegadores lo obtienen de Hugging Face; ejecuta `speech:download en` para servirlo desde tu servidor, y los navegadores no contactan nunca con huggingface.co.
+
+**Los demás idiomas están bajo CC BY-NC 4.0: solo uso no comercial.** Un servidor que cobra por el acceso, con una suscripción o cualquier plan de pago, hace un uso comercial y no debe ofrecerlos. Un servidor gratuito, para ti, una familia, una asociación o una clase, puede hacerlo, citando a Gradium y la licencia. Decidir si tu servidor cumple es cosa tuya, por eso están desactivados hasta que pongas `PHONON_NONCOMMERCIAL=true`. Esto no es asesoramiento jurídico: lee la licencia en la página de cada modelo.
+
+Para activarlos:
+
+1. Inicia sesión en Hugging Face, abre la página de cada modelo (por ejemplo [gradium/phonon-40m-es](https://huggingface.co/gradium/phonon-40m-es)) y acepta sus condiciones. Su acceso está restringido, así que los navegadores no pueden obtenerlos del Hub.
+2. Crea un token de lectura en [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens).
+3. Descarga los modelos y sus voces en la carpeta que el servidor sirve en `/speech`:
+
+   ```sh
+   HF_TOKEN=hf_... ./openlingq speech:download es it de
+   # Con Docker Compose (los archivos quedan en el volumen storage):
+   docker compose run --rm -e HF_TOKEN=hf_... app ./openlingq speech:download es it de
+   ```
+
+4. Pon `PHONON_LANGUAGES=en,es,it,de` y `PHONON_NONCOMMERCIAL=true`, y reinicia.
+
+Sin el comando, coloca tú los archivos: `config.json`, `tokenizer.json` y `model.q8.gguf` del repositorio del modelo, en la revisión que indica `speech:download`, y el archivo de la voz de `gradium/phonon-voices/voices/`, renombrado `voice.safetensors`, todo en `storage/app/speech/<idioma>/`. Un idioma se ofrece en cuanto están sus cuatro archivos. Cada navegador descarga un idioma una sola vez, con una barra de progreso la primera vez, y lo guarda; el inglés ocupa unos 65 MB.
+
+Las páginas no están aisladas entre orígenes: las cabeceras que lo permitirían (`Cross-Origin-Opener-Policy` y `Cross-Origin-Embedder-Policy`) rompen los vídeos de YouTube y las imágenes de otros sitios, así que no las añadas en tu proxy. Phonon se ejecuta entonces en un solo hilo de la CPU, o en la GPU cuando el navegador ofrece WebGPU.
+
+<TypeTable>
+
+<Field name="PHONON_ENABLED" type="boolean" default="true">
+
+Pon `false` para que las páginas y las aplicaciones no usen Phonon; usan las voces del dispositivo.
+
+</Field>
+
+<Field name="PHONON_LANGUAGES" type="string" default="en">
+
+Los idiomas que hablan con Phonon, separados por comas, entre los de la tabla. Los demás se ignoran.
+
+</Field>
+
+<Field name="PHONON_NONCOMMERCIAL" type="boolean" default="false">
+
+Tu palabra de que el acceso al servidor no es de pago. Los modelos CC BY-NC solo se ofrecen si vale `true`.
+
+</Field>
+
+<Field name="PHONON_DIR" type="string" default="storage/app/speech">
+
+La carpeta donde escribe `speech:download` y que el servidor sirve en `/speech`, una subcarpeta por idioma.
+
+</Field>
+
+<Field name="PHONON_URL" type="string">
+
+Dónde obtienen los dispositivos los archivos en lugar de este servidor, por ejemplo un CDN con las mismas carpetas (`https://cdn.example.com/speech`, y luego `/es/model.q8.gguf`). Cada idioma de la lista se ofrece entonces sin comprobar sus archivos.
+
+</Field>
+
+<Field name="PHONON_HUB_URL" type="string" default="https://huggingface.co">
+
+De dónde viene el modelo inglés antes de descargarlo, y de dónde descarga `speech:download`: Hugging Face, o una réplica.
+
+</Field>
+
+</TypeTable>
+
 ## Diccionario
 
 <TypeTable>
