@@ -4,6 +4,8 @@
 
 const PAGES = 'openlingq-pages-v1';
 const ASSETS = 'openlingq-assets-v1';
+// Phonon's downloaded speech models (lib/speech.ts), which the package keeps itself.
+const SPEECH = 'phonon-tts-v1';
 const OFFLINE_PATHS = ['/dashboard', '/lessons', '/courses', '/vocabulary', '/review'];
 const PAGE_DATA = /(<script data-page="app" type="application\/json">)([\s\S]*?)(<\/script>)/;
 
@@ -34,7 +36,9 @@ self.addEventListener('activate', (event) => {
         caches
             .keys()
             .then((keys) =>
-                Promise.all(keys.filter((key) => ![PAGES, ASSETS].includes(key)).map((key) => caches.delete(key))),
+                Promise.all(
+                    keys.filter((key) => ![PAGES, ASSETS, SPEECH].includes(key)).map((key) => caches.delete(key)),
+                ),
             )
             .then(() => self.clients.claim()),
     );

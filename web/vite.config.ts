@@ -81,7 +81,12 @@ export default defineConfig({
     ssr: { noExternal: true },
     // Desert Ant's packages load their WebAssembly cores from beside their own
     // files, which the dev server's dependency pre-bundling would lose.
-    optimizeDeps: { exclude: ['@desert-ant-labs/tongue', '@desert-ant-labs/voz', '@desert-ant-labs/ant-web'] },
+    // Phonon's worker loads its WebAssembly beside itself the same way.
+    optimizeDeps: {
+        exclude: ['@desert-ant-labs/tongue', '@desert-ant-labs/voz', '@desert-ant-labs/ant-web', 'phonon-tts'],
+    },
+    // Phonon's worker imports its WebAssembly builds on demand.
+    worker: { format: 'es' },
     server: {
         host: 'localhost',
         watch: { ignored: ['**/storage/**'] },
