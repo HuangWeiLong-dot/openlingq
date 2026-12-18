@@ -32,6 +32,42 @@ struct Instance: Codable, Sendable {
         let apiKey: String?
     }
 
+    /// How to read text aloud. Missing from older servers.
+    let speech: Speech?
+
+    struct Speech: Codable, Sendable {
+        let phonon: [PhononLanguage]
+    }
+
+    /// A language Gradium's Phonon can speak, with its checkpoint's files.
+    struct PhononLanguage: Codable, Sendable {
+        struct Files: Codable, Sendable {
+            let config: URL
+            let tokenizer: URL
+            let weightsQ8: URL
+            /// An exported Core ML bundle (serving `bundle.json` and the files it lists), which is
+            /// what Phonon runs from on iOS. Not in the API yet: until the server sends it, the
+            /// app reads with the system's voices.
+            let coreml: URL?
+        }
+
+        struct Voice: Codable, Sendable {
+            let name: String
+            let url: URL
+        }
+
+        let language: String
+        let model: String
+        let license: String
+        let files: Files
+        let voice: Voice
+    }
+
+    /// The Core ML bundles of the languages Phonon can speak on this device.
+    var phononModels: [String: URL] {
+        Dictionary((speech?.phonon ?? []).compactMap { entry in entry.files.coreml.map { (entry.language, $0) } }, uniquingKeysWith: { first, _ in first })
+    }
+
     /// Whether the server lets the app run Desert Ant's on-device models.
     var runsOnDeviceModels: Bool { desertant?.enabled ?? true }
 
@@ -82,6 +118,10 @@ struct Stats: Codable, Sendable {
 struct Dashboard: Codable, Sendable {
     var stats: Stats?
     var recent: [Lesson]
+    /// XP, the daily goal and the streak. Missing from servers without guided courses.
+    var study: StudyStats?
+    /// The guided course played last in the study language.
+    var guided: CourseProgress?
 }
 
 enum LessonKind: String, Codable, Sendable {
