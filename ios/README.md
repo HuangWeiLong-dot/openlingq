@@ -9,8 +9,8 @@ transcribes a recording before it's uploaded, and what a learner says in a
 guided course's speaking exercise (the 337 MB model downloads on first use);
 Tongue suggests a pasted text's language. Both can be turned off in Settings,
 or for every user with the server's `desertant.enabled`. Gradium's
-[Phonon](https://github.com/gradium-ai/xn-ptts) reads guided courses aloud
-where the server offers a model for the language (see
+[Phonon](https://github.com/gradium-ai/xn-ptts) reads guided courses and the
+reader's words aloud where the server offers a model for the language (see
 [Listening](#listening-in-guided-courses)). It talks to any OpenLingQ
 server, cloud or self-hosted, through the API described in
 [`web/api/openapi.yaml`](../web/api/openapi.yaml).
@@ -200,14 +200,15 @@ says which pair was wrong, and no state is shown by colour alone.
 
 ### Listening in guided courses
 
-Listening exercises and the speaker buttons read aloud on the device,
-behind one interface (`Support/Speech.swift`):
+Listening exercises, the speaker buttons and a word's listen button in the
+reader read aloud on the device, behind one interface (`Support/Speech.swift`):
 
 1. **Phonon**, Gradium's on-device text to speech, for a language the
    server lists in `instance.speech.phonon`. Its checkpoints are under a
    non-commercial licence, so none ships in the app: each is downloaded the
-   first time a course in that language opens, into Application Support, and
-   checked against its manifest. It can be turned off in Settings.
+   first time a course or a reading in that language opens, into Application
+   Support, and checked against its manifest. It speaks with the voice the
+   server names in `voice.name`. It can be turned off in Settings.
 2. **The system's voices** (`AVSpeechSynthesizer`) otherwise, for instance
    for Russian and Ukrainian, which have no Phonon checkpoint, and while a
    Phonon model downloads.
@@ -217,8 +218,17 @@ behind one interface (`Support/Speech.swift`):
 On iOS, Phonon runs its models through Core ML, so it needs an exported Core
 ML bundle (a folder with `bundle.json`, from Phonon's `export_coreml`), not
 the raw checkpoint files (`config`, `tokenizer`, `weights_q8`) the API lists
-for the CPU runtime. The app reads an optional `files.coreml` URL for that
-bundle; until the server sends it, it reads with the system's voices.
+for the CPU runtime. The server offers it as `files.coreml`, a URL ending in
+`/` that serves `bundle.json` and every file it lists at the same relative
+paths; `speech:download en` fetches the English one. `PhononModels.download`
+fetches `bundle.json` each time a language is first used in a run of the app,
+keeps the files while its `built` stamp is unchanged, and replaces them whole
+when it changes. A bundle holds many voices, sorted by name, so the app
+switches to `voice.name` after loading it, and reads with the system's voices
+when the bundle doesn't have that voice, when there is no `files.coreml`, and
+while the bundle downloads. Offline, a bundle downloaded before still speaks.
+`log stream --predicate 'subsystem == "com.openlingq.app"'`
+on the simulator (or Console for a device) shows which voice spoke.
 
 Speaking exercises record the learner (the app asks for the microphone
 once), transcribe it on the device with Voz and send only the text. Where

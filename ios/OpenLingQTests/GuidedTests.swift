@@ -134,8 +134,16 @@ struct GuidedDecodingTests {
         let raw = try instance("")
         #expect(raw.speech?.phonon.first?.files.weightsQ8.lastPathComponent == "m.q8.gguf")
         #expect(raw.phononModels.isEmpty)
-        let bundled = try instance(#","coreml":"https://example.com/phonon-31m-en-coreml/""#)
-        #expect(bundled.phononModels["en"]?.absoluteString == "https://example.com/phonon-31m-en-coreml/")
+        let bundled = try instance(#","coreml":"https://example.com/speech/en/coreml/""#)
+        let model = try #require(bundled.phononModels["en"])
+        #expect(model.bundle.absoluteString == "https://example.com/speech/en/coreml/")
+        // The bundle holds many voices: the app speaks with the one the server names.
+        #expect(model.voice == "Hadley")
+        // PhononModels.download fetches every file at its path under the base,
+        // with the spaces of voice names percent-encoded, as the server serves them.
+        #expect(model.bundle.appending(path: "bundle.json").absoluteString == "https://example.com/speech/en/coreml/bundle.json")
+        #expect(model.bundle.appending(path: "voices/Captain Silas Blackwater.safetensors").absoluteString
+            == "https://example.com/speech/en/coreml/voices/Captain%20Silas%20Blackwater.safetensors")
         // Older servers send no speech settings at all.
         let old = try JSON.decoder.decode(Instance.self, from: Data(#"{"name":"OpenLingQ","registration":true,"languages":[]}"#.utf8))
         #expect(old.phononModels.isEmpty)

@@ -44,7 +44,10 @@ private struct ReaderScreen: View {
                 await model.waitUntilProcessed()
                 setUpAudio()
             }
-            .onDisappear { audio?.pause() }
+            .onDisappear {
+                audio?.pause()
+                Speaker.shared.stop()
+            }
             .sheet(isPresented: sheetShown) {
                 WordSheet(model: model)
                     .presentationDetents([.fraction(0.5), .large])

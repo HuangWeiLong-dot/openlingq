@@ -34,8 +34,9 @@ struct PlayerView: View {
         .task {
             async let voices: Void = Speaker.shared.loadSystemVoices()
             await model.load()
-            await voices
+            // Not after the system's voices: listing them can take long.
             if let language = model.attempt?.course.language { Speaker.shared.prepare(language) }
+            await voices
         }
         .onDisappear { Speaker.shared.stop() }
     }

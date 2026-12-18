@@ -45,9 +45,11 @@ struct Instance: Codable, Sendable {
             let config: URL
             let tokenizer: URL
             let weightsQ8: URL
-            /// An exported Core ML bundle (serving `bundle.json` and the files it lists), which is
-            /// what Phonon runs from on iOS. Not in the API yet: until the server sends it, the
-            /// app reads with the system's voices.
+            /// The base URL, ending in a slash, of an exported Core ML bundle: it serves
+            /// `bundle.json` and every file that lists at the same relative paths, which is
+            /// what `PhononModels.download(from:to:)` fetches and what Phonon runs on iOS.
+            /// Missing when the server has no bundle for the language (or is older): then
+            /// the app reads with the system's voices.
             let coreml: URL?
         }
 
@@ -63,9 +65,12 @@ struct Instance: Codable, Sendable {
         let voice: Voice
     }
 
-    /// The Core ML bundles of the languages Phonon can speak on this device.
-    var phononModels: [String: URL] {
-        Dictionary((speech?.phonon ?? []).compactMap { entry in entry.files.coreml.map { (entry.language, $0) } }, uniquingKeysWith: { first, _ in first })
+    /// The Core ML bundles of the languages Phonon can speak on this device, with the
+    /// voice to speak with (one of the bundle's own voices).
+    var phononModels: [String: PhononModel] {
+        Dictionary((speech?.phonon ?? []).compactMap { entry in
+            entry.files.coreml.map { (entry.language, PhononModel(bundle: $0, voice: entry.voice.name)) }
+        }, uniquingKeysWith: { first, _ in first })
     }
 
     /// Whether the server lets the app run Desert Ant's on-device models.
@@ -324,4 +329,10 @@ struct ReviewSession: Codable, Sendable {
 
 struct Completion: Codable, Sendable {
     let known: Int
+}
+
+/// Where a language's Phonon bundle is served, and which of its voices speaks.
+struct PhononModel: Equatable, Sendable {
+    let bundle: URL
+    let voice: String
 }

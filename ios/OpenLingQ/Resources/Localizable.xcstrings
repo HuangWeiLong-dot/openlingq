@@ -2306,18 +2306,18 @@
         }
       }
     },
-    "Gradium's Phonon reads courses aloud on your iPhone. Each language's voice is downloaded the first time a course needs it; until then, the system's voices read aloud.": {
+    "Gradium's Phonon reads guided courses and the reader's words aloud on your iPhone. Each language's voice is downloaded the first time it's needed; until then, the system's voices read aloud.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Phonon, de Gradium, lit les cours à voix haute sur votre iPhone. La voix de chaque langue est téléchargée la première fois qu’un cours en a besoin ; en attendant, ce sont les voix du système qui lisent."
+            "value": "Phonon, de Gradium, lit à voix haute les cours guidés et les mots du lecteur sur votre iPhone. La voix de chaque langue est téléchargée la première fois qu’on en a besoin ; en attendant, ce sont les voix du système qui lisent."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Phonon, de Gradium, lee los cursos en voz alta en tu iPhone. La voz de cada idioma se descarga la primera vez que un curso la necesita; mientras tanto, leen las voces del sistema."
+            "value": "Phonon, de Gradium, lee en voz alta los cursos guiados y las palabras del lector en tu iPhone. La voz de cada idioma se descarga la primera vez que hace falta; mientras tanto, leen las voces del sistema."
           }
         }
       }
@@ -3004,18 +3004,18 @@
         }
       }
     },
-    "Natural voices in guided courses": {
+    "Natural voices": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voix naturelles dans les cours guidés"
+            "value": "Voix naturelles"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voces naturales en los cursos guiados"
+            "value": "Voces naturales"
           }
         }
       }

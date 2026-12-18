@@ -1,4 +1,3 @@
-import AVFoundation
 import Foundation
 import Observation
 
@@ -32,7 +31,6 @@ final class ReaderModel {
     var justFinished: Int?
     var selection: WordSelection?
     private(set) var lookups: [String: LookupEntry] = [:]
-    @ObservationIgnored private let speech = AVSpeechSynthesizer()
 
     init(session: Session, lessonID: Int) {
         self.session = session
@@ -80,6 +78,8 @@ final class ReaderModel {
             let fresh: Reader = try await session.fetch(.get("lessons/\(lessonID)"), cacheKey: cacheKey)
             await apply(fresh)
             loadError = nil
+            // Phonon's voice for the language downloads while one reads.
+            Speaker.shared.prepare(fresh.lesson.language)
         } catch {
             if reader == nil { loadError = error.localizedDescription }
         }
@@ -244,11 +244,10 @@ final class ReaderModel {
         return entry
     }
 
+    /// Reads a word aloud: with Phonon where its voice is downloaded, else the system's voice.
     func speak(_ text: String) {
-        let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(language: lesson?.language)
-        speech.stopSpeaking(at: .immediate)
-        speech.speak(utterance)
+        guard let language = lesson?.language else { return }
+        Speaker.shared.speak(text, language: language)
     }
 
     // MARK: Finishing

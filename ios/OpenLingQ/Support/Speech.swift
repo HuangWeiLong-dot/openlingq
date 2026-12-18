@@ -1,13 +1,14 @@
 import AVFoundation
 import Foundation
 import Observation
+import os
 import PhononTTS
 
-/// Reads text aloud for the guided courses. Gradium's Phonon runs on the
-/// device where the server offers a model for the language (downloaded the
-/// first time, never shipped in the app); otherwise the system's voices
-/// speak. Where neither has a voice, `hasVoice` is false and the player shows
-/// the meaning instead.
+/// Reads text aloud for the guided courses and the reader. Gradium's Phonon
+/// runs on the device where the server offers a Core ML bundle for the
+/// language (downloaded the first time, never shipped in the app), with the
+/// voice the server names; otherwise the system's voices speak. Where neither
+/// has a voice, `hasVoice` is false and the player shows the meaning instead.
 @MainActor @Observable
 final class Speaker {
     static let shared = Speaker()
@@ -24,20 +25,26 @@ final class Speaker {
     /// Phonon's models, by language, as far as they got.
     private(set) var models: [String: ModelState] = [:]
 
-    /// Where the server serves each language's Phonon model bundle.
-    @ObservationIgnored private var sources: [String: URL] = [:]
+    /// Where the server serves each language's Phonon bundle, and its voice.
+    @ObservationIgnored private var sources: [String: PhononModel] = [:]
     @ObservationIgnored private var loaded: [String: Phonon] = [:]
     @ObservationIgnored private var player: StreamPlayer?
     @ObservationIgnored private var speaking: Task<Void, Never>?
     @ObservationIgnored private let synthesizer = AVSpeechSynthesizer()
+    private static let log = Logger(subsystem: "com.openlingq.app", category: "speech")
 
     private var naturalVoices: Bool {
         UserDefaults.standard.object(forKey: Self.naturalVoicesKey) as? Bool ?? true
     }
 
     /// Takes the server's Phonon models, by language code.
-    func configure(models: [String: URL]) {
-        sources = models
+    func configure(models new: [String: PhononModel]) {
+        for (language, model) in sources where new[language] != model {
+            // Another server or another voice: check the bundle and load it afresh.
+            loaded[language] = nil
+            models[language] = nil
+        }
+        sources = new
     }
 
     /// Whether the language has a Phonon model on this server.
@@ -58,6 +65,12 @@ final class Speaker {
 
     func loadSystemVoices() async {
         guard systemVoices == nil else { return }
+        #if DEBUG
+        if DebugLaunch.noVoice {
+            systemVoices = [:]
+            return
+        }
+        #endif
         let listing = Task.detached(priority: .userInitiated) { () -> [String: String] in
             var voices: [String: String] = [:]
             for voice in AVSpeechSynthesisVoice.speechVoices() {
@@ -66,28 +79,24 @@ final class Speaker {
             }
             return voices
         }
-        let timeout = Task.detached { try? await Task.sleep(for: .seconds(4)); return [String: String]() }
-        let voices = await withTaskGroup(of: [String: String]?.self) { group in
-            group.addTask { await listing.value }
-            group.addTask { _ = await timeout.value; return nil }
-            let first = await group.next() ?? nil
-            group.cancelAll()
-            return first
+        // Slow, not failed: take the voices whenever they come.
+        Task { systemVoices = await listing.value }
+        // Waiting on the listing itself can't time out (it doesn't stop when
+        // cancelled), so look for its result for a few seconds.
+        for _ in 0..<40 where systemVoices == nil {
+            try? await Task.sleep(for: .milliseconds(100))
         }
-        timeout.cancel()
-        systemVoices = voices ?? [:]
-        if voices == nil {
-            // Slow, not failed: take the voices when they come.
-            Task { systemVoices = await listing.value }
-        }
-        #if DEBUG
-        if DebugLaunch.noVoice { systemVoices = [:] }
-        #endif
+        if systemVoices == nil { systemVoices = [:] }
     }
 
-    /// Starts downloading the language's Phonon model, if the server offers one.
+    /// Starts downloading the language's Phonon bundle, if the server offers one.
+    /// `bundle.json` is checked each time the app starts using a language: a new
+    /// export replaces the files, an unchanged one keeps them.
     func prepare(_ language: String) {
-        guard offersNaturalVoice(language), let source = sources[language] else { return }
+        guard offersNaturalVoice(language), let source = sources[language] else {
+            Self.log.notice("No Phonon bundle for \(language, privacy: .public) (offered: \(self.sources.keys.sorted(), privacy: .public), on: \(self.naturalVoices))")
+            return
+        }
         switch models[language] {
         case .ready, .downloading: return
         case .failed, nil: break
@@ -96,16 +105,20 @@ final class Speaker {
         let directory = Self.modelDirectory(language)
         Task {
             do {
-                try await PhononModels.download(from: source, to: directory) { fraction in
+                try await PhononModels.download(from: source.bundle, to: directory) { fraction in
                     Task { @MainActor in
                         if case .downloading = Speaker.shared.models[language] {
                             Speaker.shared.models[language] = .downloading(fraction)
                         }
                     }
                 }
+                Self.log.notice("Phonon bundle for \(language, privacy: .public) is ready")
                 models[language] = .ready
             } catch {
-                models[language] = .failed
+                // Offline, a bundle already downloaded still speaks.
+                let installed = PhononModels.isInstalled(at: directory)
+                Self.log.error("Phonon bundle for \(language, privacy: .public) didn't download: \(String(describing: error), privacy: .public)")
+                models[language] = installed ? .ready : .failed
             }
         }
     }
@@ -134,10 +147,12 @@ final class Speaker {
             if player == nil { player = try StreamPlayer() }
             guard let player, !Task.isCancelled else { return }
             player.rate = slowly ? 0.7 : 1
-            try await phonon.speak(text) { player.enqueue($0) }
+            let stats = try await phonon.speak(text) { player.enqueue($0) }
+            Self.log.notice("Phonon spoke \(language, privacy: .public) with \(phonon.voice, privacy: .public): \(stats.audioSeconds, format: .fixed(precision: 1)) s of audio")
         } catch is CancellationError {
         } catch {
             // A model that won't load falls back to the system's voice.
+            Self.log.error("Phonon couldn't speak \(language, privacy: .public): \(String(describing: error), privacy: .public)")
             models[language] = .failed
             speakWithSystem(text, language: language, slowly: slowly)
         }
@@ -145,14 +160,27 @@ final class Speaker {
 
     private func phonon(_ language: String) async throws -> Phonon {
         if let phonon = loaded[language] { return phonon }
+        guard let voice = sources[language]?.voice else { throw PhononError(description: "no Phonon model for \(language)") }
+        let phonon = try await Self.load(Self.modelDirectory(language), language: language, voice: voice)
+        loaded[language] = phonon
+        return phonon
+    }
+
+    /// Loads a downloaded bundle and switches to the server's voice. A bundle
+    /// holds many voices, sorted, so the first one isn't the course's; a bundle
+    /// without that voice doesn't speak at all rather than in another voice.
+    nonisolated static func load(_ directory: URL, language: String, voice: String) async throws -> Phonon {
         #if targetEnvironment(simulator)
         let unit = ComputeUnit.cpu
         #else
         let unit = ComputeUnit.neuralEngine
         #endif
         let normalization = PhononTTS.Language(rawValue: language) ?? PhononTTS.Language.none
-        let phonon = try await Phonon.load(models: Self.modelDirectory(language), language: normalization, computeUnit: unit)
-        loaded[language] = phonon
+        let phonon = try await Phonon.load(models: directory, language: normalization, computeUnit: unit)
+        guard phonon.voices.contains(voice) else {
+            throw PhononError(description: "the \(language) bundle has no voice \(voice)")
+        }
+        if phonon.voice != voice { try await phonon.setVoice(voice) }
         return phonon
     }
 
@@ -163,7 +191,9 @@ final class Speaker {
     // MARK: System voices
 
     private func speakWithSystem(_ text: String, language: String, slowly: Bool) {
-        guard let identifier = systemVoices?[language], let voice = AVSpeechSynthesisVoice(identifier: identifier) else { return }
+        // Until the voices are listed, the language's default voice will do.
+        let voice = systemVoices.map { $0[language].flatMap(AVSpeechSynthesisVoice.init(identifier:)) } ?? AVSpeechSynthesisVoice(language: language)
+        guard let voice else { return }
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = voice

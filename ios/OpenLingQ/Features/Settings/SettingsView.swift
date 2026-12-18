@@ -68,10 +68,10 @@ struct SettingsView: View {
 
                 if !session.instance.phononModels.isEmpty {
                     Section {
-                        Toggle("Natural voices in guided courses", isOn: $naturalVoices)
+                        Toggle("Natural voices", isOn: $naturalVoices)
                             .accessibilityIdentifier("natural-voices")
                     } footer: {
-                        Text("Gradium's Phonon reads courses aloud on your iPhone. Each language's voice is downloaded the first time a course needs it; until then, the system's voices read aloud.")
+                        Text("Gradium's Phonon reads guided courses and the reader's words aloud on your iPhone. Each language's voice is downloaded the first time it's needed; until then, the system's voices read aloud.")
                     }
                 }
 
