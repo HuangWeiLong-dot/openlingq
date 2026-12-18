@@ -42,7 +42,10 @@ type Course struct {
 	Description string   `yaml:"description" json:"description"`
 	CEFR        string   `yaml:"cefr" json:"cefr"`
 	Names       []string `yaml:"names" json:"names"`
-	UnitFiles   []string `yaml:"units" json:"-"`
+	// Letters are single letters the course shows on their own (the
+	// alphabet's), which need no gloss.
+	Letters   []string `yaml:"letters" json:"-"`
+	UnitFiles []string `yaml:"units" json:"-"`
 
 	Units []Unit `yaml:"-" json:"units"`
 	// Hash changes whenever any of the course's files does.
@@ -51,24 +54,51 @@ type Course struct {
 
 // Unit is a step of the path: a few lessons and a graded reading.
 type Unit struct {
-	File        string     `yaml:"-" json:"-"`
-	ID          string     `yaml:"id" json:"id"`
-	Title       string     `yaml:"title" json:"title"`
-	Description string     `yaml:"description" json:"description"`
-	CEFR        string     `yaml:"cefr" json:"cefr"`
-	Words       []Word     `yaml:"words" json:"words"`
-	Lessons     []Lesson   `yaml:"lessons" json:"lessons"`
-	Reading     Reading    `yaml:"reading" json:"reading"`
-	Test        []Exercise `yaml:"test" json:"test"`
+	File        string `yaml:"-" json:"-"`
+	ID          string `yaml:"id" json:"id"`
+	Title       string `yaml:"title" json:"title"`
+	Description string `yaml:"description" json:"description"`
+	CEFR        string `yaml:"cefr" json:"cefr"`
+	Words       []Word `yaml:"words" json:"words"`
+	// Letters are single letters this unit and the ones after it show on
+	// their own, without a gloss.
+	Letters []string   `yaml:"letters" json:"-"`
+	Lessons []Lesson   `yaml:"lessons" json:"lessons"`
+	Reading Reading    `yaml:"reading" json:"reading"`
+	Test    []Exercise `yaml:"test" json:"test"`
 }
 
 // Word is a glossary entry: a word or phrase in the course's language with
 // its meaning in the learner's. Lemma names its dictionary form (soy → ser),
-// which must have an entry of its own.
+// which must have an entry of its own. Also lists other spellings of the same
+// word (gerne for gern), accepted wherever this one is. CaseSensitive keeps
+// the entry apart from one that differs only by case (Sie, sie). StrictAccents
+// makes an answer that drops the word's accents wrong (schön is not schon).
+// Number is the number a number word stands for, so digits are accepted for
+// it.
 type Word struct {
-	Text  string `yaml:"text" json:"text"`
-	Gloss string `yaml:"gloss" json:"gloss"`
-	Lemma string `yaml:"lemma" json:"lemma,omitempty"`
+	Text          string   `yaml:"text" json:"text"`
+	Gloss         string   `yaml:"gloss" json:"gloss"`
+	Lemma         string   `yaml:"lemma" json:"lemma,omitempty"`
+	Also          []string `yaml:"also" json:"also,omitempty"`
+	CaseSensitive bool     `yaml:"case_sensitive" json:"case_sensitive,omitempty"`
+	StrictAccents bool     `yaml:"strict_accents" json:"strict_accents,omitempty"`
+	Number        *int     `yaml:"number" json:"number,omitempty"`
+}
+
+// ID tells glossary entries apart: their key, with its capitals for a
+// case-sensitive one.
+func (w Word) ID(language string) string {
+	if w.CaseSensitive {
+		return CasedKey(w.Text, language)
+	}
+
+	return Key(w.Text, language)
+}
+
+// Spellings are the word's text and its other spellings.
+func (w Word) Spellings() []string {
+	return append([]string{w.Text}, w.Also...)
 }
 
 // Lesson is about five minutes of exercises. Words lists the glossary entries
@@ -103,6 +133,12 @@ type Exercise struct {
 	Text        string      `yaml:"text" json:"text,omitempty"`
 	Translation string      `yaml:"translation" json:"translation,omitempty"`
 	Mode        string      `yaml:"mode" json:"mode,omitempty"`
+	// Reject lists wrong words or answers that would otherwise pass as a
+	// typo or a slip of accents (larga for largo).
+	Reject []string `yaml:"reject" json:"reject,omitempty"`
+	// StrictAccents makes an answer that differs only by accents wrong, for
+	// minimal pairs (e and è).
+	StrictAccents bool `yaml:"strict_accents" json:"strict_accents,omitempty"`
 }
 
 // Listen modes.
@@ -330,16 +366,14 @@ func Display(pattern string) string {
 	return options[0]
 }
 
-// Glossary is every word of a course by its normalized text.
-func (c Course) Glossary() map[string]Word {
-	glossary := map[string]Word{}
+// Glossary is every word of a course, to look words up in.
+func (c Course) Glossary() Lexicon {
+	var words []Word
 	for _, unit := range c.Units {
-		for _, word := range unit.Words {
-			glossary[Key(word.Text, c.Language)] = word
-		}
+		words = append(words, unit.Words...)
 	}
 
-	return glossary
+	return NewLexicon(c.Language, words)
 }
 
 // Exercises returns every exercise of a unit with the lesson it belongs to,

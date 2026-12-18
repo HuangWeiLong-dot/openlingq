@@ -616,6 +616,7 @@ const fr: Dictionary = {
                 notes: {
                     accent: 'Attention aux accents :',
                     typo: 'Il y a une faute de frappe :',
+                    spelling: 'Attention à l’orthographe :',
                     speech: 'C’est assez proche. La phrase est :',
                     match: 'Tout est associé.',
                 },

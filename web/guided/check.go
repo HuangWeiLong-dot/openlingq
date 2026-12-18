@@ -2,6 +2,7 @@ package guided
 
 import (
 	"slices"
+	"strconv"
 	"strings"
 )
 
@@ -19,12 +20,15 @@ const (
 	Skipped Verdict = "skipped"
 )
 
-// Notes say why an answer was a near miss.
+// Notes say why an answer was a near miss. Spelling is a slip of spelling
+// that isn't an accent: a Greek σ for a final ς, or an Italian elision
+// without its apostrophe.
 const (
-	NoteTypo   = "typo"
-	NoteAccent = "accent"
-	NoteSpeech = "speech"
-	NoteMatch  = "match"
+	NoteTypo     = "typo"
+	NoteAccent   = "accent"
+	NoteSpelling = "spelling"
+	NoteSpeech   = "speech"
+	NoteMatch    = "match"
 )
 
 // Accepted reports whether a verdict counts as a right answer.
@@ -55,19 +59,80 @@ type Result struct {
 type Checker struct {
 	Course Course
 	Known  map[string]bool
+	// spellings maps the key of each other spelling of a word to the key of
+	// its main one; numbers maps the key of each number word to its digits.
+	spellings map[string]string
+	numbers   map[string]string
+	// strict holds the keys of the words whose accents must be right.
+	strict map[string]bool
 }
 
 func NewChecker(course Course) Checker {
-	known := map[string]bool{}
+	c := Checker{Course: course, Known: map[string]bool{}, spellings: map[string]string{}, numbers: map[string]string{}, strict: map[string]bool{}}
+	language := course.Language
 	for _, unit := range course.Units {
 		for _, word := range unit.Words {
-			for _, w := range strings.Fields(Bare(Key(word.Text, course.Language), course.Language)) {
-				known[w] = true
+			main := Key(word.Text, language)
+			for _, spelling := range word.Spellings() {
+				for _, w := range strings.Fields(Bare(Key(spelling, language), language)) {
+					c.Known[w] = true
+				}
+				if key := Key(spelling, language); key != main && key != "" {
+					c.spellings[key] = main
+				}
+			}
+			if word.Number != nil {
+				c.numbers[main] = strconv.Itoa(*word.Number)
+			}
+			if word.StrictAccents {
+				c.strict[main] = true
 			}
 		}
 	}
 
-	return Checker{Course: course, Known: known}
+	return c
+}
+
+// form is the key an answer is compared in: Key, with other spellings
+// written the main way and number words as digits.
+func (c Checker) form(text, language string) string {
+	key := Key(text, language)
+	switch language {
+	case c.Course.Language:
+		key = replacePhrases(key, c.spellings)
+		key = joinNumbers(replacePhrases(key, c.numbers), language)
+	case "en":
+		key = englishNumbers(key)
+	}
+
+	return key
+}
+
+// replacePhrases replaces the words of key that make one of the phrases in
+// table (up to four words), longest first.
+func replacePhrases(key string, table map[string]string) string {
+	if len(table) == 0 {
+		return key
+	}
+	words := strings.Fields(key)
+	var out []string
+	for i := 0; i < len(words); {
+		replaced := false
+		for size := min(4, len(words)-i); size >= 1; size-- {
+			if to, ok := table[strings.Join(words[i:i+size], " ")]; ok {
+				out = append(out, to)
+				i += size
+				replaced = true
+				break
+			}
+		}
+		if !replaced {
+			out = append(out, words[i])
+			i++
+		}
+	}
+
+	return strings.Join(out, " ")
 }
 
 // loose is the form typos are looked for in: without accents, so a typo and a
@@ -106,10 +171,10 @@ func (c Checker) Check(e Exercise, answer Answer) Result {
 	case Speak:
 		return c.speech(answer.Text, e.Accepted())
 	case Build:
-		return c.text(answer.Text, e.Accepted(), e.AnswerLanguage(c.Course), false)
+		return c.text(e, answer.Text, e.AnswerLanguage(c.Course), false)
 	}
 
-	return c.text(answer.Text, e.Accepted(), e.AnswerLanguage(c.Course), true)
+	return c.text(e, answer.Text, e.AnswerLanguage(c.Course), true)
 }
 
 func (c Checker) expected(e Exercise) string {
@@ -157,16 +222,18 @@ func (c Checker) match(e Exercise, answer Answer) Result {
 }
 
 // text compares a written answer with every accepted one: an exact match is
-// correct, and one that differs only by accents, or by a small typo that
-// spells no other word of the course, is a near miss.
-func (c Checker) text(given string, accepted []string, language string, typos bool) Result {
+// correct, and one that differs only by accents or spelling, or by a small
+// typo that spells no other word of the course, is a near miss. A word or
+// answer the exercise rejects is never a near miss.
+func (c Checker) text(e Exercise, given, language string, typos bool) Result {
+	accepted := e.Accepted()
 	if len(accepted) == 0 {
 		return Result{Verdict: Wrong}
 	}
 
-	givenKey := Key(given, language)
+	givenKey := c.form(given, language)
 	for _, answer := range accepted {
-		if givenKey == Key(answer, language) {
+		if givenKey == c.form(answer, language) {
 			return Result{Verdict: Correct, Expected: answer}
 		}
 	}
@@ -175,17 +242,29 @@ func (c Checker) text(given string, accepted []string, language string, typos bo
 		return Result{Verdict: Wrong, Expected: accepted[0]}
 	}
 
+	rejected, rejectedWords := c.rejected(e, language)
+	if rejected[c.loose(givenKey, language)] {
+		return Result{Verdict: Wrong, Expected: closest(givenKey, accepted, language)}
+	}
+
 	if language != "en" {
 		for _, answer := range accepted {
-			if Bare(givenKey, language) == Bare(Key(answer, language), language) {
-				return Result{Verdict: NearMiss, Expected: answer, Note: NoteAccent}
+			key := c.form(answer, language)
+			if Bare(givenKey, language) != Bare(key, language) || !c.slipAllowed(e, givenKey, key, language, rejectedWords) {
+				continue
 			}
+			note := NoteAccent
+			if bare(givenKey, language) != bare(key, language) {
+				note = NoteSpelling
+			}
+
+			return Result{Verdict: NearMiss, Expected: answer, Note: note}
 		}
 	}
 
 	if typos {
 		for _, answer := range accepted {
-			if c.typo(c.loose(givenKey, language), c.loose(Key(answer, language), language), language) {
+			if c.typo(e, givenKey, c.form(answer, language), language, rejectedWords) {
 				return Result{Verdict: NearMiss, Expected: answer, Note: NoteTypo}
 			}
 		}
@@ -194,15 +273,63 @@ func (c Checker) text(given string, accepted []string, language string, typos bo
 	return Result{Verdict: Wrong, Expected: closest(givenKey, accepted, language)}
 }
 
+// rejected returns the exercise's rejected answers and single words, as loose
+// keys.
+func (c Checker) rejected(e Exercise, language string) (answers, words map[string]bool) {
+	answers, words = map[string]bool{}, map[string]bool{}
+	for _, pattern := range e.Reject {
+		options, err := Expand(pattern)
+		if err != nil {
+			options = []string{pattern}
+		}
+		for _, option := range options {
+			key := c.loose(c.form(option, language), language)
+			answers[key] = true
+			if !strings.Contains(key, " ") {
+				words[key] = true
+			}
+		}
+	}
+
+	return answers, words
+}
+
+// slipAllowed reports whether an answer that differs from expected only by
+// accents or spelling may pass: not when a word it differs by must keep its
+// accents, or is one the exercise rejects.
+func (c Checker) slipAllowed(e Exercise, given, expected, language string, rejected map[string]bool) bool {
+	givenWords, expectedWords := strings.Fields(given), strings.Fields(expected)
+	if len(givenWords) != len(expectedWords) {
+		return true
+	}
+	for i, word := range expectedWords {
+		got := givenWords[i]
+		if got == word {
+			continue
+		}
+		if rejected[c.loose(got, language)] {
+			return false
+		}
+		accents := bare(spelling(got, language), language) == bare(spelling(word, language), language) && spelling(got, language) != spelling(word, language)
+		if accents && (e.StrictAccents || c.strict[word]) {
+			return false
+		}
+	}
+
+	return true
+}
+
 // typo reports whether given is expected with a slip of the keyboard: one
 // word (two in a long sentence) off by one letter, or one space too many or
 // too few. Short words must be exact, and a slip that makes another word of
-// the course is a real mistake.
-func (c Checker) typo(given, expected, language string) bool {
+// the course, or a word the exercise rejects, is a real mistake. Words whose
+// accents count are compared with them.
+func (c Checker) typo(e Exercise, given, expected, language string, rejected map[string]bool) bool {
 	givenWords, expectedWords := strings.Fields(given), strings.Fields(expected)
+	looseGiven, looseExpected := c.loose(given, language), c.loose(expected, language)
 
 	if len(givenWords) != len(expectedWords) {
-		joined := strings.ReplaceAll(given, " ", "") == strings.ReplaceAll(expected, " ", "")
+		joined := strings.ReplaceAll(looseGiven, " ", "") == strings.ReplaceAll(looseExpected, " ", "")
 
 		return joined && abs(len(givenWords)-len(expectedWords)) == 1
 	}
@@ -218,6 +345,16 @@ func (c Checker) typo(given, expected, language string) bool {
 		if got == word {
 			continue
 		}
+		strict := language != "en" && (e.StrictAccents || c.strict[word])
+		if strict && c.loose(got, language) == c.loose(word, language) {
+			return false
+		}
+		if !strict {
+			got, word = c.loose(got, language), c.loose(word, language)
+			if got == word {
+				continue
+			}
+		}
 		slips++
 		if slips > allowed {
 			return false
@@ -231,7 +368,8 @@ func (c Checker) typo(given, expected, language string) bool {
 		if size < 4 || distance(got, word) > limit {
 			return false
 		}
-		if language == c.Course.Language && c.Known[got] {
+		looseGot := c.loose(got, language)
+		if language == c.Course.Language && c.Known[looseGot] || rejected[looseGot] {
 			return false
 		}
 	}
@@ -243,11 +381,11 @@ func (c Checker) typo(given, expected, language string) bool {
 // mishears now and then, so most words in order are enough.
 func (c Checker) speech(transcript string, accepted []string) Result {
 	language := c.Course.Language
-	said := strings.Fields(Bare(Key(transcript, language), language))
+	said := strings.Fields(Bare(c.form(transcript, language), language))
 
 	best, bestScore := "", 0.0
 	for _, answer := range accepted {
-		want := strings.Fields(Bare(Key(answer, language), language))
+		want := strings.Fields(Bare(c.form(answer, language), language))
 		if slices.Equal(said, want) {
 			return Result{Verdict: Correct, Expected: answer}
 		}

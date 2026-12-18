@@ -1230,8 +1230,14 @@ components:
                     type: string
                     enum: [correct, near_miss, wrong, skipped]
                 expected: { type: string, description: The answer as written in the course (empty for match). }
-                note: { type: string, enum: ['', typo, accent, speech, match] }
-                retry: { type: boolean }
+                note:
+                    type: string
+                    enum: ['', typo, accent, spelling, speech, match]
+                    description: >-
+                        Why a near miss passed: typo, accent (accents or umlauts missing), spelling (a slip of spelling
+                        that is not an accent: a Greek σ for a final ς, an Italian elision without its apostrophe),
+                        speech, or match. New notes may be added: show an unknown one as no note, with `expected`.
+                retry: { type: boolean, description: 'The exercise comes back at the end of the lesson.' }
         Completion:
             type: object
             required:

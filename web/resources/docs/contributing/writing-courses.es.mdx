@@ -100,6 +100,30 @@ Cada entrada tiene `text` (una palabra o una expresión, en minúscula salvo que
 - **Una expresión** (*buenos días*, *me llamo*) se aprende como un solo término. Da también una entrada a sus palabras, porque aparecen en pantalla.
 - Escribe las palabras rusas y ucranianas con sus **marcas de acento** (*молоко́*, *ру́чка*) donde haga falta. La corrección las ignora, y el vocabulario guarda la palabra sin ellas: *молоко́* y *молоко* son el mismo término.
 
+#### Opciones del glosario
+
+Unos pocos campos cubren lo que las lenguas necesitan más allá de una sola grafía por palabra:
+
+```yaml
+words:
+  - { text: gern, gloss: gladly; like to, also: [gerne] }
+  - { text: Sie, gloss: you (formal), case_sensitive: true }
+  - { text: sie, gloss: she; they }
+  - { text: schön, gloss: beautiful; nice, strict_accents: true }
+  - { text: drei, gloss: three, number: 3 }
+```
+
+| Campo | Qué hace |
+| --- | --- |
+| `also` | Otras grafías de la misma palabra (*gerne* para *gern*, *μία* para *μια*, *gehts* para *geht's*). Se aceptan en toda respuesta donde se acepta la grafía principal, se reconocen en los textos como la palabra y no necesitan una entrada propia. |
+| `case_sensitive` | Separa una entrada de otra que solo se distingue por las mayúsculas: en alemán *Sie* (usted) y *sie* (ella), *Essen* (la comida) y *essen* (comer). Una entrada que distingue mayúsculas solo coincide con su propia forma en un texto, salvo al principio de una frase o en mayúsculas, donde el reproductor muestra los dos significados. Marca al menos la que lleva mayúscula. Las respuestas siguen sin distinguir mayúsculas. |
+| `strict_accents` | Una respuesta que omite las tildes o la diéresis de esta palabra es incorrecta, no casi correcta: para pares mínimos como *schön* y *schon*. Escribir *oe* por *ö* sigue siendo correcto. |
+| `number` | El número que representa una palabra numeral. Las respuestas pueden darlo entonces en cifras: *3* por *drei*. Marca cada forma que el curso enseña (en ruso *два* y *две*, en ucraniano *два* y *дві*), y deja fuera las palabras que son sobre todo artículos: en español e italiano *un* y *una*, en alemán *ein* y *eine*, en griego *ένας*, *μία*, *ένα*, y las palabras que también son otra cosa, como el italiano *sei* (seis, y eres). Un número escrito en varias palabras puede teclearse en una: *treinta y dos* o *двадцать один* como *32* y *21*. En el lado inglés, los números siempre se aceptan en cifras (*twenty-two* es *22*). |
+
+**Las letras.** Una unidad sobre el alfabeto muestra letras sueltas, que no tienen glosa. Enuméralas en `letters`, en la unidad que las enseña (se pueden usar desde esa unidad) o en `course.yaml` (se pueden usar en todas partes): `letters: [А, Б, В, Г]`. Cada elemento es una sola letra, mayúscula o minúscula. Una letra que también es una palabra (en ruso *и*, *в*) conserva su entrada del glosario.
+
+**Las mayúsculas griegas.** El griego escrito en mayúsculas pierde sus tildes, así que una palabra en mayúsculas se reconoce sin ellas: un letrero *ΤΑΞΙ* corresponde a la entrada *ταξί*. Las palabras en minúsculas siguen necesitando sus tildes.
+
 ### Las lecciones
 
 | Campo | Qué es |
@@ -125,6 +149,13 @@ Da **todas** las respuestas correctas: cualquiera que olvides se marcará como e
 - `[a |]` es opcional: `"[the |]house"` vale por *the house* y *house*.
 
 Las mayúsculas, la puntuación, los espacios de más, las marcas de acento y las contracciones inglesas ya se toleran: `I'm Ana.` e `i am ana` no necesitan entrada propia.
+
+Algunas tolerancias más, y los campos que las desactivan donde dejarían pasar un error:
+
+- **Los números.** Donde una respuesta tiene una palabra numeral marcada con `number`, o un número inglés, también se aceptan cifras (ver las [opciones del glosario](#opciones-del-glosario)).
+- **`reject`** enumera palabras o respuestas incorrectas que, si no, pasarían por una errata o una tilde olvidada, porque no son palabras del curso: `reject: [larga]` hace que *El vestido es larga* sea incorrecto, en vez de una errata de *largo*. Los elementos pueden ser palabras sueltas, reconocidas dondequiera que la respuesta difiera en ellas, o respuestas enteras, y admiten patrones `[a|b]`. Se aplica a las respuestas escritas: `translate`, `gap` sin opciones y `listen` con `mode: type`.
+- **`strict_accents: true`** en un ejercicio hace que cuente cada tilde: *e* por *è* es incorrecto. Úsalo para pares mínimos; en el resto, una tilde olvidada sigue siendo casi correcta.
+- **Las elisiones italianas** conservan su apóstrofo: *un'*, *l'*, *po'* son palabras propias, así que *un'* y *un* pueden ser ambas opciones o fichas. Una respuesta que omite el apóstrofo pasa con una nota de ortografía, igual que una σ griega escrita en lugar de una ς final.
 
 ### choose
 
@@ -235,7 +266,7 @@ go run . courses:validate es-en    # one course
 go run . courses:validate --dir ~/my-courses   # courses in another folder
 ```
 
-El comando muestra cada problema con su archivo y su sitio (`es-en/units/01-first-words.yaml: lessons[1] (names).exercises[3] (names-04).answers: …`) y termina con el código 1 si hay algún error. Los avisos señalan errores probables sin bloquear: una lección corta, una ficha de sobra que falta, dos respuestas iguales una vez normalizadas.
+Un curso nombrado en la línea de órdenes se comprueba solo: los errores de otro curso no lo hacen fallar. El comando muestra cada problema con su archivo y su sitio (`es-en/units/01-first-words.yaml: lessons[1] (names).exercises[3] (names-04).answers: …`) y termina con el código 1 si hay algún error. Los avisos señalan errores probables sin bloquear: una lección corta, una ficha de sobra que falta, dos respuestas iguales una vez normalizadas.
 
 Además de la estructura, comprueba que:
 

@@ -113,12 +113,16 @@ func TestGreekAnswersPassWithoutTonosOrWithAPlainSigma(t *testing.T) {
 
 	expect(t, check(t, greek, e, guided.Answer{Text: "καλός προϊόν, Ελλάδα"}), guided.Correct, "")
 	expect(t, check(t, greek, e, guided.Answer{Text: "ΚΑΛΟΣ ΠΡΟΪΟΝ ΕΛΛΑΔΑ"}), guided.NearMiss, guided.NoteAccent)
-	for _, answer := range []string{"καλος προιον ελλαδα", "καλόσ προϊόν Ελλάδα", "καλοσ προιον ελλαδα", "καλός προιόν Ελλάδα", "καλός προίον Ελλάδα"} {
+	for _, answer := range []string{"καλος προιον ελλαδα", "καλός προιόν Ελλάδα", "καλός προίον Ελλάδα"} {
 		got := check(t, greek, e, guided.Answer{Text: answer})
 		expect(t, got, guided.NearMiss, guided.NoteAccent)
 		if got.Expected != "Καλός προϊόν, Ελλάδα." {
 			t.Errorf("%q: expected = %q", answer, got.Expected)
 		}
+	}
+	// A σ for the final ς is a slip of spelling, not of accents.
+	for _, answer := range []string{"καλόσ προϊόν Ελλάδα", "καλοσ προιον ελλαδα"} {
+		expect(t, check(t, greek, e, guided.Answer{Text: answer}), guided.NearMiss, guided.NoteSpelling)
 	}
 	expect(t, check(t, greek, e, guided.Answer{Text: "καλή προϊόν Ελλάδα"}), guided.Wrong, "")
 }

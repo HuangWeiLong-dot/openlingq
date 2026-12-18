@@ -98,6 +98,30 @@ Each entry has `text` (a word or a phrase, in lower case unless it is always wri
 - **A phrase** (*buenos días*, *me llamo*) is learnt as one term. Give its words their own entries too, since they appear on screen.
 - Write Russian and Ukrainian words with their **stress marks** (*молоко́*, *ру́чка*) where a learner needs them. Matching ignores them, and the vocabulary stores the word without them, so *молоко́* and *молоко* are the same term.
 
+#### Glossary options
+
+A few fields cover what languages need beyond one spelling per word:
+
+```yaml
+words:
+  - { text: gern, gloss: gladly; like to, also: [gerne] }
+  - { text: Sie, gloss: you (formal), case_sensitive: true }
+  - { text: sie, gloss: she; they }
+  - { text: schön, gloss: beautiful; nice, strict_accents: true }
+  - { text: drei, gloss: three, number: 3 }
+```
+
+| Field | What it does |
+| --- | --- |
+| `also` | Other spellings of the same word (*gerne* for *gern*, *μία* for *μια*, *gehts* for *geht's*). They are accepted in every answer where the main spelling is, are found in texts as the word, and need no entry of their own. |
+| `case_sensitive` | Keeps an entry apart from one that differs only by case: German *Sie* (you) and *sie* (she), *Essen* (food) and *essen* (to eat). A case-sensitive entry matches only its own case in a text, except at the start of a sentence or in capitals, where the player shows both meanings. Mark at least the capitalised one. Answers still ignore case. |
+| `strict_accents` | An answer that drops this word's accents or umlauts is wrong, not a near miss: for minimal pairs like *schön* and *schon*. Typing *oe* for *ö* is still right. |
+| `number` | The number a number word stands for. Answers may then give it in digits: *3* for *drei*. Mark every form the course teaches (Russian *два* and *две*, Ukrainian *два* and *дві*), and leave out the words that are mostly articles: Spanish and Italian *un* and *una*, German *ein* and *eine*, Greek *ένας*, *μία*, *ένα*, and the words that are also something else, such as Italian *sei* (six, and you are). Numbers written in several words may be typed as one: *treinta y dos* or *двадцать один* as *32* and *21*. On the English side, numbers are always accepted in digits (*twenty-two* is *22*). |
+
+**Letters.** An alphabet unit shows letters on their own, which have no gloss. List them in `letters`, on the unit that teaches them (they are then usable from that unit on) or in `course.yaml` (usable everywhere): `letters: [А, Б, В, Г]`. Each item is one letter, in either case. A letter that is also a word (Russian *и*, *в*) keeps its glossary entry.
+
+**Greek capitals.** Greek written in capitals drops its accents, so a word in capitals is found without them: a sign reading *ΤΑΞΙ* is the entry *ταξί*. Words in lower case still need their accents.
+
 ### Lessons
 
 | Field | What it is |
@@ -123,6 +147,13 @@ Give **every** right answer: the learner is marked wrong for any you leave out. 
 - `[a |]` is optional: `"[the |]house"` stands for *the house* and *house*.
 
 Case, punctuation, extra spaces, stress marks and English contractions are already tolerated, so `I'm Ana.` and `i am ana` need no entry of their own.
+
+A few more tolerances, and the fields that turn them off where they would let a mistake through:
+
+- **Numbers.** Wherever an answer has a number word marked with `number`, or an English number, digits are accepted too (see [glossary options](#glossary-options)).
+- **`reject`** lists wrong words or answers that would otherwise pass as a typo or a missing accent, because they are not words of the course: `reject: [larga]` makes *El vestido es larga* wrong rather than a typo of *largo*. Entries may be single words, matched wherever the answer differs by them, or whole answers, and take `[a|b]` patterns. It applies to typed answers: `translate`, `gap` without choices and `listen` with `mode: type`.
+- **`strict_accents: true`** on an exercise makes every accent count in it: *e* for *è* is wrong. Use it for minimal pairs; elsewhere a missing accent stays a near miss.
+- **Italian elisions** keep their apostrophe: *un'*, *l'*, *po'* are words of their own, so *un'* and *un* can both be choices or tiles. An answer that leaves the apostrophe out passes with a spelling note, as does Greek σ typed for a final ς.
 
 ### choose
 
@@ -233,7 +264,7 @@ go run . courses:validate es-en    # one course
 go run . courses:validate --dir ~/my-courses   # courses in another folder
 ```
 
-It prints each problem with its file and place (`es-en/units/01-first-words.yaml: lessons[1] (names).exercises[3] (names-04).answers: …`) and exits with status 1 when there is an error. Warnings point at likely mistakes without blocking: a short lesson, a missing distractor, two answers that are the same once normalised.
+A course named on the command line is checked alone, so another course's mistakes don't fail it. It prints each problem with its file and place (`es-en/units/01-first-words.yaml: lessons[1] (names).exercises[3] (names-04).answers: …`) and exits with status 1 when there is an error. Warnings point at likely mistakes without blocking: a short lesson, a missing distractor, two answers that are the same once normalised.
 
 Besides the structure, it checks that:
 

@@ -6,6 +6,9 @@ import (
 	"path"
 	"slices"
 	"strings"
+	"unicode"
+
+	"golang.org/x/text/unicode/norm"
 )
 
 // Problem is something wrong in a course's files. Warnings are worth a look
@@ -94,11 +97,17 @@ type validator struct {
 	problems []Problem
 	checker  Checker
 
-	// glossary maps each word's key to the unit that defines it.
-	glossary map[string]string
-	words    map[string]Word
-	names    map[string]bool
-	// taught holds the words learners have met so far, in path order.
+	// glossary maps each word's ID to the unit that defines it, and
+	// spellings each spelling's key (cased for a case-sensitive word) to the
+	// unit whose glossary has it.
+	glossary  map[string]string
+	spellings map[string]string
+	lexicon   Lexicon
+	names     map[string]bool
+	// letters holds the single letters the path shows on their own so far.
+	letters map[string]bool
+	// taught holds the IDs of the words learners have met so far, in path
+	// order.
 	taught map[string]bool
 	ids    map[string]string
 }
@@ -134,8 +143,10 @@ func (v *validator) checkCourse(dir string, languages []string) {
 
 	v.checker = NewChecker(c)
 	v.glossary = map[string]string{}
-	v.words = map[string]Word{}
+	v.spellings = map[string]string{}
+	v.lexicon = NewLexicon(c.Language, nil)
 	v.names = map[string]bool{}
+	v.letters = map[string]bool{}
 	v.taught = map[string]bool{}
 	v.ids = map[string]string{}
 	for _, name := range c.Names {
@@ -143,6 +154,7 @@ func (v *validator) checkCourse(dir string, languages []string) {
 			v.names[word] = true
 		}
 	}
+	v.addLetters("letters", c.Letters)
 
 	for _, unit := range c.Units {
 		v.file = unit.File
@@ -191,23 +203,85 @@ func (v *validator) id(where, id string) {
 }
 
 func (v *validator) collectWords(unit Unit) {
+	language := v.course.Language
 	for i, word := range unit.Words {
 		where := fmt.Sprintf("words[%d] (%s)", i, word.Text)
-		key := Key(word.Text, v.course.Language)
-		if key == "" {
+		if Key(word.Text, language) == "" {
 			v.fail(where, "the word has no text")
 			continue
 		}
 		if strings.TrimSpace(word.Gloss) == "" {
 			v.fail(where, "%q has no gloss: give its meaning in %s", word.Text, v.course.From)
 		}
-		if other, ok := v.glossary[key]; ok {
-			v.fail(where, "%q is already in the glossary of %s: a word has one entry per course, so put every meaning in its gloss", word.Text, other)
+		if word.Number != nil && *word.Number < 0 {
+			v.fail(where+".number", "a number word stands for a number of 0 or more")
+		}
+		if other, ok := v.spellings[v.spellingKey(word, word.Text)]; ok {
+			v.fail(where, "%q is already in the glossary of %s: a word has one entry per course, so put every meaning in its gloss (or, for two words that differ by case, mark them case_sensitive)", word.Text, other)
 			continue
 		}
-		v.glossary[key] = unit.File
-		v.words[key] = word
+
+		v.spellings[v.spellingKey(word, word.Text)] = unit.File
+		for _, spelling := range word.Also {
+			key := v.spellingKey(word, spelling)
+			switch other, ok := v.spellings[key]; {
+			case Key(spelling, language) == "":
+				v.fail(where+".also", "a spelling has no text")
+			case key == v.spellingKey(word, word.Text):
+				v.fail(where+".also", "%q is the word's own spelling once case, stress marks and punctuation are ignored", spelling)
+			case ok:
+				v.fail(where+".also", "%q is already in the glossary of %s", spelling, other)
+			default:
+				v.spellings[key] = unit.File
+			}
+		}
+		v.glossary[word.ID(language)] = unit.File
+		v.lexicon.Add(word)
 	}
+}
+
+// spellingKey is the key a spelling is unique by: its key, or its cased key
+// for a case-sensitive word. A lowercase case-sensitive spelling has the same
+// key as a plain one, so the two clash.
+func (v *validator) spellingKey(word Word, spelling string) string {
+	if word.CaseSensitive {
+		return CasedKey(spelling, v.course.Language)
+	}
+
+	return Key(spelling, v.course.Language)
+}
+
+// addLetters records the single letters shown from here on.
+func (v *validator) addLetters(where string, letters []string) {
+	seen := map[string]bool{}
+	for _, letter := range letters {
+		key := Key(letter, v.course.Language)
+		if !singleLetter(key) {
+			v.fail(where, "%q is not a single letter", letter)
+			continue
+		}
+		if seen[key] {
+			v.fail(where, "%q is listed twice", letter)
+		}
+		seen[key] = true
+		v.letters[key] = true
+	}
+}
+
+// singleLetter reports whether key is one letter, with or without marks.
+func singleLetter(key string) bool {
+	letters := 0
+	for _, r := range norm.NFD.String(key) {
+		switch {
+		case unicode.Is(unicode.Mn, r):
+		case unicode.IsLetter(r):
+			letters++
+		default:
+			return false
+		}
+	}
+
+	return letters == 1
 }
 
 func (v *validator) checkLemmas(unit Unit) {
@@ -216,12 +290,12 @@ func (v *validator) checkLemmas(unit Unit) {
 			continue
 		}
 		where := fmt.Sprintf("words[%d] (%s)", i, word.Text)
-		lemma := Key(word.Lemma, v.course.Language)
-		if lemma == Key(word.Text, v.course.Language) {
+		lemma, ok := v.lexicon.Entry(word.Lemma)
+		if ok && lemma.ID(v.course.Language) == word.ID(v.course.Language) {
 			v.fail(where, "%q is its own lemma: leave lemma out", word.Text)
 			continue
 		}
-		if _, ok := v.glossary[lemma]; !ok {
+		if !ok {
 			v.fail(where, "the lemma %q of %q has no glossary entry of its own: add one with its gloss", word.Lemma, word.Text)
 		}
 	}
@@ -238,18 +312,20 @@ func (v *validator) checkUnit(unit Unit) {
 		v.fail("words", "the unit teaches no words")
 	}
 
+	v.addLetters("letters", unit.Letters)
+
 	teaching := map[string]string{}
 	for i, lesson := range unit.Lessons {
 		for _, text := range lesson.Words {
-			key := Key(text, v.course.Language)
-			if other, ok := teaching[key]; ok {
+			id := v.entryID(text)
+			if other, ok := teaching[id]; ok {
 				v.fail(fmt.Sprintf("lessons[%d] (%s).words", i, lesson.ID), "%q is already taught by lesson %s", text, other)
 			}
-			teaching[key] = lesson.ID
+			teaching[id] = lesson.ID
 		}
 	}
 	for i, word := range unit.Words {
-		if _, ok := teaching[Key(word.Text, v.course.Language)]; !ok {
+		if _, ok := teaching[word.ID(v.course.Language)]; !ok {
 			v.fail(fmt.Sprintf("words[%d] (%s)", i, word.Text), "no lesson of the unit teaches %q: add it to one lesson's words", word.Text)
 		}
 	}
@@ -273,16 +349,16 @@ func (v *validator) checkLesson(unit Unit, lesson Lesson, where string) {
 	v.required(where+".title", lesson.Title)
 
 	for _, text := range lesson.Words {
-		key := Key(text, v.course.Language)
-		if v.glossary[key] != unit.File {
-			if other, ok := v.glossary[key]; ok {
+		id := v.entryID(text)
+		if v.glossary[id] != unit.File {
+			if other, ok := v.glossary[id]; ok {
 				v.fail(where+".words", "%q is in the glossary of %s, not this unit's", text, other)
 			} else {
 				v.fail(where+".words", "%q is not in the unit's glossary (words)", text)
 			}
 			continue
 		}
-		v.taught[key] = true
+		v.taught[id] = true
 	}
 
 	switch n := len(lesson.Exercises); {
@@ -312,64 +388,78 @@ func (v *validator) checkReading(reading Reading) {
 	}
 }
 
+// entryID is the ID of the entry a course file names, or its key when there
+// is none.
+func (v *validator) entryID(text string) string {
+	if word, ok := v.lexicon.Entry(text); ok {
+		return word.ID(v.course.Language)
+	}
+
+	return Key(text, v.course.Language)
+}
+
+// taughtAmong reports whether one of the entries a word can be is taught.
+func (v *validator) taughtAmong(words []Word) bool {
+	return slices.ContainsFunc(words, func(w Word) bool { return v.taught[w.ID(v.course.Language)] })
+}
+
 // covered fails for each word of a text in the course's language that has no
 // glossary entry, or that the path hasn't taught yet.
 func (v *validator) covered(where, text string) {
-	words := Words(text, v.course.Language)
-	inPhrase := v.phraseWords(words)
+	tokens := Tokens(text, v.course.Language)
+	inPhrase := v.phraseWords(tokens)
 
 	reported := map[string]bool{}
-	for i, word := range words {
+	for i, token := range tokens {
+		word := token.Word
 		if v.names[word] || inPhrase[i] || reported[word] {
 			continue
 		}
-		key := Key(word, v.course.Language)
-		if v.taught[key] {
+		found := v.lexicon.Find(token.Cased, token.Initial)
+		if v.taughtAmong(found) {
 			continue
 		}
-		if v.elision(word) {
+		if v.elision(token.Cased) {
+			continue
+		}
+		key := Key(word, v.course.Language)
+		if v.letters[key] && singleLetter(key) {
 			continue
 		}
 		reported[word] = true
-		if _, ok := v.glossary[key]; ok {
-			v.fail(where, "%q is used before a lesson teaches it (it is taught in %s)", word, v.glossary[key])
+		if len(found) > 0 {
+			v.fail(where, "%q is used before a lesson teaches it (it is taught in %s)", word, v.glossary[found[0].ID(v.course.Language)])
 		} else {
 			v.fail(where, "%q has no glossary entry: add it with its gloss to a unit's words and to the lesson that teaches it, or to the course's names", word)
 		}
 	}
 }
 
-// elision accepts l'acqua when both l' and acqua are taught.
+// elision accepts l'acqua when both l' (or l) and acqua are taught.
 func (v *validator) elision(word string) bool {
 	head, tail, ok := strings.Cut(word, "'")
 	if !ok || head == "" || tail == "" {
 		return false
 	}
-	language := v.course.Language
 
-	return v.taught[Key(head+"'", language)] && (v.taught[Key(tail, language)] || v.names[tail])
+	elided := v.taughtAmong(v.lexicon.Find(head+"'", false)) || v.taughtAmong(v.lexicon.Find(head, false))
+
+	return elided && (v.taughtAmong(v.lexicon.Find(tail, false)) || v.names[Key(tail, "")])
 }
 
 // phraseWords marks the words that are part of a taught phrase, so buenos
 // días is covered by its entry even when buenos isn't one.
-func (v *validator) phraseWords(words []string) map[int]bool {
+func (v *validator) phraseWords(tokens []Token) map[int]bool {
 	marked := map[int]bool{}
-	for key := range v.taught {
-		phrase := strings.Fields(key)
-		if len(phrase) < 2 {
-			continue
-		}
-		for i := 0; i+len(phrase) <= len(words); i++ {
-			match := true
-			for j, part := range phrase {
-				if Key(words[i+j], v.course.Language) != part {
-					match = false
-					break
-				}
+	for size := min(4, len(tokens)); size >= 2; size-- {
+		for i := 0; i+size <= len(tokens); i++ {
+			parts := make([]string, size)
+			for j := range size {
+				parts[j] = tokens[i+j].Cased
 			}
-			if match {
-				for j := range phrase {
-					marked[i+j] = true
+			if v.taughtAmong(v.lexicon.Find(strings.Join(parts, " "), tokens[i].Initial)) {
+				for j := i; j < i+size; j++ {
+					marked[j] = true
 				}
 			}
 		}
@@ -389,10 +479,13 @@ func (v *validator) checkExercise(e Exercise, where string) {
 	if e.From != "" && e.From != c.Language && e.From != c.From {
 		v.fail(where+".from", "from must be %s or %s", c.Language, c.From)
 	}
-	for _, answer := range append(slices.Clone(e.Answers), e.Answer) {
+	for _, answer := range append(append(slices.Clone(e.Answers), e.Answer), e.Reject...) {
 		if _, err := Expand(answer); err != nil {
 			v.fail(where, "%v", err)
 		}
+	}
+	if len(e.Reject) > 0 && (e.Type == Gap && len(e.Choices) > 0 || e.Type == Listen && e.Mode == Pick) {
+		v.fail(where+".reject", "only a typed answer can reject words: a choice is right or wrong already")
 	}
 
 	switch e.Type {
@@ -471,7 +564,7 @@ func (v *validator) checkBuild(e Exercise, where string) {
 		if len(Words(distractor, language)) != 1 {
 			v.fail(where+".distractors", "%q must be a single word", distractor)
 		}
-		if slices.Contains(tiles, Key(distractor, "")) {
+		if words := Words(distractor, language); len(words) == 1 && slices.Contains(tiles, words[0]) {
 			v.warn(where+".distractors", "%q is also a word of the answer", distractor)
 		}
 	}
@@ -583,26 +676,28 @@ func (v *validator) duplicates(where string, answers []string, language string) 
 func (v *validator) unused(e Exercise, where string) {
 	allowed := map[string][]string{
 		Choose:    {"prompt", "from", "choices", "answer"},
-		Translate: {"prompt", "from", "answers"},
+		Translate: {"prompt", "from", "answers", "reject", "strict_accents"},
 		Build:     {"prompt", "from", "answer", "answers", "distractors"},
 		Match:     {"pairs"},
-		Gap:       {"text", "answers", "choices", "translation"},
-		Listen:    {"text", "mode", "choices", "answers", "translation"},
+		Gap:       {"text", "answers", "choices", "translation", "reject", "strict_accents"},
+		Listen:    {"text", "mode", "choices", "answers", "translation", "reject", "strict_accents"},
 		Speak:     {"text", "answers", "translation"},
 	}[e.Type]
 	set := map[string]bool{
-		"prompt":      e.Prompt != "",
-		"from":        e.From != "",
-		"choices":     len(e.Choices) > 0,
-		"answer":      e.Answer != "",
-		"answers":     len(e.Answers) > 0,
-		"distractors": len(e.Distractors) > 0,
-		"pairs":       len(e.Pairs) > 0,
-		"text":        e.Text != "",
-		"translation": e.Translation != "",
-		"mode":        e.Mode != "",
+		"prompt":         e.Prompt != "",
+		"from":           e.From != "",
+		"choices":        len(e.Choices) > 0,
+		"answer":         e.Answer != "",
+		"answers":        len(e.Answers) > 0,
+		"distractors":    len(e.Distractors) > 0,
+		"pairs":          len(e.Pairs) > 0,
+		"text":           e.Text != "",
+		"translation":    e.Translation != "",
+		"mode":           e.Mode != "",
+		"reject":         len(e.Reject) > 0,
+		"strict_accents": e.StrictAccents,
 	}
-	for _, field := range []string{"prompt", "from", "choices", "answer", "answers", "distractors", "pairs", "text", "translation", "mode"} {
+	for _, field := range []string{"prompt", "from", "choices", "answer", "answers", "distractors", "pairs", "text", "translation", "mode", "reject", "strict_accents"} {
 		if set[field] && !slices.Contains(allowed, field) {
 			v.fail(where+"."+field, "a %s exercise has no %s", e.Type, field)
 		}
@@ -637,6 +732,14 @@ func (v *validator) rightAnswerPasses(e Exercise, where string) {
 	for _, answer := range answers {
 		if result := v.checker.Check(e, answer); result.Verdict != Correct {
 			v.fail(where, "its own answer %q is judged %s", answer.Text, result.Verdict)
+		}
+	}
+	for _, pattern := range e.Reject {
+		options, _ := Expand(pattern)
+		for _, option := range options {
+			if v.checker.Check(e, Answer{Text: option}).Verdict == Correct {
+				v.fail(where+".reject", "%q is rejected but is also a right answer", option)
+			}
 		}
 	}
 

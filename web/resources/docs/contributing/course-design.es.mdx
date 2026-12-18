@@ -55,11 +55,15 @@ Una respuesta se compara con cada respuesta aceptada del ejercicio, después de 
 Después, si ninguna respuesta coincide exactamente:
 
 - **Tildes.** Si la respuesta coincide al quitar las tildes (*dias* por *días*), es correcta, con una nota que muestra las tildes.
+- **Ortografía.** Una σ griega escrita en lugar de una ς final, o una elisión italiana sin su apóstrofo (*un po* por *un po'*), es correcta, con una nota de ortografía.
 - **Erratas.** Una palabra puede diferir en una letra (dos letras en palabras de 8 letras o más, dos palabras en frases de 6 palabras o más): una letra equivocada, que falta, que sobra o cambiada de sitio, o un espacio que falta o sobra. Las palabras de menos de 4 letras deben ser exactas. Un despiste que forma otra palabra del glosario del curso es un error de verdad: *buenos* por *buenas* es cuestión de gramática, no de teclado.
 - **Formar una frase** no acepta erratas, porque no se escribe. **Las opciones** solo aceptan la opción.
 - **El habla** vale cuando se oye al menos el 75 % de las palabras esperadas, en orden.
+- **Excepciones.** Una palabra o respuesta que un ejercicio enumera en `reject` nunca es casi correcta (*larga* por *largo*), ni tampoco una tilde olvidada en una palabra o en un ejercicio marcado con `strict_accents`, para pares mínimos como *schön* y *schon* o *e* y *è*.
 
 Una respuesta aceptada con nota es un *casi*: cuenta como correcta, y el reproductor muestra la respuesta tal como está escrita para que se vea el despiste.
+
+Antes de comparar, las otras grafías que una entrada del glosario enumera en `also` cuentan como la principal (*gerne* es *gern*), y las palabras numerales marcadas con `number`, y los números ingleses, cuentan como sus cifras (*drei* es *3*, *twenty-two* es *22*). Las mayúsculas nunca cuentan en las respuestas: las entradas que las distinguen (*Sie*, *sie*) solo separan entradas del glosario. Las palabras escritas en mayúsculas griegas, que pierden sus tildes, se encuentran en el glosario sin ellas (*ΤΑΞΙ* es *ταξί*).
 
 ## Notas por idioma
 

@@ -34,8 +34,9 @@ type Gloss struct {
 }
 
 // NewView prepares an exercise for the player. seed fixes the order of its
-// choices and tiles, so reloading the lesson shows the same ones.
-func NewView(course Course, glossary map[string]Word, fresh map[string]bool, e Exercise, seed uint64) View {
+// choices and tiles, so reloading the lesson shows the same ones. fresh holds
+// the IDs of the words the lesson teaches.
+func NewView(course Course, glossary Lexicon, fresh map[string]bool, e Exercise, seed uint64) View {
 	random := rand.New(rand.NewPCG(seed, 0x6f6c71))
 	view := View{
 		Key:            e.ID,
@@ -109,49 +110,23 @@ func shuffled(random *rand.Rand, items []string) []string {
 	return out
 }
 
-// glosses lists the glossary entries a text uses, phrases first, each once.
-func glosses(course Course, glossary map[string]Word, fresh map[string]bool, text string) []Gloss {
-	words := Words(text, course.Language)
-	used := make([]bool, len(words))
+// glosses lists the glossary entries a text uses, phrases first, each once. A
+// word that can be two entries (Sie at the start of a sentence) shows both.
+func glosses(course Course, glossary Lexicon, fresh map[string]bool, text string) []Gloss {
 	seen := map[string]bool{}
 	out := []Gloss{}
-
-	add := func(word Word) {
-		key := Key(word.Text, course.Language)
-		if seen[key] {
-			return
-		}
-		seen[key] = true
-		out = append(out, Gloss{Text: word.Text, Gloss: word.Gloss, New: fresh[key]})
-	}
-
-	for size := min(4, len(words)); size >= 1; size-- {
-		for i := 0; i+size <= len(words); i++ {
-			if anyUsed(used[i : i+size]) {
+	glossary.phrases(Tokens(text, course.Language), func(_, _ int, words []Word) {
+		for _, word := range words {
+			id := word.ID(course.Language)
+			if seen[id] {
 				continue
 			}
-			word, ok := glossary[Key(strings.Join(words[i:i+size], " "), course.Language)]
-			if !ok {
-				continue
-			}
-			for j := i; j < i+size; j++ {
-				used[j] = true
-			}
-			add(word)
+			seen[id] = true
+			out = append(out, Gloss{Text: word.Text, Gloss: word.Gloss, New: fresh[id]})
 		}
-	}
+	})
 
 	return out
-}
-
-func anyUsed(flags []bool) bool {
-	for _, f := range flags {
-		if f {
-			return true
-		}
-	}
-
-	return false
 }
 
 // TestSize is how many exercises a unit test draws from the unit's lessons.

@@ -55,11 +55,15 @@ Une réponse est comparée à chaque réponse acceptée de l’exercice, après 
 Puis, si aucune réponse ne correspond exactement :
 
 - **Accents.** Si la réponse correspond une fois les accents retirés (*dias* pour *días*), elle est juste, avec une remarque qui montre les accents.
+- **Orthographe.** Un σ grec tapé à la place d’un ς final, ou une élision italienne sans son apostrophe (*un po* pour *un po'*), est juste, avec une remarque d’orthographe.
 - **Fautes de frappe.** Un mot peut différer d’une lettre (deux lettres dans les mots de 8 lettres ou plus, deux mots dans les phrases de 6 mots ou plus) : une lettre fausse, manquante, en trop ou inversée, ou une espace manquante ou en trop. Les mots de moins de 4 lettres doivent être exacts. Une erreur qui donne un autre mot du glossaire du cours est une vraie faute : *buenos* pour *buenas* est une question de grammaire, pas de frappe.
 - **Construire une phrase** n’accepte aucune faute de frappe, puisque l’apprenant ne tape pas. **Les choix** n’acceptent que le choix.
 - **La prononciation** passe quand au moins 75 % des mots attendus sont entendus dans l’ordre.
+- **Exceptions.** Un mot ou une réponse qu’un exercice liste dans `reject` n’est jamais presque juste (*larga* pour *largo*), pas plus qu’un accent oublié sur un mot ou dans un exercice marqué `strict_accents`, pour les paires minimales comme *schön* et *schon* ou *e* et *è*.
 
 Une réponse acceptée avec une remarque est un *presque juste* : elle compte comme juste, et le lecteur d’exercices montre la réponse telle qu’écrite pour que l’apprenant voie son erreur.
+
+Avant la comparaison, les autres graphies qu’une entrée du glossaire liste dans `also` comptent comme la principale (*gerne* vaut *gern*), et les mots de nombre marqués avec `number`, ainsi que les nombres anglais, comptent comme leurs chiffres (*drei* vaut *3*, *twenty-two* vaut *22*). La casse ne compte jamais dans les réponses : les entrées sensibles à la casse (*Sie*, *sie*) ne servent qu’à distinguer les entrées du glossaire. Les mots écrits en capitales grecques, qui perdent leurs accents, sont trouvés dans le glossaire sans eux (*ΤΑΞΙ* est *ταξί*).
 
 ## Notes par langue
 

@@ -128,7 +128,7 @@ export type Verdict = 'correct' | 'near_miss' | 'wrong' | 'skipped';
 export interface AnswerResult {
     verdict: Verdict;
     expected: string;
-    note: '' | 'typo' | 'accent' | 'speech' | 'match';
+    note: '' | 'typo' | 'accent' | 'spelling' | 'speech' | 'match';
     retry: boolean;
 }
 

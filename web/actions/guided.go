@@ -476,9 +476,8 @@ func attemptView(ctx context.Context, attempt models.GuidedAttempt, course model
 	if lesson != nil {
 		view.Lesson = &AttemptLesson{ID: lesson.ID, Title: lesson.Title, Tip: lesson.Tip}
 		for _, text := range lesson.Words.V {
-			key := guided.Key(text, course.Language)
-			fresh[key] = true
-			if word, ok := glossary[key]; ok {
+			if word, ok := glossary.Entry(text); ok {
+				fresh[word.ID(course.Language)] = true
 				view.NewWords = append(view.NewWords, guided.Gloss{Text: word.Text, Gloss: word.Gloss, New: true})
 			}
 		}
@@ -777,7 +776,7 @@ func completeLesson(ctx context.Context, user *models.User, lessonID, score int6
 
 // testOut completes every lesson up to the end of the unit that isn't done
 // yet, and records their words as known.
-func testOut(ctx context.Context, user *models.User, course models.GuidedCourse, unitID int64, glossary map[string]guided.Word, score int64) (int, error) {
+func testOut(ctx context.Context, user *models.User, course models.GuidedCourse, unitID int64, glossary guided.Lexicon, score int64) (int, error) {
 	unit, err := model.Find[models.GuidedUnit](ctx, unitID)
 	if err != nil {
 		return 0, err
@@ -808,10 +807,10 @@ func testOut(ctx context.Context, user *models.User, course models.GuidedCourse,
 	return added, nil
 }
 
-func wordsOf(glossary map[string]guided.Word, language string, texts []string) []guided.Word {
+func wordsOf(glossary guided.Lexicon, language string, texts []string) []guided.Word {
 	var words []guided.Word
 	for _, text := range texts {
-		if word, ok := glossary[guided.Key(text, language)]; ok {
+		if word, ok := glossary.Entry(text); ok {
 			words = append(words, word)
 		}
 	}
@@ -823,12 +822,12 @@ func wordsOf(glossary map[string]guided.Word, language string, texts []string) [
 // gloss as the meaning and linked to their lemma, so the reader and reviews
 // know them. Words the user already has keep their status, and get the gloss
 // if they had no meaning. It returns how many words were new.
-func AddCourseWords(ctx context.Context, user *models.User, language string, words []guided.Word, glossary map[string]guided.Word, status models.TermStatus) (int, error) {
+func AddCourseWords(ctx context.Context, user *models.User, language string, words []guided.Word, glossary guided.Lexicon, status models.TermStatus) (int, error) {
 	added := 0
 	for _, word := range words {
 		var lemmaID *int64
 		if word.Lemma != "" {
-			lemma := glossary[guided.Key(word.Lemma, language)]
+			lemma, _ := glossary.Entry(word.Lemma)
 			if lemma.Text == "" {
 				lemma = guided.Word{Text: word.Lemma}
 			}
@@ -880,13 +879,13 @@ func courseTerm(ctx context.Context, user *models.User, language string, word gu
 
 // missedWords lists the glossary words in the exercises the learner got
 // wrong, so their reviews come up soon.
-func missedWords(course guided.Course, glossary map[string]guided.Word, missed []guided.Exercise) []string {
+func missedWords(course guided.Course, glossary guided.Lexicon, missed []guided.Exercise) []string {
 	var texts []string
 	for _, e := range missed {
 		for _, text := range targetTexts(course, e) {
-			for _, word := range guided.Words(text, course.Language) {
-				if _, ok := glossary[guided.Key(word, course.Language)]; ok && !slices.Contains(texts, word) {
-					texts = append(texts, word)
+			for _, token := range guided.Tokens(text, course.Language) {
+				if len(glossary.Find(token.Cased, token.Initial)) > 0 && !slices.Contains(texts, token.Word) {
+					texts = append(texts, token.Word)
 				}
 			}
 		}

@@ -55,11 +55,15 @@ An answer is compared with every accepted answer of the exercise after normalisi
 Then, if no answer matched exactly:
 
 - **Accents.** If the answer matches once accents are stripped (*dias* for *días*), it is right, with a note showing the accents.
+- **Spelling.** A Greek σ typed for a final ς, or an Italian elision without its apostrophe (*un po* for *un po'*), is right with a spelling note.
 - **Typos.** One word may be off by one letter (two letters in words of 8 letters or more, two words in sentences of 6 words or more): a wrong, missing, extra or swapped letter, or a missing or extra space. Words under 4 letters must be exact. A slip that makes another word of the course's glossary is a real mistake: *buenos* for *buenas* is about grammar, not typing.
 - **Building** accepts no typos, since the learner doesn't type. **Choices** accept nothing but the choice.
 - **Speaking** passes when at least 75% of the expected words are heard in order.
+- **Exceptions.** A word or answer an exercise lists in `reject` is never a near miss (*larga* for *largo*), nor is a missing accent on a word or in an exercise marked `strict_accents`, for minimal pairs like *schön* and *schon* or *e* and *è*.
 
 A pass with a note is a *near miss*: it counts as right, and the player shows the answer as written so the learner can see the slip.
+
+Before comparing, other spellings a glossary entry lists in `also` count as the main one (*gerne* is *gern*), and number words marked with `number`, and English numbers, count as their digits (*drei* is *3*, *twenty-two* is *22*). Case never counts in answers: case-sensitive entries (*Sie*, *sie*) only tell glossary entries apart. Words written in Greek capitals, which drop their accents, are found in the glossary without them (*ΤΑΞΙ* is *ταξί*).
 
 ## Language notes
 

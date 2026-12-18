@@ -100,6 +100,30 @@ Chaque entrée a un `text` (un mot ou une expression, en minuscules sauf s’il 
 - **Une expression** (*buenos días*, *me llamo*) s’apprend comme un seul terme. Donnez aussi une entrée à ses mots, puisqu’ils apparaissent à l’écran.
 - Écrivez les mots russes et ukrainiens avec leurs **accents toniques** (*молоко́*, *ру́чка*) là où l’apprenant en a besoin. La vérification les ignore, et le vocabulaire garde le mot sans eux : *молоко́* et *молоко* sont le même terme.
 
+#### Options du glossaire
+
+Quelques champs couvrent ce dont les langues ont besoin au-delà d’une seule graphie par mot :
+
+```yaml
+words:
+  - { text: gern, gloss: gladly; like to, also: [gerne] }
+  - { text: Sie, gloss: you (formal), case_sensitive: true }
+  - { text: sie, gloss: she; they }
+  - { text: schön, gloss: beautiful; nice, strict_accents: true }
+  - { text: drei, gloss: three, number: 3 }
+```
+
+| Champ | Ce qu’il fait |
+| --- | --- |
+| `also` | D’autres graphies du même mot (*gerne* pour *gern*, *μία* pour *μια*, *gehts* pour *geht's*). Elles sont acceptées dans toute réponse où la graphie principale l’est, sont reconnues dans les textes comme le mot, et n’ont pas besoin d’une entrée à elles. |
+| `case_sensitive` | Sépare une entrée d’une autre qui ne diffère que par la casse : en allemand *Sie* (vous) et *sie* (elle), *Essen* (le repas) et *essen* (manger). Une entrée sensible à la casse ne correspond qu’à sa propre casse dans un texte, sauf en début de phrase ou en capitales, où le lecteur affiche les deux sens. Marquez au moins celle qui a la majuscule. Les réponses ignorent toujours la casse. |
+| `strict_accents` | Une réponse qui oublie les accents ou le tréma de ce mot est fausse, pas presque juste : pour les paires minimales comme *schön* et *schon*. Taper *oe* pour *ö* reste juste. |
+| `number` | Le nombre que représente un mot de nombre. Les réponses peuvent alors le donner en chiffres : *3* pour *drei*. Marquez chaque forme que le cours enseigne (en russe *два* et *две*, en ukrainien *два* et *дві*), et laissez de côté les mots qui sont surtout des articles : en espagnol et en italien *un* et *una*, en allemand *ein* et *eine*, en grec *ένας*, *μία*, *ένα*, ainsi que les mots qui sont aussi autre chose, comme l’italien *sei* (six, et tu es). Un nombre écrit en plusieurs mots peut être tapé d’un seul : *treinta y dos* ou *двадцать один* en *32* et *21*. Côté anglais, les nombres sont toujours acceptés en chiffres (*twenty-two* vaut *22*). |
+
+**Les lettres.** Une unité sur l’alphabet montre des lettres seules, qui n’ont pas de glose. Listez-les dans `letters`, sur l’unité qui les enseigne (elles sont alors utilisables à partir de cette unité) ou dans `course.yaml` (utilisables partout) : `letters: [А, Б, В, Г]`. Chaque élément est une seule lettre, majuscule ou minuscule. Une lettre qui est aussi un mot (en russe *и*, *в*) garde son entrée du glossaire.
+
+**Les capitales grecques.** Le grec écrit en capitales perd ses accents : un mot en capitales est donc reconnu sans eux, et un panneau *ΤΑΞΙ* correspond à l’entrée *ταξί*. Les mots en minuscules ont toujours besoin de leurs accents.
+
 ### Les leçons
 
 | Champ | Ce que c’est |
@@ -125,6 +149,13 @@ Donnez **toutes** les bonnes réponses : l’apprenant est compté faux pour cha
 - `[a |]` est facultatif : `"[the |]house"` vaut *the house* et *house*.
 
 Les majuscules, la ponctuation, les espaces en trop, les accents toniques et les contractions anglaises sont déjà tolérés : `I'm Ana.` et `i am ana` n’ont pas besoin d’une entrée à eux.
+
+Quelques tolérances de plus, et les champs qui les désactivent là où elles laisseraient passer une erreur :
+
+- **Les nombres.** Partout où une réponse contient un mot de nombre marqué avec `number`, ou un nombre anglais, les chiffres sont acceptés aussi (voir les [options du glossaire](#options-du-glossaire)).
+- **`reject`** liste des mots ou des réponses faux qui passeraient sinon pour une faute de frappe ou un accent oublié, parce que ce ne sont pas des mots du cours : `reject: [larga]` rend *El vestido es larga* faux, au lieu d’une faute de frappe pour *largo*. Les éléments peuvent être des mots seuls, reconnus partout où la réponse en diffère, ou des réponses entières, et acceptent les motifs `[a|b]`. Il s’applique aux réponses tapées : `translate`, `gap` sans choix et `listen` en `mode: type`.
+- **`strict_accents: true`** sur un exercice fait compter chaque accent : *e* pour *è* est faux. Utilisez-le pour les paires minimales ; ailleurs, un accent oublié reste presque juste.
+- **Les élisions italiennes** gardent leur apostrophe : *un'*, *l'*, *po'* sont des mots à part entière, donc *un'* et *un* peuvent être tous deux des choix ou des tuiles. Une réponse qui oublie l’apostrophe passe avec une note d’orthographe, comme un σ grec tapé à la place d’un ς final.
 
 ### choose
 
@@ -235,7 +266,7 @@ go run . courses:validate es-en    # one course
 go run . courses:validate --dir ~/my-courses   # courses in another folder
 ```
 
-La commande affiche chaque problème avec son fichier et sa place (`es-en/units/01-first-words.yaml: lessons[1] (names).exercises[3] (names-04).answers: …`) et se termine avec le code 1 s’il y a une erreur. Les avertissements signalent des erreurs probables sans bloquer : une leçon courte, un intrus manquant, deux réponses identiques une fois normalisées.
+Un cours nommé sur la ligne de commande est vérifié seul : les erreurs d’un autre cours ne le font pas échouer. La commande affiche chaque problème avec son fichier et sa place (`es-en/units/01-first-words.yaml: lessons[1] (names).exercises[3] (names-04).answers: …`) et se termine avec le code 1 s’il y a une erreur. Les avertissements signalent des erreurs probables sans bloquer : une leçon courte, un intrus manquant, deux réponses identiques une fois normalisées.
 
 En plus de la structure, elle vérifie que :
 

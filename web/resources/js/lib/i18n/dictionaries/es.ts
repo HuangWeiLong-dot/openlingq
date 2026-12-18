@@ -618,6 +618,7 @@ const es: Dictionary = {
                 notes: {
                     accent: 'Cuidado con las tildes:',
                     typo: 'Tienes una errata:',
+                    spelling: 'Cuidado con la ortografía:',
                     speech: 'Casi. La frase es:',
                     match: 'Todo emparejado.',
                 },

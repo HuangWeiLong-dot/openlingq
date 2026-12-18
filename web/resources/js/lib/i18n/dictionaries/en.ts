@@ -610,6 +610,7 @@ const en = {
                 notes: {
                     accent: 'Watch the accents:',
                     typo: 'You have a typo:',
+                    spelling: 'Watch the spelling:',
                     speech: 'Close enough. It reads:',
                     match: 'All matched.',
                 },
