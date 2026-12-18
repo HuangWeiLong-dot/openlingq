@@ -18,7 +18,7 @@ words:
 
     # Lesson names
     - { text: με λένε, gloss: my name is (literally they call me) }
-    - { text: με, gloss: me }
+    - { text: με, gloss: me; with }
     - { text: λένε, gloss: they say; they call, lemma: λέω }
     - { text: πώς σε λένε, gloss: "what's your name? (to a friend)" }
     - { text: σε, gloss: you (to a friend); in; at; to }
