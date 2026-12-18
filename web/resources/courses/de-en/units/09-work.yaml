@@ -127,7 +127,7 @@ lessons:
             type: gap
             text: Anna ist ___.
             translation: Anna is a doctor.
-            choices: [Ärztin, Arzt, eine Ärztin]
+            choices: [Ärztin, Arzt, einen Arzt]
             answers: [Ärztin]
 
           - id: jobs-04

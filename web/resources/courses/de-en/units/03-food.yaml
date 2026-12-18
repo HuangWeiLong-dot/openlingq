@@ -577,7 +577,7 @@ test:
       type: translate
       from: en
       prompt: I don't eat fish.
-      answers: [Ich esse keinen Fisch., Ich esse Fisch nicht., Ich esse nicht gern Fisch.]
+      answers: [Ich esse keinen Fisch., Ich esse Fisch nicht.]
 
     - id: food-test-03
       type: choose
