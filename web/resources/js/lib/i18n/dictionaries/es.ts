@@ -589,6 +589,10 @@ const es: Dictionary = {
                 stop: 'Parar',
                 transcribing: 'Escuchando lo que has dicho…',
                 downloading: 'Preparando el reconocimiento de voz…',
+                voiceDownloading: 'Descargando la voz de este curso, solo una vez: {percent} %',
+                voiceDownloadingUnknown: 'Descargando la voz de este curso, solo una vez…',
+                voiceStarting: 'Preparando la voz…',
+                voiceProgress: 'Descarga de la voz',
                 heard: 'Hemos oído: «{text}»',
                 micDenied:
                     'El micrófono no está disponible. Salta este ejercicio, o permite el micrófono y vuelve a intentarlo.',

@@ -1,6 +1,7 @@
 import '@inertiajs/core';
 
 import type { Locale } from '@/lib/i18n/config';
+import type { SpeechSettings } from '@/lib/speech';
 
 export interface Language {
     code: string;
@@ -66,6 +67,8 @@ declare module '@inertiajs/core' {
             discord: { enabled: boolean };
             /** Desert Ant Labs' on-device models: whether to run them, and their key. */
             desertant: { enabled: boolean; api_key: string };
+            /** The languages pages speak with Gradium's Phonon on the device, and where its files are. */
+            speech: SpeechSettings;
             billing: {
                 enabled: boolean;
                 paid: boolean;

@@ -26,7 +26,7 @@ import AppLayout from '@/layouts/app-layout';
 import { postJSON } from '@/lib/api';
 import { canRunVoz, loadVoz, vozLanguages } from '@/lib/desertant';
 import { useI18n, useLanguageName } from '@/lib/i18n';
-import { hasVoice, speak } from '@/lib/speech';
+import { stopSpeaking, useSpeech } from '@/lib/speech';
 import { cn } from '@/lib/utils';
 import type { Answer, AnswerResult, AttemptView, Completion, ExerciseView, GivenAnswer, Gloss } from '@/types/guided';
 
@@ -61,6 +61,8 @@ export default function Play({ attempt, answers, finished }: Props) {
     const [error, setError] = useState<string | null>(null);
     const finishing = useRef(false);
     const courseHref = `/guided/courses/${attempt.course.slug}`;
+    // A voice already downloaded starts while the reader looks at the lesson's intro.
+    useSpeech(attempt.course.language, { warm: true });
 
     const finish = useCallback(() => {
         if (finishing.current) {
@@ -119,6 +121,7 @@ export default function Play({ attempt, answers, finished }: Props) {
                         {done + 1}/{total}
                     </span>
                 </div>
+                <VoiceProgress language={attempt.course.language} />
                 {position >= initial.retryFrom && (
                     <p className="flex items-center gap-1.5 text-sm font-medium">
                         <RepeatIcon className="size-4" />
@@ -223,10 +226,12 @@ function ListenButton({
     small?: boolean;
 }) {
     const { t } = useI18n();
-    if (!hasVoice(language)) {
+    const speech = useSpeech(language);
+    if (!speech.available) {
         return null;
     }
     const label = slowly ? t.app.guided.player.listenSlowly : t.app.guided.player.listen;
+    const loading = speech.phonon && (speech.state.step === 'downloading' || speech.state.step === 'starting');
 
     return (
         <Button
@@ -234,11 +239,39 @@ function ListenButton({
             variant={small ? 'ghost' : 'outline'}
             size={small ? 'icon-xs' : 'lg'}
             aria-label={small ? `${label}: ${text}` : label}
-            onClick={() => speak(text, language, slowly)}
+            aria-busy={loading || undefined}
+            onClick={() => void speech.speak(text, slowly)}
         >
-            <Volume2Icon />
+            {loading ? <Spinner /> : <Volume2Icon />}
             {!small && <span>{label}</span>}
         </Button>
+    );
+}
+
+/**
+ * While the course's on-device voice downloads the first time (it is kept
+ * for later visits), or starts, say so: the first sentence waits for it.
+ */
+function VoiceProgress({ language }: { language: string }) {
+    const { t, format } = useI18n();
+    const { state } = useSpeech(language);
+    if (state.step !== 'downloading' && state.step !== 'starting') {
+        return null;
+    }
+    const percent = state.step === 'downloading' && state.progress !== null ? Math.round(state.progress * 100) : null;
+
+    return (
+        <div role="status" className="flex flex-col gap-1.5 rounded-lg bg-muted/60 px-3 py-2.5 text-sm">
+            <p className="flex items-center gap-2">
+                <Spinner />
+                {state.step === 'downloading'
+                    ? percent !== null
+                        ? format(t.app.guided.player.voiceDownloading, { percent })
+                        : t.app.guided.player.voiceDownloadingUnknown
+                    : t.app.guided.player.voiceStarting}
+            </p>
+            {percent !== null && <Progress value={percent} aria-label={t.app.guided.player.voiceProgress} />}
+        </div>
     );
 }
 
@@ -296,6 +329,8 @@ function ExerciseCard({ attempt, view, number, total, onResult, onNext }: CardPr
     const [sending, setSending] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const heading = useRef<HTMLHeadingElement>(null);
+    // The next exercise cuts off whatever this one was saying.
+    useEffect(() => stopSpeaking, []);
     const next = useRef<HTMLButtonElement>(null);
     const form = useRef<HTMLFormElement>(null);
 
@@ -414,7 +449,13 @@ function ExerciseCard({ attempt, view, number, total, onResult, onNext }: CardPr
                     </p>
                 )}
                 <div aria-live="polite" role="status">
-                    {result && <Feedback result={result} language={view.answer_language} />}
+                    {result && (
+                        <Feedback
+                            result={result}
+                            language={view.answer_language}
+                            target={view.answer_language === attempt.course.language}
+                        />
+                    )}
                 </div>
             </InsetCard>
         </form>
@@ -423,6 +464,7 @@ function ExerciseCard({ attempt, view, number, total, onResult, onNext }: CardPr
 
 function useInstruction(view: ExerciseView) {
     const { t, format } = useI18n();
+    const voice = useSpeech(view.prompt_language).available;
     const inSentence = useLanguageInSentence();
     const copy = t.app.guided.player.instructions;
     const language = inSentence(view.answer_language);
@@ -439,7 +481,7 @@ function useInstruction(view: ExerciseView) {
         case 'gap':
             return view.choices ? copy.gapChoose : copy.gap;
         case 'listen':
-            if (!hasVoice(view.prompt_language)) {
+            if (!voice) {
                 return view.mode === 'pick'
                     ? copy.listenPickText
                     : format(copy.translate, { language: inSentence(view.prompt_language) });
@@ -853,14 +895,14 @@ function Gap(props: BodyProps) {
 function Listen(props: BodyProps) {
     const { view } = props;
     const language = view.prompt_language;
-    const voice = hasVoice(language);
+    const { available: voice, speak } = useSpeech(language);
     const text = view.text ?? '';
 
     useEffect(() => {
         if (voice) {
-            speak(text, language);
+            void speak(text);
         }
-    }, [voice, text, language]);
+    }, [voice, text, speak]);
 
     return (
         <div className="flex flex-col gap-4">
@@ -989,7 +1031,7 @@ function Speak({ view, disabled, onDraft }: BodyProps) {
 }
 
 /** The verdict, in words and with an icon as well as a colour. */
-function Feedback({ result, language }: { result: AnswerResult; language: string }) {
+function Feedback({ result, language, target }: { result: AnswerResult; language: string; target: boolean }) {
     const { t } = useI18n();
     const copy = t.app.guided.player;
     const right = result.verdict === 'correct' || result.verdict === 'near_miss';
@@ -1021,6 +1063,11 @@ function Feedback({ result, language }: { result: AnswerResult; language: string
                         <span lang={language} className="font-medium">
                             {result.expected}
                         </span>
+                        {target && (
+                            <span className="ml-1 inline-flex align-middle">
+                                <ListenButton text={result.expected} language={language} small />
+                            </span>
+                        )}
                     </p>
                 )}
                 {result.retry && <p className="text-muted-foreground">{copy.comesBack}</p>}
@@ -1110,27 +1157,46 @@ function Results({
             {completion.mistakes && completion.mistakes.length > 0 && (
                 <InsetCard title={copy.mistakes}>
                     <ul className="flex flex-col divide-y">
-                        {completion.mistakes.map((mistake) => (
-                            <li
-                                key={mistake.exercise_id}
-                                className="flex flex-col gap-0.5 py-2 text-sm first:pt-0 last:pb-0"
-                            >
-                                <span className="font-medium">{mistake.prompt}</span>
-                                {mistake.given && (
-                                    <span className="text-muted-foreground">
-                                        {copy.youAnswered} <span className="line-through">{mistake.given}</span>
+                        {completion.mistakes.map((mistake) => {
+                            const exercise = attempt.exercises.find((view) => view.id === mistake.exercise_id);
+                            const language = attempt.course.language;
+                            return (
+                                <li
+                                    key={mistake.exercise_id}
+                                    className="flex flex-col gap-0.5 py-2 text-sm first:pt-0 last:pb-0"
+                                >
+                                    <span
+                                        lang={exercise?.prompt_language}
+                                        className="flex items-center gap-1 font-medium"
+                                    >
+                                        {mistake.prompt}
+                                        {exercise?.prompt_language === language && (
+                                            <ListenButton text={mistake.prompt} language={language} small />
+                                        )}
                                     </span>
-                                )}
-                                {mistake.expected && (
-                                    <span>
+                                    {mistake.given && (
                                         <span className="text-muted-foreground">
-                                            {t.app.guided.player.rightAnswer}{' '}
+                                            {copy.youAnswered} <span className="line-through">{mistake.given}</span>
                                         </span>
-                                        <span className="font-medium">{mistake.expected}</span>
-                                    </span>
-                                )}
-                            </li>
-                        ))}
+                                    )}
+                                    {mistake.expected && (
+                                        <span>
+                                            <span className="text-muted-foreground">
+                                                {t.app.guided.player.rightAnswer}{' '}
+                                            </span>
+                                            <span lang={exercise?.answer_language} className="font-medium">
+                                                {mistake.expected}
+                                            </span>
+                                            {exercise?.answer_language === language && (
+                                                <span className="ml-1 inline-flex align-middle">
+                                                    <ListenButton text={mistake.expected} language={language} small />
+                                                </span>
+                                            )}
+                                        </span>
+                                    )}
+                                </li>
+                            );
+                        })}
                     </ul>
                 </InsetCard>
             )}

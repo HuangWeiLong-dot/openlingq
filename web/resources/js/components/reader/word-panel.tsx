@@ -1,6 +1,7 @@
-import { CheckIcon, ExternalLinkIcon, PickaxeIcon, PlusIcon, Volume2Icon } from '@/components/icons';
+import { CheckIcon, ExternalLinkIcon, PickaxeIcon, PlusIcon } from '@/components/icons';
 import { useEffect, useState } from 'react';
 
+import { SpeakButton } from '@/components/speak-button';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
@@ -146,22 +147,12 @@ export function WordPanel({
             onChange(change);
         }
     };
-    const speak = () => {
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = language;
-        speechSynthesis.speak(utterance);
-    };
-
     return (
         <InsetCard
             title={
                 <span lang={language} className="flex items-center gap-2 text-xl wrap-anywhere">
                     {text}
-                    {'speechSynthesis' in window && (
-                        <Button variant="ghost" size="icon-xs" onClick={speak} aria-label={t.app.reader.listen}>
-                            <Volume2Icon />
-                        </Button>
-                    )}
+                    <SpeakButton text={text} language={language} label={t.app.reader.listen} />
                 </span>
             }
             description={term?.lemma ? `${t.app.reader.formOf} ${term.lemma}` : undefined}

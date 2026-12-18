@@ -1,8 +1,9 @@
 import { Link, router } from '@inertiajs/react';
-import { CheckIcon, Trash2Icon, Volume2Icon } from '@/components/icons';
+import { CheckIcon, Trash2Icon } from '@/components/icons';
 import { useCallback, useEffect, useState } from 'react';
 
 import { Illustration } from '@/components/illustration';
+import { SpeakButton } from '@/components/speak-button';
 import { Button } from '@/components/ui/button';
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { Input } from '@/components/ui/input';
@@ -307,20 +308,12 @@ export default function Index({ cards }: { cards: Card[] }) {
                         title={
                             <span lang={card.language} className="flex items-center gap-2 text-3xl wrap-anywhere">
                                 {card.text}
-                                {'speechSynthesis' in window && (
-                                    <Button
-                                        variant="ghost"
-                                        size="icon-sm"
-                                        aria-label={t.app.reader.listen}
-                                        onClick={() => {
-                                            const u = new SpeechSynthesisUtterance(card.text);
-                                            u.lang = card.language;
-                                            speechSynthesis.speak(u);
-                                        }}
-                                    >
-                                        <Volume2Icon />
-                                    </Button>
-                                )}
+                                <SpeakButton
+                                    text={card.text}
+                                    language={card.language}
+                                    label={t.app.reader.listen}
+                                    size="icon-sm"
+                                />
                             </span>
                         }
                         description={card.srs_reps === 0 ? t.app.review.newCard : undefined}
