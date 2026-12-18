@@ -1,0 +1,676 @@
+id: getting-around
+title: Getting around
+description: "Say where you're going, on foot or by bus, every day or right now, and ask the way: verbs of motion."
+cefr: A2
+
+words:
+    # Lesson where-to
+    - { text: куда́, gloss: where to }
+    - { text: домо́й, gloss: home (as a direction) }
+    - { text: идти́, gloss: 'to go (on foot, now, one way)' }
+    - { text: иду́, gloss: I am going; I go (on foot), lemma: идти́ }
+    - { text: идёшь, gloss: you are going (to a friend), lemma: идти́ }
+    - { text: идёт, gloss: he is going; she is going, lemma: идти́ }
+    - { text: идём, gloss: we are going, lemma: идти́ }
+    - { text: идёте, gloss: you are going (polite or plural), lemma: идти́ }
+    - { text: иду́т, gloss: they are going, lemma: идти́ }
+    - { text: шко́лу, gloss: 'school (after в: to school)', lemma: шко́ла }
+    - { text: рабо́ту, gloss: 'work (after на: to work)', lemma: рабо́та }
+    - { text: по́чту, gloss: 'post office (after на: to the post office)', lemma: по́чта }
+    - { text: библиоте́ку, gloss: 'library (after в: to the library)', lemma: библиоте́ка }
+    - { text: Москву́, gloss: 'Moscow (after в: to Moscow)', lemma: Москва́ }
+
+    # Lesson by-bus
+    - { text: е́хать, gloss: 'to go (by transport, now, one way); to drive' }
+    - { text: е́ду, gloss: I am going (by transport), lemma: е́хать }
+    - { text: е́дешь, gloss: you are going (to a friend), lemma: е́хать }
+    - { text: е́дет, gloss: he is going; she is going, lemma: е́хать }
+    - { text: е́дем, gloss: we are going, lemma: е́хать }
+    - { text: е́дете, gloss: you are going (polite or plural), lemma: е́хать }
+    - { text: е́дут, gloss: they are going, lemma: е́хать }
+    - { text: авто́бус, gloss: bus }
+    - { text: авто́бусе, gloss: 'bus (after на: by bus)', lemma: авто́бус }
+    - { text: по́езд, gloss: train }
+    - { text: по́езде, gloss: 'train (after на: by train)', lemma: по́езд }
+    - { text: маши́не, gloss: 'car (after на: by car)', lemma: маши́на }
+
+    # Lesson every-day
+    - { text: ка́ждый день, gloss: every day }
+    - { text: ка́ждый, gloss: every; each }
+    - { text: ходи́ть, gloss: 'to go (on foot, often, or there and back); to walk' }
+    - { text: хожу́, gloss: 'I go (on foot, often)', lemma: ходи́ть }
+    - { text: хо́дишь, gloss: you go (to a friend), lemma: ходи́ть }
+    - { text: хо́дит, gloss: he goes; she goes, lemma: ходи́ть }
+    - { text: хо́дим, gloss: we go, lemma: ходи́ть }
+    - { text: хо́дят, gloss: they go, lemma: ходи́ть }
+    - { text: е́здить, gloss: 'to go (by transport, often, or there and back)' }
+    - { text: е́зжу, gloss: 'I go (by transport, often)', lemma: е́здить }
+    - { text: е́здишь, gloss: you go (to a friend), lemma: е́здить }
+    - { text: е́здит, gloss: he goes; she goes, lemma: е́здить }
+    - { text: е́здят, gloss: they go, lemma: е́здить }
+    - { text: е́здим, gloss: 'we go (by transport, often)', lemma: е́здить }
+    - { text: пешко́м, gloss: on foot }
+
+    # Lesson going-out
+    - { text: кино́, gloss: cinema; the movies }
+    - { text: теа́тр, gloss: theatre }
+    - { text: музе́й, gloss: museum }
+    - { text: конце́рт, gloss: concert }
+    - { text: конце́рте, gloss: 'concert (after на: at a concert)', lemma: конце́рт }
+    - { text: ходи́л, gloss: 'went (on foot, and came back; a man)', lemma: ходи́ть }
+    - { text: ходи́ла, gloss: 'went (on foot, and came back; a woman)', lemma: ходи́ть }
+    - { text: ходи́ли, gloss: 'went (on foot, and came back; several people)', lemma: ходи́ть }
+    - { text: е́здил, gloss: 'went (by transport, and came back; a man)', lemma: е́здить }
+    - { text: е́здила, gloss: 'went (by transport, and came back; a woman)', lemma: е́здить }
+    - { text: в го́сти, gloss: 'to visit (someone, at their home)' }
+    - { text: го́сти, gloss: 'guests (in в го́сти: visiting)' }
+
+    # Lesson the-way
+    - { text: иди́те, gloss: go (on foot; polite command), lemma: идти́ }
+    - { text: поверни́те, gloss: turn (polite command), lemma: поверну́ть }
+    - { text: поверну́ть, gloss: to turn }
+    - { text: напра́во, gloss: to the right; on the right }
+    - { text: нале́во, gloss: to the left; on the left }
+    - { text: пря́мо, gloss: straight on; straight ahead }
+    - { text: далеко́, gloss: far; far away }
+    - { text: бли́зко, gloss: near; close }
+    - { text: ря́дом, gloss: nearby; next door }
+    - { text: остано́вка, gloss: stop (of a bus or tram) }
+    - { text: остано́вке, gloss: stop (after на), lemma: остано́вка }
+    - { text: остано́вку, gloss: 'stop (after на: to the stop)', lemma: остано́вка }
+    - { text: дере́вню, gloss: 'village (after в: to the village)', lemma: дере́вня }
+
+lessons:
+    - id: where-to
+      title: 'Where are you going?'
+      tip: >-
+          Где? asks "where?", куда́? asks "where to?". After куда́, в and на take the
+          accusative, not the prepositional: я в шко́ле, "I'm at school", but я иду́ в
+          шко́лу, "I'm going to school". "Home", as a direction, is домо́й. Идти́ is
+          "to go on foot", now, in one direction: я иду́, ты идёшь, они́ иду́т.
+      words: [куда́, домо́й, идти́, иду́, идёшь, идёт, идём, идёте, иду́т, шко́лу, рабо́ту, по́чту, библиоте́ку, Москву́]
+      exercises:
+          - id: where-to-01
+            type: match
+            pairs:
+                - [куда́, where to]
+                - [домо́й, home (as a direction)]
+                - [иду́, "I'm going"]
+                - [идём, "we're going"]
+
+          - id: where-to-02
+            type: choose
+            prompt: 'Куда́ ты идёшь?'
+            choices: ['Where are you going?', 'Where are you?', 'Where do you live?']
+            answer: 'Where are you going?'
+
+          - id: where-to-03
+            type: gap
+            text: Де́ти иду́т в ___.
+            translation: The children are going to school.
+            choices: [шко́лу, шко́ле, шко́ла]
+            answers: [шко́лу]
+
+          - id: where-to-04
+            type: gap
+            text: Я иду́ на ___.
+            translation: "I'm going to work."
+            choices: [рабо́ту, рабо́те, рабо́та]
+            answers: [рабо́ту]
+
+          - id: where-to-05
+            type: gap
+            text: '___ вы идёте?'
+            translation: 'Where are you going?'
+            choices: [Куда́, Где]
+            answers: [Куда́]
+
+          - id: where-to-06
+            type: translate
+            prompt: Мы идём домо́й.
+            answers: [We are going home., We are walking home.]
+
+          - id: where-to-07
+            type: translate
+            from: en
+            prompt: "I'm going to the library."
+            answers: [Я иду́ в библиоте́ку.]
+
+          - id: where-to-08
+            type: build
+            from: en
+            prompt: Mum is going to the post office.
+            answer: Ма́ма идёт на по́чту.
+            distractors: [по́чте, иду́т]
+
+          - id: where-to-09
+            type: listen
+            mode: pick
+            text: Они́ иду́т в парк.
+            translation: "They're going to the park."
+            choices: [Они́ иду́т в парк., Они́ в па́рке., Они́ иду́т в шко́лу.]
+
+          - id: where-to-10
+            type: listen
+            mode: type
+            text: 'Куда́ вы идёте?'
+            translation: 'Where are you going?'
+
+          - id: where-to-11
+            type: choose
+            from: en
+            prompt: "I'm at work."
+            choices: [Я на рабо́те., Я на рабо́ту., Я иду́ на рабо́ту.]
+            answer: Я на рабо́те.
+
+          - id: where-to-12
+            type: speak
+            text: Я иду́ домо́й.
+            translation: "I'm going home."
+
+    - id: by-bus
+      title: 'By bus, by train'
+      tip: >-
+          Е́хать is "to go" by any transport, now: я е́ду, ты е́дешь, они́ е́дут. The
+          transport takes на and the prepositional: на авто́бусе, "by bus", на
+          по́езде, "by train", на метро́, на такси́. A city is reached with в: Мы
+          е́дем в Москву́.
+      words: [е́хать, е́ду, е́дешь, е́дет, е́дем, е́дете, е́дут, авто́бус, авто́бусе, по́езд, по́езде, маши́не]
+      exercises:
+          - id: by-bus-01
+            type: match
+            pairs:
+                - [авто́бус, bus]
+                - [по́езд, train]
+                - [е́ду, "I'm going (by transport)"]
+                - [е́дут, "they're going (by transport)"]
+
+          - id: by-bus-02
+            type: choose
+            prompt: Я е́ду на авто́бусе.
+            choices: ["I'm going by bus.", "I'm at the bus stop.", "I'm walking."]
+            answer: "I'm going by bus."
+
+          - id: by-bus-03
+            type: gap
+            text: Мы ___ в Москву́.
+            translation: "We're going to Moscow."
+            choices: [е́дем, е́дет, идём]
+            answers: [е́дем]
+
+          - id: by-bus-04
+            type: gap
+            text: 'Ты е́дешь на ___?'
+            translation: 'Are you going by train?'
+            choices: [по́езде, по́езд]
+            answers: [по́езде]
+
+          - id: by-bus-05
+            type: gap
+            text: Па́па е́дет на рабо́ту на ___.
+            translation: Dad is driving to work.
+            choices: [маши́не, маши́ну, маши́на]
+            answers: [маши́не]
+
+          - id: by-bus-06
+            type: translate
+            prompt: Они́ е́дут домо́й на метро́.
+            answers:
+                [
+                    They are going home by metro.,
+                    They are going home on the metro.,
+                    They are taking the metro home.,
+                    They are going home by subway.,
+                    They are going home on the underground.,
+                ]
+
+          - id: by-bus-07
+            type: translate
+            from: en
+            prompt: 'Where are you going? (by car, polite)'
+            answers: ['Куда́ вы е́дете?']
+
+          - id: by-bus-08
+            type: build
+            from: en
+            prompt: "I'm going to London by train."
+            answer: Я е́ду в Ло́ндон на по́езде.
+            answers: [Я е́ду на по́езде в Ло́ндон.]
+            distractors: [по́езд, иду́]
+
+          - id: by-bus-09
+            type: listen
+            mode: pick
+            text: Она́ е́дет на такси́.
+            translation: "She's going by taxi."
+            choices: [Она́ е́дет на такси́., Она́ е́дет на авто́бусе., Она́ идёт на рабо́ту.]
+
+          - id: by-bus-10
+            type: listen
+            mode: type
+            text: 'Вы е́дете в центр?'
+            translation: 'Are you going to the centre?'
+
+          - id: by-bus-11
+            type: choose
+            from: en
+            prompt: "We're walking to the park."
+            choices: [Мы идём в парк., Мы е́дем в парк., Мы идём в па́рке.]
+            answer: Мы идём в парк.
+
+          - id: by-bus-12
+            type: speak
+            text: Я е́ду на рабо́ту на авто́бусе.
+            translation: I go to work by bus.
+
+    - id: every-day
+      title: Every day
+      tip: >-
+          Each motion verb has a partner for trips made often, or there and back:
+          ходи́ть for идти́, е́здить for е́хать. Я иду́ в шко́лу is "I'm on my way to
+          school"; Я хожу́ в шко́лу is "I go to school", every day. In е́зжу, зж is
+          said like a long ж.
+      words:
+          [
+              ка́ждый день,
+              ка́ждый,
+              ходи́ть,
+              хожу́,
+              хо́дишь,
+              хо́дит,
+              хо́дим,
+              хо́дят,
+              е́здить,
+              е́зжу,
+              е́здишь,
+              е́здит,
+              е́здят,
+              е́здим,
+              пешко́м,
+          ]
+      exercises:
+          - id: every-day-01
+            type: match
+            pairs:
+                - [ка́ждый день, every day]
+                - [хожу́, 'I go (often, on foot)']
+                - [е́зжу, 'I go (often, by transport)']
+                - [ходи́ть, to walk]
+
+          - id: every-day-02
+            type: choose
+            prompt: Я ка́ждый день хожу́ в парк.
+            choices: [I go to the park every day., "I'm going to the park now.", I walk in the park.]
+            answer: I go to the park every day.
+
+          - id: every-day-03
+            type: gap
+            text: 'Ты ча́сто ___ в Москву́?'
+            translation: 'Do you often go to Moscow?'
+            choices: [е́здишь, е́дешь, хо́дишь]
+            answers: [е́здишь]
+
+          - id: every-day-04
+            type: gap
+            text: Сейча́с я ___ домо́й.
+            translation: "I'm going home now."
+            choices: [иду́, хожу́]
+            answers: [иду́]
+
+          - id: every-day-05
+            type: gap
+            text: Мы обы́чно ___ на рабо́ту.
+            translation: We usually walk to work.
+            choices: [хо́дим, идём, е́здим]
+            answers: [хо́дим]
+
+          - id: every-day-06
+            type: translate
+            prompt: Ба́бушка ка́ждый день хо́дит на ры́нок.
+            answers:
+                [
+                    Granny goes to the market every day.,
+                    Every day Granny goes to the market.,
+                    '[My |]grandmother goes to the market every day.',
+                    Grandma goes to the market every day.,
+                ]
+
+          - id: every-day-07
+            type: translate
+            from: en
+            prompt: They often go to London. (by transport)
+            answers: [Они́ ча́сто е́здят в Ло́ндон.]
+
+          - id: every-day-08
+            type: build
+            from: en
+            prompt: He goes to work by bus. (every day)
+            answer: Он е́здит на рабо́ту на авто́бусе.
+            answers: [Он е́здит на авто́бусе на рабо́ту.]
+            distractors: [е́дет, идёт]
+
+          - id: every-day-09
+            type: listen
+            mode: pick
+            text: Мы хо́дим в библиоте́ку.
+            translation: We go to the library.
+            choices: [Мы хо́дим в библиоте́ку., Мы идём в библиоте́ку., Мы хо́дим в шко́лу.]
+
+          - id: every-day-10
+            type: listen
+            mode: type
+            text: Я е́зжу на рабо́ту на метро́.
+            translation: I go to work by metro.
+
+          - id: every-day-11
+            type: choose
+            from: en
+            prompt: "I'm going to school now."
+            choices: [Сейча́с я иду́ в шко́лу., Сейча́с я хожу́ в шко́лу., Сейча́с я в шко́ле.]
+            answer: Сейча́с я иду́ в шко́лу.
+
+          - id: every-day-12
+            type: speak
+            text: Я ка́ждый день хожу́ на рабо́ту.
+            translation: I walk to work every day.
+
+    - id: going-out
+      title: Going out
+      tip: >-
+          In the past, ходи́л and е́здил mean you went and came back: Вчера́ я ходи́л
+          в кино́, "Yesterday I went to the cinema". Кино́ never changes. Concerts
+          take на: на конце́рт, на конце́рте.
+      words: [кино́, теа́тр, музе́й, конце́рт, конце́рте, ходи́л, ходи́ла, ходи́ли, е́здил, е́здила, в го́сти, го́сти]
+      exercises:
+          - id: going-out-01
+            type: match
+            pairs:
+                - [кино́, cinema]
+                - [теа́тр, theatre]
+                - [музе́й, museum]
+                - [конце́рт, concert]
+                - [в го́сти, visiting]
+
+          - id: going-out-02
+            type: choose
+            prompt: Вчера́ мы ходи́ли в теа́тр.
+            choices:
+                [
+                    Yesterday we went to the theatre.,
+                    Yesterday we were going to the theatre.,
+                    We go to the theatre every day.,
+                ]
+            answer: Yesterday we went to the theatre.
+
+          - id: going-out-03
+            type: gap
+            text: В суббо́ту я ___ в кино́.
+            translation: On Saturday I went to the cinema. (a woman speaking)
+            choices: [ходи́ла, ходи́л, хожу́]
+            answers: [ходи́ла]
+
+          - id: going-out-04
+            type: gap
+            text: Мы идём на ___.
+            translation: "We're going to a concert."
+            choices: [конце́рт, конце́рте]
+            answers: [конце́рт]
+
+          - id: going-out-05
+            type: gap
+            text: Вчера́ па́па ___ в Москву́.
+            translation: Yesterday Dad went to Moscow.
+            choices: [е́здил, ходи́л, е́дет]
+            answers: [е́здил]
+
+          - id: going-out-06
+            type: translate
+            prompt: 'Где ты был вчера́? Я ходи́л в музе́й.'
+            answers:
+                [
+                    'Where were you yesterday? I went to the museum.',
+                    'Where were you yesterday? I went to a museum.',
+                    'Where were you yesterday? I was at the museum.',
+                ]
+
+          - id: going-out-07
+            type: translate
+            from: en
+            prompt: "On Sunday we're going to the theatre."
+            answers: [В воскресе́нье мы идём в теа́тр., Мы идём в теа́тр в воскресе́нье.]
+
+          - id: going-out-08
+            type: build
+            from: en
+            prompt: 'Do you often go to the cinema? (to a friend)'
+            answer: 'Ты ча́сто хо́дишь в кино́?'
+            distractors: [идёшь, е́здишь]
+
+          - id: going-out-09
+            type: listen
+            mode: pick
+            text: Она́ е́здила в Ло́ндон.
+            translation: She went to London.
+            choices: [Она́ е́здила в Ло́ндон., Она́ ходи́ла в музе́й., Она́ е́дет в Ло́ндон.]
+
+          - id: going-out-10
+            type: listen
+            mode: type
+            text: Мы ча́сто хо́дим в го́сти.
+            translation: We often go visiting.
+
+          - id: going-out-11
+            type: translate
+            prompt: 'А́нна ходи́ла на конце́рт, а Ива́н был до́ма.'
+            answers:
+                [
+                    'Anna went to a concert, and Ivan was at home.',
+                    'Anna went to a concert, but Ivan was at home.',
+                    'Anna went to a concert, while Ivan was at home.',
+                    'Anna went to the concert, and Ivan was at home.',
+                    'Anna went to the concert, but Ivan stayed at home.',
+                    'Anna went to a concert, but Ivan stayed at home.',
+                ]
+
+          - id: going-out-12
+            type: speak
+            text: Вчера́ я ходи́л в теа́тр.
+            translation: Yesterday I went to the theatre.
+
+    - id: the-way
+      title: Asking the way
+      tip: >-
+          Иди́те and поверни́те, "go" and "turn", are polite commands, for вы. Ря́дом
+          is "nearby", "next door"; бли́зко and далеко́ are "near" and "far".
+          Извини́те, где здесь метро́? is the easy way to ask.
+      words:
+          [
+              иди́те,
+              поверни́те,
+              поверну́ть,
+              напра́во,
+              нале́во,
+              пря́мо,
+              далеко́,
+              бли́зко,
+              ря́дом,
+              остано́вка,
+              остано́вке,
+              остано́вку,
+              дере́вню,
+          ]
+      exercises:
+          - id: the-way-01
+            type: match
+            pairs:
+                - [напра́во, to the right]
+                - [нале́во, to the left]
+                - [пря́мо, straight on]
+                - [далеко́, far]
+                - [бли́зко, near]
+
+          - id: the-way-02
+            type: choose
+            prompt: 'Извини́те, где здесь метро́?'
+            choices:
+                [
+                    "Excuse me, where's the metro here?",
+                    'Excuse me, is the metro far?',
+                    'Excuse me, which metro is this?',
+                ]
+            answer: "Excuse me, where's the metro here?"
+
+          - id: the-way-03
+            type: gap
+            text: 'Иди́те ___, пото́м нале́во.'
+            translation: 'Go straight on, then left.'
+            choices: [пря́мо, ря́дом]
+            answers: [пря́мо]
+
+          - id: the-way-04
+            type: gap
+            text: Мы на ___.
+            translation: "We're at the bus stop."
+            choices: [остано́вке, остано́вка]
+            answers: [остано́вке]
+
+          - id: the-way-05
+            type: gap
+            text: 'По́чта ___, пять мину́т.'
+            translation: 'The post office is near, five minutes.'
+            choices: [бли́зко, далеко́]
+            answers: [бли́зко]
+
+          - id: the-way-06
+            type: translate
+            prompt: Поверни́те напра́во. Музе́й ря́дом.
+            answers:
+                [
+                    Turn right. The museum is nearby.,
+                    Turn right. The museum is near.,
+                    Turn right. The museum is close by.,
+                    Turn to the right. The museum is nearby.,
+                    Turn right. The museum is next door.,
+                ]
+
+          - id: the-way-07
+            type: translate
+            from: en
+            prompt: 'Is it far?'
+            answers: ['Э́то далеко́?', 'Далеко́?']
+
+          - id: the-way-08
+            type: build
+            from: en
+            prompt: The bus stop is on the left.
+            answer: Остано́вка нале́во.
+            answers: [Нале́во остано́вка.]
+            distractors: [напра́во, остано́вке]
+
+          - id: the-way-09
+            type: listen
+            mode: pick
+            text: 'Вокза́л далеко́?'
+            translation: 'Is the station far?'
+            choices: ['Вокза́л далеко́?', 'Вокза́л бли́зко?', 'Вокза́л ря́дом?']
+
+          - id: the-way-10
+            type: listen
+            mode: type
+            text: 'Иди́те пря́мо, пото́м напра́во.'
+            translation: 'Go straight on, then right.'
+
+          - id: the-way-11
+            type: choose
+            from: en
+            prompt: Turn left.
+            choices: [Поверни́те нале́во., Поверни́те напра́во., Иди́те пря́мо.]
+            answer: Поверни́те нале́во.
+
+          - id: the-way-12
+            type: speak
+            text: 'Извини́те, где здесь остано́вка?'
+            translation: "Excuse me, where's the stop here?"
+
+# The unit's graded reading: only words the course has taught so far.
+reading:
+    title: Как я е́зжу на рабо́ту
+    text: |
+        Меня́ зову́т Ле́на. Я живу́ в Москве́, но не в це́нтре.
+        Моя́ рабо́та в це́нтре. Э́то далеко́.
+        Ка́ждый день я е́зжу на рабо́ту на метро́. Метро́ не ря́дом: я иду́ пря́мо, пото́м нале́во, и вот оно́!
+        Мой муж ча́сто е́здит на рабо́ту на маши́не. Но его́ рабо́та бли́зко, и иногда́ он хо́дит пешко́м.
+        Де́ти хо́дят в шко́лу. Шко́ла ря́дом, пять мину́т.
+        Сего́дня пя́тница. Ве́чером мы идём в кино́.
+        А вчера́ я ходи́ла в теа́тр, а муж был до́ма.
+        В суббо́ту мы е́дем в дере́вню. Там живу́т ба́бушка и де́душка. Мы е́дем на по́езде.
+
+# The unit test: new sentences from the whole unit.
+test:
+    - id: getting-around-test-01
+      type: choose
+      prompt: 'Куда́ вы е́дете?'
+      choices: ['Where are you going?', 'Where do you live?', 'Where are you?']
+      answer: 'Where are you going?'
+
+    - id: getting-around-test-02
+      type: choose
+      from: en
+      prompt: "I'm going to Moscow by train."
+      choices: [Я е́ду в Москву́ на по́езде., Я иду́ в Москву́ на по́езде., Я е́ду в Москве́ на по́езде.]
+      answer: Я е́ду в Москву́ на по́езде.
+
+    - id: getting-around-test-03
+      type: gap
+      text: Я иду́ в ___.
+      translation: "I'm going to the library."
+      choices: [библиоте́ку, библиоте́ке, библиоте́ка]
+      answers: [библиоте́ку]
+
+    - id: getting-around-test-04
+      type: listen
+      mode: pick
+      text: 'Поверни́те нале́во, пожа́луйста.'
+      translation: 'Turn left, please.'
+      choices: ['Поверни́те нале́во, пожа́луйста.', 'Поверни́те напра́во, пожа́луйста.', 'Иди́те пря́мо, пожа́луйста.']
+
+    - id: getting-around-test-05
+      type: translate
+      prompt: Ка́ждый день мы е́здим на рабо́ту на метро́.
+      answers:
+          [
+              Every day we go to work by metro.,
+              We go to work by metro every day.,
+              Every day we take the metro to work.,
+              We take the metro to work every day.,
+              Every day we go to work on the metro.,
+              We go to work on the metro every day.,
+              Every day we go to work by subway.,
+          ]
+
+    - id: getting-around-test-06
+      type: build
+      from: en
+      prompt: 'Where did you go yesterday? (to a man)'
+      answer: 'Куда́ ты ходи́л вчера́?'
+      answers: ['Куда́ вчера́ ты ходи́л?', 'Куда́ ты вчера́ ходи́л?']
+      distractors: [где, ходи́ла]
+
+    - id: getting-around-test-07
+      type: translate
+      from: en
+      prompt: The theatre is nearby.
+      answers: [Теа́тр ря́дом., Теа́тр бли́зко.]
+
+    - id: getting-around-test-08
+      type: listen
+      mode: type
+      text: Они́ е́дут домо́й.
+      translation: "They're going home."
+
+    - id: getting-around-test-09
+      type: gap
+      text: Сейча́с она́ ___ в парк.
+      translation: "She's walking to the park now."
+      choices: [идёт, хо́дит, е́дет]
+      answers: [идёт]
