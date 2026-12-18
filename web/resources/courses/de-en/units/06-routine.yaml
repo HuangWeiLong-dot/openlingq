@@ -1,0 +1,669 @@
+id: routine
+title: Daily routine
+description: Talk about your day from getting up to going to bed, with verbs that split in two.
+cefr: A1
+
+words:
+    # Lesson morning
+    - { text: aufstehen, gloss: to get up }
+    - { text: stehen, gloss: to stand }
+    - { text: stehe, gloss: '(ich) stand (ich stehe … auf: I get up)', lemma: stehen }
+    - { text: stehst, gloss: '(du) stand (du stehst … auf: you get up)', lemma: stehen }
+    - { text: steht, gloss: '(er, sie, es) stands (er steht … auf: he gets up)', lemma: stehen }
+    - { text: frühstücken, gloss: 'to have breakfast; (wir, sie, Sie) have breakfast' }
+    - { text: frühstücke, gloss: (ich) have breakfast, lemma: frühstücken }
+    - { text: frühstückst, gloss: (du) have breakfast, lemma: frühstücken }
+    - { text: frühstückt, gloss: '(er, sie, es) has breakfast', lemma: frühstücken }
+    - { text: Frühstück, gloss: 'das Frühstück: breakfast' }
+    - { text: duschen, gloss: 'to shower; (wir, sie, Sie) shower' }
+    - { text: dusche, gloss: (ich) shower, lemma: duschen }
+    - { text: duschst, gloss: (du) shower, lemma: duschen }
+    - { text: duscht, gloss: '(er, sie, es) showers', lemma: duschen }
+    - { text: zuerst, gloss: first; at first }
+    - { text: dann, gloss: then }
+    - { text: danach, gloss: after that; afterwards }
+
+    # Lesson workday
+    - { text: anfangen, gloss: to start; to begin }
+    - { text: fangen, gloss: to catch }
+    - { text: fange, gloss: '(ich) catch (ich fange … an: I start)', lemma: fangen }
+    - { text: fängst, gloss: '(du) catch (du fängst … an: you start)', lemma: fangen }
+    - { text: fängt, gloss: '(er, sie, es) catches (es fängt … an: it starts)', lemma: fangen }
+    - { text: an, gloss: 'at; on; (as a verb prefix) on, start' }
+    - { text: einkaufen, gloss: to go shopping; to shop (ich kaufe … ein) }
+    - { text: Arbeit, gloss: 'die Arbeit: work; job' }
+    - { text: Schule, gloss: 'die Schule: school' }
+    - { text: Pause, gloss: 'die Pause: break' }
+    - { text: Mittag, gloss: 'der Mittag: midday; noon' }
+    - { text: nach Hause, gloss: home (going there) }
+    - { text: zu Hause, gloss: at home }
+    - { text: Hause, gloss: home (in nach Hause and zu Hause) }
+
+    # Lesson evening
+    - { text: fernsehen, gloss: to watch TV (ich sehe … fern) }
+    - { text: sehen, gloss: 'to see; (wir, sie, Sie) see' }
+    - { text: sehe, gloss: (ich) see, lemma: sehen }
+    - { text: siehst, gloss: (du) see, lemma: sehen }
+    - { text: sieht, gloss: '(er, sie, es) sees', lemma: sehen }
+    - { text: fern, gloss: 'far (ich sehe fern: I watch TV)' }
+    - { text: kochen, gloss: 'to cook; (wir, sie, Sie) cook' }
+    - { text: koche, gloss: (ich) cook, lemma: kochen }
+    - { text: kochst, gloss: (du) cook, lemma: kochen }
+    - { text: kocht, gloss: '(er, sie, es) cooks', lemma: kochen }
+    - { text: Abendessen, gloss: 'das Abendessen: dinner; supper' }
+    - { text: lesen, gloss: 'to read; (wir, sie, Sie) read' }
+    - { text: lese, gloss: (ich) read, lemma: lesen }
+    - { text: liest, gloss: '(du) read; (er, sie, es) reads', lemma: lesen }
+    - { text: Buch, gloss: 'das Buch: book' }
+    - { text: schlafen, gloss: 'to sleep; (wir, sie, Sie) sleep' }
+    - { text: schlafe, gloss: (ich) sleep, lemma: schlafen }
+    - { text: schläfst, gloss: (du) sleep, lemma: schlafen }
+    - { text: schläft, gloss: '(er, sie, es) sleeps', lemma: schlafen }
+    - { text: Bett, gloss: 'das Bett: bed' }
+    - { text: müde, gloss: tired }
+
+    # Lesson calls
+    - { text: anrufen, gloss: to call; to phone (ich rufe … an) }
+    - { text: rufen, gloss: to call; to shout }
+    - { text: rufe, gloss: (ich) call, lemma: rufen }
+    - { text: rufst, gloss: (du) call, lemma: rufen }
+    - { text: ruft, gloss: '(er, sie, es) calls', lemma: rufen }
+    - { text: mitkommen, gloss: to come along (ich komme … mit) }
+    - { text: aufräumen, gloss: to tidy up (ich räume … auf) }
+    - { text: räumen, gloss: to clear; to put away }
+    - { text: räume, gloss: '(ich) clear (ich räume … auf: I tidy up)', lemma: räumen }
+    - { text: räumst, gloss: '(du) clear (du räumst … auf: you tidy up)', lemma: räumen }
+    - { text: räumt, gloss: '(er, sie, es) clears (er räumt … auf: he tidies up)', lemma: räumen }
+    - { text: Zimmer, gloss: 'das Zimmer: room' }
+    - { text: zurück, gloss: back }
+
+    # Lesson usually
+    - { text: jeden, gloss: every (der words in the accusative) }
+    - { text: meistens, gloss: mostly; usually }
+    - { text: normalerweise, gloss: normally; usually }
+    - { text: lange, gloss: (for) a long time }
+    - { text: Stunde, gloss: 'die Stunde: hour; lesson' }
+    - { text: Stunden, gloss: hours, lemma: Stunde }
+    - { text: ungefähr, gloss: about; roughly }
+    - { text: dauern, gloss: to last; to take (time) }
+    - { text: dauert, gloss: lasts; takes, lemma: dauern }
+    - { text: nichts, gloss: nothing }
+
+lessons:
+    - id: morning
+      title: Getting up
+      tip: >-
+          Some verbs begin with a part that splits off: aufstehen, to get up. In a statement the
+          verb goes second and its first part goes to the very end: Ich stehe um sieben Uhr auf.
+          Zuerst, dann and danach put your morning in order, and the verb stays second after
+          them.
+      words:
+          [
+              aufstehen,
+              stehen,
+              stehe,
+              stehst,
+              steht,
+              frühstücken,
+              frühstücke,
+              frühstückst,
+              frühstückt,
+              Frühstück,
+              duschen,
+              dusche,
+              duschst,
+              duscht,
+              zuerst,
+              dann,
+              danach,
+          ]
+      exercises:
+          - id: morning-01
+            type: choose
+            prompt: Ich stehe um sieben Uhr auf.
+            choices: [I get up at seven o'clock., I go to bed at seven o'clock., I have breakfast at seven o'clock.]
+            answer: I get up at seven o'clock.
+
+          - id: morning-02
+            type: match
+            pairs:
+                - [aufstehen, to get up]
+                - [frühstücken, to have breakfast]
+                - [duschen, to shower]
+                - [zuerst, first]
+                - [danach, after that]
+
+          - id: morning-03
+            type: gap
+            text: Ich stehe um sechs Uhr ___.
+            translation: I get up at six o'clock.
+            choices: [auf, aus]
+            answers: [auf]
+
+          - id: morning-04
+            type: translate
+            from: de
+            prompt: Zuerst dusche ich, dann frühstücke ich.
+            answers: ['First I [shower|have a shower|take a shower], then I [have|eat] breakfast.']
+
+          - id: morning-05
+            type: build
+            from: en
+            prompt: I get up at half past six.
+            answer: Ich stehe um halb sieben auf.
+            distractors: [stehst, aus]
+
+          - id: morning-06
+            type: listen
+            mode: type
+            text: Wann stehst du auf?
+            translation: When do you get up?
+
+          - id: morning-07
+            type: gap
+            text: Er ___ um acht Uhr auf.
+            translation: He gets up at eight o'clock.
+            answers: [steht]
+
+          - id: morning-08
+            type: translate
+            from: en
+            prompt: I have breakfast at seven.
+            answers: ['Ich frühstücke um sieben[ Uhr|].', 'Um sieben[ Uhr|] frühstücke ich.']
+
+          - id: morning-09
+            type: choose
+            from: en
+            prompt: Then I get up.
+            choices: [Dann stehe ich auf., Dann ich stehe auf., Dann stehe auf ich.]
+            answer: Dann stehe ich auf.
+
+          - id: morning-10
+            type: translate
+            from: en
+            prompt: After that I have a shower.
+            answers: [Danach dusche ich., Dann dusche ich.]
+
+          - id: morning-11
+            type: translate
+            from: de
+            prompt: Frühstückst du morgens?
+            answers: ['Do you [have|eat] breakfast [in the morning|in the mornings|every morning]?']
+
+          - id: morning-12
+            type: speak
+            text: Ich stehe um sieben Uhr auf und dusche.
+            translation: I get up at seven o'clock and have a shower.
+
+    - id: workday
+      title: Work and shopping
+      tip: >-
+          Anfangen, to start, and einkaufen, to shop, split in the same way: Die Arbeit fängt um
+          neun an. Ich kaufe am Samstag ein. Nach Hause is home after a verb of going, and zu
+          Hause is at home.
+      words:
+          [
+              anfangen,
+              fangen,
+              fange,
+              fängst,
+              fängt,
+              an,
+              einkaufen,
+              Arbeit,
+              Schule,
+              Pause,
+              Mittag,
+              nach Hause,
+              zu Hause,
+              Hause,
+          ]
+      exercises:
+          - id: workday-01
+            type: choose
+            prompt: Die Arbeit fängt um neun an.
+            choices: [Work starts at nine., Work ends at nine., Work starts at ten.]
+            answer: Work starts at nine.
+
+          - id: workday-02
+            type: gap
+            text: Ich ___ am Samstag ein.
+            translation: I go shopping on Saturday.
+            choices: [kaufe, kaufst, kauft]
+            answers: [kaufe]
+
+          - id: workday-03
+            type: match
+            pairs:
+                - [Arbeit, work]
+                - [Pause, break]
+                - [Mittag, midday]
+                - [zu Hause, at home]
+                - [Schule, school]
+
+          - id: workday-04
+            type: translate
+            from: de
+            prompt: Um zwölf Uhr mache ich Pause.
+            answers:
+                - "[At twelve|At twelve o'clock|At noon|At 12|At midday] I [take|have] a break."
+                - "I [take|have] a break at [twelve|twelve o'clock|noon|12|midday]."
+
+          - id: workday-05
+            type: build
+            from: en
+            prompt: When does the course start?
+            answer: Wann fängt der Kurs an?
+            distractors: [fange, auf]
+
+          - id: workday-06
+            type: listen
+            mode: pick
+            text: Um fünf gehe ich nach Hause.
+            translation: At five I go home.
+            choices: [Um fünf gehe ich nach Hause., Um fünf bin ich zu Hause., Um vier gehe ich nach Hause.]
+
+          - id: workday-07
+            type: translate
+            from: en
+            prompt: I'm at home today.
+            answers: [Ich bin heute zu Hause., Heute bin ich zu Hause.]
+
+          - id: workday-08
+            type: gap
+            text: Wann ___ die Schule an?
+            translation: When does school start?
+            answers: [fängt]
+
+          - id: workday-09
+            type: choose
+            from: en
+            prompt: We go shopping on Friday.
+            choices: [Wir kaufen am Freitag ein., Wir einkaufen am Freitag., Wir kaufen ein am Freitag.]
+            answer: Wir kaufen am Freitag ein.
+
+          - id: workday-10
+            type: translate
+            from: en
+            prompt: My mother goes shopping on Saturday.
+            answers: [Meine Mutter kauft am Samstag ein., Am Samstag kauft meine Mutter ein.]
+
+          - id: workday-11
+            type: translate
+            from: de
+            prompt: Fängst du um acht an?
+            answers: ["[Do you start|Are you starting] at [eight|8][ o'clock|]?"]
+
+          - id: workday-12
+            type: speak
+            text: Die Schule fängt um acht Uhr an.
+            translation: School starts at eight o'clock.
+
+    - id: evening
+      title: In the evening
+      tip: >-
+          Fernsehen splits like the others: Ich sehe fern. Sehen, lesen and schlafen change their
+          vowel after du and er: du siehst, er liest, sie schläft.
+      words:
+          [
+              fernsehen,
+              sehen,
+              sehe,
+              siehst,
+              sieht,
+              fern,
+              kochen,
+              koche,
+              kochst,
+              kocht,
+              Abendessen,
+              lesen,
+              lese,
+              liest,
+              Buch,
+              schlafen,
+              schlafe,
+              schläfst,
+              schläft,
+              Bett,
+              müde,
+          ]
+      exercises:
+          - id: evening-01
+            type: choose
+            prompt: Abends sehe ich fern.
+            choices: [In the evening I watch TV., In the evening I read., In the evening I cook.]
+            answer: In the evening I watch TV.
+
+          - id: evening-02
+            type: match
+            pairs:
+                - [fernsehen, to watch TV]
+                - [kochen, to cook]
+                - [lesen, to read]
+                - [schlafen, to sleep]
+                - [müde, tired]
+
+          - id: evening-03
+            type: gap
+            text: Mein Vater ___ ein Buch.
+            translation: My father is reading a book.
+            choices: [liest, lese, lesen]
+            answers: [liest]
+
+          - id: evening-04
+            type: translate
+            from: de
+            prompt: Ich koche das Abendessen.
+            answers: ['I [cook|am cooking|make|am making] [the |][dinner|supper].']
+
+          - id: evening-05
+            type: build
+            from: en
+            prompt: She's watching TV.
+            answer: Sie sieht fern.
+            distractors: [sehe, an]
+
+          - id: evening-06
+            type: listen
+            mode: type
+            text: Ich bin müde. Ich gehe ins Bett.
+            translation: I'm tired. I'm going to bed.
+
+          - id: evening-07
+            type: gap
+            text: Am Sonntag ___ ich bis zehn.
+            translation: On Sunday I sleep until ten.
+            answers: [schlafe]
+
+          - id: evening-08
+            type: translate
+            from: en
+            prompt: Do you watch TV in the evening? (to a friend)
+            answers: ['Siehst du abends fern?', 'Siehst du am Abend fern?']
+
+          - id: evening-09
+            type: choose
+            from: en
+            prompt: He's reading a book.
+            choices: [Er liest ein Buch., Er lese ein Buch., Er liest einen Buch.]
+            answer: Er liest ein Buch.
+
+          - id: evening-10
+            type: translate
+            from: en
+            prompt: We cook together.
+            answers: [Wir kochen zusammen.]
+
+          - id: evening-11
+            type: translate
+            from: de
+            prompt: Um elf Uhr gehe ich ins Bett.
+            answers: ["At [eleven|11][ o'clock|] I go to bed.", "I go to bed at [eleven|11][ o'clock|]."]
+
+          - id: evening-12
+            type: translate
+            from: de
+            prompt: Das Kind schläft schon.
+            answers: ['The child is already [asleep|sleeping].', 'The child is sleeping already.']
+
+          - id: evening-13
+            type: speak
+            text: Ich bin müde. Gute Nacht!
+            translation: I'm tired. Good night!
+
+    - id: calls
+      title: Are you coming along?
+      tip: >-
+          In a question the verb comes first, or straight after the question word, and its split
+          part still goes to the very end: Wann stehst du auf? Kommst du mit? Rufst du mich an?
+      words: [anrufen, rufen, rufe, rufst, ruft, mitkommen, aufräumen, räumen, räume, räumst, räumt, Zimmer, zurück]
+      exercises:
+          - id: calls-01
+            type: choose
+            prompt: Kommst du mit?
+            choices: ['Are you coming along?', 'Are you coming back?', 'Are you calling me?']
+            answer: Are you coming along?
+
+          - id: calls-02
+            type: match
+            pairs:
+                - [anrufen, to phone]
+                - [mitkommen, to come along]
+                - [aufräumen, to tidy up]
+                - [zurück, back]
+                - [Zimmer, room]
+
+          - id: calls-03
+            type: gap
+            text: Rufst du mich morgen ___?
+            translation: Will you call me tomorrow?
+            choices: [an, auf, mit]
+            answers: [an]
+
+          - id: calls-04
+            type: translate
+            from: de
+            prompt: Ich rufe meine Mutter an.
+            answers: ['I [call|am calling|will call|phone|am phoning|ring|am ringing] my [mother|mum|mom].']
+
+          - id: calls-05
+            type: build
+            from: en
+            prompt: When are you coming back? (to a friend)
+            answer: Wann kommst du zurück?
+            distractors: [komme, mit]
+
+          - id: calls-06
+            type: listen
+            mode: pick
+            text: Räumst du heute dein Zimmer auf?
+            translation: Are you tidying your room today?
+            choices:
+                [
+                    'Räumst du heute dein Zimmer auf?',
+                    'Räumst du morgen dein Zimmer auf?',
+                    'Räumt ihr heute das Zimmer auf?',
+                ]
+
+          - id: calls-07
+            type: translate
+            from: en
+            prompt: Are you coming to the cinema with us? (to a friend)
+            answers: ['Kommst du mit ins Kino?', 'Kommst du ins Kino mit?']
+
+          - id: calls-08
+            type: gap
+            text: Mein Bruder ___ sein Zimmer nie auf.
+            translation: My brother never tidies his room.
+            answers: [räumt]
+
+          - id: calls-09
+            type: choose
+            from: en
+            prompt: I'll call you tonight.
+            choices: [Ich rufe dich heute Abend an., Ich rufe dich heute Abend auf., Ich rufe an dich heute Abend.]
+            answer: Ich rufe dich heute Abend an.
+
+          - id: calls-10
+            type: translate
+            from: en
+            prompt: Unfortunately I'm not coming along.
+            answers: [Leider komme ich nicht mit., Ich komme leider nicht mit.]
+
+          - id: calls-11
+            type: translate
+            from: de
+            prompt: Wann ruft Paul an?
+            answers: ['When [is Paul calling|will Paul call|does Paul call|is Paul phoning]?']
+
+          - id: calls-12
+            type: speak
+            text: Ich räume mein Zimmer auf und dann rufe ich dich an.
+            translation: I'll tidy my room and then I'll call you.
+
+    - id: usually
+      title: Every day
+      tip: >-
+          Time phrases without a preposition are in the accusative: jeden Tag, jeden Morgen,
+          jeden Abend. Dauern says how long something takes: Der Film dauert zwei Stunden.
+      words: [jeden, meistens, normalerweise, lange, Stunde, Stunden, ungefähr, dauern, dauert, nichts]
+      exercises:
+          - id: usually-01
+            type: choose
+            prompt: Ich arbeite jeden Tag.
+            choices: [I work every day., I work every evening., I work today.]
+            answer: I work every day.
+
+          - id: usually-02
+            type: match
+            pairs:
+                - [meistens, mostly]
+                - [normalerweise, normally]
+                - [lange, for a long time]
+                - [Stunde, hour]
+                - [ungefähr, about]
+
+          - id: usually-03
+            type: gap
+            text: Der Film dauert zwei ___.
+            translation: The film lasts two hours.
+            choices: [Stunden, Stunde]
+            answers: [Stunden]
+
+          - id: usually-04
+            type: translate
+            from: de
+            prompt: Normalerweise stehe ich um sechs Uhr auf.
+            answers:
+                - "[Normally|Usually] I get up at [six|6][ o'clock|]."
+                - "I [normally|usually] get up at [six|6][ o'clock|]."
+
+          - id: usually-05
+            type: build
+            from: en
+            prompt: I sleep about seven hours.
+            answer: Ich schlafe ungefähr sieben Stunden.
+            distractors: [Stunde, schläft]
+
+          - id: usually-06
+            type: listen
+            mode: type
+            text: Wie lange dauert der Kurs?
+            translation: How long is the course?
+
+          - id: usually-07
+            type: gap
+            text: Ich koche ___ Abend.
+            translation: I cook every evening.
+            answers: [jeden]
+
+          - id: usually-08
+            type: translate
+            from: en
+            prompt: On Sunday I sleep late.
+            answers: [Am Sonntag schlafe ich lange., Ich schlafe am Sonntag lange.]
+
+          - id: usually-09
+            type: choose
+            from: en
+            prompt: every morning
+            choices: [jeden Morgen, jeden Abend, jeden Tag]
+            answer: jeden Morgen
+
+          - id: usually-10
+            type: translate
+            from: en
+            prompt: I mostly watch TV in the evening.
+            answers: [Meistens sehe ich abends fern., Ich sehe meistens abends fern., Abends sehe ich meistens fern.]
+
+          - id: usually-11
+            type: translate
+            from: de
+            prompt: Die Arbeit dauert acht Stunden.
+            answers: ['[Work|The work] [lasts|takes] [eight|8] hours.']
+
+          - id: usually-13
+            type: translate
+            from: en
+            prompt: On Sunday I do nothing.
+            answers: [Am Sonntag mache ich nichts., Ich mache am Sonntag nichts.]
+
+          - id: usually-12
+            type: speak
+            text: Normalerweise frühstücke ich um sieben Uhr.
+            translation: I usually have breakfast at seven o'clock.
+
+reading:
+    title: Mein Tag
+    text: |
+        Ich heiße Jonas und ich wohne in Köln. Normalerweise stehe ich um halb sieben auf. Zuerst dusche ich, dann frühstücke ich. Das Frühstück ist kurz: ein Kaffee und ein Brötchen.
+        Die Arbeit fängt um acht Uhr an. Um zwölf mache ich Pause. Um fünf gehe ich nach Hause. Danach kaufe ich ein.
+        Abends koche ich das Abendessen, manchmal zusammen mit Lena. Dann sehe ich fern oder ich lese ein Buch. Meistens rufe ich meine Mutter an. Das dauert immer lange!
+        Um elf bin ich sehr müde und gehe ins Bett.
+        Am Wochenende schlafe ich lange. Am Samstag räume ich mein Zimmer auf. Am Sonntag bin ich zu Hause und mache nichts.
+
+test:
+    - id: routine-test-01
+      type: gap
+      text: Ich stehe jeden Tag um sechs Uhr ___.
+      translation: I get up at six o'clock every day.
+      choices: [auf, an, mit]
+      answers: [auf]
+
+    - id: routine-test-02
+      type: translate
+      from: en
+      prompt: The film starts at eight.
+      answers: ['Der Film fängt um acht[ Uhr|] an.', 'Der Film beginnt um acht[ Uhr|].']
+
+    - id: routine-test-03
+      type: choose
+      from: en
+      prompt: She's reading a book.
+      choices: [Sie liest ein Buch., Sie lese ein Buch., Sie lesen ein Buch.]
+      answer: Sie liest ein Buch.
+
+    - id: routine-test-04
+      type: build
+      from: en
+      prompt: Are you coming along? (to a friend)
+      answer: Kommst du mit?
+      distractors: [komme, an]
+
+    - id: routine-test-05
+      type: translate
+      from: de
+      prompt: Am Samstag kaufe ich ein.
+      answers: ['[On Saturday I|I] [go shopping|shop|do the shopping][ on Saturday|].']
+
+    - id: routine-test-06
+      type: gap
+      text: Er ___ abends oft fern.
+      translation: He often watches TV in the evening.
+      choices: [sieht, sehe, siehst]
+      answers: [sieht]
+
+    - id: routine-test-07
+      type: listen
+      mode: type
+      text: Ich rufe dich morgen an.
+      translation: I'll call you tomorrow.
+
+    - id: routine-test-08
+      type: translate
+      from: en
+      prompt: I'm tired. I'm going home.
+      answers: [Ich bin müde. Ich gehe nach Hause.]
+
+    - id: routine-test-09
+      type: choose
+      prompt: Die Arbeit dauert ungefähr acht Stunden.
+      choices: [Work takes about eight hours., Work starts at about eight., I work every day.]
+      answer: Work takes about eight hours.
+
+    - id: routine-test-10
+      type: gap
+      text: Wann ___ du auf?
+      translation: When do you get up?
+      answers: [stehst]
