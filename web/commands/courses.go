@@ -17,7 +17,8 @@ import (
 )
 
 // ValidateCourses checks the guided courses' files: structure, ids, glosses,
-// answers and the words each exercise may use.
+// answers and the words each exercise may use. Named courses are checked on
+// their own, so another course's mistakes don't fail them.
 type ValidateCourses struct {
 	dir string
 }
@@ -60,11 +61,14 @@ func (v *ValidateCourses) Run(ctx context.Context, c *console.Console) error {
 		return console.Exit(1)
 	}
 
-	courses, err := guided.Load(fsys)
-	if err != nil {
-		return err
+	valid := len(c.Args)
+	if valid == 0 {
+		courses, err := guided.Load(fsys)
+		if err != nil {
+			return err
+		}
+		valid = len(courses)
 	}
-	valid := count(courses, c.Args)
 	verb := "are"
 	if valid == 1 {
 		verb = "is"
@@ -140,12 +144,4 @@ func coursesFS(dir string) fs.FS {
 	}
 
 	return resources.Courses
-}
-
-func count(courses []guided.Course, only []string) int {
-	if len(only) > 0 {
-		return len(only)
-	}
-
-	return len(courses)
 }
