@@ -1,0 +1,652 @@
+id: time
+title: Time and dates
+description: Count to a hundred, tell the time, and talk about days, months and birthdays.
+cefr: A1
+
+words:
+    # Lesson tens
+    - { text: veintiuno, gloss: twenty-one }
+    - { text: veintidós, gloss: twenty-two }
+    - { text: veintitrés, gloss: twenty-three }
+    - { text: veinticinco, gloss: twenty-five }
+    - { text: veintiocho, gloss: twenty-eight }
+    - { text: treinta, gloss: thirty }
+    - { text: cuarenta, gloss: forty }
+    - { text: cincuenta, gloss: fifty }
+    - { text: sesenta, gloss: sixty }
+    - { text: setenta, gloss: seventy }
+    - { text: ochenta, gloss: eighty }
+    - { text: noventa, gloss: ninety }
+    - { text: cien, gloss: a hundred; one hundred }
+    - { text: número, gloss: number }
+    - { text: teléfono, gloss: telephone; phone }
+    - { text: cuál, gloss: which; what (which one) }
+
+    # Lesson clock
+    - { text: hora, gloss: hour; time (on the clock) }
+    - { text: qué hora es, gloss: 'what time is it?' }
+    - { text: media, gloss: half }
+    - { text: y media, gloss: half past }
+    - { text: cuarto, gloss: quarter; room }
+    - { text: y cuarto, gloss: a quarter past }
+    - { text: menos cuarto, gloss: a quarter to }
+    - { text: en punto, gloss: o'clock; on the dot }
+    - { text: punto, gloss: point; dot }
+
+    # Lesson schedule
+    - { text: a qué hora, gloss: 'at what time?; when?' }
+    - { text: clase, gloss: class; lesson }
+    - { text: mañana, gloss: morning; tomorrow }
+    - { text: tarde, gloss: afternoon; evening; late }
+    - { text: noche, gloss: night; evening }
+    - { text: mediodía, gloss: noon; midday }
+    - { text: abrir, gloss: to open }
+    - { text: abre, gloss: it opens; he opens; she opens, lemma: abrir }
+    - { text: cerrar, gloss: to close }
+    - { text: cierra, gloss: it closes; he closes; she closes, lemma: cerrar }
+    - { text: temprano, gloss: early }
+
+    # Lesson days
+    - { text: lunes, gloss: Monday; Mondays }
+    - { text: martes, gloss: Tuesday; Tuesdays }
+    - { text: miércoles, gloss: Wednesday; Wednesdays }
+    - { text: jueves, gloss: Thursday; Thursdays }
+    - { text: viernes, gloss: Friday; Fridays }
+    - { text: sábado, gloss: Saturday }
+    - { text: sábados, gloss: Saturdays, lemma: sábado }
+    - { text: domingo, gloss: Sunday }
+    - { text: domingos, gloss: Sundays, lemma: domingo }
+    - { text: día, gloss: day }
+    - { text: semana, gloss: week }
+    - { text: hoy, gloss: today }
+    - { text: fin de semana, gloss: weekend }
+    - { text: fin, gloss: end }
+
+    # Lesson dates
+    - { text: enero, gloss: January }
+    - { text: febrero, gloss: February }
+    - { text: marzo, gloss: March }
+    - { text: abril, gloss: April }
+    - { text: mayo, gloss: May }
+    - { text: junio, gloss: June }
+    - { text: julio, gloss: July }
+    - { text: agosto, gloss: August }
+    - { text: septiembre, gloss: September }
+    - { text: octubre, gloss: October }
+    - { text: noviembre, gloss: November }
+    - { text: diciembre, gloss: December }
+    - { text: mes, gloss: month }
+    - { text: cumpleaños, gloss: birthday }
+    - { text: cuándo, gloss: when }
+    - { text: primero, gloss: first }
+    - { text: fecha, gloss: date }
+
+lessons:
+    - id: tens
+      title: Up to a hundred
+      tip: >-
+          From 21 to 29 the numbers are one word: veintidós, veintiocho. From 31 on, the tens and the units are
+          joined with y: treinta y dos, cuarenta y cinco. A hundred on its own is cien.
+      words:
+          [
+              veintiuno,
+              veintidós,
+              veintitrés,
+              veinticinco,
+              veintiocho,
+              treinta,
+              cuarenta,
+              cincuenta,
+              sesenta,
+              setenta,
+              ochenta,
+              noventa,
+              cien,
+              número,
+              teléfono,
+              cuál,
+          ]
+      exercises:
+          - id: tens-01
+            type: match
+            pairs:
+                - [treinta, thirty]
+                - [cuarenta, forty]
+                - [cincuenta, fifty]
+                - [sesenta, sixty]
+                - [cien, a hundred]
+
+          - id: tens-02
+            type: match
+            pairs:
+                - [setenta, seventy]
+                - [ochenta, eighty]
+                - [noventa, ninety]
+                - [veintiuno, twenty-one]
+                - [veintidós, twenty-two]
+
+          - id: tens-03
+            type: choose
+            prompt: treinta y cinco
+            choices: [thirty-five, fifty-three, twenty-five]
+            answer: thirty-five
+
+          - id: tens-04
+            type: gap
+            text: Mi abuelo tiene ochenta y ___ años.
+            translation: My grandfather is eighty-two.
+            answers: [dos]
+
+          - id: tens-05
+            type: listen
+            mode: type
+            text: Tengo cuarenta y siete años.
+            translation: I'm forty-seven.
+            answers: [Tengo 47 años.]
+
+          - id: tens-06
+            type: translate
+            from: en
+            prompt: My mother is fifty-six.
+            answers: [Mi madre tiene cincuenta y seis años.]
+
+          - id: tens-07
+            type: choose
+            from: en
+            prompt: ninety-nine
+            choices: [noventa y nueve, nueve y noventa, setenta y nueve]
+            answer: noventa y nueve
+
+          - id: tens-08
+            type: build
+            from: en
+            prompt: What's your phone number? (to a friend)
+            answer: ¿Cuál es tu número de teléfono?
+            distractors: [qué, su]
+
+          - id: tens-09
+            type: translate
+            from: es
+            prompt: Tengo veintitrés años.
+            answers: ['I am [twenty-three|23] [years old|].']
+
+          - id: tens-10
+            type: listen
+            mode: pick
+            text: Sesenta y seis.
+            translation: Sixty-six.
+            choices: [Sesenta y seis., Setenta y seis., Sesenta y siete.]
+
+          - id: tens-11
+            type: speak
+            text: Veinte, treinta, cuarenta, cincuenta.
+            translation: Twenty, thirty, forty, fifty.
+
+    - id: clock
+      title: What time is it?
+      tip: >-
+          Say es la una for one o'clock and son las … for every other hour: son las tres. Add minutes with y and
+          take them away with menos: son las cuatro y media, son las cinco menos cuarto.
+      words: [hora, qué hora es, media, y media, cuarto, y cuarto, menos cuarto, en punto, punto]
+      exercises:
+          - id: clock-01
+            type: choose
+            prompt: ¿Qué hora es?
+            choices: ['What time is it?', 'How old are you?', 'What day is it?']
+            answer: What time is it?
+
+          - id: clock-02
+            type: choose
+            prompt: Son las tres y media.
+            choices: [It's half past three., It's a quarter past three., It's three o'clock.]
+            answer: It's half past three.
+
+          - id: clock-03
+            type: gap
+            text: ___ la una.
+            translation: It's one o'clock.
+            choices: [Es, Son]
+            answers: [Es]
+
+          - id: clock-04
+            type: gap
+            text: Son las dos y ___.
+            translation: It's a quarter past two.
+            choices: [cuarto, media]
+            answers: [cuarto]
+
+          - id: clock-05
+            type: translate
+            from: es
+            prompt: Son las cinco en punto.
+            answers: ["It is [exactly |]five o'clock[ sharp| on the dot|].", 'It is five on the dot.']
+
+          - id: clock-06
+            type: listen
+            mode: pick
+            text: Son las nueve menos cuarto.
+            translation: It's a quarter to nine.
+            choices: [Son las nueve menos cuarto., Son las nueve y cuarto., Son las diez menos cuarto.]
+
+          - id: clock-07
+            type: translate
+            from: en
+            prompt: It's ten past four.
+            answers: [Son las cuatro y diez.]
+
+          - id: clock-08
+            type: build
+            from: en
+            prompt: It's twenty to eight.
+            answer: Son las ocho menos veinte.
+            distractors: ['y', es]
+
+          - id: clock-09
+            type: match
+            pairs:
+                - [hora, hour]
+                - [media, half]
+                - [cuarto, quarter]
+                - [en punto, o'clock]
+
+          - id: clock-10
+            type: translate
+            from: en
+            prompt: It's half past one.
+            answers: [Es la una y media.]
+
+          - id: clock-11
+            type: translate
+            from: es
+            prompt: Son las doce y cuarto.
+            answers: ['It is [a quarter past twelve|quarter past twelve|twelve fifteen|12 15].']
+
+          - id: clock-12
+            type: speak
+            text: Son las siete y veinticinco.
+            translation: It's twenty-five past seven.
+
+    - id: schedule
+      title: At what time?
+      tip: >-
+          "At" a time is a: a las ocho, ¿a qué hora? To say which part of the day, add de la mañana, de la tarde
+          or de la noche: a las ocho de la noche. "In the morning" without a time is por la mañana.
+      words: [a qué hora, clase, mañana, tarde, noche, mediodía, abrir, abre, cerrar, cierra, temprano]
+      exercises:
+          - id: schedule-01
+            type: choose
+            prompt: ¿A qué hora es la clase?
+            choices: ['What time is the class?', 'What time is it?', 'Where is the class?']
+            answer: What time is the class?
+
+          - id: schedule-02
+            type: match
+            pairs:
+                - [mañana, morning]
+                - [tarde, afternoon]
+                - [noche, night]
+                - [mediodía, noon]
+                - [clase, class]
+
+          - id: schedule-03
+            type: gap
+            text: La tienda abre ___ las diez.
+            translation: The shop opens at ten.
+            choices: [a, en, de]
+            answers: [a]
+
+          - id: schedule-04
+            type: translate
+            from: es
+            prompt: Trabajo de las nueve a las cinco.
+            answers: ['I work from [nine|9] [to|until|till] [five|5].']
+
+          - id: schedule-05
+            type: build
+            from: en
+            prompt: The restaurant closes at eleven at night.
+            answer: El restaurante cierra a las once de la noche.
+            distractors: [abre, tarde]
+
+          - id: schedule-06
+            type: listen
+            mode: type
+            text: Como a la una de la tarde.
+            translation: I have lunch at one in the afternoon.
+
+          - id: schedule-07
+            type: translate
+            from: en
+            prompt: What time do you eat? (to a friend)
+            answers: ['¿A qué hora comes[ tú|]?']
+
+          - id: schedule-08
+            type: choose
+            from: en
+            prompt: at seven in the morning
+            choices: [a las siete de la mañana, a las siete de la tarde, son las siete de la mañana]
+            answer: a las siete de la mañana
+
+          - id: schedule-09
+            type: translate
+            from: en
+            prompt: The shop opens at nine in the morning.
+            answers: [La tienda abre a las nueve de la mañana.]
+
+          - id: schedule-10
+            type: gap
+            text: Estudio por la ___.
+            translation: I study at night.
+            answers: [noche]
+
+          - id: schedule-11
+            type: translate
+            from: es
+            prompt: Es muy temprano.
+            answers: [It is very early.]
+
+          - id: schedule-12
+            type: speak
+            text: La tienda abre a las nueve y cierra a las ocho.
+            translation: The shop opens at nine and closes at eight.
+
+    - id: days
+      title: Days of the week
+      tip: >-
+          The days are masculine and written in lower case. "On Monday" is el lunes and "on Mondays" los lunes,
+          with no word for "on". Lunes to viernes are the same in the plural; sábado and domingo add -s.
+      words:
+          [
+              lunes,
+              martes,
+              miércoles,
+              jueves,
+              viernes,
+              sábado,
+              sábados,
+              domingo,
+              domingos,
+              día,
+              semana,
+              hoy,
+              fin de semana,
+              fin,
+          ]
+      exercises:
+          - id: days-01
+            type: match
+            pairs:
+                - [lunes, Monday]
+                - [martes, Tuesday]
+                - [miércoles, Wednesday]
+                - [jueves, Thursday]
+                - [viernes, Friday]
+
+          - id: days-02
+            type: match
+            pairs:
+                - [sábado, Saturday]
+                - [domingo, Sunday]
+                - [hoy, today]
+                - [mañana, tomorrow]
+                - [semana, week]
+
+          - id: days-03
+            type: choose
+            prompt: Hoy es lunes.
+            choices: [Today is Monday., Tomorrow is Monday., Today is Sunday.]
+            answer: Today is Monday.
+
+          - id: days-04
+            type: gap
+            text: Trabajo de lunes ___ viernes.
+            translation: I work from Monday to Friday.
+            choices: [a, en]
+            answers: [a]
+
+          - id: days-05
+            type: translate
+            from: es
+            prompt: Mañana es sábado.
+            answers: [Tomorrow is Saturday.]
+
+          - id: days-06
+            type: listen
+            mode: pick
+            text: No trabajo los domingos.
+            translation: I don't work on Sundays.
+            choices: [No trabajo los domingos., No trabajo el domingo., No trabajo los sábados.]
+
+          - id: days-07
+            type: build
+            from: en
+            prompt: On Saturdays I eat with my family.
+            answer: Los sábados como con mi familia.
+            answers: [Como con mi familia los sábados.]
+            distractors: [el, en]
+
+          - id: days-08
+            type: translate
+            from: en
+            prompt: See you on Friday!
+            answers: ['¡Hasta el viernes!']
+
+          - id: days-09
+            type: choose
+            from: en
+            prompt: What day is it today?
+            choices: ['¿Qué día es hoy?', '¿Qué hora es hoy?', '¿Qué día es mañana?']
+            answer: ¿Qué día es hoy?
+
+          - id: days-10
+            type: translate
+            from: en
+            prompt: I study on Tuesdays and Thursdays.
+            answers: ['[Yo |]estudio los martes y [los |]jueves.']
+
+          - id: days-11
+            type: gap
+            text: El fin de ___ no trabajo.
+            translation: I don't work at the weekend.
+            answers: [semana]
+
+          - id: days-12
+            type: speak
+            text: Hoy es miércoles y mañana es jueves.
+            translation: Today is Wednesday and tomorrow is Thursday.
+
+    - id: dates
+      title: Months and birthdays
+      tip: >-
+          A date is el, the number, de and the month: el cinco de mayo. Months are written in lower case. For
+          the first of the month, Latin America says el primero and Spain el uno: both are accepted.
+      words:
+          [
+              enero,
+              febrero,
+              marzo,
+              abril,
+              mayo,
+              junio,
+              julio,
+              agosto,
+              septiembre,
+              octubre,
+              noviembre,
+              diciembre,
+              mes,
+              cumpleaños,
+              cuándo,
+              primero,
+              fecha,
+          ]
+      exercises:
+          - id: dates-01
+            type: match
+            pairs:
+                - [enero, January]
+                - [febrero, February]
+                - [marzo, March]
+                - [abril, April]
+                - [mayo, May]
+                - [junio, June]
+
+          - id: dates-02
+            type: match
+            pairs:
+                - [julio, July]
+                - [agosto, August]
+                - [septiembre, September]
+                - [octubre, October]
+                - [noviembre, November]
+                - [diciembre, December]
+
+          - id: dates-03
+            type: choose
+            prompt: ¿Cuándo es tu cumpleaños?
+            choices: ['When is your birthday?', 'How old are you?', "What's the date today?"]
+            answer: When is your birthday?
+
+          - id: dates-04
+            type: gap
+            text: Mi cumpleaños es el doce ___ mayo.
+            translation: My birthday is on the twelfth of May.
+            choices: [de, en, a]
+            answers: [de]
+
+          - id: dates-05
+            type: translate
+            from: en
+            prompt: Today is the third of March.
+            answers: ['Hoy es [el |]tres de marzo.']
+
+          - id: dates-06
+            type: listen
+            mode: type
+            text: Es el veinticinco de diciembre.
+            translation: It's the twenty-fifth of December.
+            answers: [Es el 25 de diciembre.]
+
+          - id: dates-07
+            type: translate
+            from: es
+            prompt: Mi cumpleaños es el primero de abril.
+            answers:
+                - My birthday is [on |]the first of April.
+                - My birthday is [on |]April [first|1st|1].
+
+          - id: dates-08
+            type: build
+            from: en
+            prompt: My birthday is in August.
+            answer: Mi cumpleaños es en agosto.
+            distractors: [de, el]
+
+          - id: dates-09
+            type: choose
+            from: en
+            prompt: the first of January
+            choices: [el primero de enero, el primero de junio, el primero de julio]
+            answer: el primero de enero
+
+          - id: dates-10
+            type: translate
+            from: en
+            prompt: When is your birthday? (to a friend)
+            answers: ['¿Cuándo es tu cumpleaños?']
+
+          - id: dates-11
+            type: translate
+            from: es
+            prompt: ¿Qué fecha es hoy?
+            answers: ["[What is the date today|What is today's date|What date is it today|What is the date]?"]
+
+          - id: dates-12
+            type: choose
+            prompt: un mes
+            choices: [a month, a week, a day]
+            answer: a month
+
+          - id: dates-13
+            type: speak
+            text: Mi cumpleaños es el treinta de octubre.
+            translation: My birthday is on the thirtieth of October.
+
+reading:
+    title: La semana de Valeria
+    text: |
+        Me llamo Valeria y soy de Buenos Aires, Argentina. Soy estudiante: estudio inglés en la universidad.
+        Los lunes, miércoles y viernes tengo clase a las nueve de la mañana. Es muy temprano, pero me gusta.
+        Los martes y jueves trabajo en una tienda, de las cuatro de la tarde a las ocho de la noche. La tienda cierra a las ocho y media.
+        Los sábados como con mi familia a las dos. El domingo no trabajo y no estudio: es mi día.
+        Hoy es jueves, veinte de marzo. Mañana es viernes, y el sábado es mi cumpleaños. ¡Tengo veintidós años el sábado!
+        ¿Y tú? ¿Cuándo es tu cumpleaños?
+
+test:
+    - id: time-test-01
+      type: choose
+      prompt: Son las dos menos cuarto.
+      choices: [It's a quarter to two., It's a quarter past two., It's half past two.]
+      answer: It's a quarter to two.
+
+    - id: time-test-02
+      type: gap
+      text: ___ las once y media.
+      translation: It's half past eleven.
+      choices: [Son, Es]
+      answers: [Son]
+
+    - id: time-test-03
+      type: translate
+      from: en
+      prompt: Today is Tuesday.
+      answers: [Hoy es martes.]
+
+    - id: time-test-04
+      type: translate
+      from: es
+      prompt: La clase es a las ocho de la mañana.
+      answers: ['The class is at [eight|8] [in the morning|a m].']
+
+    - id: time-test-05
+      type: build
+      from: en
+      prompt: I don't work on Sundays.
+      answer: No trabajo los domingos.
+      distractors: [el, domingo]
+
+    - id: time-test-06
+      type: listen
+      mode: type
+      text: Mi cumpleaños es el nueve de junio.
+      translation: My birthday is on the ninth of June.
+      answers: [Mi cumpleaños es el 9 de junio.]
+
+    - id: time-test-07
+      type: choose
+      from: en
+      prompt: seventy-four
+      choices: [setenta y cuatro, sesenta y cuatro, cuarenta y siete]
+      answer: setenta y cuatro
+
+    - id: time-test-08
+      type: gap
+      text: ¿A qué ___ abre la tienda?
+      translation: What time does the shop open?
+      choices: [hora, día, fecha]
+      answers: [hora]
+
+    - id: time-test-09
+      type: translate
+      from: en
+      prompt: It's one o'clock.
+      answers: ['Es la una[ en punto|].']
+
+    - id: time-test-10
+      type: translate
+      from: es
+      prompt: Los viernes estudio por la tarde.
+      answers:
+          - On Fridays I study in the [afternoon|evening].
+          - I study on Friday [afternoons|evenings].
+          - I study in the [afternoon|evening] on Fridays.
