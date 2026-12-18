@@ -23,13 +23,17 @@ type User struct {
 	StripeCustomerID      *string          `json:"-"`
 	OnboardingDismissedAt *time.Time       `json:"-"`
 	// The Discord account linked in Settings, for the community bot.
-	DiscordID       *string    `json:"-"`
-	DiscordUsername *string    `json:"discord_username"`
-	IsAdmin         bool       `json:"is_admin"`
-	SuspendedAt     *time.Time `json:"-"`
-	LastSeenAt      *time.Time `json:"-"`
-	CreatedAt       time.Time  `json:"created_at"`
-	UpdatedAt       time.Time  `json:"updated_at"`
+	DiscordID       *string `json:"-"`
+	DiscordUsername *string `json:"discord_username"`
+	IsAdmin         bool    `json:"is_admin"`
+	// The XP a day of guided courses, reviews and reading aims for.
+	DailyGoal     int64      `json:"-" db:",default"`
+	StreakFreezes int64      `json:"-" db:",default"`
+	TimeZone      *string    `json:"-"`
+	SuspendedAt   *time.Time `json:"-"`
+	LastSeenAt    *time.Time `json:"-"`
+	CreatedAt     time.Time  `json:"created_at"`
+	UpdatedAt     time.Time  `json:"updated_at"`
 }
 
 func (u User) AuthIdentifier() string {
