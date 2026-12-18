@@ -1,0 +1,698 @@
+id: getting-around
+title: Getting around
+description: Travel by bus, train and metro, go somewhere with someone, ask the way and buy a ticket.
+cefr: A2
+
+words:
+    # Lesson by-bus
+    - { text: ї́хати, gloss: to go (by vehicle); to drive; to ride }
+    - { text: ї́ду, gloss: "I'm going (by vehicle)", lemma: ї́хати }
+    - { text: ї́деш, gloss: "you're going (by vehicle; to a friend)", lemma: ї́хати }
+    - { text: ї́де, gloss: "he's going; she's going (by vehicle)", lemma: ї́хати }
+    - { text: ї́демо, gloss: "we're going (by vehicle)", lemma: ї́хати }
+    - { text: ї́дете, gloss: "you're going (by vehicle; formal or to several)", lemma: ї́хати }
+    - { text: ї́дуть, gloss: "they're going (by vehicle)", lemma: ї́хати }
+    - { text: авто́бус, gloss: bus }
+    - { text: авто́бусом, gloss: by bus, lemma: авто́бус }
+    - { text: трамва́й, gloss: tram }
+    - { text: трамва́єм, gloss: by tram, lemma: трамва́й }
+    - { text: по́їзд, gloss: train }
+    - { text: по́їздом, gloss: by train, lemma: по́їзд }
+    - { text: маши́на, gloss: car }
+    - { text: маши́ною, gloss: by car, lemma: маши́на }
+    - { text: метро́, gloss: metro; underground; subway }
+    - { text: таксі́, gloss: taxi }
+    - { text: робо́ту, gloss: 'work (after на, where to)', lemma: робо́та }
+    - { text: шко́лу, gloss: 'school (after у, в, where to)', lemma: шко́ла }
+    - { text: додо́му, gloss: home (where to) }
+
+    # Lesson with-someone
+    - { text: дру́гом, gloss: friend (after з), lemma: друг }
+    - { text: бра́том, gloss: brother (after з), lemma: брат }
+    - { text: чолові́ком, gloss: husband; man (after з), lemma: чолові́к }
+    - { text: ма́мою, gloss: mum (after з), lemma: ма́ма }
+    - { text: сестро́ю, gloss: sister (after з), lemma: сестра́ }
+    - { text: дружи́ною, gloss: wife (after з), lemma: дружи́на }
+    - { text: ді́тьми, gloss: children (after з), lemma: дити́на }
+    - { text: молоко́м, gloss: milk (after з), lemma: молоко́ }
+    - { text: цу́кром, gloss: sugar (after з), lemma: цу́кор }
+    - { text: мно́ю, gloss: me (after зі) }
+    - { text: тобо́ю, gloss: you (after з; to a friend) }
+    - { text: на́ми, gloss: us (after з) }
+    - { text: ва́ми, gloss: you (after з; formal or to several) }
+
+    # Lesson the-way
+    - { text: ви́бачте, gloss: excuse me; sorry (formal) }
+    - { text: скажі́ть, gloss: tell me; could you tell me (formal), lemma: сказа́ти }
+    - { text: сказа́ти, gloss: to say; to tell }
+    - { text: дійти́, gloss: to get to (on foot); to reach }
+    - { text: вокза́л, gloss: railway station }
+    - { text: вокза́лу, gloss: station (after до), lemma: вокза́л }
+    - { text: вокза́лі, gloss: station (after на), lemma: вокза́л }
+    - { text: музе́й, gloss: museum }
+    - { text: музе́ю, gloss: museum (after до), lemma: музе́й }
+    - { text: це́нтру, gloss: centre (after до), lemma: це́нтр }
+    - { text: зупи́нка, gloss: stop (of a bus or tram) }
+    - { text: зупи́нки, gloss: stop (after до), lemma: зупи́нка }
+    - { text: пря́мо, gloss: straight on; straight ahead }
+    - { text: ліво́руч, gloss: on the left; to the left }
+    - { text: право́руч, gloss: on the right; to the right }
+    - { text: поверні́ть, gloss: turn (formal) }
+    - { text: іді́ть, gloss: go; walk (formal), lemma: іти́ }
+    - { text: дале́ко, gloss: far; far away }
+    - { text: бли́зько, gloss: near; close }
+
+    # Lesson going
+    - { text: куди́, gloss: where to }
+    - { text: іти́, gloss: 'to go (on foot, one trip); to walk' }
+    - { text: іду́, gloss: "I'm going (on foot)", lemma: іти́ }
+    - { text: йду, gloss: "I'm going (on foot; after a vowel)", lemma: іти́ }
+    - { text: іде́ш, gloss: "you're going (on foot; to a friend)", lemma: іти́ }
+    - { text: іде́, gloss: "he's going; she's going (on foot)", lemma: іти́ }
+    - { text: йде, gloss: "he's going; she's going (on foot; after a vowel)", lemma: іти́ }
+    - { text: ідемо́, gloss: "we're going (on foot); let's go", lemma: іти́ }
+    - { text: іду́ть, gloss: "they're going (on foot)", lemma: іти́ }
+    - { text: йду́ть, gloss: "they're going (on foot; after a vowel)", lemma: іти́ }
+    - { text: ходи́ти, gloss: 'to go (on foot, again and again); to walk' }
+    - { text: ходжу́, gloss: 'I go (on foot, regularly)', lemma: ходи́ти }
+    - { text: хо́диш, gloss: 'you go (on foot, regularly; to a friend)', lemma: ходи́ти }
+    - { text: хо́дить, gloss: 'he goes; she goes (on foot, regularly)', lemma: ходи́ти }
+    - { text: хо́димо, gloss: 'we go (on foot, regularly)', lemma: ходи́ти }
+    - { text: ї́здити, gloss: 'to go (by vehicle, again and again); to travel' }
+    - { text: ї́жджу, gloss: 'I go (by vehicle, regularly)', lemma: ї́здити }
+    - { text: ї́здиш, gloss: 'you go (by vehicle, regularly; to a friend)', lemma: ї́здити }
+    - { text: ї́здить, gloss: 'he goes; she goes (by vehicle, regularly)', lemma: ї́здити }
+
+    # Lesson tickets
+    - { text: квито́к, gloss: ticket }
+    - { text: квитки́, gloss: tickets, lemma: квито́к }
+    - { text: коли́, gloss: when }
+    - { text: відправля́ється, gloss: leaves; departs (of a train or bus), lemma: відправля́тися }
+    - { text: відправля́тися, gloss: to leave; to depart }
+    - { text: прибува́є, gloss: arrives (of a train or bus), lemma: прибува́ти }
+    - { text: прибува́ти, gloss: to arrive }
+    - { text: мі́сце, gloss: place; seat }
+    - { text: ваго́н, gloss: carriage; car (of a train) }
+    - { text: туди́, gloss: there (where to) }
+    - { text: наза́д, gloss: back }
+    - { text: каси́рка, gloss: cashier; ticket clerk (a woman) }
+    - { text: купу́є, gloss: buys; is buying, lemma: купува́ти }
+    - { text: купува́ти, gloss: 'to buy (again and again, or in progress)' }
+
+lessons:
+    - id: by-bus
+      title: By bus, by train
+      tip: >-
+          How you travel takes the instrumental: авто́бус, авто́бусом; маши́на, маши́ною; трамва́й, трамва́єм. Ї́хати is
+          to go by vehicle: Я ї́ду на робо́ту авто́бусом. "Where to" takes the accusative: на робо́ту, у шко́лу. Метро́
+          and таксі́ never change.
+      words:
+          [
+              ї́хати,
+              ї́ду,
+              ї́деш,
+              ї́де,
+              ї́демо,
+              ї́дете,
+              ї́дуть,
+              авто́бус,
+              авто́бусом,
+              трамва́й,
+              трамва́єм,
+              по́їзд,
+              по́їздом,
+              маши́на,
+              маши́ною,
+              метро́,
+              таксі́,
+              робо́ту,
+              шко́лу,
+              додо́му,
+          ]
+      exercises:
+          - id: by-bus-01
+            type: choose
+            prompt: Я ї́ду на робо́ту авто́бусом.
+            choices: [I go to work by bus., I go to work by tram., I work on a bus.]
+            answer: I go to work by bus.
+
+          - id: by-bus-02
+            type: match
+            pairs:
+                - [авто́бусом, by bus]
+                - [трамва́єм, by tram]
+                - [по́їздом, by train]
+                - [маши́ною, by car]
+                - [додо́му, home]
+
+          - id: by-bus-03
+            type: gap
+            text: Ми ї́демо до Льво́ва ___.
+            translation: "We're going to Lviv by train."
+            choices: [по́їздом, по́їзд]
+            answers: [по́їздом]
+
+          - id: by-bus-04
+            type: gap
+            text: Ти ___ додо́му?
+            translation: Are you going home?
+            choices: [ї́деш, ї́ду, ї́де]
+            answers: [ї́деш]
+
+          - id: by-bus-05
+            type: translate
+            from: uk
+            prompt: Ді́ти ї́дуть у шко́лу трамва́єм.
+            answers: ['The children [go|are going] to school by tram.', 'The kids [go|are going] to school by tram.']
+
+          - id: by-bus-06
+            type: listen
+            mode: pick
+            text: Вона́ ї́де на робо́ту маши́ною.
+            translation: She drives to work.
+            choices: [Вона́ ї́де на робо́ту маши́ною., Вона́ ї́де на робо́ту метро́., Він ї́де додо́му маши́ною.]
+
+          - id: by-bus-07
+            type: build
+            from: en
+            prompt: "I'm going home by metro."
+            answer: Я ї́ду додо́му метро́.
+            answers: [Я ї́ду метро́ додо́му.]
+            distractors: [ї́де, авто́бус]
+
+          - id: by-bus-08
+            type: translate
+            from: en
+            prompt: "We're going home."
+            answers: ['[Ми |]ї́демо додо́му.']
+
+          - id: by-bus-09
+            type: choose
+            from: en
+            prompt: by car
+            choices: [маши́ною, маши́на, на маши́на]
+            answer: маши́ною
+
+          - id: by-bus-10
+            type: listen
+            mode: type
+            text: Вони́ ї́дуть на таксі́.
+            translation: "They're going by taxi."
+
+          - id: by-bus-11
+            type: speak
+            text: Я ї́ду на робо́ту авто́бусом, а ти?
+            translation: I go to work by bus, and you?
+
+    - id: with-someone
+      title: With a friend
+      tip: >-
+          З ("with") takes the instrumental. Masculine and neuter nouns end in -ом or -ем: з дру́гом, з молоко́м.
+          Feminine ones end in -ою or -ею: з ма́мою, з сестро́ю. "With me" is зі мно́ю, "with you" з тобо́ю or з ва́ми.
+      words: [дру́гом, бра́том, чолові́ком, ма́мою, сестро́ю, дружи́ною, ді́тьми, молоко́м, цу́кром, мно́ю, тобо́ю, на́ми, ва́ми]
+      exercises:
+          - id: with-someone-01
+            type: choose
+            prompt: Ка́ва з молоко́м, будь ла́ска.
+            choices: ['Coffee with milk, please.', 'Tea with milk, please.', 'Coffee with sugar, please.']
+            answer: Coffee with milk, please.
+
+          - id: with-someone-02
+            type: gap
+            text: Я ї́ду до Оде́си з ___.
+            translation: "I'm going to Odesa with my sister."
+            choices: [сестро́ю, сестра́]
+            answers: [сестро́ю]
+
+          - id: with-someone-03
+            type: gap
+            text: Він живе́ з ___.
+            translation: He lives with his brother.
+            choices: [бра́том, брат]
+            answers: [бра́том]
+
+          - id: with-someone-04
+            type: match
+            pairs:
+                - [зі мно́ю, with me]
+                - [з тобо́ю, with you]
+                - [з на́ми, with us]
+                - [з ма́мою, with mum]
+                - [з ді́тьми, with the children]
+
+          - id: with-someone-05
+            type: translate
+            from: uk
+            prompt: Ти пʼєш чай з цу́кром?
+            answers: ['Do you [take|have|drink] [your |]tea with sugar?', 'Do you take sugar in your tea?']
+
+          - id: with-someone-06
+            type: listen
+            mode: pick
+            text: Ти ї́деш зі мно́ю?
+            translation: 'Are you coming with me?'
+            choices: ['Ти ї́деш зі мно́ю?', 'Ти ї́деш з на́ми?', 'Ви ї́дете зі мно́ю?']
+
+          - id: with-someone-07
+            type: build
+            from: en
+            prompt: She lives with her husband and children.
+            answer: Вона́ живе́ з чолові́ком і ді́тьми.
+            distractors: [ді́ти, чолові́к]
+
+          - id: with-someone-08
+            type: translate
+            from: en
+            prompt: "I'm going to Lviv with a friend."
+            answers: ['[Я |]ї́ду до Льво́ва з дру́гом.', '[Я |]ї́ду з дру́гом до Льво́ва.']
+
+          - id: with-someone-09
+            type: gap
+            text: Мо́жна з ___?
+            translation: Can I come with you? (formal)
+            choices: [ва́ми, вам, вас]
+            answers: [ва́ми]
+
+          - id: with-someone-10
+            type: listen
+            mode: type
+            text: Я вече́ряю з дружи́ною.
+            translation: "I'm having dinner with my wife."
+
+          - id: with-someone-11
+            type: speak
+            text: Ми ї́демо з ма́мою на ри́нок.
+            translation: 'Mum and I are going to the market.'
+
+    - id: the-way
+      title: Asking the way
+      tip: >-
+          Ask strangers with ви: Ви́бачте, скажі́ть, будь ла́ска, як дійти́ до вокза́лу?. До ("to", "as far as") takes the
+          genitive: вокза́л, до вокза́лу; зупи́нка, до зупи́нки. Polite instructions end in -іть: іді́ть, поверні́ть.
+      words:
+          [
+              ви́бачте,
+              скажі́ть,
+              сказа́ти,
+              дійти́,
+              вокза́л,
+              вокза́лу,
+              вокза́лі,
+              музе́й,
+              музе́ю,
+              це́нтру,
+              зупи́нка,
+              зупи́нки,
+              пря́мо,
+              ліво́руч,
+              право́руч,
+              поверні́ть,
+              іді́ть,
+              дале́ко,
+              бли́зько,
+          ]
+      exercises:
+          - id: the-way-01
+            type: choose
+            prompt: Ви́бачте, як дійти́ до вокза́лу?
+            choices:
+                [
+                    'Excuse me, how do I get to the station?',
+                    'Excuse me, where is the bus stop?',
+                    'Excuse me, is the station far?',
+                ]
+            answer: Excuse me, how do I get to the station?
+
+          - id: the-way-02
+            type: match
+            pairs:
+                - [пря́мо, straight on]
+                - [ліво́руч, on the left]
+                - [право́руч, on the right]
+                - [дале́ко, far]
+                - [бли́зько, near]
+
+          - id: the-way-03
+            type: gap
+            text: Як дійти́ до ___?
+            translation: How do I get to the museum?
+            choices: [музе́ю, музе́й]
+            answers: [музе́ю]
+
+          - id: the-way-04
+            type: gap
+            text: Іді́ть пря́мо, по́тім ___ право́руч.
+            translation: Go straight on, then turn right.
+            choices: [поверні́ть, іді́ть]
+            answers: [поверні́ть]
+
+          - id: the-way-05
+            type: translate
+            from: uk
+            prompt: Зупи́нка ду́же бли́зько, ліво́руч.
+            answers: ['The [bus |tram |]stop is very [near|close], on the left.']
+
+          - id: the-way-06
+            type: listen
+            mode: pick
+            text: Скажі́ть, будь ла́ска, де метро́?
+            translation: Could you tell me where the metro is, please?
+            choices: ['Скажі́ть, будь ла́ска, де метро́?', 'Скажі́ть, будь ла́ска, де вокза́л?', 'Ви́бачте, це метро́?']
+
+          - id: the-way-07
+            type: build
+            from: en
+            prompt: Excuse me, is the centre far?
+            answer: Ви́бачте, центр дале́ко?
+            answers: ['Ви́бачте, дале́ко центр?']
+            distractors: [бли́зько, це́нтру]
+
+          - id: the-way-08
+            type: translate
+            from: en
+            prompt: Go straight on, then left. (formal)
+            answers:
+                [
+                    'Іді́ть пря́мо, по́тім ліво́руч.',
+                    'Іді́ть пря́мо, а по́тім ліво́руч.',
+                    'Іді́ть пря́мо, по́тім поверні́ть ліво́руч.',
+                ]
+
+          - id: the-way-09
+            type: translate
+            from: en
+            prompt: How do I get to the bus stop?
+            answers: ['Як дійти́ до зупи́нки?']
+
+          - id: the-way-10
+            type: choose
+            from: en
+            prompt: to the station
+            choices: [до вокза́лу, до вокза́л, на вокза́лі]
+            answer: до вокза́лу
+
+          - id: the-way-11
+            type: listen
+            mode: type
+            text: Музе́й право́руч.
+            translation: The museum is on the right.
+
+          - id: the-way-12
+            type: speak
+            text: Ви́бачте, скажі́ть, будь ла́ска, як дійти́ до це́нтру?
+            translation: Excuse me, could you tell me how to get to the centre, please?
+
+    - id: going
+      title: Going and going again
+      tip: >-
+          Ukrainian has two verbs for each kind of going. Іти́ and ї́хати are one trip, happening now: Я іду́ в парк, "I'm
+          going to the park". Ходи́ти and ї́здити are trips made again and again: Я ча́сто ходжу́ в парк. After a vowel,
+          іду́ often becomes йду. Куди́? asks "where to?".
+      words:
+          [
+              куди́,
+              іти́,
+              іду́,
+              йду,
+              іде́ш,
+              іде́,
+              йде,
+              ідемо́,
+              іду́ть,
+              йду́ть,
+              ходи́ти,
+              ходжу́,
+              хо́диш,
+              хо́дить,
+              хо́димо,
+              ї́здити,
+              ї́жджу,
+              ї́здиш,
+              ї́здить,
+          ]
+      exercises:
+          - id: going-01
+            type: choose
+            prompt: Куди́ ти іде́ш?
+            choices: ['Where are you going?', 'Where do you live?', 'When are you going?']
+            answer: Where are you going?
+
+          - id: going-02
+            type: choose
+            prompt: Я ча́сто ходжу́ в парк.
+            choices: [I often go to the park., "I'm going to the park now.", I never go to the park.]
+            answer: I often go to the park.
+
+          - id: going-03
+            type: gap
+            text: Зара́з я ___ в магази́н.
+            translation: "I'm going to the shop now."
+            choices: [іду́, ходжу́]
+            answers: [іду́]
+
+          - id: going-04
+            type: gap
+            text: Ми ча́сто ___ в музе́й.
+            translation: We often go to the museum.
+            choices: [хо́димо, ідемо́]
+            answers: [хо́димо]
+
+          - id: going-05
+            type: gap
+            text: Ти ча́сто ___ до Ки́єва?
+            translation: Do you often go to Kyiv?
+            choices: [ї́здиш, ї́деш]
+            answers: [ї́здиш]
+
+          - id: going-06
+            type: match
+            pairs:
+                - [іду́, "I'm going (on foot)"]
+                - [ходжу́, I go (on foot) regularly]
+                - [ї́ду, "I'm going (by vehicle)"]
+                - [ї́жджу, I go (by vehicle) regularly]
+                - [куди́, where to]
+
+          - id: going-07
+            type: translate
+            from: uk
+            prompt: Вона́ за́вжди хо́дить на робо́ту.
+            answers: ['She always [walks|goes] to work.', 'She always goes to work on foot.']
+
+          - id: going-08
+            type: listen
+            mode: pick
+            text: Він зара́з іде́ додо́му.
+            translation: "He's walking home now."
+            choices: [Він зара́з іде́ додо́му., Він ча́сто хо́дить додо́му., Він зара́з ї́де додо́му.]
+
+          - id: going-09
+            type: build
+            from: en
+            prompt: I often go to Lviv by train.
+            answer: Я ча́сто ї́жджу до Льво́ва по́їздом.
+            answers: [Я ча́сто ї́жджу по́їздом до Льво́ва., До Льво́ва я ча́сто ї́жджу по́їздом.]
+            distractors: [ї́ду, іду́]
+
+          - id: going-10
+            type: translate
+            from: en
+            prompt: Where are they going? (on foot)
+            answers: ['Куди́ вони́ іду́ть?', 'Куди́ вони́ йду́ть?', 'Вони́ куди́ йду́ть?']
+
+          - id: going-11
+            type: speak
+            text: Куди́ ти іде́ш? Я йду в парк.
+            translation: "Where are you going? I'm going to the park."
+
+    - id: tickets
+      title: A ticket to Lviv
+      tip: >-
+          At the ticket office, say where to with до and the genitive: оди́н квито́к до Льво́ва, до Оде́си. Коли́? asks
+          "when?". "There and back" is туди́ і наза́д.
+      words:
+          [
+              квито́к,
+              квитки́,
+              коли́,
+              відправля́ється,
+              відправля́тися,
+              прибува́є,
+              прибува́ти,
+              мі́сце,
+              ваго́н,
+              туди́,
+              наза́д,
+              каси́рка,
+              купу́є,
+              купува́ти,
+          ]
+      exercises:
+          - id: tickets-01
+            type: choose
+            prompt: Оди́н квито́к до Оде́си, будь ла́ска.
+            choices: ['One ticket to Odesa, please.', 'Two tickets to Odesa, please.', 'One ticket from Odesa, please.']
+            answer: One ticket to Odesa, please.
+
+          - id: tickets-02
+            type: match
+            pairs:
+                - [квито́к, ticket]
+                - [коли́, when]
+                - [мі́сце, seat]
+                - [ваго́н, carriage]
+                - [наза́д, back]
+
+          - id: tickets-03
+            type: gap
+            text: Коли́ ___ по́їзд до Ки́єва?
+            translation: When does the train to Kyiv leave?
+            choices: [відправля́ється, прибува́є]
+            answers: [відправля́ється]
+
+          - id: tickets-04
+            type: translate
+            from: uk
+            prompt: По́їзд прибува́є о шо́стій ве́чора.
+            answers:
+                [
+                    'The train arrives at six [in the evening|pm|p.m.|].',
+                    "The train arrives at six o'clock [in the evening|].",
+                ]
+
+          - id: tickets-05
+            type: listen
+            mode: pick
+            text: Два квитки́ до Льво́ва.
+            translation: Two tickets to Lviv.
+            choices: [Два квитки́ до Льво́ва., Оди́н квито́к до Льво́ва., Два квитки́ до Ки́єва.]
+
+          - id: tickets-06
+            type: build
+            from: en
+            prompt: A ticket there and back, please.
+            answer: Квито́к туди́ і наза́д, будь ла́ска.
+            distractors: [квитки́, куди́]
+
+          - id: tickets-07
+            type: translate
+            from: en
+            prompt: When does the bus leave?
+            answers: ['Коли́ відправля́ється авто́бус?', 'Коли́ авто́бус відправля́ється?']
+
+          - id: tickets-08
+            type: translate
+            from: uk
+            prompt: Ваго́н чоти́ри, мі́сце два́дцять оди́н.
+            answers:
+                [
+                    'Carriage four, seat twenty-one.',
+                    'Car four, seat twenty-one.',
+                    'Carriage 4, seat 21.',
+                    'Car 4, seat 21.',
+                ]
+
+          - id: tickets-09
+            type: choose
+            from: en
+            prompt: She's buying tickets.
+            choices: [Вона́ купу́є квитки́., Вона́ купу́є квито́к., Вона́ прибува́є.]
+            answer: Вона́ купу́є квитки́.
+
+          - id: tickets-10
+            type: listen
+            mode: type
+            text: Коли́ прибува́є по́їзд?
+            translation: When does the train arrive?
+
+          - id: tickets-11
+            type: speak
+            text: До́брий день! Оди́н квито́к до Ки́єва, будь ла́ска.
+            translation: Hello! One ticket to Kyiv, please.
+
+reading:
+    title: По́їздом до Льво́ва
+    text: |
+        Е́мма зара́з у Ки́єві. За́втра вона́ ї́де до Льво́ва по́їздом. Там живе́ її́ по́друга Окса́на.
+        Е́мма: Ви́бачте, скажі́ть, будь ла́ска, як дійти́ до вокза́лу?
+        Чолові́к: Вокза́л недале́ко. Іді́ть пря́мо, по́тім поверні́ть ліво́руч. Або́ мо́жна ї́хати метро́.
+        Е́мма: Дя́кую!
+        На вокза́лі Е́мма купу́є квито́к.
+        Е́мма: До́брий день! Оди́н квито́к до Льво́ва на за́втра, будь ла́ска.
+        Каси́рка: О сьо́мій ра́нку чи о тре́тій дня?
+        Е́мма: О сьо́мій, будь ла́ска. А коли́ по́їзд прибува́є у Львів?
+        Каси́рка: Об одина́дцятій. Ось ваш квито́к: ваго́н пʼять, мі́сце два́дцять.
+        Е́мма: Дя́кую! До поба́чення!
+        Е́мма ду́же лю́бить ї́здити по́їздом. У Ло́ндоні вона́ ча́сто ї́здить на робо́ту метро́, а тут лю́бить ї́здити трамва́єм.
+
+test:
+    - id: getting-around-test-01
+      type: choose
+      prompt: Куди́ ви ї́дете?
+      choices: ['Where are you going?', 'Where do you live?', 'When are you going?']
+      answer: Where are you going?
+
+    - id: getting-around-test-02
+      type: gap
+      text: Він ї́де на робо́ту ___.
+      translation: He goes to work by bus.
+      choices: [авто́бусом, авто́бус]
+      answers: [авто́бусом]
+
+    - id: getting-around-test-03
+      type: translate
+      from: uk
+      prompt: Ми ча́сто хо́димо в парк з ді́тьми.
+      answers: ['We often go to the park with the children.', 'We often go to the park with [our|the] [children|kids].']
+
+    - id: getting-around-test-04
+      type: build
+      from: en
+      prompt: Excuse me, how do I get to the museum?
+      answer: Ви́бачте, як дійти́ до музе́ю?
+      distractors: [музе́й, куди́]
+
+    - id: getting-around-test-05
+      type: listen
+      mode: pick
+      text: Поверні́ть право́руч.
+      translation: Turn right.
+      choices: [Поверні́ть право́руч., Поверні́ть ліво́руч., Іді́ть пря́мо.]
+
+    - id: getting-around-test-06
+      type: gap
+      text: Ти ї́деш з ___?
+      translation: Are you coming with us?
+      choices: [на́ми, нас]
+      answers: [на́ми]
+
+    - id: getting-around-test-07
+      type: translate
+      from: en
+      prompt: I often go to Odesa.
+      answers: ['[Я |]ча́сто ї́жджу до Оде́си.', 'До Оде́си я ча́сто ї́жджу.', '[Я |]ча́сто ї́жджу в Оде́су.']
+
+    - id: getting-around-test-08
+      type: choose
+      from: en
+      prompt: with my sister
+      choices: [з сестро́ю, з сестра́, до сестро́ю]
+      answer: з сестро́ю
+
+    - id: getting-around-test-09
+      type: listen
+      mode: type
+      text: Коли́ відправля́ється по́їзд до Оде́си?
+      translation: When does the train to Odesa leave?
+
+    - id: getting-around-test-10
+      type: translate
+      from: uk
+      prompt: Вокза́л дале́ко?
+      answers:
+          [
+              'Is the station far?',
+              'Is the station far away?',
+              'Is the railway station far?',
+              'Is the train station far?',
+          ]

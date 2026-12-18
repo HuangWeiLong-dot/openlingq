@@ -327,7 +327,7 @@ lessons:
           - id: letters-soft-01
             type: choose
             prompt: До́брий день!
-            choices: [Hello!, Thank you!, Hi there, Mum!]
+            choices: ['Hello!', 'Thank you!', 'Hi there, Mum!']
             answer: Hello!
 
           - id: letters-soft-02
