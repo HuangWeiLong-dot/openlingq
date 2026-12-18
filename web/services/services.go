@@ -101,6 +101,7 @@ func New(env *config.Env, app *laravel.App) Services {
 			Dir:           env.String("PHONON_DIR", ""),
 			URL:           env.String("PHONON_URL", ""),
 			Hub:           env.String("PHONON_HUB_URL", "https://huggingface.co"),
+			Releases:      env.String("PHONON_RELEASES_URL", "https://github.com/gradium-ai/xn-ptts/releases/download"),
 		},
 		DictionaryURL:  env.String("DICTIONARY_URL", "https://en.wiktionary.org/api/rest_v1"),
 		Registration:   env.Bool("REGISTRATION_ENABLED", true),

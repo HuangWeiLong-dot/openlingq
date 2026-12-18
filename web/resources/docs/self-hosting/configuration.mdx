@@ -370,7 +370,7 @@ The folder `speech:download` writes to and the server serves at `/speech`, one s
 
 <Field name="PHONON_URL" type="string">
 
-Where devices fetch the files instead of this server, such as a CDN holding the same folders (`https://cdn.example.com/speech`, then `/es/model.q8.gguf`). Every language listed is then offered without checking for its files.
+Where devices fetch the files instead of this server, such as a CDN holding the same folders (`https://cdn.example.com/speech`, then `/es/model.q8.gguf`). Every language listed is then offered without checking for its files. The Core ML bundle for iOS is offered at `<language>/coreml/` there for English, and for another language once its bundle is in this server's folder too.
 
 </Field>
 
@@ -380,7 +380,35 @@ Where the English checkpoint is fetched from before it is downloaded, and where 
 
 </Field>
 
+<Field name="PHONON_RELEASES_URL" type="string" default="https://github.com/gradium-ai/xn-ptts/releases/download">
+
+Where `speech:download` fetches the published Core ML bundles from: xn-ptts's GitHub releases, or a mirror of them.
+
+</Field>
+
 </TypeTable>
+
+### Core ML bundles for iOS
+
+The iOS app runs Phonon through Core ML, which needs the checkpoint exported as a Core ML bundle: a folder holding a `bundle.json` and the files it lists (the models, the tokenizer and the voices), made by the `export_coreml` example of [xn-ptts](https://github.com/gradium-ai/xn-ptts). The server offers a language's bundle to the app as `files.coreml` once it is in `storage/app/speech/<language>/coreml/`, served at `/speech/<language>/coreml/`. Without one, iOS reads that language with the system's voices; the web app and Android don't use it.
+
+**English is published.** `speech:download en` also fetches `phonon-31m-en-coreml.zip` (about 96 MB) from xn-ptts's release, checks its SHA-256 and every file `bundle.json` lists, and unpacks it. Pass `--no-coreml` to skip it.
+
+**Export one for another language yourself.** No bundle is published for the CC BY-NC checkpoints, and OpenLingQ never ships or redistributes one: an export carries the checkpoint's licence, so serve it only on a server that may offer that checkpoint (`PHONON_NONCOMMERCIAL=true`), and never put it in a public repository or a public download. On any machine with Rust:
+
+1. Accept the model's terms on Hugging Face and create a read token, as for `speech:download`.
+2. Get xn-ptts at the release the apps use, and export the checkpoint at the revision `speech:download` uses (it prints it, and writes it to `phonon.json`):
+
+   ```bash
+   git clone --branch v0.9.0 https://github.com/gradium-ai/xn-ptts && cd xn-ptts
+   HF_TOKEN=hf_... cargo run --release -p ptts --example export_coreml --features hub -- \
+     --model hf://gradium/phonon-40m-es@<revision> out/phonon-40m-es
+   ```
+
+3. Check that `out/phonon-40m-es/bundle.json` lists the voice the table names (`voices/Nerea.safetensors` for Spanish). If the checkpoint has no such voice, add `--voices` with a folder of voice files named after their voices.
+4. Copy the folder's contents to `storage/app/speech/es/coreml/`, so that `storage/app/speech/es/coreml/bundle.json` exists, and run `speech:download es`: it checks every file of the bundle against `bundle.json` and says whether iOS will use it.
+
+A new export replaces the folder whole; the app notices the new `bundle.json` and downloads the bundle again.
 
 ## Dictionary
 

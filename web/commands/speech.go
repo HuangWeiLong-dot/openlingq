@@ -6,6 +6,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 
@@ -21,7 +22,8 @@ import (
 // Face into the folder the server serves them from, so browsers and the apps
 // speak those languages on the device without reaching the Hub.
 type DownloadSpeech struct {
-	token string
+	token    string
+	noCoreML bool
 }
 
 func (*DownloadSpeech) Name() string { return "speech:download" }
@@ -31,6 +33,7 @@ func (*DownloadSpeech) Description() string {
 
 func (d *DownloadSpeech) Flags(flags *flag.FlagSet) {
 	flags.StringVar(&d.token, "token", "", "A Hugging Face access token, for the gated checkpoints (default: $HF_TOKEN)")
+	flags.BoolVar(&d.noCoreML, "no-coreml", false, "Skip the Core ML bundles that iOS runs")
 }
 
 func (*DownloadSpeech) Arguments() []laravel.Argument {
@@ -74,10 +77,45 @@ func (d *DownloadSpeech) Run(ctx context.Context, c *console.Console) error {
 		}
 		c.Successf("%s is in %s.", language, folder)
 
+		if !d.noCoreML {
+			if err := d.coreML(ctx, c, settings, language, model, folder); err != nil {
+				return err
+			}
+		}
+
 		if !settings.Allowed(language) {
 			c.Warn(offHint(settings, language, model))
 		}
 	}
+
+	return nil
+}
+
+// coreML fetches the language's published Core ML bundle, for iOS, or says
+// how to export one.
+func (d *DownloadSpeech) coreML(ctx context.Context, c *console.Console, settings speech.Settings, language string, model speech.Model, folder string) error {
+	bundle := filepath.Join(folder, speech.CoreMLFolder)
+	if model.CoreML == nil {
+		if speech.IsBundle(bundle) {
+			if err := speech.VerifyBundle(bundle); err != nil {
+				c.Errorf("The Core ML bundle in %s is broken: %v. Export it again.", bundle, err)
+				return console.Exit(1)
+			}
+			c.Successf("%s: the Core ML bundle in %s is whole; iOS speaks with it.", language, bundle)
+			return nil
+		}
+		c.Info(fmt.Sprintf("%s: no Core ML bundle is published, so iOS uses the system's voices. To export one into %s, "+
+			"see /docs/self-hosting/configuration, Core ML bundles for iOS.", language, bundle))
+		return nil
+	}
+
+	err := speech.DownloadCoreML(ctx, settings.Releases, *model.CoreML, folder, func(size int64) {
+		c.Step(fmt.Sprintf("%s (%s)", model.CoreML.Asset, megabytes(size)))
+	})
+	if err != nil {
+		return fmt.Errorf("core ml bundle: %w", err)
+	}
+	c.Successf("%s: the Core ML bundle for iOS is in %s.", language, bundle)
 
 	return nil
 }

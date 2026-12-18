@@ -48,6 +48,7 @@ import (
 	"app/handlers/sessions"
 	"app/handlers/sitemaps"
 	"app/handlers/sociallogin"
+	"app/handlers/speechbundles"
 	"app/handlers/speechfiles"
 	"app/handlers/studylanguages"
 	"app/handlers/subscriptions"
@@ -78,6 +79,8 @@ func Web(route *routing.Router, cfg *config.Config) {
 	route.Get("/llms-full.txt", llmsfull.Show).Name("llms.full")
 	// Phonon's models and voices, for the browser and the apps to speak with.
 	route.Get("/speech/{language}/{file}", speechfiles.Show).Name("speech.files")
+	// Their Core ML bundles, for iOS.
+	route.Get("/speech/{language}/coreml/{path...}", speechbundles.Show).Name("speech.bundles")
 
 	route.Middleware(auth.RedirectIfAuthenticated{}).WithHead(seo.Private).Group(func(route *routing.Router) {
 		route.Get("/login", sessions.Create).Name("login")

@@ -24,6 +24,18 @@ type Model struct {
 	// to download: browsers can't fetch them from the Hub.
 	Gated bool
 	Voice Voice
+	// CoreML is the checkpoint exported for Core ML, which is what Phonon
+	// runs on iOS, where one is published.
+	CoreML *Export
+}
+
+// Export is a Core ML bundle made by xn-ptts's export_coreml example: a zip
+// of one folder holding bundle.json and the files it lists, published as an
+// asset of an xn-ptts release.
+type Export struct {
+	// Asset is the zip's path under the releases' download address.
+	Asset  string
+	SHA256 string
 }
 
 // Voice is a voice from the gradium/phonon-voices catalog (voices.jsonl).
@@ -49,7 +61,10 @@ const (
 // for a learner to hear well. There is none for Russian or Ukrainian, which
 // keep the device's own voices.
 var Models = map[string]Model{
-	"en": {Repo: "gradium/phonon-31m-en", Revision: "0a1604157a6c659480e779361a61f809451d0d49", License: "apache-2.0", Voice: Voice{Name: "Hadley", ID: "bXwrkHhURL1VFJdG"}},
+	"en": {
+		Repo: "gradium/phonon-31m-en", Revision: "0a1604157a6c659480e779361a61f809451d0d49", License: "apache-2.0", Voice: Voice{Name: "Hadley", ID: "bXwrkHhURL1VFJdG"},
+		CoreML: &Export{Asset: "v0.9.0/phonon-31m-en-coreml.zip", SHA256: "4019f3cda8e9922872243e5fdbcf33b359ff47f09b66050d7715f993450a4d14"},
+	},
 	"es": {Repo: "gradium/phonon-40m-es", Revision: "10ebf088aa5f45982b1c418ecba239e6198efa40", License: "cc-by-nc-4.0", Gated: true, Voice: Voice{Name: "Nerea", ID: "EQcQFGkYfMn5YJgx"}},
 	"it": {Repo: "gradium/phonon-40m-it", Revision: "8dee8696bdeb7e7df54792e656e9ae7c00ad1ea9", License: "cc-by-nc-4.0", Gated: true, Voice: Voice{Name: "Francesca", ID: "1QupXFbRKqU8ni74"}},
 	"de": {Repo: "gradium/phonon-40m-de", Revision: "f373084f66f8921049f28700559cf54039e6ef31", License: "cc-by-nc-4.0", Gated: true, Voice: Voice{Name: "Nele", ID: "2A2fFf8SkDEJ8nzx"}},
@@ -59,6 +74,10 @@ var Models = map[string]Model{
 
 // Files are what a language's folder holds, as the server serves them.
 var Files = []string{"config.json", "tokenizer.json", "model.q8.gguf", "voice.safetensors"}
+
+// CoreMLFolder is the subfolder of a language's folder that holds its Core ML
+// bundle, served at /speech/<language>/coreml/.
+const CoreMLFolder = "coreml"
 
 // Source is where a file of the model is on the Hub, relative to hub.
 func (m Model) Source(file string) string {
@@ -86,6 +105,9 @@ type Settings struct {
 	URL string
 	// Hub is Hugging Face, or a mirror of it.
 	Hub string
+	// Releases is where xn-ptts's release assets are downloaded from: GitHub,
+	// or a mirror of it.
+	Releases string
 }
 
 // ParseLanguages reads a comma-separated list of language codes.
@@ -115,6 +137,9 @@ type ModelURLs struct {
 	Config    string `json:"config"`
 	Tokenizer string `json:"tokenizer"`
 	WeightsQ8 string `json:"weights_q8"`
+	// CoreML is the address of a Core ML bundle, ending in a slash, that
+	// serves bundle.json and the files it lists, for iOS.
+	CoreML string `json:"coreml,omitempty"`
 }
 
 type VoiceURL struct {
@@ -171,13 +196,22 @@ func (s Settings) Offer(storage string) Offer {
 			continue
 		}
 
+		files := ModelURLs{Config: at("config.json"), Tokenizer: at("tokenizer.json"), WeightsQ8: at("model.q8.gguf")}
+		local := IsBundle(filepath.Join(s.Folder(storage, language), CoreMLFolder))
+		switch {
+		case s.URL != "" && (local || model.CoreML != nil):
+			files.CoreML = strings.TrimRight(s.URL, "/") + "/" + language + "/" + CoreMLFolder + "/"
+		case local:
+			files.CoreML = "/speech/" + language + "/" + CoreMLFolder + "/"
+		}
+
 		offer.Phonon = append(offer.Phonon, Language{
 			Language:   language,
 			Model:      model.Repo,
 			Revision:   model.Revision,
 			License:    model.License,
 			SampleRate: 24000,
-			Files:      ModelURLs{Config: at("config.json"), Tokenizer: at("tokenizer.json"), WeightsQ8: at("model.q8.gguf")},
+			Files:      files,
 			Voice:      VoiceURL{Name: model.Voice.Name, URL: at("voice.safetensors")},
 		})
 	}
@@ -195,7 +229,7 @@ func (o Offer) Absolute(to func(path string) string) Offer {
 			}
 			return u
 		}
-		l.Files = ModelURLs{Config: fix(l.Files.Config), Tokenizer: fix(l.Files.Tokenizer), WeightsQ8: fix(l.Files.WeightsQ8)}
+		l.Files = ModelURLs{Config: fix(l.Files.Config), Tokenizer: fix(l.Files.Tokenizer), WeightsQ8: fix(l.Files.WeightsQ8), CoreML: fix(l.Files.CoreML)}
 		l.Voice.URL = fix(l.Voice.URL)
 		languages[i] = l
 	}

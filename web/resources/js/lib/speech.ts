@@ -20,7 +20,8 @@ export interface PhononLanguage {
     revision: string;
     license: string;
     sample_rate: number;
-    files: { config: string; tokenizer: string; weights_q8: string };
+    /** `coreml` is a Core ML bundle, for iOS; the web uses the other files. */
+    files: { config: string; tokenizer: string; weights_q8: string; coreml?: string };
     voice: { name: string; url: string };
 }
 

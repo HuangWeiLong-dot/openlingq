@@ -370,7 +370,7 @@ Le dossier où `speech:download` écrit et que le serveur sert sous `/speech`, u
 
 <Field name="PHONON_URL" type="string">
 
-L'adresse où les appareils récupèrent les fichiers à la place de ce serveur, par exemple un CDN qui contient les mêmes dossiers (`https://cdn.example.com/speech`, puis `/es/model.q8.gguf`). Chaque langue listée est alors proposée sans vérifier ses fichiers.
+L'adresse où les appareils récupèrent les fichiers à la place de ce serveur, par exemple un CDN qui contient les mêmes dossiers (`https://cdn.example.com/speech`, puis `/es/model.q8.gguf`). Chaque langue listée est alors proposée sans vérifier ses fichiers. Le paquet Core ML pour iOS y est proposé à `<langue>/coreml/` pour l’anglais, et pour une autre langue dès que son paquet est aussi dans le dossier de ce serveur.
 
 </Field>
 
@@ -380,7 +380,35 @@ D'où vient le modèle anglais avant son téléchargement, et d'où `speech:down
 
 </Field>
 
+<Field name="PHONON_RELEASES_URL" type="string" default="https://github.com/gradium-ai/xn-ptts/releases/download">
+
+Où `speech:download` récupère les paquets Core ML publiés : les versions GitHub de xn-ptts, ou un miroir.
+
+</Field>
+
 </TypeTable>
+
+### Paquets Core ML pour iOS
+
+L’app iOS fait tourner Phonon avec Core ML, qui demande le modèle exporté en paquet Core ML : un dossier qui contient un `bundle.json` et les fichiers qu’il liste (les modèles, le tokenizer et les voix), produit par l’exemple `export_coreml` de [xn-ptts](https://github.com/gradium-ai/xn-ptts). Le serveur propose le paquet d’une langue à l’app sous `files.coreml` dès qu’il est dans `storage/app/speech/<langue>/coreml/`, servi à `/speech/<langue>/coreml/`. Sans paquet, iOS lit cette langue avec les voix du système ; l’app web et Android ne s’en servent pas.
+
+**L’anglais est publié.** `speech:download en` récupère aussi `phonon-31m-en-coreml.zip` (environ 96 Mo) dans la version publiée de xn-ptts, vérifie son SHA-256 et chaque fichier que liste `bundle.json`, puis le décompresse. Passez `--no-coreml` pour l’ignorer.
+
+**Exportez-en un vous-même pour une autre langue.** Aucun paquet n’est publié pour les modèles CC BY-NC, et OpenLingQ n’en fournit ni n’en redistribue jamais : un export garde la licence du modèle, ne le servez donc que sur un serveur qui a le droit de proposer ce modèle (`PHONON_NONCOMMERCIAL=true`), et ne le mettez jamais dans un dépôt public ni en téléchargement public. Sur n’importe quelle machine avec Rust :
+
+1. Acceptez les conditions du modèle sur Hugging Face et créez un jeton de lecture, comme pour `speech:download`.
+2. Récupérez xn-ptts à la version qu’utilisent les apps, et exportez le modèle à la révision qu’utilise `speech:download` (la commande l’affiche, et l’écrit dans `phonon.json`) :
+
+   ```bash
+   git clone --branch v0.9.0 https://github.com/gradium-ai/xn-ptts && cd xn-ptts
+   HF_TOKEN=hf_... cargo run --release -p ptts --example export_coreml --features hub -- \
+     --model hf://gradium/phonon-40m-es@<revision> out/phonon-40m-es
+   ```
+
+3. Vérifiez que `out/phonon-40m-es/bundle.json` liste la voix que donne le tableau (`voices/Nerea.safetensors` pour l’espagnol). Si le modèle n’a pas cette voix, ajoutez `--voices` avec un dossier de fichiers de voix nommés d’après leur voix.
+4. Copiez le contenu du dossier dans `storage/app/speech/es/coreml/`, de sorte que `storage/app/speech/es/coreml/bundle.json` existe, puis lancez `speech:download es` : la commande vérifie chaque fichier du paquet d’après `bundle.json` et dit si iOS s’en servira.
+
+Un nouvel export remplace le dossier en entier ; l’app voit le nouveau `bundle.json` et télécharge le paquet à nouveau.
 
 ## Dictionnaire
 

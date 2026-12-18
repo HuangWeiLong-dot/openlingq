@@ -854,6 +854,19 @@ components:
                         config: { type: string, format: uri, description: The checkpoint's config.json. }
                         tokenizer: { type: string, format: uri, description: The checkpoint's tokenizer.json. }
                         weights_q8: { type: string, format: uri, description: 'model.q8.gguf, the 8-bit weights.' }
+                        coreml:
+                            type: string
+                            format: uri
+                            example: https://openlingq.example/speech/en/coreml/
+                            description: >-
+                                Optional, for iOS, where Phonon runs only Core ML bundles: the base URL, ending in a
+                                slash, of a bundle made by xn-ptts's export_coreml. It serves bundle.json and every
+                                file that bundle.json lists, at the same relative paths (percent-encode the spaces in
+                                voice file names), which is what PhononModels.download(from:to:) fetches. The bundle
+                                holds its own voices: speak with the one named by `voice.name`. A new export changes
+                                bundle.json (its `built` stamp), not the URL, so check bundle.json each time and keep
+                                the files while it is unchanged. Missing when the server has no bundle for the
+                                language: then read with the system's voices on iOS.
                 voice:
                     type: object
                     required: [name, url]
