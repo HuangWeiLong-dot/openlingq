@@ -1,0 +1,749 @@
+id: school
+title: At school
+description: Read, write, listen and learn at a Roman school, with the third and fourth conjugations, and give things to people with the dative.
+cefr: A1
+
+words:
+    # Lesson read
+    - { text: legō, gloss: I read, lemma: legere }
+    - { text: legis, gloss: you read (one person), lemma: legere }
+    - { text: legit, gloss: he reads; she reads, lemma: legere }
+    - { text: legimus, gloss: we read, lemma: legere }
+    - { text: legitis, gloss: you read (several people), lemma: legere }
+    - { text: legunt, gloss: they read, lemma: legere }
+    - { text: legere, gloss: to read }
+    - { text: scrībō, gloss: I write, lemma: scrībere }
+    - { text: scrībis, gloss: you write (one person), lemma: scrībere }
+    - { text: scrībit, gloss: he writes; she writes, lemma: scrībere }
+    - { text: scrībunt, gloss: they write, lemma: scrībere }
+    - { text: scrībere, gloss: to write }
+    - { text: liber, gloss: book }
+    - { text: librum, gloss: book (as object), lemma: liber }
+    - { text: librōs, gloss: books (as object), lemma: liber }
+    - { text: epistula, gloss: letter (that you send) }
+    - { text: epistulam, gloss: letter (as object), lemma: epistula }
+    - { text: epistulās, gloss: letters (as object), lemma: epistula }
+
+    # Lesson learn
+    - { text: lūdus, gloss: school (for children); game }
+    - { text: lūdō, gloss: '(in, at) school; to the school', lemma: lūdus }
+    - { text: lūdum, gloss: 'school (as object; in lūdum = to school, into school)', lemma: lūdus }
+    - { text: magistrum, gloss: teacher (as object), lemma: magister }
+    - { text: discipulōs, gloss: pupils (as object), lemma: discipulus }
+    - { text: magister, gloss: teacher (a man); master }
+    - { text: magistra, gloss: teacher (a woman) }
+    - { text: discipulus, gloss: pupil; student (a boy or man) }
+    - { text: discipula, gloss: pupil; student (a girl or woman) }
+    - { text: discipulī, gloss: pupils; students, lemma: discipulus }
+    - { text: discō, gloss: I learn, lemma: discere }
+    - { text: discis, gloss: you learn (one person), lemma: discere }
+    - { text: discit, gloss: he learns; she learns, lemma: discere }
+    - { text: discimus, gloss: we learn, lemma: discere }
+    - { text: discunt, gloss: they learn, lemma: discere }
+    - { text: discere, gloss: to learn }
+    - { text: lingua, gloss: language; tongue }
+    - { text: linguam, gloss: language (as object), lemma: lingua }
+    - { text: Latīnam, gloss: Latin (with feminine words; as object), lemma: Latīnus }
+    - { text: Latīnus, gloss: Latin }
+    - { text: Graecam, gloss: Greek (with feminine words; as object), lemma: Graecus }
+    - { text: Latīnē, gloss: in Latin }
+
+    # Lesson hear
+    - { text: audiō, gloss: I hear; I listen, lemma: audīre }
+    - { text: audīs, gloss: you hear (one person), lemma: audīre }
+    - { text: audit, gloss: he hears; she listens, lemma: audīre }
+    - { text: audīmus, gloss: we hear; we listen, lemma: audīre }
+    - { text: audiunt, gloss: they hear; they listen, lemma: audīre }
+    - { text: audīre, gloss: to hear; to listen to }
+    - { text: veniō, gloss: I come, lemma: venīre }
+    - { text: venīs, gloss: you come (one person), lemma: venīre }
+    - { text: venit, gloss: he comes; she comes, lemma: venīre }
+    - { text: veniunt, gloss: they come, lemma: venīre }
+    - { text: venīre, gloss: to come }
+    - { text: dormit, gloss: he sleeps; she is asleep, lemma: dormīre }
+    - { text: dormiunt, gloss: they sleep, lemma: dormīre }
+    - { text: dormīre, gloss: to sleep }
+    - { text: māne, gloss: in the morning; early }
+    - { text: sērō, gloss: late }
+
+    # Lesson do
+    - { text: faciō, gloss: I do; I make, lemma: facere }
+    - { text: facis, gloss: you do; you make (one person), lemma: facere }
+    - { text: facit, gloss: he does; she makes, lemma: facere }
+    - { text: facimus, gloss: we do; we make, lemma: facere }
+    - { text: facitis, gloss: you do; you make (several people), lemma: facere }
+    - { text: faciunt, gloss: they do; they make, lemma: facere }
+    - { text: facere, gloss: to do; to make }
+    - { text: capit, gloss: he takes; she takes, lemma: capere }
+    - { text: capiunt, gloss: they take, lemma: capere }
+    - { text: capere, gloss: to take; to catch }
+    - { text: pēnsum, gloss: task; homework }
+    - { text: stilus, gloss: stylus (a pen for writing on wax) }
+    - { text: stilum, gloss: stylus (as object), lemma: stilus }
+    - { text: stilōs, gloss: styluses (as object), lemma: stilus }
+    - { text: tabula, gloss: writing tablet; board }
+    - { text: tabulam, gloss: writing tablet (as object), lemma: tabula }
+    - { text: tabulās, gloss: writing tablets (as object), lemma: tabula }
+    - { text: deinde, gloss: then; next }
+
+    # Lesson give
+    - { text: dō, gloss: I give, lemma: dare }
+    - { text: dat, gloss: he gives; she gives, lemma: dare }
+    - { text: dant, gloss: they give, lemma: dare }
+    - { text: dare, gloss: to give }
+    - { text: respondēs, gloss: you answer (one person), lemma: respondēre }
+    - { text: respondet, gloss: he answers; she answers, lemma: respondēre }
+    - { text: respondent, gloss: they answer, lemma: respondēre }
+    - { text: respondēre, gloss: to answer; to reply }
+    - { text: magistrō, gloss: (to; for) the teacher, lemma: magister }
+    - { text: magistrae, gloss: (to; for; of) the teacher (a woman), lemma: magistra }
+    - { text: puerō, gloss: (to; for) the boy, lemma: puer }
+    - { text: amīcō, gloss: (to; for) the friend, lemma: amīcus }
+    - { text: discipulīs, gloss: (to; for) the pupils, lemma: discipulus }
+    - { text: patrī, gloss: (to; for) the father, lemma: pater }
+    - { text: mātrī, gloss: (to; for) the mother, lemma: māter }
+
+lessons:
+    - id: read
+      title: Reading and writing
+      tip: >-
+          The third conjugation has a short e in its infinitive (legere, to
+          read) and a short i in most endings: legō, legis, legit, legimus,
+          legitis, legunt. Liber, book, drops its e before an ending: librum,
+          librōs.
+      words:
+          [
+              legō,
+              legis,
+              legit,
+              legimus,
+              legitis,
+              legunt,
+              legere,
+              scrībō,
+              scrībis,
+              scrībit,
+              scrībunt,
+              scrībere,
+              liber,
+              librum,
+              librōs,
+              epistula,
+              epistulam,
+              epistulās,
+          ]
+      exercises:
+          - id: read-01
+            type: match
+            pairs:
+                - [legō, I read]
+                - [scrībit, she writes]
+                - [liber, book]
+                - [epistula, letter]
+
+          - id: read-02
+            type: choose
+            prompt: Quid legis?
+            choices: ['What are you reading?', 'What are you writing?', 'What do you want?']
+            answer: What are you reading?
+
+          - id: read-03
+            type: gap
+            text: Marcus epistulam ___.
+            translation: Marcus is writing a letter.
+            choices: [scrībit, scrībunt, scrībis]
+            answers: [scrībit]
+
+          - id: read-04
+            type: gap
+            text: Nōs librōs ___.
+            translation: We read books.
+            choices: [legimus, legunt, legitis]
+            answers: [legimus]
+
+          - id: read-05
+            type: translate
+            from: la
+            prompt: Puellae librum legunt.
+            answers:
+                [
+                    'The girls are reading a book.',
+                    'The girls read a book.',
+                    'The girls are reading the book.',
+                    'The girls read the book.',
+                ]
+
+          - id: read-06
+            type: listen
+            mode: pick
+            text: Epistulam scrībis.
+            translation: You are writing a letter.
+            choices: [Epistulam scrībis., Epistulam legis., Epistulam scrībit.]
+
+          - id: read-07
+            type: build
+            from: en
+            prompt: Father is reading a letter, and mother is writing.
+            answer: Pater epistulam legit, et māter scrībit.
+            answers: ['Pater legit epistulam, et māter scrībit.', 'Epistulam pater legit, et māter scrībit.']
+            distractors: [legunt, librum]
+
+          - id: read-08
+            type: translate
+            from: en
+            prompt: I often read books.
+            answers:
+                [
+                    'Librōs saepe legō.',
+                    'Saepe legō librōs.',
+                    'Saepe librōs legō.',
+                    'Saepe legō librōs.',
+                    'Librōs saepe legō.',
+                    'Librōs legō saepe.',
+                    'Legō saepe librōs.',
+                    'Legō librōs saepe.',
+                    'Ego librōs saepe legō.',
+                    'Ego saepe legō librōs.',
+                    'Librōs ego saepe legō.',
+                    'Librōs saepe legō ego.',
+                    'Saepe legō ego librōs.',
+                    'Saepe legō librōs ego.',
+                ]
+
+          - id: read-09
+            type: choose
+            from: en
+            prompt: What are you reading, friends?
+            choices: ['Quid legitis, amīcī?', 'Quid legunt, amīcī?', 'Quid legis, amīcī?']
+            answer: Quid legitis, amīcī?
+
+          - id: read-10
+            type: translate
+            from: la
+            prompt: Iūlia saepe epistulās scrībit.
+            answers: ['Julia often writes letters.', 'Julia writes letters often.']
+
+    - id: learn
+      title: We learn Latin
+      tip: >-
+          A Roman child learnt to read at the lūdus, the school of a magister.
+          In lūdō, at school: after in, a place ending in -us takes -ō; in lūdum, into school, takes -um. Latīnē
+          means in Latin, and linguam Latīnam discimus, we are learning the
+          Latin language.
+      words:
+          [
+              lūdus,
+              lūdō,
+              lūdum,
+              magistrum,
+              discipulōs,
+              magister,
+              magistra,
+              discipulus,
+              discipula,
+              discipulī,
+              discō,
+              discis,
+              discit,
+              discimus,
+              discunt,
+              discere,
+              lingua,
+              linguam,
+              Latīnam,
+              Latīnus,
+              Graecam,
+              Latīnē,
+          ]
+      exercises:
+          - id: learn-01
+            type: match
+            pairs:
+                - [lūdus, school]
+                - [magister, teacher]
+                - [discipulus, pupil]
+                - [lingua, language]
+
+          - id: learn-02
+            type: choose
+            prompt: Linguam Latīnam discimus.
+            choices: [We are learning the Latin language., We are teaching Latin., We are reading in Latin.]
+            answer: We are learning the Latin language.
+
+          - id: learn-03
+            type: gap
+            text: Discipulī in lūdō ___.
+            translation: The pupils learn at school.
+            choices: [discunt, discit, discimus]
+            answers: [discunt]
+
+          - id: learn-04
+            type: gap
+            text: Magistra Latīnē ___.
+            translation: The teacher reads in Latin.
+            choices: [legit, legunt]
+            answers: [legit]
+
+          - id: learn-05
+            type: translate
+            from: la
+            prompt: Quid discis? Linguam Graecam discō.
+            answers:
+                [
+                    'What are you learning? I am learning Greek.',
+                    'What are you learning? I am learning the Greek language.',
+                    'What do you learn? I learn Greek.',
+                    'What are you studying? I am studying Greek.',
+                ]
+
+          - id: learn-06
+            type: listen
+            mode: type
+            text: Magister in lūdō est.
+            translation: The teacher is at school.
+
+          - id: learn-07
+            type: build
+            from: en
+            prompt: The pupil is learning Latin at school.
+            answer: Discipulus in lūdō linguam Latīnam discit.
+            answers: ['Discipulus linguam Latīnam in lūdō discit.', 'In lūdō discipulus linguam Latīnam discit.']
+            distractors: [discunt, lingua]
+
+          - id: learn-08
+            type: translate
+            from: en
+            prompt: We are reading in Latin.
+            answers:
+                [
+                    'Latīnē legimus.',
+                    'Legimus latīnē.',
+                    'Nōs latīnē legimus.',
+                    'Nōs legimus latīnē.',
+                    'Latīnē nōs legimus.',
+                    'Latīnē legimus nōs.',
+                    'Legimus nōs latīnē.',
+                    'Legimus latīnē nōs.',
+                ]
+
+          - id: learn-09
+            type: choose
+            from: en
+            prompt: Where is the teacher? She is at school.
+            choices:
+                ['Ubi est magistra? In lūdō est.', 'Ubi est magister? Domī est.', 'Ubi est discipula? In lūdō est.']
+            answer: Ubi est magistra? In lūdō est.
+
+          - id: learn-10
+            type: translate
+            from: la
+            prompt: Multī discipulī linguam Latīnam discunt.
+            answers:
+                [
+                    'Many pupils are learning Latin.',
+                    'Many pupils learn Latin.',
+                    'Many students are learning Latin.',
+                    'Many students learn Latin.',
+                    'Many pupils learn the Latin language.',
+                    'Many students learn the Latin language.',
+                ]
+
+    - id: hear
+      title: Listen, come, sleep
+      tip: >-
+          The fourth conjugation keeps a long ī: audīre, to hear; audiō,
+          audīs, audit, audīmus, audītis, audiunt. Veniō, I come, is one of
+          them. Say māne with a long a: MAH-neh, in the morning.
+      words:
+          [
+              audiō,
+              audīs,
+              audit,
+              audīmus,
+              audiunt,
+              audīre,
+              veniō,
+              venīs,
+              venit,
+              veniunt,
+              venīre,
+              dormit,
+              dormiunt,
+              dormīre,
+              māne,
+              sērō,
+          ]
+      exercises:
+          - id: hear-01
+            type: match
+            pairs:
+                - [audiō, I hear]
+                - [venit, he comes]
+                - [dormiunt, they sleep]
+                - [māne, in the morning]
+                - [sērō, late]
+
+          - id: hear-02
+            type: choose
+            prompt: Cūr sērō venīs?
+            choices: ['Why are you coming late?', 'Why are you sleeping?', 'Why are you listening?']
+            answer: Why are you coming late?
+
+          - id: hear-03
+            type: gap
+            text: Discipulī magistrum ___.
+            translation: The pupils listen to the teacher.
+            choices: [audiunt, audit, audīmus]
+            answers: [audiunt]
+
+          - id: hear-04
+            type: gap
+            text: Sextus māne in lūdum ___.
+            translation: Sextus comes to school in the morning.
+            choices: [venit, veniunt, veniō]
+            answers: [venit]
+
+          - id: hear-05
+            type: translate
+            from: la
+            prompt: Puer nōn audit, quia dormit.
+            answers:
+                [
+                    'The boy is not listening, because he is asleep.',
+                    'The boy does not hear, because he is sleeping.',
+                    'The boy is not listening, because he is sleeping.',
+                    "The boy can't hear, because he is asleep.",
+                    'The boy does not hear, because he is asleep.',
+                ]
+
+          - id: hear-06
+            type: listen
+            mode: pick
+            text: Magistrum audīs.
+            translation: You are listening to the teacher.
+            choices: [Magistrum audīs., Magistrum audiunt., Magistrum vidēs.]
+
+          - id: hear-07
+            type: build
+            from: en
+            prompt: We listen, but they are sleeping.
+            answer: Nōs audīmus, sed dormiunt.
+            answers: ['Audīmus nōs, sed dormiunt.']
+            distractors: [dormit, audiunt]
+
+          - id: hear-08
+            type: translate
+            from: en
+            prompt: I come early, but you come late.
+            answers:
+                [
+                    'Ego māne veniō, sed tū sērō venīs.',
+                    'Māne veniō, sed tū sērō venīs.',
+                    'Ego veniō māne, sed tū venīs sērō.',
+                    'Veniō māne, sed tū venīs sērō.',
+                    'Ego māne veniō, tū sērō venīs.',
+                    'Māne veniō, tū sērō venīs.',
+                ]
+
+          - id: hear-09
+            type: choose
+            from: en
+            prompt: The friends are coming in the morning.
+            choices: [Amīcī māne veniunt., Amīcī sērō veniunt., Amīcus māne venit.]
+            answer: Amīcī māne veniunt.
+
+          - id: hear-10
+            type: translate
+            from: la
+            prompt: Avus māne nōn dormit, sed hortum spectat.
+            answers:
+                [
+                    '[Grandfather|Grandpa|The grandfather] does not sleep in the morning, but looks at the garden.',
+                    'In the morning [grandfather|grandpa|the grandfather] is not asleep, but is looking at the garden.',
+                    '[Grandfather|Grandpa|The grandfather] is not sleeping in the morning, but watching the garden.',
+                    '[Grandfather|Grandpa|The grandfather] is not sleeping in the morning, but looking at the garden.',
+                ]
+
+    - id: do
+      title: Homework
+      tip: >-
+          A few third-conjugation verbs, like facere (to do, to make) and
+          capere (to take), add an i before some endings: faciō, facis, facit,
+          facimus, facitis, faciunt. Quid facis?, what are you doing?, is the
+          everyday question.
+      words:
+          [
+              faciō,
+              facis,
+              facit,
+              facimus,
+              facitis,
+              faciunt,
+              deinde,
+              stilōs,
+              tabulās,
+              facere,
+              capit,
+              capiunt,
+              capere,
+              pēnsum,
+              stilus,
+              stilum,
+              tabula,
+              tabulam,
+          ]
+      exercises:
+          - id: do-01
+            type: choose
+            prompt: Quid facis?
+            choices: ['What are you doing?', 'What are you taking?', 'What do you have?']
+            answer: What are you doing?
+
+          - id: do-02
+            type: match
+            pairs:
+                - [pēnsum, homework]
+                - [stilus, stylus]
+                - [tabula, writing tablet]
+                - [capit, she takes]
+
+          - id: do-03
+            type: gap
+            text: Pēnsum ___.
+            translation: I am doing my homework.
+            choices: [faciō, facit, faciunt]
+            answers: [faciō]
+
+          - id: do-04
+            type: gap
+            text: Discipulī stilōs et tabulās ___.
+            translation: The pupils take their styluses and tablets.
+            choices: [capiunt, capit]
+            answers: [capiunt]
+
+          - id: do-05
+            type: translate
+            from: la
+            prompt: Iūlia stilum capit et epistulam scrībit.
+            answers:
+                [
+                    'Julia takes a stylus and writes a letter.',
+                    'Julia picks up a stylus and writes a letter.',
+                    'Julia takes the stylus and writes a letter.',
+                    'Julia picks up the stylus and writes a letter.',
+                    'Julia is taking a stylus and writing a letter.',
+                ]
+
+          - id: do-06
+            type: listen
+            mode: pick
+            text: Quid facitis? Pēnsum facimus.
+            translation: What are you doing? We are doing homework.
+            choices: ['Quid facitis? Pēnsum facimus.', 'Quid facis? Pēnsum faciō.', 'Quid faciunt? Pēnsum faciunt.']
+
+          - id: do-07
+            type: build
+            from: en
+            prompt: Marcus never does his homework.
+            answer: Marcus pēnsum numquam facit.
+            answers: ['Marcus numquam pēnsum facit.', 'Pēnsum Marcus numquam facit.', 'Marcus numquam facit pēnsum.']
+            distractors: [faciunt, semper]
+
+          - id: do-08
+            type: translate
+            from: en
+            prompt: What are you doing, Sextus?
+            answers: ['Quid facis, Sexte?', 'Sexte, quid facis?']
+
+          - id: do-09
+            type: choose
+            from: en
+            prompt: The teacher takes the tablet.
+            choices: [Magister tabulam capit., Magister tabula capit., Magistrum tabula capit.]
+            answer: Magister tabulam capit.
+
+          - id: do-10
+            type: translate
+            from: la
+            prompt: Hodiē nōn multum pēnsum facimus.
+            answers:
+                [
+                    'Today we are not doing much homework.',
+                    'We are not doing much homework today.',
+                    'Today we do not do much homework.',
+                    'We do not do much homework today.',
+                ]
+
+    - id: give
+      title: To the teacher
+      tip: >-
+          The person something is given or told to is in the dative: -ae for
+          a words, -ō for us words, -ī for the others, and -īs in the plural.
+          Magistrō librum dō, I give the book to the teacher. You know two
+          datives already: mihi and tibi.
+      words:
+          [
+              dō,
+              dat,
+              dant,
+              dare,
+              respondēs,
+              respondet,
+              respondent,
+              respondēre,
+              magistrō,
+              magistrae,
+              puerō,
+              amīcō,
+              discipulīs,
+              patrī,
+              mātrī,
+          ]
+      exercises:
+          - id: give-01
+            type: choose
+            prompt: Magistrō librum dō.
+            choices: [I give the book to the teacher., The teacher gives me the book., I give the teacher's book.]
+            answer: I give the book to the teacher.
+
+          - id: give-02
+            type: match
+            pairs:
+                - [puerō, to the boy]
+                - [patrī, to the father]
+                - [mātrī, to the mother]
+                - [discipulīs, to the pupils]
+
+          - id: give-03
+            type: gap
+            text: Magistra ___ pōma dat.
+            translation: The teacher gives the pupils apples.
+            choices: [discipulīs, discipulī, discipulōs]
+            answers: [discipulīs]
+
+          - id: give-04
+            type: gap
+            text: Sextus ___ respondet.
+            translation: Sextus answers the teacher.
+            choices: [magistrō, magister]
+            answers: [magistrō]
+
+          - id: give-05
+            type: translate
+            from: la
+            prompt: Fīlia mātrī rosās dat.
+            answers:
+                [
+                    'The daughter gives roses to [her|the] mother.',
+                    'The daughter gives [her|the] mother roses.',
+                    'The daughter is giving roses to [her|the] mother.',
+                    'The daughter is giving [her|the] mother roses.',
+                ]
+
+          - id: give-06
+            type: listen
+            mode: pick
+            text: Puerī patrī respondent.
+            translation: The boys answer their father.
+            choices: [Puerī patrī respondent., Puer patrī respondet., Puerī mātrī respondent.]
+
+          - id: give-07
+            type: build
+            from: en
+            prompt: Julia gives a letter to her friend.
+            answer: 'Iūlia amīcō epistulam dat.'
+            answers:
+                [
+                    'Iūlia amīcō dat epistulam.',
+                    'Iūlia epistulam amīcō dat.',
+                    'Iūlia epistulam dat amīcō.',
+                    'Iūlia dat amīcō epistulam.',
+                    'Iūlia dat epistulam amīcō.',
+                    'Amīcō Iūlia epistulam dat.',
+                    'Amīcō Iūlia dat epistulam.',
+                    'Amīcō epistulam Iūlia dat.',
+                    'Amīcō epistulam dat Iūlia.',
+                    'Amīcō dat Iūlia epistulam.',
+                    'Amīcō dat epistulam Iūlia.',
+                    'Epistulam Iūlia amīcō dat.',
+                    'Epistulam Iūlia dat amīcō.',
+                    'Epistulam amīcō Iūlia dat.',
+                    'Epistulam amīcō dat Iūlia.',
+                    'Epistulam dat Iūlia amīcō.',
+                    'Epistulam dat amīcō Iūlia.',
+                    'Dat Iūlia amīcō epistulam.',
+                    'Dat Iūlia epistulam amīcō.',
+                    'Dat amīcō Iūlia epistulam.',
+                    'Dat amīcō epistulam Iūlia.',
+                    'Dat epistulam Iūlia amīcō.',
+                    'Dat epistulam amīcō Iūlia.',
+                ]
+            distractors: [amīcus, dant]
+
+          - id: give-08
+            type: translate
+            from: en
+            prompt: I give bread to the boy.
+            answers:
+                [
+                    'Puerō pānem dō.',
+                    'Puerō dō pānem.',
+                    'Pānem puerō dō.',
+                    'Pānem dō puerō.',
+                    'Dō puerō pānem.',
+                    'Dō pānem puerō.',
+                    'Ego puerō pānem dō.',
+                    'Ego puerō dō pānem.',
+                    'Ego pānem puerō dō.',
+                    'Ego pānem dō puerō.',
+                    'Ego dō puerō pānem.',
+                    'Ego dō pānem puerō.',
+                    'Puerō ego pānem dō.',
+                    'Puerō ego dō pānem.',
+                    'Puerō pānem ego dō.',
+                    'Puerō pānem dō ego.',
+                    'Puerō dō ego pānem.',
+                    'Puerō dō pānem ego.',
+                    'Pānem ego puerō dō.',
+                    'Pānem ego dō puerō.',
+                    'Pānem puerō ego dō.',
+                    'Pānem puerō dō ego.',
+                    'Pānem dō ego puerō.',
+                    'Pānem dō puerō ego.',
+                    'Dō ego puerō pānem.',
+                    'Dō ego pānem puerō.',
+                    'Dō puerō ego pānem.',
+                    'Dō puerō pānem ego.',
+                    'Dō pānem ego puerō.',
+                    'Dō pānem puerō ego.',
+                ]
+
+          - id: give-09
+            type: choose
+            from: en
+            prompt: The friends give a gift to the teacher.
+            choices: [Amīcī magistrae dōnum dant., Amīcī magistra dōnum dant., Amīcī magistrae dōnum dat.]
+            answer: Amīcī magistrae dōnum dant.
+
+          - id: give-10
+            type: translate
+            from: la
+            prompt: Cūr patrī nōn respondēs?
+            answers:
+                [
+                    "Why aren't you answering [your|the] father?",
+                    'Why do you not answer [your|the] father?',
+                    'Why are you not answering [your|the] father?',
+                    "Why don't you reply to [your|the] father?",
+                    'Why are you not replying to [your|the] father?',
+                ]
+
+reading:
+    title: In lūdō
+    text: |
+        Māne discipulī in lūdum veniunt. Marcus et Iūlia veniunt, sed Sextus sērō venit, quia domī dormit!
+        Magister discipulōs salūtat: "Salvēte, discipulī!" Discipulī respondent: "Salvē, magister!"
+        Hodiē discipulī linguam Latīnam discunt. Magister librum Latīnē legit, et discipulī audiunt. Deinde discipulī stilōs et tabulās capiunt et scrībunt.
+        Magister Sextum videt. "Quid facis, Sexte?" Sextus nōn respondet, quia nōn audit: dormit!
+        Iūlia magistrō pēnsum dat. Magister pēnsum legit et laetus est: "Optimē, Iūlia!"
+        Domī Marcus epistulam scrībit et amīcō dat. Sextus quoque pēnsum facit, sed sērō.
