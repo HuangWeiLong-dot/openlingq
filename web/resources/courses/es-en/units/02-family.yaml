@@ -15,8 +15,8 @@ words:
     - { text: abuelo, gloss: grandfather }
     - { text: abuela, gloss: grandmother }
     - { text: abuelos, gloss: grandparents; grandfathers, lemma: abuelo }
-    - { text: los, gloss: the (with masculine plural words) }
-    - { text: las, gloss: the (with feminine plural words) }
+    - { text: los, gloss: 'the (with masculine plural words); them (as object)' }
+    - { text: las, gloss: 'the (with feminine plural words); them (as object)' }
     - { text: son, gloss: they are; you are (plural), lemma: ser }
     - { text: quién, gloss: who }
     - { text: mis, gloss: my (with plural words), lemma: mi }

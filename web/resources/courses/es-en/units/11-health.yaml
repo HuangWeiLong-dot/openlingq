@@ -1,0 +1,628 @@
+id: health
+title: Health
+description: Name the parts of the body, say what hurts and how you feel, and give simple advice.
+cefr: A2
+
+words:
+    # Lesson body
+    - { text: cuerpo, gloss: body }
+    - { text: cabeza, gloss: head }
+    - { text: brazo, gloss: arm }
+    - { text: brazos, gloss: arms, lemma: brazo }
+    - { text: pierna, gloss: leg }
+    - { text: piernas, gloss: legs, lemma: pierna }
+    - { text: mano, gloss: 'hand (feminine: la mano)' }
+    - { text: manos, gloss: hands, lemma: mano }
+    - { text: ojo, gloss: eye }
+    - { text: ojos, gloss: eyes, lemma: ojo }
+    - { text: boca, gloss: mouth }
+    - { text: nariz, gloss: nose }
+    - { text: espalda, gloss: back (of the body) }
+    - { text: estómago, gloss: stomach }
+    - { text: pelo, gloss: hair }
+    - { text: largo, gloss: long }
+    - { text: corto, gloss: short (not long) }
+
+    # Lesson hurt
+    - { text: doler, gloss: to hurt; to ache }
+    - { text: duele, gloss: hurts (me duele is it hurts me), lemma: doler }
+    - { text: duelen, gloss: hurt (with plural things), lemma: doler }
+    - { text: me duele, gloss: it hurts; I have a pain in }
+    - { text: qué te pasa, gloss: "what's wrong?; what's the matter? (to a friend)" }
+    - { text: pasar, gloss: to happen; to pass; to spend (time) }
+    - { text: pasa, gloss: happens; is wrong (qué te pasa), lemma: pasar }
+    - { text: dolor, gloss: pain; ache }
+    - { text: garganta, gloss: throat }
+    - { text: pies, gloss: feet, lemma: pie }
+
+    # Lesson ill
+    - { text: enfermo, gloss: ill; sick }
+    - { text: enferma, gloss: ill; sick (of a woman), lemma: enfermo }
+    - { text: fiebre, gloss: fever; temperature }
+    - { text: tos, gloss: cough }
+    - { text: gripe, gloss: flu }
+    - { text: resfriado, gloss: cold (the illness) }
+    - { text: medicina, gloss: medicine }
+    - { text: pastilla, gloss: pill; tablet }
+    - { text: pastillas, gloss: pills; tablets, lemma: pastilla }
+    - { text: mejor, gloss: better; best }
+    - { text: peor, gloss: worse; worst }
+
+    # Lesson hungry
+    - { text: hambre, gloss: "hunger (feminine: tengo hambre is I'm hungry)" }
+    - { text: sed, gloss: "thirst (feminine: tengo sed is I'm thirsty)" }
+    - { text: sueño, gloss: sleepiness; sleep; dream (tengo sueño is I'm sleepy) }
+    - { text: miedo, gloss: fear (tengo miedo is I'm scared) }
+    - { text: prisa, gloss: hurry; rush (tengo prisa is I'm in a hurry) }
+
+    # Lesson advice
+    - { text: deber, gloss: should; ought to; must }
+    - { text: debo, gloss: I should, lemma: deber }
+    - { text: debes, gloss: you should (to a friend), lemma: deber }
+    - { text: debe, gloss: he should; she should; you should (formal), lemma: deber }
+    - { text: debemos, gloss: we should, lemma: deber }
+    - { text: descansar, gloss: to rest }
+    - { text: salud, gloss: health }
+    - { text: fumar, gloss: to smoke }
+    - { text: ejercicio, gloss: exercise }
+    - { text: hacer ejercicio, gloss: to exercise; to do exercise }
+    - { text: bueno, gloss: good; well; OK }
+    - { text: malo, gloss: bad }
+    - { text: cuídate, gloss: take care (to a friend) }
+    - { text: cuídese, gloss: take care (formal) }
+    - { text: que te mejores, gloss: get well soon (to a friend) }
+    - { text: mejores, gloss: you get better (in que te mejores), lemma: mejorar }
+    - { text: mejorar, gloss: to get better; to improve }
+
+lessons:
+    - id: body
+      title: The body
+      tip: >-
+          Mano is feminine although it ends in -o: la mano. To describe someone's eyes or hair, Spanish uses tener
+          and the article, not mi or su: tengo los ojos verdes, tiene el pelo largo.
+      words:
+          [
+              cuerpo,
+              cabeza,
+              brazo,
+              brazos,
+              pierna,
+              piernas,
+              mano,
+              manos,
+              ojo,
+              ojos,
+              boca,
+              nariz,
+              espalda,
+              estómago,
+              pelo,
+              largo,
+              corto,
+          ]
+      exercises:
+          - id: body-01
+            type: choose
+            prompt: la cabeza
+            choices: [the head, the hand, the back]
+            answer: the head
+
+          - id: body-02
+            type: match
+            pairs:
+                - [brazo, arm]
+                - [pierna, leg]
+                - [mano, hand]
+                - [ojo, eye]
+                - [boca, mouth]
+
+          - id: body-03
+            type: gap
+            text: Tengo ___ ojos verdes.
+            translation: I have green eyes.
+            choices: [los, mis]
+            answers: [los]
+
+          - id: body-04
+            type: gap
+            text: Mi hermana tiene el pelo ___.
+            translation: My sister has long hair.
+            answers: [largo]
+
+          - id: body-05
+            type: translate
+            from: es
+            prompt: Mi hijo tiene los ojos azules.
+            answers: ['My son [has|has got] blue eyes.']
+
+          - id: body-06
+            type: build
+            from: en
+            prompt: She has short hair.
+            answer: Ella tiene el pelo corto.
+            distractors: [largo, su]
+
+          - id: body-07
+            type: listen
+            mode: pick
+            text: La nariz y la boca.
+            translation: The nose and the mouth.
+            choices: [La nariz y la boca., La mano y la boca., La nariz y los ojos.]
+
+          - id: body-08
+            type: match
+            pairs:
+                - [espalda, back]
+                - [estómago, stomach]
+                - [nariz, nose]
+                - [pelo, hair]
+                - [cuerpo, body]
+
+          - id: body-09
+            type: choose
+            from: en
+            prompt: the hand
+            choices: [la mano, el mano, las manos]
+            answer: la mano
+
+          - id: body-10
+            type: translate
+            from: en
+            prompt: I have black hair.
+            answers: ['[Yo |]tengo el pelo negro.']
+
+          - id: body-11
+            type: translate
+            from: es
+            prompt: Tienes las manos grandes.
+            answers: ['You [have|have got] big hands.', 'Your hands are big.']
+
+          - id: body-12
+            type: speak
+            text: Tengo el pelo corto y los ojos verdes.
+            translation: I have short hair and green eyes.
+
+    - id: hurt
+      title: My head hurts
+      tip: >-
+          Doler, "to hurt", works like gustar: me duele la cabeza, "my head hurts", and me duelen los pies for
+          more than one. Use the article, not mi: me duele la espalda.
+      words: [doler, duele, duelen, me duele, qué te pasa, pasar, pasa, dolor, garganta, pies]
+      exercises:
+          - id: hurt-01
+            type: choose
+            prompt: Me duele la cabeza.
+            choices: [I have a headache., My hand hurts., I have a stomach ache.]
+            answer: I have a headache.
+
+          - id: hurt-02
+            type: gap
+            text: Me ___ los pies.
+            translation: My feet hurt.
+            choices: [duelen, duele]
+            answers: [duelen]
+
+          - id: hurt-03
+            type: translate
+            from: es
+            prompt: ¿Qué te pasa?
+            answers: ['What is [wrong|the matter|up|wrong with you|the matter with you|happening]?']
+
+          - id: hurt-04
+            type: match
+            pairs:
+                - [me duele, it hurts]
+                - [dolor, pain]
+                - [garganta, throat]
+                - [pasar, to happen]
+
+          - id: hurt-05
+            type: build
+            from: en
+            prompt: My back hurts a lot.
+            answer: Me duele mucho la espalda.
+            distractors: [duelen, mi]
+
+          - id: hurt-06
+            type: listen
+            mode: type
+            text: ¿Te duele el estómago?
+            translation: Does your stomach hurt?
+
+          - id: hurt-07
+            type: translate
+            from: en
+            prompt: My throat hurts.
+            answers: [Me duele la garganta.]
+
+          - id: hurt-08
+            type: choose
+            from: en
+            prompt: Her legs hurt.
+            choices: [Le duelen las piernas., Le duele las piernas., Me duelen las piernas.]
+            answer: Le duelen las piernas.
+
+          - id: hurt-09
+            type: gap
+            text: A mi padre le ___ la espalda.
+            translation: My father's back hurts.
+            answers: [duele]
+
+          - id: hurt-10
+            type: translate
+            from: en
+            prompt: Do you have a headache? (to a friend)
+            answers: ['¿Te duele la cabeza?', '¿[Tú |]tienes dolor de cabeza?']
+
+          - id: hurt-11
+            type: translate
+            from: es
+            prompt: Tengo dolor de estómago.
+            answers: ['I [have|have got] [a |][stomach ache|stomachache|pain in my stomach].', 'My stomach hurts.']
+
+          - id: hurt-12
+            type: speak
+            text: Me duele la cabeza y me duelen los ojos.
+            translation: My head hurts and my eyes hurt.
+
+    - id: ill
+      title: I'm ill
+      tip: >-
+          Estar enfermo, "to be ill", uses estar, because it says how you are now. Fiebre, tos and gripe take
+          tener: tengo fiebre, tengo tos, tengo gripe.
+      words: [enfermo, enferma, fiebre, tos, gripe, resfriado, medicina, pastilla, pastillas, mejor, peor]
+      exercises:
+          - id: ill-01
+            type: choose
+            prompt: Estoy enfermo.
+            choices: [I'm ill., I'm tired., I'm fine.]
+            answer: I'm ill.
+
+          - id: ill-02
+            type: match
+            pairs:
+                - [fiebre, fever]
+                - [tos, cough]
+                - [gripe, flu]
+                - [resfriado, cold]
+                - [pastilla, pill]
+
+          - id: ill-03
+            type: gap
+            text: Mi hija ___ fiebre.
+            translation: My daughter has a temperature.
+            choices: [tiene, está, es]
+            answers: [tiene]
+
+          - id: ill-04
+            type: gap
+            text: Hoy ___ enferma.
+            translation: I'm ill today.
+            choices: [estoy, soy, tengo]
+            answers: [estoy]
+
+          - id: ill-05
+            type: translate
+            from: es
+            prompt: Tengo tos y un poco de fiebre.
+            answers: ['I [have|have got] a cough and a [slight|little|bit of a|low] [fever|temperature].']
+
+          - id: ill-06
+            type: build
+            from: en
+            prompt: My mother has the flu.
+            answer: Mi madre tiene gripe.
+            distractors: [está, fiebre]
+
+          - id: ill-07
+            type: listen
+            mode: type
+            text: Hoy estoy mejor, gracias.
+            translation: I'm better today, thanks.
+
+          - id: ill-08
+            type: translate
+            from: en
+            prompt: Are you ill? (to a friend)
+            answers: ['¿[Tú |]estás [enfermo|enferma]?']
+
+          - id: ill-09
+            type: choose
+            from: en
+            prompt: I have a cold.
+            choices: [Tengo un resfriado., Estoy un resfriado., Soy resfriado.]
+            answer: Tengo un resfriado.
+
+          - id: ill-10
+            type: translate
+            from: en
+            prompt: I need medicine.
+            answers: ['[Yo |]necesito [una |]medicina.']
+
+          - id: ill-11
+            type: translate
+            from: es
+            prompt: Mi abuelo está peor.
+            answers: ['My grandfather is [worse|getting worse|doing worse].']
+
+          - id: ill-12
+            type: speak
+            text: Tengo fiebre y estoy muy cansada.
+            translation: I have a temperature and I'm very tired.
+
+    - id: hungry
+      title: I'm hungry
+      tip: >-
+          Spanish says "to have hunger", not "to be hungry": tengo hambre, tengo sed, tengo sueño, tengo frío.
+          These are nouns, so "very" is mucho or mucha: tengo mucho sueño, tengo mucha hambre.
+      words: [hambre, sed, sueño, miedo, prisa]
+      exercises:
+          - id: hungry-01
+            type: choose
+            prompt: Tengo hambre.
+            choices: [I'm hungry., I'm thirsty., I'm sleepy.]
+            answer: I'm hungry.
+
+          - id: hungry-02
+            type: match
+            pairs:
+                - [hambre, hunger]
+                - [sed, thirst]
+                - [sueño, sleepiness]
+                - [miedo, fear]
+                - [prisa, hurry]
+
+          - id: hungry-03
+            type: gap
+            text: Tengo ___ sed.
+            translation: I'm very thirsty.
+            choices: [mucha, muy, mucho]
+            answers: [mucha]
+
+          - id: hungry-04
+            type: gap
+            text: Tengo mucho ___.
+            translation: I'm very sleepy.
+            choices: [sueño, hambre]
+            answers: [sueño]
+
+          - id: hungry-05
+            type: translate
+            from: es
+            prompt: ¿Tienes frío?
+            answers: ['Are you cold?']
+
+          - id: hungry-06
+            type: build
+            from: en
+            prompt: We're very hungry.
+            answer: Tenemos mucha hambre.
+            distractors: [mucho, somos]
+
+          - id: hungry-07
+            type: listen
+            mode: pick
+            text: Mi hijo tiene miedo.
+            translation: My son is scared.
+            choices: [Mi hijo tiene miedo., Mi hijo tiene sueño., Mi hija tiene miedo.]
+
+          - id: hungry-08
+            type: translate
+            from: en
+            prompt: I'm in a hurry.
+            answers: ['[Yo |]tengo prisa.']
+
+          - id: hungry-09
+            type: translate
+            from: en
+            prompt: Are you hot? (formal)
+            answers: ['¿Tiene [usted |]calor?', '¿Usted tiene calor?']
+
+          - id: hungry-10
+            type: choose
+            from: en
+            prompt: She isn't hungry.
+            choices: [No tiene hambre., No es hambre., No está hambre.]
+            answer: No tiene hambre.
+
+          - id: hungry-11
+            type: translate
+            from: es
+            prompt: Mis hijos tienen sueño.
+            answers: ['My [children|sons|kids] are [sleepy|tired].']
+
+          - id: hungry-12
+            type: speak
+            text: Tengo frío y tengo hambre.
+            translation: I'm cold and I'm hungry.
+
+    - id: advice
+      title: You should rest
+      tip: >-
+          Deber and an infinitive give advice: debes descansar, "you should rest". It is softer than tener que,
+          "to have to". To wish someone well, say ¡Que te mejores! or ¡Cuídate!, and to usted ¡Cuídese!
+      words:
+          [
+              deber,
+              debo,
+              debes,
+              debe,
+              debemos,
+              descansar,
+              salud,
+              fumar,
+              ejercicio,
+              hacer ejercicio,
+              bueno,
+              malo,
+              cuídate,
+              cuídese,
+              que te mejores,
+              mejores,
+              mejorar,
+          ]
+      exercises:
+          - id: advice-01
+            type: choose
+            prompt: Debes descansar.
+            choices: [You should rest., You have to work., You can rest.]
+            answer: You should rest.
+
+          - id: advice-02
+            type: match
+            pairs:
+                - [descansar, to rest]
+                - [salud, health]
+                - [fumar, to smoke]
+                - [cuídate, take care]
+                - [ejercicio, exercise]
+
+          - id: advice-03
+            type: gap
+            text: Usted ___ beber más agua.
+            translation: You should drink more water. (formal)
+            choices: [debe, debes, debo]
+            answers: [debe]
+
+          - id: advice-04
+            type: translate
+            from: es
+            prompt: No debes fumar.
+            answers: ['You [should not|must not|ought not to] smoke.']
+
+          - id: advice-05
+            type: build
+            from: en
+            prompt: I should do more exercise.
+            answer: Debo hacer más ejercicio.
+            distractors: [debe, menos]
+
+          - id: advice-06
+            type: listen
+            mode: type
+            text: ¡Que te mejores!
+            translation: Get well soon!
+
+          - id: advice-07
+            type: translate
+            from: en
+            prompt: You should sleep more. (to a friend)
+            answers: ['[Tú |]debes dormir más.']
+
+          - id: advice-08
+            type: choose
+            from: en
+            prompt: Take care! (formal)
+            choices: ['¡Cuídese!', '¡Cuídate!', '¡Que te mejores!']
+            answer: ¡Cuídese!
+
+          - id: advice-09
+            type: gap
+            text: Fumar es malo para la ___.
+            translation: Smoking is bad for your health.
+            answers: [salud]
+
+          - id: advice-10
+            type: translate
+            from: en
+            prompt: We should rest.
+            answers: ['[Nosotros |Nosotras |]debemos descansar.']
+
+          - id: advice-11
+            type: translate
+            from: es
+            prompt: Debe tomar estas pastillas.
+            answers: ['[You|He|She] [should|must] take these [pills|tablets].']
+
+          - id: advice-12
+            type: translate
+            from: en
+            prompt: Exercise is good for your health.
+            answers: ['[Hacer |El |]ejercicio es bueno para la salud.']
+
+          - id: advice-13
+            type: speak
+            text: Tienes que descansar. ¡Cuídate!
+            translation: You have to rest. Take care!
+
+reading:
+    title: ¿Qué le pasa?
+    text: |
+        Médica: Buenos días. ¿Qué le pasa?
+        Pablo: Buenos días. Me duele mucho la cabeza y tengo tos.
+        Médica: ¿Tiene fiebre?
+        Pablo: Sí, tengo treinta y ocho grados. Y me duele la garganta.
+        Médica: ¿Le duelen los brazos y las piernas?
+        Pablo: Sí, un poco. Estoy muy cansado y no tengo hambre.
+        Médica: Tiene gripe. Debe descansar y beber mucha agua.
+        Pablo: ¿Puedo ir a trabajar?
+        Médica: No, esta semana no debe trabajar. Tiene que dormir mucho. Y tome estas pastillas dos veces al día.
+        Pablo: ¿Las compro en la farmacia?
+        Médica: Sí, la farmacia está al lado.
+        Pablo: Muchas gracias.
+        Médica: De nada. ¡Cuídese!
+
+test:
+    - id: health-test-01
+      type: choose
+      prompt: Me duelen las piernas.
+      choices: [My legs hurt., My leg hurts., My arms hurt.]
+      answer: My legs hurt.
+
+    - id: health-test-02
+      type: gap
+      text: ¿Qué te ___?
+      translation: What's wrong?
+      choices: [pasa, duele, tiene]
+      answers: [pasa]
+
+    - id: health-test-03
+      type: translate
+      from: en
+      prompt: I'm thirsty.
+      answers: ['[Yo |]tengo sed.']
+
+    - id: health-test-04
+      type: translate
+      from: es
+      prompt: Mi hermano está enfermo y tiene fiebre.
+      answers: ['My brother is [ill|sick] and [he |][has|has got] a [fever|temperature].']
+
+    - id: health-test-05
+      type: build
+      from: en
+      prompt: You should drink more water. (to a friend)
+      answer: Debes beber más agua.
+      distractors: [debe, menos]
+
+    - id: health-test-06
+      type: listen
+      mode: type
+      text: Me duele mucho la espalda.
+      translation: My back hurts a lot.
+
+    - id: health-test-07
+      type: choose
+      from: en
+      prompt: I'm very hungry.
+      choices: [Tengo mucha hambre., Tengo muy hambre., Estoy mucha hambre.]
+      answer: Tengo mucha hambre.
+
+    - id: health-test-08
+      type: gap
+      text: Tiene los ojos azules y el pelo ___.
+      translation: He has blue eyes and short hair.
+      choices: [corto, largo]
+      answers: [corto]
+
+    - id: health-test-09
+      type: translate
+      from: en
+      prompt: My head hurts.
+      answers: [Me duele la cabeza.]
+
+    - id: health-test-10
+      type: translate
+      from: es
+      prompt: Hoy estoy mejor, pero tengo sueño.
+      answers: ['Today I am better, but I am [sleepy|tired].', 'I am better today, but I am [sleepy|tired].']
