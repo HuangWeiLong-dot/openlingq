@@ -204,13 +204,13 @@ Listening exercises, the speaker buttons and a word's listen button in the
 reader read aloud on the device, behind one interface (`Support/Speech.swift`):
 
 1. **Phonon**, Gradium's on-device text to speech, for a language the
-   server lists in `instance.speech.phonon`. Its checkpoints are under a
-   non-commercial licence, so none ships in the app: each is downloaded the
+   server lists in `instance.speech.phonon`. No checkpoint ships in the app
+   (English is Apache-2.0, the others CC BY-NC 4.0): each is downloaded the
    first time a course or a reading in that language opens, into Application
    Support, and checked against its manifest. It speaks with the voice the
    server names in `voice.name`. It can be turned off in Settings.
 2. **The system's voices** (`AVSpeechSynthesizer`) otherwise, for instance
-   for Russian and Ukrainian, which have no Phonon checkpoint, and while a
+   for Russian, Ukrainian and Greek, which have no Phonon checkpoint, and while a
    Phonon model downloads.
 3. **The meaning**, where neither has a voice: the exercise shows the
    sentence's translation and asks for the sentence.

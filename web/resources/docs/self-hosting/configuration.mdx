@@ -318,7 +318,7 @@ Pages and apps read sentences aloud on the device: the guided courses' listening
 | French | `gradium/phonon-40m-fr` | CC BY-NC 4.0 | Lucien |
 | Portuguese | `gradium/phonon-40m-multilingual` | CC BY-NC 4.0 | Flávia |
 
-There is no checkpoint for Russian or Ukrainian: they keep the device's voices. The voices come from `gradium/phonon-voices` (Apache 2.0).
+There is no checkpoint for Russian, Ukrainian, Greek or Latin: Russian, Ukrainian and Greek keep the device's voices, and Latin, which no device voice reads in its classical pronunciation, has none (see [Latin](/docs/contributing/course-design#latin)). The voices come from `gradium/phonon-voices` (Apache 2.0).
 
 **English works out of the box.** Until you download it, browsers fetch it from Hugging Face; run `speech:download en` to serve it from your server instead, so browsers never contact huggingface.co.
 
