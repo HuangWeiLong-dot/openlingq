@@ -1,0 +1,700 @@
+id: in-the-city
+title: In the city
+description: Find your way around Rome, go to places and come back from them, say who you are with, and say what you can and can't do.
+cefr: A1
+
+words:
+    # Lesson to
+    - { text: ad, gloss: to; towards (with the accusative) }
+    - { text: forum, gloss: forum; town square; market place }
+    - { text: templum, gloss: temple }
+    - { text: via, gloss: road; street; way }
+    - { text: viam, gloss: road; street (as object), lemma: via }
+    - { text: viās, gloss: roads; streets (as object), lemma: via }
+    - { text: per, gloss: through; along (with the accusative) }
+    - { text: templa, gloss: temples, lemma: templum }
+    - { text: urbs, gloss: city (above all Rome) }
+    - { text: urbem, gloss: city (as object), lemma: urbs }
+    - { text: quō, gloss: where to }
+    - { text: currō, gloss: I run, lemma: currere }
+    - { text: curris, gloss: you run (one person), lemma: currere }
+    - { text: currit, gloss: he runs; she runs, lemma: currere }
+    - { text: currunt, gloss: they run, lemma: currere }
+    - { text: currere, gloss: to run }
+    - { text: festīnō, gloss: I hurry, lemma: festīnāre }
+    - { text: festīnās, gloss: you hurry (one person), lemma: festīnāre }
+    - { text: festīnat, gloss: he hurries; she hurries, lemma: festīnāre }
+    - { text: festīnant, gloss: they hurry, lemma: festīnāre }
+    - { text: festīnāre, gloss: to hurry }
+
+    # Lesson from
+    - { text: forō, gloss: '(in, from) the forum', lemma: forum }
+    - { text: templō, gloss: '(in, from) the temple', lemma: templum }
+    - { text: urbe, gloss: '(in, from) the city', lemma: urbs }
+    - { text: ex, gloss: out of; from (with the ablative) }
+    - { text: ē, gloss: out of; from (before a consonant; with the ablative) }
+    - { text: ab, gloss: away from; from (with the ablative) }
+    - { text: ā, gloss: away from; from (before a consonant; with the ablative) }
+    - { text: unde, gloss: where from }
+    - { text: discēdō, gloss: I leave; I go away, lemma: discēdere }
+    - { text: discēdit, gloss: he leaves; she goes away, lemma: discēdere }
+    - { text: discēdunt, gloss: they leave; they go away, lemma: discēdere }
+    - { text: discēdere, gloss: to leave; to go away }
+
+    # Lesson with
+    - { text: cum, gloss: with; together with (with the ablative) }
+    - { text: sine, gloss: without (with the ablative) }
+    - { text: amīcīs, gloss: '(with, to, for) friends', lemma: amīcus }
+    - { text: patre, gloss: '(with, from) the father', lemma: pater }
+    - { text: patrem, gloss: father (as object), lemma: pater }
+    - { text: mātre, gloss: '(with, from) the mother', lemma: māter }
+    - { text: sorōre, gloss: '(with, from) the sister', lemma: soror }
+    - { text: pecūnia, gloss: money }
+    - { text: pecūniam, gloss: money (as object), lemma: pecūnia }
+    - { text: mēcum, gloss: with me }
+    - { text: tēcum, gloss: with you (one person) }
+    - { text: vīnō, gloss: '(with, without) wine', lemma: vīnum }
+    - { text: intrō, gloss: I go in; I enter, lemma: intrāre }
+    - { text: tabernam, gloss: inn; shop (as object), lemma: taberna }
+    - { text: venīsne, gloss: 'are you coming?', lemma: venīre }
+
+    # Lesson can
+    - { text: possum, gloss: I can; I am able, lemma: posse }
+    - { text: potes, gloss: you can (one person), lemma: posse }
+    - { text: potest, gloss: he can; she can; it can, lemma: posse }
+    - { text: possumus, gloss: we can, lemma: posse }
+    - { text: possunt, gloss: they can, lemma: posse }
+    - { text: posse, gloss: to be able; can }
+    - { text: potesne, gloss: 'can you?', lemma: posse }
+    - { text: crās, gloss: tomorrow }
+    - { text: longē, gloss: far; far away }
+    - { text: prope, gloss: near; nearby (with the accusative) }
+
+    # Lesson getting-around
+    - { text: domum, gloss: home (going home); house (as object), lemma: domus }
+    - { text: domō, gloss: from home, lemma: domus }
+    - { text: domus, gloss: house; home }
+    - { text: pedibus, gloss: on foot }
+    - { text: equō, gloss: '(on, by) horse; (to, for) the horse', lemma: equus }
+    - { text: raeda, gloss: carriage; travelling coach }
+    - { text: dextram, gloss: 'right (ad dextram = to the right)', lemma: dextra }
+    - { text: dextra, gloss: right hand; the right }
+    - { text: sinistram, gloss: 'left (ad sinistram = to the left)', lemma: sinistra }
+    - { text: sinistra, gloss: left hand; the left }
+    - { text: venīmus, gloss: we come, lemma: venīre }
+    - { text: discēdimus, gloss: we leave, lemma: discēdere }
+    - { text: noster, gloss: our }
+    - { text: nostra, gloss: our (with feminine words), lemma: noster }
+    - { text: raedam, gloss: carriage (as object), lemma: raeda }
+    - { text: rīdet, gloss: he laughs; she smiles, lemma: rīdēre }
+    - { text: rīdēre, gloss: to laugh; to smile }
+
+lessons:
+    - id: to
+      title: To the forum
+      tip: >-
+          Going somewhere takes the accusative: ad forum, to the forum; in
+          urbem, into the city. Quō? asks where to. Words like urbs, city, make
+          their object in -em: urbem. The forum was the heart of a Roman town,
+          with its temples, shops and law courts.
+      words:
+          [
+              ad,
+              forum,
+              templum,
+              templa,
+              via,
+              viam,
+              viās,
+              per,
+              urbs,
+              urbem,
+              quō,
+              currō,
+              curris,
+              currit,
+              currunt,
+              currere,
+              festīnō,
+              festīnās,
+              festīnat,
+              festīnant,
+              festīnāre,
+          ]
+      exercises:
+          - id: to-01
+            type: match
+            pairs:
+                - [forum, town square]
+                - [templum, temple]
+                - [via, street]
+                - [urbs, city]
+
+          - id: to-02
+            type: choose
+            prompt: Quō festīnās?
+            choices: ['Where are you hurrying to?', 'Where are you from?', 'Why are you hurrying?']
+            answer: Where are you hurrying to?
+
+          - id: to-03
+            type: gap
+            text: Marcus ad ___ ambulat.
+            translation: Marcus walks to the forum.
+            choices: [forum, via]
+            answers: [forum]
+
+          - id: to-04
+            type: gap
+            text: Puerī in urbem ___.
+            translation: The boys run into the city.
+            choices: [currunt, currit, currō]
+            answers: [currunt]
+
+          - id: to-05
+            type: translate
+            from: la
+            prompt: Iūlia ad templum festīnat.
+            answers:
+                [
+                    'Julia hurries to the temple.',
+                    'Julia is hurrying to the temple.',
+                    'Julia rushes to the temple.',
+                    'Julia is rushing to the temple.',
+                ]
+
+          - id: to-06
+            type: listen
+            mode: pick
+            text: Quō curris?
+            translation: Where are you running to?
+            choices: ['Quō curris?', 'Quō currit?', 'Ubi curris?']
+
+          - id: to-07
+            type: build
+            from: en
+            prompt: I am hurrying into the city.
+            answer: 'In urbem festīnō.'
+            answers: ['Festīnō in urbem.']
+            distractors: [urbs, festīnat]
+
+          - id: to-08
+            type: translate
+            from: en
+            prompt: The friends are walking to the forum.
+            answers:
+                [
+                    'Amīcī ad forum ambulant.',
+                    'Amīcī ambulant ad forum.',
+                    'Ad forum amīcī ambulant.',
+                    'Ad forum ambulant amīcī.',
+                    'Ambulant amīcī ad forum.',
+                    'Ambulant ad forum amīcī.',
+                    'Amīcae ad forum ambulant.',
+                    'Amīcae ambulant ad forum.',
+                    'Ad forum amīcae ambulant.',
+                    'Ad forum ambulant amīcae.',
+                    'Ambulant amīcae ad forum.',
+                    'Ambulant ad forum amīcae.',
+                ]
+
+          - id: to-09
+            type: choose
+            from: en
+            prompt: Sextus runs along the street.
+            choices: [Sextus per viam currit., Sextus ad viam currit., Sextus viam currunt.]
+            answer: Sextus per viam currit.
+
+          - id: to-10
+            type: translate
+            from: la
+            prompt: Cūr ad urbem festīnant?
+            answers:
+                [
+                    'Why are they hurrying to the city?',
+                    'Why do they hurry to the city?',
+                    'Why are they rushing to the city?',
+                    'Why are they hurrying to town?',
+                ]
+
+    - id: from
+      title: Out of the temple
+      tip: >-
+          Where something is, and where it comes from, take the ablative: -ā,
+          -ō or -e. In forō, in the forum; ex urbe, out of the city; ā templō,
+          away from the temple. So in has two meanings: in urbem, into the
+          city, and in urbe, in the city. Before a consonant, ex and ab can
+          shorten to ē and ā.
+      words: [forō, templō, urbe, ex, ē, ab, ā, unde, discēdō, discēdit, discēdunt, discēdere]
+      exercises:
+          - id: from-01
+            type: choose
+            prompt: In forō sum.
+            choices: [I am in the forum., I am going to the forum., I am leaving the forum.]
+            answer: I am in the forum.
+
+          - id: from-02
+            type: choose
+            prompt: In forum festīnō.
+            choices: [I am hurrying into the forum., I am hurrying in the forum., I am hurrying out of the forum.]
+            answer: I am hurrying into the forum.
+
+          - id: from-03
+            type: gap
+            text: Claudia ex ___ discēdit.
+            translation: Claudia leaves the city.
+            choices: [urbe, urbem]
+            answers: [urbe]
+
+          - id: from-04
+            type: gap
+            text: Unde venīs? Ā ___ veniō.
+            translation: Where are you coming from? I'm coming from the temple.
+            choices: [templō, templum]
+            answers: [templō]
+
+          - id: from-05
+            type: match
+            pairs:
+                - [ad, to]
+                - [ex, out of]
+                - [ab, away from]
+                - [unde, where from]
+                - [quō, where to]
+
+          - id: from-06
+            type: translate
+            from: la
+            prompt: Multī virī in viā sunt.
+            answers:
+                [
+                    'There are many men in the street.',
+                    'Many men are in the street.',
+                    'There are many men on the road.',
+                    'Many men are on the road.',
+                    'Many men are in the road.',
+                ]
+
+          - id: from-07
+            type: listen
+            mode: type
+            text: Pater ē forō discēdit.
+            translation: Father is leaving the forum.
+            answers: ['Pater ex forō discēdit.']
+
+          - id: from-08
+            type: build
+            from: en
+            prompt: The pupils are leaving school.
+            answer: 'Discipulī ē lūdō discēdunt.'
+            answers:
+                [
+                    'Discipulī discēdunt ē lūdō.',
+                    'Ē lūdō discipulī discēdunt.',
+                    'Ē lūdō discēdunt discipulī.',
+                    'Discēdunt discipulī ē lūdō.',
+                    'Discēdunt ē lūdō discipulī.',
+                ]
+            distractors: [lūdum, discēdit]
+
+          - id: from-09
+            type: translate
+            from: en
+            prompt: Where is Marcus? He is in the forum.
+            answers:
+                [
+                    'Ubi est Marcus? In forō est.',
+                    'Ubi est Marcus? Marcus in forō est.',
+                    'Ubi Marcus est? In forō est.',
+                    'Ubi est Marcus? Est in forō.',
+                    'Ubi est Marcus? In forō.',
+                ]
+
+          - id: from-10
+            type: translate
+            from: la
+            prompt: Ex urbe discēdō, quia fessus sum.
+            answers:
+                [
+                    'I am leaving the city, because I am tired.',
+                    'I leave the city, because I am tired.',
+                    'I am going away from the city, because I am tired.',
+                ]
+
+    - id: with
+      title: With friends, without money
+      tip: >-
+          Cum, with, and sine, without, take the ablative too: cum patre,
+          with father; sine pecūniā, without money; cum amīcīs, with friends,
+          since the ablative plural ends in -īs or -ibus. With me and with you
+          are one word, cum written after: mēcum, tēcum.
+      words:
+          [
+              cum,
+              sine,
+              amīcīs,
+              patre,
+              patrem,
+              pecūniam,
+              mātre,
+              sorōre,
+              pecūnia,
+              mēcum,
+              tēcum,
+              vīnō,
+              intrō,
+              tabernam,
+              venīsne,
+          ]
+      exercises:
+          - id: with-01
+            type: match
+            pairs:
+                - [cum, with]
+                - [sine, without]
+                - [mēcum, with me]
+                - [pecūnia, money]
+
+          - id: with-02
+            type: choose
+            prompt: Venīsne mēcum?
+            choices: ['Are you coming with me?', 'Are you coming without me?', 'Am I coming with you?']
+            answer: Are you coming with me?
+
+          - id: with-03
+            type: gap
+            text: Sextus cum ___ ad forum ambulat.
+            translation: Sextus walks to the forum with his father.
+            choices: [patre, pater, patrem]
+            answers: [patre]
+
+          - id: with-04
+            type: gap
+            text: Sine ___ in tabernam nōn intrō.
+            translation: I don't go into the inn without money.
+            choices: [pecūniā, pecūniam]
+            answers: [pecūniā]
+
+          - id: with-05
+            type: translate
+            from: la
+            prompt: Iūlia cum sorōre et mātre in urbe est.
+            answers:
+                [
+                    'Julia is in the city with her sister and mother.',
+                    'Julia is in the city with her sister and her mother.',
+                    'Julia is in the city with [the|her] sister and [the|her] mother.',
+                    'Julia is in town with her sister and mother.',
+                    'Julia is with her sister and mother in the city.',
+                ]
+
+          - id: with-06
+            type: listen
+            mode: pick
+            text: Cum amīcīs cēnāmus.
+            translation: We are having dinner with friends.
+            choices: [Cum amīcīs cēnāmus., Sine amīcīs cēnāmus., Cum amīcō cēnāmus.]
+
+          - id: with-07
+            type: build
+            from: en
+            prompt: I am walking to the forum with you.
+            answer: 'Tēcum ad forum ambulō.'
+            answers:
+                [
+                    'Tēcum ambulō ad forum.',
+                    'Ad forum tēcum ambulō.',
+                    'Ad forum ambulō tēcum.',
+                    'Ambulō tēcum ad forum.',
+                    'Ambulō ad forum tēcum.',
+                ]
+            distractors: [mēcum, forō]
+
+          - id: with-08
+            type: translate
+            from: en
+            prompt: Marcus is walking with his friends.
+            answers:
+                [
+                    'Marcus cum amīcīs ambulat.',
+                    'Marcus ambulat cum amīcīs.',
+                    'Cum amīcīs Marcus ambulat.',
+                    'Cum amīcīs ambulat Marcus.',
+                    'Ambulat Marcus cum amīcīs.',
+                    'Ambulat cum amīcīs Marcus.',
+                ]
+
+          - id: with-09
+            type: choose
+            from: en
+            prompt: Grandfather never comes without wine.
+            choices: [Avus numquam sine vīnō venit., Avus numquam cum vīnō venit., Avus semper sine vīnō venit.]
+            answer: Avus numquam sine vīnō venit.
+
+          - id: with-10
+            type: translate
+            from: la
+            prompt: Sine pecūniā nōn sum laetus.
+            answers: ['Without money I am not happy.', 'I am not happy without money.']
+
+    - id: can
+      title: I can't come today
+      tip: >-
+          Posse, to be able, is esse with pot- in front, which becomes pos-
+          before s: possum, potes, potest, possumus, potestis, possunt. Like
+          English can, it takes an infinitive: venīre nōn possum, I can't come.
+          Prope, near, takes the accusative: prope forum.
+      words: [possum, potes, potest, possumus, possunt, posse, potesne, crās, longē, prope]
+      exercises:
+          - id: can-01
+            type: match
+            pairs:
+                - [possum, I can]
+                - [potes, you can]
+                - [crās, tomorrow]
+                - [longē, far]
+                - [prope, near]
+
+          - id: can-02
+            type: choose
+            prompt: Hodiē venīre nōn possum.
+            choices: ["I can't come today.", "I don't want to come today.", "You can't come today."]
+            answer: I can't come today.
+
+          - id: can-03
+            type: gap
+            text: Crās venīre ___.
+            translation: We can come tomorrow.
+            choices: [possumus, possunt, potest]
+            answers: [possumus]
+
+          - id: can-04
+            type: gap
+            text: Sextus Latīnē legere ___.
+            translation: Sextus can read Latin.
+            choices: [potest, potes, possum]
+            answers: [potest]
+
+          - id: can-05
+            type: translate
+            from: la
+            prompt: Templum prope forum est, nōn longē.
+            answers:
+                [
+                    'The temple is near the forum, not far away.',
+                    'The temple is near the forum, not far.',
+                    'The temple is close to the forum, not far away.',
+                    'The temple is close to the forum, not far.',
+                ]
+
+          - id: can-06
+            type: listen
+            mode: pick
+            text: Potesne mēcum venīre?
+            translation: Can you come with me?
+            choices: ['Potesne mēcum venīre?', 'Potesne mēcum currere?', 'Potesne tēcum venīre?']
+
+          - id: can-07
+            type: build
+            from: en
+            prompt: The girls can't run, because they are tired.
+            answer: Puellae currere nōn possunt, quia fessae sunt.
+            answers:
+                [
+                    'Puellae nōn possunt currere, quia fessae sunt.',
+                    'Puellae currere nōn possunt, quia sunt fessae.',
+                    'Puellae nōn possunt currere, quia sunt fessae.',
+                ]
+            distractors: [potest, fessī]
+
+          - id: can-08
+            type: translate
+            from: en
+            prompt: I can't work today.
+            answers:
+                [
+                    'Hodiē labōrāre nōn possum.',
+                    'Hodiē nōn possum labōrāre.',
+                    'Labōrāre hodiē nōn possum.',
+                    'Nōn possum hodiē labōrāre.',
+                    'Nōn possum labōrāre hodiē.',
+                    'Ego hodiē labōrāre nōn possum.',
+                    'Ego hodiē nōn possum labōrāre.',
+                ]
+
+          - id: can-09
+            type: choose
+            from: en
+            prompt: Is the inn far away?
+            choices: ['Estne taberna longē?', 'Estne taberna prope?', 'Estne templum longē?']
+            answer: Estne taberna longē?
+
+          - id: can-10
+            type: translate
+            from: la
+            prompt: Amīcī meī crās Rōmae esse nōn possunt.
+            answers: ["My friends can't be in Rome tomorrow.", "Tomorrow my friends can't be in Rome."]
+
+    - id: getting-around
+      title: Getting around
+      tip: >-
+          Names of towns, and domus, home, need no preposition: Rōmam, to Rome;
+          Rōmā, from Rome; Rōmae, in Rome; domum, home; domō, from home. The
+          ablative alone also says how you travel: equō, on horseback;
+          raedā, by carriage; pedibus, on foot.
+      words:
+          [
+              domum,
+              domō,
+              domus,
+              pedibus,
+              equō,
+              raeda,
+              dextram,
+              dextra,
+              sinistram,
+              sinistra,
+              venīmus,
+              discēdimus,
+              noster,
+              nostra,
+              raedam,
+              rīdet,
+              rīdēre,
+          ]
+      exercises:
+          - id: getting-around-01
+            type: match
+            pairs:
+                - [Rōmam, to Rome]
+                - [Rōmā, from Rome]
+                - [Rōmae, in Rome]
+                - [domum, home (going home)]
+
+          - id: getting-around-02
+            type: choose
+            prompt: Pater equō venit, sed nōs pedibus venīmus.
+            choices:
+                [
+                    'Father comes on horseback, but we come on foot.',
+                    'Father comes on foot, but we come on horseback.',
+                    'Father comes with the horse, but we come by carriage.',
+                ]
+            answer: Father comes on horseback, but we come on foot.
+
+          - id: getting-around-03
+            type: gap
+            text: Quīntus raedā ___ venit.
+            translation: Quintus is coming to Rome by carriage.
+            choices: [Rōmam, Rōmae]
+            answers: [Rōmam]
+
+          - id: getting-around-04
+            type: gap
+            text: Ad ___ ambulāmus, deinde ad sinistram.
+            translation: We walk to the right, then to the left.
+            choices: [dextram, dextra]
+            answers: [dextram]
+
+          - id: getting-around-05
+            type: translate
+            from: la
+            prompt: Crās domō discēdimus et Ostiam venīmus.
+            answers:
+                [
+                    'Tomorrow we leave home and come to Ostia.',
+                    'Tomorrow we are leaving home and coming to Ostia.',
+                    'We leave home tomorrow and come to Ostia.',
+                    'We are leaving home tomorrow and coming to Ostia.',
+                    'Tomorrow we leave home and go to Ostia.',
+                    'Tomorrow we are leaving home and going to Ostia.',
+                ]
+
+          - id: getting-around-06
+            type: listen
+            mode: pick
+            text: Domum festīnō.
+            translation: I am hurrying home.
+            choices: [Domum festīnō., Domī festīnō., Domō festīnō.]
+
+          - id: getting-around-07
+            type: build
+            from: en
+            prompt: Julia goes home on foot.
+            answer: 'Iūlia pedibus domum ambulat.'
+            answers:
+                [
+                    'Iūlia pedibus ambulat domum.',
+                    'Iūlia domum pedibus ambulat.',
+                    'Iūlia domum ambulat pedibus.',
+                    'Iūlia ambulat pedibus domum.',
+                    'Iūlia ambulat domum pedibus.',
+                    'Pedibus Iūlia domum ambulat.',
+                    'Pedibus Iūlia ambulat domum.',
+                    'Pedibus domum Iūlia ambulat.',
+                    'Pedibus domum ambulat Iūlia.',
+                    'Pedibus ambulat Iūlia domum.',
+                    'Pedibus ambulat domum Iūlia.',
+                    'Domum Iūlia pedibus ambulat.',
+                    'Domum Iūlia ambulat pedibus.',
+                    'Domum pedibus Iūlia ambulat.',
+                    'Domum pedibus ambulat Iūlia.',
+                    'Domum ambulat Iūlia pedibus.',
+                    'Domum ambulat pedibus Iūlia.',
+                    'Ambulat Iūlia pedibus domum.',
+                    'Ambulat Iūlia domum pedibus.',
+                    'Ambulat pedibus Iūlia domum.',
+                    'Ambulat pedibus domum Iūlia.',
+                    'Ambulat domum Iūlia pedibus.',
+                    'Ambulat domum pedibus Iūlia.',
+                ]
+            distractors: [domī, equō]
+
+          - id: getting-around-08
+            type: translate
+            from: en
+            prompt: We are coming from Rome.
+            answers:
+                [
+                    'Rōmā venīmus.',
+                    'Venīmus Rōmā.',
+                    'Nōs Rōmā venīmus.',
+                    'Nōs venīmus Rōmā.',
+                    'Rōmā nōs venīmus.',
+                    'Rōmā venīmus nōs.',
+                    'Venīmus nōs Rōmā.',
+                    'Venīmus Rōmā nōs.',
+                ]
+
+          - id: getting-around-09
+            type: choose
+            from: en
+            prompt: Where is the forum? Near the temple, on the left.
+            choices:
+                [
+                    'Ubi est forum? Prope templum, ad sinistram.',
+                    'Quō est forum? Prope templum, ad dextram.',
+                    'Ubi est forum? Longē, ad sinistram.',
+                ]
+            answer: Ubi est forum? Prope templum, ad sinistram.
+
+          - id: getting-around-10
+            type: translate
+            from: la
+            prompt: Domus nostra prope viam est.
+            answers:
+                [
+                    'Our house is near the road.',
+                    'Our house is near the street.',
+                    'Our home is near the road.',
+                    'Our home is near the street.',
+                    'Our house is close to the road.',
+                ]
+
+reading:
+    title: Ad forum
+    text: |
+        Hodiē Marcus cum patre et sorōre Rōmae est. Domō discēdunt et ad forum ambulant. Forum nōn longē est, sed prope domum nōn est.
+        In viā multī virī et fēminae sunt. Puerī per viās currunt. Ecce raeda! Virī et fēminae ad dextram et ad sinistram festīnant.
+        In forō Marcus templa magna videt. Iūlia ad tabernam currit, quia pōma vult. Sed Iūlia pecūniam nōn habet!
+        "Pater, potesne mihi pecūniam dare?" Pater rīdet et fīliae pecūniam dat.
+        Deinde ex forō discēdunt. Marcus fessus est: "Pedibus domum venīre nōn possum!" Sed pater equum nōn habet, et raedam nōn habet. Pedibus domum ambulant.
