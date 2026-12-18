@@ -18,6 +18,7 @@ words:
     - { text: Wein, gloss: 'der Wein: wine' }
     - { text: Zucker, gloss: 'der Zucker: sugar' }
     - { text: gern, gloss: gladly; (after a verb) like to }
+    - { text: gerne, gloss: gladly; like to (the same as gern), lemma: gern }
     - { text: mit, gloss: with }
     - { text: ohne, gloss: without }
 
@@ -92,9 +93,27 @@ lessons:
       title: Coffee or tea?
       tip: >-
           Gern after a verb says you like doing it: Ich trinke gern Kaffee, I like drinking
-          coffee. Nicht gern says you don't. Trinken is regular: ich trinke, du trinkst, er
+          coffee. Gerne is the same word. Nicht gern says you don't. Trinken is regular: ich trinke, du trinkst, er
           trinkt.
-      words: [trinken, trinke, trinkst, trinkt, Kaffee, Tee, Wasser, Milch, Saft, Bier, Wein, Zucker, gern, mit, ohne]
+      words:
+          [
+              trinken,
+              trinke,
+              trinkst,
+              trinkt,
+              Kaffee,
+              Tee,
+              Wasser,
+              Milch,
+              Saft,
+              Bier,
+              Wein,
+              Zucker,
+              gern,
+              gerne,
+              mit,
+              ohne,
+          ]
       exercises:
           - id: drinks-01
             type: choose
@@ -148,7 +167,7 @@ lessons:
             type: translate
             from: en
             prompt: We like drinking beer.
-            answers: [Wir trinken gern Bier.]
+            answers: ['Wir trinken [gern|gerne] Bier.']
 
           - id: drinks-09
             type: choose
@@ -408,7 +427,7 @@ lessons:
             type: translate
             from: en
             prompt: I don't like coffee.
-            answers: [Ich mag keinen Kaffee., Ich mag Kaffee nicht., Ich trinke nicht gern Kaffee.]
+            answers: [Ich mag keinen Kaffee., Ich mag Kaffee nicht., 'Ich trinke nicht [gern|gerne] Kaffee.']
 
           - id: none-09
             type: gap
@@ -521,7 +540,7 @@ lessons:
             type: translate
             from: en
             prompt: I'd like a soup, please.
-            answers: ['[Ich hätte gern|Ich möchte|Ich nehme] eine Suppe, bitte.', 'Eine Suppe, bitte.']
+            answers: ['[Ich hätte gern|Ich hätte gerne|Ich möchte|Ich nehme] eine Suppe, bitte.', 'Eine Suppe, bitte.']
 
           - id: cafe-10
             type: choose
@@ -622,7 +641,7 @@ test:
       type: translate
       from: en
       prompt: Do you like tea? (polite)
-      answers: ['Mögen Sie Tee?', 'Trinken Sie gern Tee?']
+      answers: ['Mögen Sie Tee?', 'Trinken Sie [gern|gerne] Tee?']
 
     - id: food-test-10
       type: choose

@@ -19,6 +19,7 @@ words:
     - { text: Abend, gloss: 'der Abend: evening' }
     - { text: Nacht, gloss: 'die Nacht: night' }
     - { text: tschüss, gloss: bye (informal) }
+    - { text: tschüs, gloss: bye (informal; another spelling of tschüss), lemma: tschüss }
     - { text: auf Wiedersehen, gloss: goodbye (polite) }
     - { text: auf, gloss: on; onto; up }
     - { text: Wiedersehen, gloss: 'das Wiedersehen: seeing again' }
@@ -97,6 +98,7 @@ lessons:
               Abend,
               Nacht,
               tschüss,
+              tschüs,
               auf Wiedersehen,
               auf,
               Wiedersehen,
@@ -162,7 +164,7 @@ lessons:
             type: translate
             from: en
             prompt: Thanks, bye!
-            answers: ['Danke, tschüss!']
+            answers: ['Danke, [tschüss|tschüs]!']
 
           - id: hello-10
             type: gap

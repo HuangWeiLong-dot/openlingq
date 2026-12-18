@@ -173,7 +173,7 @@ lessons:
             type: translate
             from: en
             prompt: She's a cook.
-            answers: [Sie ist Köchin.]
+            answers: [Sie ist Köchin., Sie ist eine Köchin.]
 
           - id: jobs-11
             type: translate

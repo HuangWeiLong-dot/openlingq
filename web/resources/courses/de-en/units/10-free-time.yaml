@@ -279,7 +279,8 @@ lessons:
             type: translate
             from: en
             prompt: In my free time I like to go jogging.
-            answers: [In meiner Freizeit gehe ich gern joggen., Ich gehe in meiner Freizeit gern joggen.]
+            answers:
+                ['In meiner Freizeit gehe ich [gern|gerne] joggen.', 'Ich gehe in meiner Freizeit [gern|gerne] joggen.']
 
           - id: favourite-08
             type: gap

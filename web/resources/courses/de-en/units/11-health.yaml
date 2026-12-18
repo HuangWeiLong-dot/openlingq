@@ -344,7 +344,7 @@ lessons:
             answers:
                 [
                     'Ich möchte einen Termin, bitte.',
-                    'Ich hätte gern einen Termin, bitte.',
+                    'Ich hätte [gern|gerne] einen Termin, bitte.',
                     'Ich brauche einen Termin, bitte.',
                 ]
 
