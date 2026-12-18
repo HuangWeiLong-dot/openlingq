@@ -56,3 +56,80 @@ func TestLatinAnswersPassWithOrWithoutMacrons(t *testing.T) {
 	expect(t, check(t, latin, e, guided.Answer{Text: "Iulia vinum bibet"}), guided.NearMiss, guided.NoteTypo)
 	expect(t, check(t, latin, e, guided.Answer{Text: "Iulia aquam bibit"}), guided.Wrong, "")
 }
+
+var greek = guided.Course{
+	ID: "el-en", Language: "el", From: "en",
+	Units: []guided.Unit{{Words: []guided.Word{
+		{Text: "καλός", Gloss: "good"},
+		{Text: "πόσο", Gloss: "how much"},
+		{Text: "πού", Gloss: "where"},
+		{Text: "που", Gloss: "that; which"},
+		{Text: "Ελλάδα", Gloss: "Greece"},
+		{Text: "προϊόν", Gloss: "product"},
+	}}},
+}
+
+func TestGreekCapitalSigmaEndsAWordAsFinalSigma(t *testing.T) {
+	for _, pair := range [][2]string{
+		{"ΚΑΛΟΣ", "καλος"},
+		{"ΚΑΛΌΣ ΦΊΛΟΣ!", "καλός φίλος"},
+		{"Σοφία", "σοφία"},
+		{"ΣΑΣ", "σας"},
+	} {
+		if got := guided.Key(pair[0], "el"); got != pair[1] {
+			t.Errorf("Key(%q) = %q, want %q", pair[0], got, pair[1])
+		}
+	}
+}
+
+func TestGreekKeepsItsTonosAndDieresisInTheKey(t *testing.T) {
+	if guided.Key("πού", "el") == guided.Key("που", "el") {
+		t.Error("the tonos is dropped from the key")
+	}
+	if guided.Key("ρολόι", "el") == guided.Key("ρολοί", "el") {
+		t.Error("the dieresis is dropped from the key")
+	}
+	if got := guided.Key("καλημέρα;", "el"); got != "καλημέρα" {
+		t.Errorf("the Greek question mark is kept: %q", got)
+	}
+}
+
+func TestGreekBareDropsTonosDieresisAndFinalSigma(t *testing.T) {
+	for _, pair := range [][2]string{
+		{"καλός", "καλοσ"},
+		{"Ελλάδα", "ελλαδα"},
+		{"προϊόν", "προιον"},
+		{"ΐ ΰ", "ι υ"},
+		{"σας", "σασ"},
+	} {
+		if got := guided.Bare(guided.Key(pair[0], "el"), "el"); got != pair[1] {
+			t.Errorf("Bare(%q) = %q, want %q", pair[0], got, pair[1])
+		}
+	}
+}
+
+func TestGreekAnswersPassWithoutTonosOrWithAPlainSigma(t *testing.T) {
+	e := guided.Exercise{Type: guided.Translate, From: "en", Prompt: "Good product, Greece.", Answers: []string{"Καλός προϊόν, Ελλάδα."}}
+
+	expect(t, check(t, greek, e, guided.Answer{Text: "καλός προϊόν, Ελλάδα"}), guided.Correct, "")
+	expect(t, check(t, greek, e, guided.Answer{Text: "ΚΑΛΟΣ ΠΡΟΪΟΝ ΕΛΛΑΔΑ"}), guided.NearMiss, guided.NoteAccent)
+	for _, answer := range []string{"καλος προιον ελλαδα", "καλόσ προϊόν Ελλάδα", "καλοσ προιον ελλαδα", "καλός προιόν Ελλάδα", "καλός προίον Ελλάδα"} {
+		got := check(t, greek, e, guided.Answer{Text: answer})
+		expect(t, got, guided.NearMiss, guided.NoteAccent)
+		if got.Expected != "Καλός προϊόν, Ελλάδα." {
+			t.Errorf("%q: expected = %q", answer, got.Expected)
+		}
+	}
+	expect(t, check(t, greek, e, guided.Answer{Text: "καλή προϊόν Ελλάδα"}), guided.Wrong, "")
+}
+
+func TestGreekTyposStillCount(t *testing.T) {
+	e := guided.Exercise{Type: guided.Translate, From: "en", Prompt: "Greece", Answers: []string{"Ελλάδα"}}
+
+	expect(t, check(t, greek, e, guided.Answer{Text: "Ελάδα"}), guided.NearMiss, guided.NoteTypo)
+	expect(t, check(t, greek, e, guided.Answer{Text: "Ελαδα"}), guided.NearMiss, guided.NoteTypo)
+
+	where := guided.Exercise{Type: guided.Gap, Text: "___ είσαι;", Answers: []string{"Πού"}}
+	expect(t, check(t, greek, where, guided.Answer{Text: "πού"}), guided.Correct, "")
+	expect(t, check(t, greek, where, guided.Answer{Text: "που"}), guided.NearMiss, guided.NoteAccent)
+}

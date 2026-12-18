@@ -12,13 +12,15 @@ import (
 // (молоко́ is молоко), Russian ё matches е, German ä matches ae, and English
 // contractions match their long forms (I'm is I am). In Latin, macrons and
 // breves never count (rosā is rosa), and i matches j and u matches v, as
-// editions write them either way (Iūlia is Julia, uīnum is vinum).
+// editions write them either way (Iūlia is Julia, uīnum is vinum). A
+// capital Σ at the end of a word lowers to ς, as Greek writes it (ΟΔΟΣ is
+// οδος).
 func Key(text, language string) string {
-	text = norm.NFD.String(text)
+	runes := []rune(norm.NFD.String(text))
 
 	var b strings.Builder
 	var previous rune
-	for _, r := range text {
+	for i, r := range runes {
 		switch {
 		case r == '\u0301' || r == '\u0300':
 			if isCyrillic(previous) {
@@ -33,6 +35,8 @@ func Key(text, language string) string {
 			b.WriteRune(' ')
 		case unicode.IsPunct(r) || unicode.IsSymbol(r) || unicode.IsSpace(r):
 			b.WriteRune(' ')
+		case r == 'Σ' && isGreek(previous) && !letterFollows(runes[i+1:]):
+			b.WriteRune('ς')
 		default:
 			b.WriteRune(unicode.ToLower(r))
 		}
@@ -62,9 +66,11 @@ func Key(text, language string) string {
 	return key
 }
 
-// Bare drops the accents of Latin letters from a key (está → esta), so an
-// answer that differs only by them can be told apart from a wrong one.
-// German umlauts, written ae, oe and ue by Key, lose their e.
+// Bare drops the accents of Latin and Greek letters from a key (está →
+// esta, καλός → καλος, Ελλάδα → Ελλαδα, προϊόν → προιον), so an answer that
+// differs only by them can be told apart from a wrong one. German umlauts,
+// written ae, oe and ue by Key, lose their e, and Greek final ς is σ, so
+// καλόσ typed with the inner sigma is a slip of spelling too.
 func Bare(key, language string) string {
 	if language == "de" {
 		key = strings.NewReplacer("ae", "a", "oe", "o", "ue", "u").Replace(key)
@@ -73,8 +79,15 @@ func Bare(key, language string) string {
 	var b strings.Builder
 	var base rune
 	for _, r := range norm.NFD.String(key) {
-		if unicode.Is(unicode.Mn, r) && isLatin(base) {
+		if unicode.Is(unicode.Mn, r) {
+			if !isLatin(base) && !isGreek(base) {
+				b.WriteRune(r)
+			}
+
 			continue
+		}
+		if r == 'ς' {
+			r = 'σ'
 		}
 		base = r
 		b.WriteRune(r)
@@ -109,6 +122,22 @@ func isApostrophe(r rune) bool {
 
 func isCyrillic(r rune) bool {
 	return unicode.Is(unicode.Cyrillic, r)
+}
+
+func isGreek(r rune) bool {
+	return unicode.Is(unicode.Greek, r)
+}
+
+// letterFollows reports whether the next character that is not a combining
+// mark is a letter.
+func letterFollows(rest []rune) bool {
+	for _, r := range rest {
+		if !unicode.Is(unicode.Mn, r) {
+			return unicode.IsLetter(r)
+		}
+	}
+
+	return false
 }
 
 func isLatin(r rune) bool {
