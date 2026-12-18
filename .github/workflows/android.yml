@@ -1,0 +1,136 @@
+name: Android
+
+# Builds Phonon's native library (libptts_ffi.so) with android/scripts/phonon.sh at the versions
+# pinned in android/phonon.properties, then the debug APK with it, and runs the JVM tests. The
+# library is never committed: it is an artifact of this workflow, next to the APK.
+
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/android.yml']
+  pull_request:
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Phonon library, debug APK and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read the pinned versions
+        id: pins
+        run: |
+          for key in xnPttsCommit ndkVersion rustToolchain cargoNdkVersion; do
+            value=$(sed -n "s/^$key=//p" phonon.properties)
+            test -n "$value" || { echo "::error::no $key in android/phonon.properties"; exit 1; }
+            echo "$key=$value" >> "$GITHUB_OUTPUT"
+          done
+          echo "ndkDir=$ANDROID_HOME/ndk/$(sed -n 's/^ndkVersion=//p' phonon.properties)" >> "$GITHUB_OUTPUT"
+
+      # Gradle strips native libraries with the same NDK (ndkVersion in app/build.gradle.kts),
+      # so it is installed even when the library comes from the cache.
+      - name: Cache the NDK
+        id: ndk
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.pins.outputs.ndkDir }}
+          key: ndk-${{ runner.os }}-${{ steps.pins.outputs.ndkVersion }}
+
+      - name: Install the NDK and the Android platform
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          packages="platforms;android-37.2 build-tools;36.0.0"
+          if [ "${{ steps.ndk.outputs.cache-hit }}" != "true" ]; then
+            packages="$packages ndk;${{ steps.pins.outputs.ndkVersion }}"
+          fi
+          (yes || true) | "$sdkmanager" --licenses > /dev/null
+          # shellcheck disable=SC2086
+          "$sdkmanager" --install $packages > /dev/null
+          test -f "${{ steps.pins.outputs.ndkDir }}/source.properties"
+
+      # The library depends only on the pins and the script that builds it.
+      - name: Cache the Phonon library
+        id: phonon
+        uses: actions/cache@v6
+        with:
+          path: android/app/src/main/jniLibs
+          key: phonon-lib-${{ hashFiles('android/phonon.properties', 'android/scripts/phonon.sh') }}
+
+      - name: Cache cargo and cargo-ndk
+        if: steps.phonon.outputs.cache-hit != 'true'
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/bin/cargo-ndk
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            android/build/xn-ptts/target
+          key: phonon-cargo-${{ runner.os }}-${{ steps.pins.outputs.rustToolchain }}-${{ steps.pins.outputs.ndkVersion }}-${{ steps.pins.outputs.cargoNdkVersion }}-${{ steps.pins.outputs.xnPttsCommit }}
+          restore-keys: |
+            phonon-cargo-${{ runner.os }}-${{ steps.pins.outputs.rustToolchain }}-${{ steps.pins.outputs.ndkVersion }}-${{ steps.pins.outputs.cargoNdkVersion }}-
+
+      - name: Build the Phonon library
+        if: steps.phonon.outputs.cache-hit != 'true'
+        env:
+          ANDROID_NDK_HOME: ${{ steps.pins.outputs.ndkDir }}
+          RUST_TOOLCHAIN: ${{ steps.pins.outputs.rustToolchain }}
+          CARGO_NDK_VERSION: ${{ steps.pins.outputs.cargoNdkVersion }}
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+          if [ "$(cargo ndk --version 2>/dev/null)" != "cargo-ndk $CARGO_NDK_VERSION" ]; then
+            RUSTUP_TOOLCHAIN="$RUST_TOOLCHAIN" cargo install cargo-ndk --version "$CARGO_NDK_VERSION" --locked --force
+          fi
+          scripts/phonon.sh
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Build the debug APK and run the unit tests
+        run: ./gradlew assembleDebug testDebugUnitTest --console=plain
+
+      - name: Check that the APK carries the Phonon library
+        run: |
+          listing=$(unzip -l app/build/outputs/apk/debug/app-debug.apk)
+          for abi in arm64-v8a x86_64; do
+            echo "$listing" | grep -q "lib/$abi/libptts_ffi.so" || { echo "::error::no lib/$abi/libptts_ffi.so in the APK"; exit 1; }
+          done
+
+      - name: Upload the APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: openlingq-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Upload the Phonon library
+        uses: actions/upload-artifact@v7
+        with:
+          name: libptts_ffi-${{ steps.pins.outputs.xnPttsCommit }}
+          path: android/app/src/main/jniLibs
+          if-no-files-found: error
+
+      - name: Upload the test reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: unit-test-reports
+          path: android/app/build/reports/tests
+          if-no-files-found: ignore
