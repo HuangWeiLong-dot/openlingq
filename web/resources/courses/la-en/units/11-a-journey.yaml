@@ -1,0 +1,687 @@
+id: a-journey
+title: A journey to Greece
+description: Plan a journey by land and sea with the future tense, and read a few famous Roman words, seeing why Latin can put its words in almost any order.
+cefr: A2
+
+words:
+    # Lesson will-walk
+    - { text: ambulābō, gloss: I will walk, lemma: ambulāre }
+    - { text: ambulābis, gloss: you will walk (one person), lemma: ambulāre }
+    - { text: ambulābit, gloss: he will walk; she will walk, lemma: ambulāre }
+    - { text: ambulābimus, gloss: we will walk, lemma: ambulāre }
+    - { text: ambulābunt, gloss: they will walk, lemma: ambulāre }
+    - { text: habēbō, gloss: I will have, lemma: habēre }
+    - { text: vidēbis, gloss: you will see (one person), lemma: vidēre }
+    - { text: vidēbimus, gloss: we will see, lemma: vidēre }
+    - { text: manēbimus, gloss: we will stay, lemma: manēre }
+    - { text: labōrābit, gloss: he will work; she will work, lemma: labōrāre }
+    - { text: posteā, gloss: afterwards; later }
+    - { text: habēbit, gloss: he will have; she will have, lemma: habēre }
+    - { text: vidēbō, gloss: I will see, lemma: vidēre }
+    - { text: ambulābisne, gloss: 'will you walk? (one person)', lemma: ambulāre }
+    - { text: multa, gloss: many (with neuter plurals); many things, lemma: multus }
+    - { text: pluet, gloss: it will rain, lemma: pluere }
+    - { text: manēbis, gloss: you will stay (one person), lemma: manēre }
+
+    # Lesson will-be
+    - { text: erō, gloss: I will be, lemma: esse }
+    - { text: eris, gloss: you will be (one person), lemma: esse }
+    - { text: erit, gloss: he will be; she will be; it will be; there will be, lemma: esse }
+    - { text: erimus, gloss: we will be, lemma: esse }
+    - { text: erunt, gloss: they will be; there will be, lemma: esse }
+    - { text: poterō, gloss: I will be able, lemma: posse }
+    - { text: poterit, gloss: he will be able; she will be able, lemma: posse }
+    - { text: fortasse, gloss: perhaps; maybe }
+    - { text: docēbit, gloss: he will teach; she will teach, lemma: docēre }
+    - { text: docēre, gloss: to teach }
+
+    # Lesson will-come
+    - { text: veniam, gloss: I will come, lemma: venīre }
+    - { text: veniēs, gloss: you will come (one person), lemma: venīre }
+    - { text: veniet, gloss: he will come; she will come, lemma: venīre }
+    - { text: veniēmus, gloss: we will come, lemma: venīre }
+    - { text: venient, gloss: they will come, lemma: venīre }
+    - { text: discēdam, gloss: I will leave, lemma: discēdere }
+    - { text: discēdēmus, gloss: we will leave, lemma: discēdere }
+    - { text: legam, gloss: I will read, lemma: legere }
+    - { text: scrībam, gloss: I will write, lemma: scrībere }
+    - { text: scrībēs, gloss: you will write (one person), lemma: scrībere }
+    - { text: audiēs, gloss: you will hear (one person), lemma: audīre }
+    - { text: dormiēmus, gloss: we will sleep, lemma: dormīre }
+    - { text: quandō, gloss: 'when?' }
+    - { text: scrībēsne, gloss: 'will you write? (one person)', lemma: scrībere }
+    - { text: inveniam, gloss: I will find, lemma: invenīre }
+    - { text: discam, gloss: I will learn, lemma: discere }
+    - { text: faciam, gloss: I will do; I will make, lemma: facere }
+    - { text: lūce, gloss: (at) daylight (prīmā lūce = at dawn), lemma: lūx }
+    - { text: lūx, gloss: light; daylight }
+
+    # Lesson journey
+    - { text: iter, gloss: journey; trip; way (iter facere = to travel) }
+    - { text: mare, gloss: sea }
+    - { text: marī, gloss: '(by, on) sea', lemma: mare }
+    - { text: terra, gloss: land; earth; (terrā) by land }
+    - { text: marīque, gloss: and by sea (marī with -que), lemma: mare }
+    - { text: portus, gloss: harbour; harbor; port }
+    - { text: portum, gloss: harbour (as object), lemma: portus }
+    - { text: portū, gloss: '(in, from) the harbour', lemma: portus }
+    - { text: sarcina, gloss: bag; pack; luggage }
+    - { text: sarcinās, gloss: bags; luggage (as object), lemma: sarcina }
+    - { text: nāvigāre, gloss: to sail }
+    - { text: nāvigābimus, gloss: we will sail, lemma: nāvigāre }
+    - { text: nāvigābunt, gloss: they will sail, lemma: nāvigāre }
+    - { text: nāve, gloss: '(by, on) ship', lemma: nāvis }
+    - { text: nāvēs, gloss: ships, lemma: nāvis }
+    - { text: faciēmus, gloss: we will do; we will make, lemma: facere }
+    - { text: dūcunt, gloss: they lead; they bring, lemma: dūcere }
+    - { text: dūcere, gloss: to lead; to bring }
+    - { text: parā, gloss: prepare!; get ready! (to one person), lemma: parāre }
+    - { text: longum, gloss: long (with neuter words; or as object), lemma: longus }
+    - { text: viae, gloss: roads; (of) the road, lemma: via }
+    - { text: Rōmānae, gloss: Roman (in the feminine plural), lemma: Rōmānus }
+    - { text: bonae, gloss: good (in the feminine plural), lemma: bonus }
+    - { text: inde, gloss: from there; then }
+    - { text: prīmō, gloss: at first; first }
+
+    # Lesson famous-words
+    - { text: vīcī, gloss: I won; I conquered, lemma: vincere }
+    - { text: carpe, gloss: pluck!; seize! (to one person), lemma: carpere }
+    - { text: carpere, gloss: to pluck; to pick; to seize }
+    - { text: ōdī, gloss: I hate, lemma: ōdisse }
+    - { text: ōdisse, gloss: to hate }
+    - { text: senātus, gloss: the senate }
+    - { text: populus, gloss: people; nation }
+    - { text: populusque, gloss: and the people (populus with -que), lemma: populus }
+    - { text: Rōmānōs, gloss: Romans; Roman (as object), lemma: Rōmānus }
+    - { text: vincam, gloss: I will win; I will conquer, lemma: vincere }
+    - { text: Graecī, gloss: Greeks; Greek (in the masculine plural), lemma: Graecus }
+    - { text: Graecōs, gloss: Greeks; Greek (as object), lemma: Graecus }
+    - { text: parvum, gloss: small (with neuter words; or as object), lemma: parvus }
+    - { text: salūtem, gloss: greeting (as object; Marcus Sextō salūtem dīcit = Marcus greets Sextus), lemma: salūs }
+    - { text: salūs, gloss: health; safety; greeting }
+    - { text: multās, gloss: many (with feminine words; as object), lemma: multus }
+
+lessons:
+    - id: will-walk
+      title: Tomorrow we will walk
+      tip: >-
+          In the first and second conjugations, the future adds -b- and the
+          endings -ō, -is, -it, -imus, -itis, -unt: ambulābō, I will walk;
+          vidēbis, you will see. Crās, tomorrow, and posteā, afterwards, help
+          to set a plan in the future.
+      words:
+          [
+              ambulābō,
+              ambulābis,
+              ambulābit,
+              ambulābimus,
+              ambulābunt,
+              habēbō,
+              vidēbis,
+              vidēbimus,
+              manēbimus,
+              labōrābit,
+              posteā,
+              habēbit,
+              vidēbō,
+              ambulābisne,
+              multa,
+              pluet,
+              manēbis,
+          ]
+      exercises:
+          - id: will-walk-01
+            type: choose
+            prompt: Crās ad forum ambulābimus.
+            choices:
+                [
+                    Tomorrow we will walk to the forum.,
+                    Yesterday we walked to the forum.,
+                    Today we are walking to the forum.,
+                ]
+            answer: Tomorrow we will walk to the forum.
+
+          - id: will-walk-02
+            type: match
+            pairs:
+                - [ambulābō, I will walk]
+                - [vidēbis, you will see]
+                - [manēbimus, we will stay]
+                - [ambulābunt, they will walk]
+
+          - id: will-walk-03
+            type: gap
+            text: Crās pater nōn ___.
+            translation: Tomorrow father won't work.
+            choices: [labōrābit, labōrat]
+            answers: [labōrābit]
+
+          - id: will-walk-04
+            type: gap
+            text: Rōmae ___ multa templa.
+            translation: In Rome you will see many temples.
+            choices: [vidēbis, vīdistī]
+            answers: [vidēbis]
+
+          - id: will-walk-05
+            type: translate
+            from: la
+            prompt: Hodiē domī manēbimus, posteā ad forum ambulābimus.
+            answers:
+                [
+                    'Today we will stay at home, afterwards we will walk to the forum.',
+                    'Today we will stay at home, and afterwards we will walk to the forum.',
+                    'Today we will stay home, then we will walk to the forum.',
+                    'Today we will stay at home; later we will walk to the forum.',
+                ]
+
+          - id: will-walk-06
+            type: listen
+            mode: pick
+            text: Crās equum habēbō.
+            translation: Tomorrow I will have a horse.
+            choices: [Crās equum habēbō., Hodiē equum habeō., Crās equum habēbit.]
+
+          - id: will-walk-07
+            type: build
+            from: en
+            prompt: The friends will walk to the city tomorrow.
+            answer: Amīcī crās ad urbem ambulābunt.
+            answers:
+                [
+                    'Crās amīcī ad urbem ambulābunt.',
+                    'Amīcī ad urbem crās ambulābunt.',
+                    'Amīcī crās ambulābunt ad urbem.',
+                ]
+            distractors: [ambulābit, urbe]
+
+          - id: will-walk-08
+            type: translate
+            from: en
+            prompt: Will you walk with me?
+            answers: ['Ambulābisne mēcum?', 'Mēcum ambulābis?', 'Ambulābis mēcum?']
+
+          - id: will-walk-09
+            type: choose
+            from: en
+            prompt: We will see the temple.
+            choices: [Templum vidēbimus., Templum vīdimus., Templum vidēbis.]
+            answer: Templum vidēbimus.
+
+          - id: will-walk-10
+            type: translate
+            from: la
+            prompt: Sī pluet, domī manēbimus.
+            answers:
+                [
+                    'If it rains, we will stay at home.',
+                    'If it rains, we will stay home.',
+                    'If it is raining, we will stay at home.',
+                ]
+
+    - id: will-be
+      title: I will be in Athens
+      tip: >-
+          The future of esse is erō, eris, erit, erimus, eritis, erunt, and
+          posse follows it: poterō, poteris, poterit. Where English says if it
+          rains, Latin, more logically, says if it will rain: sī pluet.
+      words: [erō, eris, erit, erimus, erunt, poterō, poterit, fortasse, docēbit, docēre]
+      exercises:
+          - id: will-be-01
+            type: match
+            pairs:
+                - [erō, I will be]
+                - [eris, you will be]
+                - [erit, it will be]
+                - [erunt, they will be]
+                - [fortasse, perhaps]
+
+          - id: will-be-02
+            type: choose
+            prompt: Mox Athēnīs erimus.
+            choices: [Soon we will be in Athens., Soon we were in Athens., We are in Athens now.]
+            answer: Soon we will be in Athens.
+
+          - id: will-be-03
+            type: gap
+            text: Crās caelum serēnum ___.
+            translation: Tomorrow the sky will be clear.
+            choices: [erit, erat, est]
+            answers: [erit]
+
+          - id: will-be-04
+            type: gap
+            text: Fortasse crās venīre ___.
+            translation: Perhaps I will be able to come tomorrow.
+            choices: [poterō, poterit]
+            answers: [poterō]
+
+          - id: will-be-05
+            type: translate
+            from: la
+            prompt: Ubi eris crās? Domī erō.
+            answers: ['Where will you be tomorrow? I will be at home.', 'Where will you be tomorrow? I will be home.']
+
+          - id: will-be-06
+            type: listen
+            mode: pick
+            text: Via longa erit.
+            translation: The road will be long.
+            choices: [Via longa erit., Via longa erat., Via brevis erit.]
+
+          - id: will-be-07
+            type: build
+            from: en
+            prompt: Perhaps there will be a storm.
+            answer: Fortasse tempestās erit.
+            answers: ['Fortasse erit tempestās.', 'Tempestās fortasse erit.']
+            distractors: [erat, erunt]
+
+          - id: will-be-08
+            type: translate
+            from: en
+            prompt: We will be happy.
+            answers:
+                [
+                    'Laetī erimus.',
+                    'Erimus laetī.',
+                    'Laetae erimus.',
+                    'Erimus laetae.',
+                    'Nōs laetī erimus.',
+                    'Nōs erimus laetī.',
+                    'Laetī nōs erimus.',
+                    'Laetī erimus nōs.',
+                    'Erimus nōs laetī.',
+                    'Erimus laetī nōs.',
+                    'Nōs laetae erimus.',
+                    'Nōs erimus laetae.',
+                    'Laetae nōs erimus.',
+                    'Laetae erimus nōs.',
+                    'Erimus nōs laetae.',
+                    'Erimus laetae nōs.',
+                ]
+
+          - id: will-be-09
+            type: choose
+            from: en
+            prompt: The children will be tired.
+            choices: [Puerī fessī erunt., Puerī fessī erant., Puer fessus erit.]
+            answer: Puerī fessī erunt.
+
+          - id: will-be-10
+            type: translate
+            from: la
+            prompt: Sine pecūniā Rōmam venīre nōn poterit.
+            answers:
+                [
+                    'Without money he will not be able to come to Rome.',
+                    'Without money she will not be able to come to Rome.',
+                    'He will not be able to come to Rome without money.',
+                    'She will not be able to come to Rome without money.',
+                    'Without money he will not be able to go to Rome.',
+                    'Without money she will not be able to go to Rome.',
+                    'He will not be able to go to Rome without money.',
+                    'She will not be able to go to Rome without money.',
+                ]
+
+    - id: will-come
+      title: When will you come?
+      tip: >-
+          In the third and fourth conjugations, the future has -am for I and
+          -ē- after: veniam, I will come; veniēs, veniet, veniēmus, veniētis,
+          venient. So veniet is he will come, and venit is he comes: one
+          vowel tells the time.
+      words:
+          [
+              veniam,
+              veniēs,
+              veniet,
+              veniēmus,
+              venient,
+              discēdam,
+              discēdēmus,
+              legam,
+              scrībam,
+              scrībēs,
+              audiēs,
+              dormiēmus,
+              quandō,
+              scrībēsne,
+              inveniam,
+              discam,
+              faciam,
+              lūce,
+              lūx,
+          ]
+      exercises:
+          - id: will-come-01
+            type: choose
+            prompt: Quandō veniēs?
+            choices: ['When will you come?', 'When did you come?', 'Where will you come?']
+            answer: When will you come?
+
+          - id: will-come-02
+            type: match
+            pairs:
+                - [veniam, I will come]
+                - [veniet, she will come]
+                - [venit, she comes]
+                - [venient, they will come]
+
+          - id: will-come-03
+            type: gap
+            text: Crās Rōmā ___.
+            translation: Tomorrow we will leave Rome.
+            choices: [discēdēmus, discēdimus, discessimus]
+            answers: [discēdēmus]
+
+          - id: will-come-04
+            type: gap
+            text: Epistulam tibi ___.
+            translation: I will write you a letter.
+            choices: [scrībam, scrībō, scrīpsī]
+            answers: [scrībam]
+
+          - id: will-come-05
+            type: translate
+            from: la
+            prompt: Hodiē vesperī librum legam.
+            answers:
+                [
+                    'This evening I will read a book.',
+                    'I will read a book this evening.',
+                    'Tonight I will read a book.',
+                    'I will read a book tonight.',
+                ]
+
+          - id: will-come-06
+            type: listen
+            mode: pick
+            text: Amīcī mox venient.
+            translation: The friends will come soon.
+            choices: [Amīcī mox venient., Amīcī mox veniunt., Amīcus mox veniet.]
+
+          - id: will-come-07
+            type: build
+            from: en
+            prompt: In bed we will sleep well.
+            answer: In lectō bene dormiēmus.
+            answers: ['Bene dormiēmus in lectō.', 'In lectō dormiēmus bene.']
+            distractors: [dormit, dormiēbam]
+
+          - id: will-come-08
+            type: translate
+            from: en
+            prompt: Will you write to me?
+            answers: ['Scrībēsne mihi?', 'Mihi scrībēs?', 'Scrībēs mihi?']
+
+          - id: will-come-09
+            type: choose
+            from: en
+            prompt: You will hear the teacher.
+            choices: [Magistrum audiēs., Magistrum audit., Magistrum audīvistī.]
+            answer: Magistrum audiēs.
+
+          - id: will-come-10
+            type: translate
+            from: la
+            prompt: Prīmā lūce discēdam et vesperī veniam.
+            answers:
+                [
+                    'I will leave at dawn and come in the evening.',
+                    'I will leave at first light and arrive in the evening.',
+                    'I will leave at dawn and arrive in the evening.',
+                    'I will leave at first light and come in the evening.',
+                ]
+
+    - id: journey
+      title: By land and sea
+      tip: >-
+          Going from Rome to Greece, a Roman travelled by land to Brundisium
+          and then by ship across the sea. -que, written onto a word, means and:
+          terrā marīque, by land and sea. Mare, sea, is neuter; portus,
+          harbour, is fourth declension: portus, portum, portū.
+      words:
+          [
+              iter,
+              mare,
+              marī,
+              terra,
+              marīque,
+              portus,
+              portum,
+              portū,
+              sarcina,
+              sarcinās,
+              nāvigāre,
+              nāvigābimus,
+              nāvigābunt,
+              nāve,
+              nāvēs,
+              faciēmus,
+              dūcunt,
+              dūcere,
+              parā,
+              longum,
+              viae,
+              Rōmānae,
+              bonae,
+              inde,
+              prīmō,
+          ]
+      exercises:
+          - id: journey-01
+            type: match
+            pairs:
+                - [iter, journey]
+                - [mare, sea]
+                - [terra, land]
+                - [portus, harbour]
+                - [sarcina, bag]
+
+          - id: journey-02
+            type: choose
+            prompt: Terrā marīque iter faciēmus.
+            choices: [We will travel by land and sea., We travelled by land and sea., We will stay on land and sea.]
+            answer: We will travel by land and sea.
+
+          - id: journey-03
+            type: gap
+            text: Ā Brundisiō in Graeciam ___.
+            translation: From Brundisium we will sail to Greece.
+            choices: [nāvigābimus, nāvigābunt]
+            answers: [nāvigābimus]
+
+          - id: journey-04
+            type: gap
+            text: Nautae nāvem in ___ dūcunt.
+            translation: The sailors bring the ship into the harbour.
+            choices: [portum, portū]
+            answers: [portum]
+
+          - id: journey-05
+            type: translate
+            from: la
+            prompt: Sarcinās parā! Crās nāvigābimus.
+            answers:
+                [
+                    'Get your bags ready! Tomorrow we will sail.',
+                    'Pack your bags! Tomorrow we will sail.',
+                    'Prepare the luggage! Tomorrow we sail.',
+                    'Get the bags ready! We will sail tomorrow.',
+                    'Pack your bags! We sail tomorrow.',
+                    'Pack your bags! We will sail tomorrow.',
+                    'Get your bags ready! We will sail tomorrow.',
+                ]
+
+          - id: journey-06
+            type: listen
+            mode: type
+            text: Mare magnum est.
+            translation: The sea is big.
+
+          - id: journey-07
+            type: build
+            from: en
+            prompt: The ships will sail out of the harbour.
+            answer: Nāvēs ē portū nāvigābunt.
+            answers: ['Ē portū nāvēs nāvigābunt.', 'Nāvēs nāvigābunt ē portū.']
+            distractors: [portum, nāvigābimus]
+
+          - id: journey-08
+            type: translate
+            from: en
+            prompt: The journey is long.
+            answers:
+                [
+                    'Iter longum est.',
+                    'Iter est longum.',
+                    'Longum iter est.',
+                    'Longum est iter.',
+                    'Est iter longum.',
+                    'Est longum iter.',
+                ]
+
+          - id: journey-09
+            type: choose
+            from: en
+            prompt: In the harbour there are many ships.
+            choices: [In portū multae nāvēs sunt., In portum multae nāvēs sunt., In portū multī nāvēs sunt.]
+            answer: In portū multae nāvēs sunt.
+
+          - id: journey-10
+            type: translate
+            from: la
+            prompt: Marī nāvigāre nōn amō, quia saepe aeger sum.
+            answers:
+                [
+                    "I don't like sailing on the sea, because I am often sick.",
+                    'I do not like to sail on the sea, because I am often sick.',
+                    "I don't like to sail by sea, because I am often ill.",
+                    "I don't like sailing, because I am often seasick.",
+                    'I do not like sailing at sea, because I am often sick.',
+                    "I don't like sailing by sea, because I'm often sick.",
+                ]
+
+    - id: famous-words
+      title: Famous words
+      tip: >-
+          Three famous sayings, short as Romans liked them: Caesar's vēnī,
+          vīdī, vīcī (as Suetonius reports it), Horace's carpe diem, and the
+          first words of a poem by Catullus, ōdī et amō. Endings, not order,
+          carry the meaning, so poets and orators put the weightiest word first
+          or last: magnam vīdimus nāvem stresses how big the ship was.
+      words:
+          [
+              vīcī,
+              carpe,
+              carpere,
+              ōdī,
+              ōdisse,
+              senātus,
+              populus,
+              populusque,
+              Rōmānōs,
+              vincam,
+              Graecī,
+              Graecōs,
+              parvum,
+              salūtem,
+              salūs,
+              multās,
+          ]
+      exercises:
+          - id: famous-words-01
+            type: choose
+            prompt: Vēnī, vīdī, vīcī.
+            choices:
+                ['I came, I saw, I conquered.', 'I come, I see, I conquer.', 'I will come, I will see, I will conquer.']
+            answer: I came, I saw, I conquered.
+
+          - id: famous-words-02
+            type: choose
+            prompt: Carpe diem.
+            choices: [Seize the day., The day is short., Every day is good.]
+            answer: Seize the day.
+
+          - id: famous-words-03
+            type: translate
+            from: la
+            prompt: Ōdī et amō.
+            answers: ['I hate and I love.', 'I hate and love.']
+
+          - id: famous-words-04
+            type: match
+            pairs:
+                - [vīcī, I conquered]
+                - [carpe, seize!]
+                - [ōdī, I hate]
+                - [populus, people]
+                - [senātus, senate]
+
+          - id: famous-words-05
+            type: gap
+            text: Senātus ___ Rōmānus.
+            translation: The Senate and the Roman People.
+            choices: [populusque, populus]
+            answers: [populusque]
+
+          - id: famous-words-06
+            type: choose
+            prompt: Magnam vīdimus nāvem.
+            choices: [We saw a big ship., A big ship saw us., We will see a big ship.]
+            answer: We saw a big ship.
+
+          - id: famous-words-07
+            type: build
+            from: en
+            prompt: The Greeks love the Romans.
+            answer: 'Graecī rōmānōs amant.'
+            answers:
+                [
+                    'Graecī amant rōmānōs.',
+                    'Rōmānōs graecī amant.',
+                    'Rōmānōs amant graecī.',
+                    'Amant graecī rōmānōs.',
+                    'Amant rōmānōs graecī.',
+                ]
+            distractors: [Rōmānī, amat]
+
+          - id: famous-words-08
+            type: choose
+            from: en
+            prompt: The Romans love the Greeks.
+            choices: [Graecōs Rōmānī amant., Graecī Rōmānōs amant., Graecōs Rōmānōs amant.]
+            answer: Graecōs Rōmānī amant.
+
+          - id: famous-words-09
+            type: listen
+            mode: pick
+            text: Vēnī, vīdī, vīcī.
+            translation: I came, I saw, I conquered.
+            choices: ['Vēnī, vīdī, vīcī.', 'Veniam, vidēbō, vincam.', 'Vēnit, vīdit, vīcit.']
+
+          - id: famous-words-10
+            type: translate
+            from: la
+            prompt: Nāvem vīdimus magnam, sed parvum portum.
+            answers:
+                [
+                    'We saw a big ship, but a small harbour.',
+                    'We saw a big ship, but a small harbor.',
+                    'We saw a large ship, but a small harbour.',
+                    'We saw a large ship, but a small harbor.',
+                    'We saw a huge ship, but a small harbour.',
+                    'The ship we saw was big, but the harbour was small.',
+                    'The ship we saw was big, but the harbor was small.',
+                ]
+
+reading:
+    title: Iter in Graeciam
+    text: |
+        Marcus Sextō salūtem dīcit.
+        Crās Rōmā discēdam et iter in Graeciam faciam. Prīmō pedibus et raedā ad Brundisium veniam. Iter longum erit, sed viae Rōmānae bonae sunt.
+        Brundisiī nāvem magnam inveniam. Inde marī nāvigābimus. Sī ventus bonus erit, mox in Graeciā erimus. Sī tempestās erit, fortasse aeger erō!
+        Athēnīs multa templa vidēbō, et linguam Graecam discam. Ibi magister Graecus mē docēbit, et librōs Graecōs legam.
+        Tū, amīce, Rōmae manēbis. Scrībēsne mihi? Ego tibi multās epistulās scrībam.
+        Carpe diem, Sexte! Valē.
