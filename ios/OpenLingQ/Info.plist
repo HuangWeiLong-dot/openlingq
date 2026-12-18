@@ -48,6 +48,8 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Guided courses listen when you say a sentence aloud. The recording is transcribed on your iPhone and never leaves it.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>OpenLingQ connects to your own server on your local network.</string>
 	<key>UIApplicationSceneManifest</key>

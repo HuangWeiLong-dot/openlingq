@@ -1,0 +1,30 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSMicrophoneUsageDescription": {
+      "comment": "Asked before a guided course's speaking exercise records the learner.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guided courses listen when you say a sentence aloud. The recording is transcribed on your iPhone and never leaves it."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les cours guidés vous écoutent quand vous dites une phrase à voix haute. L’enregistrement est transcrit sur votre iPhone et ne le quitte jamais."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los cursos guiados te escuchan cuando dices una frase en voz alta. La grabación se transcribe en tu iPhone y nunca sale de él."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
