@@ -148,7 +148,7 @@ lessons:
             type: translate
             from: en
             prompt: My mother is fifty-six.
-            answers: [Mi madre tiene cincuenta y seis años.]
+            answers: ['Mi madre tiene cincuenta y seis[ años|].']
 
           - id: tens-07
             type: choose
@@ -168,7 +168,7 @@ lessons:
             type: translate
             from: es
             prompt: Tengo veintitrés años.
-            answers: ['I am [twenty-three|23] [years old|].']
+            answers: ['I am [twenty-three|23][ years old|].']
 
           - id: tens-10
             type: listen
@@ -579,7 +579,7 @@ reading:
         Los lunes, miércoles y viernes tengo clase a las nueve de la mañana. Es muy temprano, pero me gusta.
         Los martes y jueves trabajo en una tienda, de las cuatro de la tarde a las ocho de la noche. La tienda cierra a las ocho y media.
         Los sábados como con mi familia a las dos. El domingo no trabajo y no estudio: es mi día.
-        Hoy es jueves, veinte de marzo. Mañana es viernes, y el sábado es mi cumpleaños. ¡Tengo veintidós años el sábado!
+        Hoy es jueves, veinte de marzo. Mañana es viernes, y el sábado, veintidós de marzo, es mi cumpleaños.
         ¿Y tú? ¿Cuándo es tu cumpleaños?
 
 test:

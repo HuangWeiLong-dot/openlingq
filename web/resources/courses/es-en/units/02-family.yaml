@@ -167,7 +167,7 @@ lessons:
             type: translate
             from: en
             prompt: Who is she?
-            answers: ['¿Quién es [ella|]?', '¿Ella quién es?']
+            answers: ['¿Quién es[ ella|]?', '¿Ella quién es?']
 
           - id: family-members-09
             type: gap
@@ -354,7 +354,7 @@ lessons:
             mode: type
             text: Cinco, seis, siete, ocho.
             translation: Five, six, seven, eight.
-            answers: [5, 6, 7, 8.]
+            answers: ['5, 6, 7, 8.']
 
           - id: count-09
             type: translate
@@ -422,8 +422,8 @@ lessons:
             from: es
             prompt: Mi hermana tiene catorce años.
             answers:
-                - My sister is fourteen [years old|].
-                - My sister is 14 [years old|].
+                - My sister is fourteen[ years old|].
+                - My sister is 14[ years old|].
 
           - id: age-05
             type: choose
@@ -463,7 +463,7 @@ lessons:
             type: translate
             from: en
             prompt: How old are you? (formal)
-            answers: ['¿Cuántos años tiene [usted|]?', '¿Usted cuántos años tiene?']
+            answers: ['¿Cuántos años tiene[ usted|]?', '¿Usted cuántos años tiene?']
 
           - id: age-11
             type: speak
@@ -540,9 +540,9 @@ lessons:
             from: es
             prompt: Mi hermana pequeña tiene cinco años.
             answers:
-                - My little sister is five [years old|].
-                - My younger sister is five [years old|].
-                - My [little|younger] sister is 5 [years old|].
+                - My little sister is five[ years old|].
+                - My younger sister is five[ years old|].
+                - My [little|younger] sister is 5[ years old|].
 
           - id: whose-10
             type: gap
@@ -623,13 +623,13 @@ test:
       type: translate
       from: en
       prompt: How many children do you have? (to a friend)
-      answers: ['¿Cuántos hijos tienes [tú|]?']
+      answers: ['¿Cuántos hijos tienes[ tú|]?']
 
     - id: family-test-10
       type: translate
       from: es
       prompt: Su esposa se llama Ana y tiene veinte años.
       answers:
-          - "[His|Her|Your] wife's name is Ana and she is twenty [years old|]."
-          - '[His|Her|Your] wife is called Ana and she is twenty [years old|].'
-          - '[His|Her|Your] wife is named Ana and she is twenty [years old|].'
+          - "[His|Her|Your] wife's name is Ana and she is twenty[ years old|]."
+          - '[His|Her|Your] wife is called Ana and she is twenty[ years old|].'
+          - '[His|Her|Your] wife is named Ana and she is twenty[ years old|].'
