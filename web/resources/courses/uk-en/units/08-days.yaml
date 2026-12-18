@@ -1,0 +1,716 @@
+id: days
+title: Time and daily life
+description: Tell the time, name the days of the week, and talk about your day from morning to night.
+cefr: A1
+
+words:
+    # Lesson what-time
+    - { text: котра́ годи́на, gloss: 'what time is it?' }
+    - { text: котра́, gloss: which (in котра́ годи́на) }
+    - { text: годи́на, gloss: hour; o'clock }
+    - { text: пе́рша, gloss: first; one o'clock }
+    - { text: дру́га, gloss: second; two o'clock }
+    - { text: тре́тя, gloss: third; three o'clock }
+    - { text: четве́рта, gloss: fourth; four o'clock }
+    - { text: пʼя́та, gloss: fifth; five o'clock }
+    - { text: шо́ста, gloss: sixth; six o'clock }
+    - { text: сьо́ма, gloss: seventh; seven o'clock }
+    - { text: во́сьма, gloss: eighth; eight o'clock }
+    - { text: девʼя́та, gloss: ninth; nine o'clock }
+    - { text: деся́та, gloss: tenth; ten o'clock }
+    - { text: одина́дцята, gloss: eleventh; eleven o'clock }
+    - { text: двана́дцята, gloss: twelfth; twelve o'clock }
+
+    # Lesson at-what-time
+    - { text: о, gloss: at (a time) }
+    - { text: об, gloss: at (a time; before a vowel) }
+    - { text: котрі́й, gloss: what time (in о котрі́й), lemma: котра́ }
+    - { text: пе́ршій, gloss: one o'clock (after о), lemma: пе́рша }
+    - { text: дру́гій, gloss: two o'clock (after о), lemma: дру́га }
+    - { text: тре́тій, gloss: three o'clock (after о), lemma: тре́тя }
+    - { text: пʼя́тій, gloss: five o'clock (after о), lemma: пʼя́та }
+    - { text: шо́стій, gloss: six o'clock (after о), lemma: шо́ста }
+    - { text: сьо́мій, gloss: seven o'clock (after о), lemma: сьо́ма }
+    - { text: во́сьмій, gloss: eight o'clock (after о), lemma: во́сьма }
+    - { text: девʼя́тій, gloss: nine o'clock (after о), lemma: девʼя́та }
+    - { text: деся́тій, gloss: ten o'clock (after о), lemma: деся́та }
+    - { text: одина́дцятій, gloss: eleven o'clock (after об), lemma: одина́дцята }
+    - { text: ра́нку, gloss: in the morning (after a time), lemma: ра́нок }
+    - { text: ве́чора, gloss: in the evening (after a time), lemma: ве́чір }
+    - { text: дня, gloss: in the afternoon (after a time), lemma: день }
+    - { text: обі́даєш, gloss: you have lunch (to a friend), lemma: обі́дати }
+    - { text: вече́ряю, gloss: I have dinner, lemma: вече́ряти }
+
+    # Lesson week
+    - { text: понеді́лок, gloss: Monday }
+    - { text: вівто́рок, gloss: Tuesday }
+    - { text: середа́, gloss: Wednesday }
+    - { text: се́реду, gloss: 'Wednesday (after у, в)', lemma: середа́ }
+    - { text: четве́р, gloss: Thursday }
+    - { text: пʼя́тниця, gloss: Friday }
+    - { text: пʼя́тницю, gloss: 'Friday (after у, в)', lemma: пʼя́тниця }
+    - { text: субо́та, gloss: Saturday }
+    - { text: субо́ту, gloss: 'Saturday (after у, в)', lemma: субо́та }
+    - { text: неді́ля, gloss: Sunday }
+    - { text: неді́лю, gloss: 'Sunday (after у, в)', lemma: неді́ля }
+    - { text: за́втра, gloss: tomorrow }
+    - { text: обі́даємо, gloss: we have lunch, lemma: обі́дати }
+    - { text: яки́й, gloss: what; which; what kind of }
+
+    # Lesson morning
+    - { text: прокида́тися, gloss: to wake up }
+    - { text: прокида́юся, gloss: I wake up, lemma: прокида́тися }
+    - { text: прокида́єшся, gloss: you wake up (to a friend), lemma: прокида́тися }
+    - { text: прокида́ється, gloss: he wakes up; she wakes up, lemma: прокида́тися }
+    - { text: прокида́ємося, gloss: we wake up, lemma: прокида́тися }
+    - { text: вмива́тися, gloss: to wash (your face and hands) }
+    - { text: вмива́юся, gloss: I wash, lemma: вмива́тися }
+    - { text: одяга́тися, gloss: to get dressed }
+    - { text: одяга́юся, gloss: I get dressed, lemma: одяга́тися }
+    - { text: одяга́ється, gloss: he gets dressed; she gets dressed, lemma: одяга́тися }
+    - { text: спа́ти, gloss: to sleep }
+    - { text: ляга́ти, gloss: to lie down; to go (to bed) }
+    - { text: ляга́ю, gloss: I lie down; I go (to bed), lemma: ляга́ти }
+    - { text: ляга́єш, gloss: you go (to bed) (to a friend), lemma: ляга́ти }
+    - { text: ра́но, gloss: early }
+    - { text: пі́зно, gloss: late }
+    - { text: по́тім, gloss: then; after that; later }
+    - { text: вра́нці, gloss: in the morning }
+
+    # Lesson daily
+    - { text: працюва́ти, gloss: to work }
+    - { text: працю́ю, gloss: I work, lemma: працюва́ти }
+    - { text: працю́єш, gloss: you work (to a friend), lemma: працюва́ти }
+    - { text: працю́є, gloss: he works; she works, lemma: працюва́ти }
+    - { text: працю́ють, gloss: they work, lemma: працюва́ти }
+    - { text: чита́ти, gloss: to read }
+    - { text: чита́ю, gloss: I read, lemma: чита́ти }
+    - { text: чита́є, gloss: he reads; she reads, lemma: чита́ти }
+    - { text: диви́тися, gloss: to watch; to look }
+    - { text: дивлю́ся, gloss: I watch, lemma: диви́тися }
+    - { text: ди́вишся, gloss: you watch (to a friend), lemma: диви́тися }
+    - { text: ди́виться, gloss: he watches; she watches, lemma: диви́тися }
+    - { text: телеві́зор, gloss: television; TV }
+    - { text: гуля́ти, gloss: to go for a walk; to play outside }
+    - { text: гуля́ю, gloss: I go for a walk, lemma: гуля́ти }
+    - { text: відпочива́ти, gloss: to rest; to relax }
+    - { text: відпочива́ю, gloss: I rest; I relax, lemma: відпочива́ти }
+    - { text: за́вжди, gloss: always }
+    - { text: ча́сто, gloss: often }
+    - { text: і́ноді, gloss: sometimes }
+    - { text: рі́дко, gloss: rarely; seldom }
+    - { text: ніко́ли, gloss: never (with не) }
+    - { text: вве́чері, gloss: in the evening }
+    - { text: або́, gloss: or }
+
+lessons:
+    - id: what-time
+      title: What time is it?
+      tip: >-
+          The hours are counted with "first", "second", "third"…, all feminine, since годи́на (hour) is feminine:
+          Зара́з сьо́ма годи́на, "It's seven o'clock now", or just Сьо́ма.
+      words:
+          [
+              котра́ годи́на,
+              котра́,
+              годи́на,
+              пе́рша,
+              дру́га,
+              тре́тя,
+              четве́рта,
+              пʼя́та,
+              шо́ста,
+              сьо́ма,
+              во́сьма,
+              девʼя́та,
+              деся́та,
+              одина́дцята,
+              двана́дцята,
+          ]
+      exercises:
+          - id: what-time-01
+            type: choose
+            prompt: Котра́ годи́на?
+            choices: ['What time is it?', 'How many hours?', 'What day is it?']
+            answer: What time is it?
+
+          - id: what-time-02
+            type: match
+            pairs:
+                - [пе́рша, one o'clock]
+                - [дру́га, two o'clock]
+                - [тре́тя, three o'clock]
+                - [пʼя́та, five o'clock]
+                - [деся́та, ten o'clock]
+
+          - id: what-time-03
+            type: choose
+            prompt: Зара́з во́сьма годи́на.
+            choices: ["It's eight o'clock now.", "It's seven o'clock now.", "It's eighteen o'clock now."]
+            answer: It's eight o'clock now.
+
+          - id: what-time-04
+            type: listen
+            mode: pick
+            text: Зара́з девʼя́та.
+            translation: "It's nine now."
+            choices: [Зара́з девʼя́та., Зара́з деся́та., Зара́з пʼя́та.]
+
+          - id: what-time-05
+            type: translate
+            from: en
+            prompt: "It's four o'clock."
+            answers: [Четве́рта годи́на., Четве́рта., 'Зара́з четве́рта [годи́на|].']
+
+          - id: what-time-06
+            type: gap
+            text: Зара́з ___ годи́на.
+            translation: "It's six o'clock now."
+            choices: [шо́ста, шість, сьо́ма]
+            answers: [шо́ста]
+
+          - id: what-time-07
+            type: build
+            from: en
+            prompt: 'What time is it now?'
+            answer: Котра́ зара́з годи́на?
+            answers: ['Котра́ годи́на зара́з?', 'Зара́з котра́ годи́на?']
+            distractors: [скі́льки, дру́га]
+
+          - id: what-time-08
+            type: translate
+            from: uk
+            prompt: Зара́з двана́дцята годи́на.
+            answers:
+                [
+                    "It's twelve o'clock now.",
+                    "It's twelve now.",
+                    "It's noon now.",
+                    "It's midnight now.",
+                    "It's twelve o'clock.",
+                ]
+
+          - id: what-time-09
+            type: choose
+            from: en
+            prompt: "It's eleven o'clock."
+            choices: [Одина́дцята годи́на., Одина́дцять годи́на., Деся́та годи́на.]
+            answer: Одина́дцята годи́на.
+
+          - id: what-time-10
+            type: listen
+            mode: type
+            text: Зара́з тре́тя.
+            translation: "It's three now."
+
+          - id: what-time-11
+            type: speak
+            text: Котра́ годи́на? Зара́з сьо́ма.
+            translation: "What time is it? It's seven now."
+
+    - id: at-what-time
+      title: At seven in the morning
+      tip: >-
+          "At" a time is о, or об before a vowel, and the hour takes -ій: о сьо́мій, о дру́гій, об одина́дцятій. Add
+          ра́нку, дня or ве́чора to say which part of the day: о во́сьмій ра́нку, о сьо́мій ве́чора.
+      words:
+          [
+              о,
+              об,
+              котрі́й,
+              пе́ршій,
+              дру́гій,
+              тре́тій,
+              пʼя́тій,
+              шо́стій,
+              сьо́мій,
+              во́сьмій,
+              девʼя́тій,
+              деся́тій,
+              одина́дцятій,
+              ра́нку,
+              ве́чора,
+              дня,
+              обі́даєш,
+              вече́ряю,
+          ]
+      exercises:
+          - id: at-what-time-01
+            type: choose
+            prompt: О котрі́й?
+            choices: ['At what time?', 'What time is it?', 'Which day?']
+            answer: At what time?
+
+          - id: at-what-time-02
+            type: gap
+            text: Я сні́даю о ___.
+            translation: I have breakfast at seven.
+            choices: [сьо́мій, сьо́ма, сім]
+            answers: [сьо́мій]
+
+          - id: at-what-time-03
+            type: gap
+            text: Обі́д ___ одина́дцятій? Ні, о пе́ршій.
+            translation: Is lunch at eleven? No, at one.
+            choices: [об, о]
+            answers: [об]
+
+          - id: at-what-time-04
+            type: match
+            pairs:
+                - [о пе́ршій, at one]
+                - [о дру́гій, at two]
+                - [о тре́тій, at three]
+                - [о шо́стій, at six]
+                - [о деся́тій, at ten]
+
+          - id: at-what-time-05
+            type: translate
+            from: uk
+            prompt: Ми вече́ряємо о во́сьмій ве́чора.
+            answers:
+                - 'We [have|eat] dinner at eight [in the evening|pm|p.m.|].'
+                - "We [have|eat] dinner at eight o'clock [in the evening|]."
+                - 'We [have|eat] dinner at 8 [in the evening|pm|p.m.|].'
+
+          - id: at-what-time-06
+            type: listen
+            mode: pick
+            text: О девʼя́тій ра́нку.
+            translation: At nine in the morning.
+            choices: [О девʼя́тій ра́нку., О деся́тій ра́нку., О девʼя́тій ве́чора.]
+
+          - id: at-what-time-07
+            type: build
+            from: en
+            prompt: At what time do you have lunch? (to a friend)
+            answer: О котрі́й ти обі́даєш?
+            answers: ['Ти о котрі́й обі́даєш?']
+            distractors: [котра́, об]
+
+          - id: at-what-time-08
+            type: translate
+            from: en
+            prompt: At five in the afternoon.
+            answers: [О пʼя́тій дня., О пʼя́тій.]
+
+          - id: at-what-time-09
+            type: choose
+            from: en
+            prompt: at two
+            choices: [о дру́гій, о дру́га, о два]
+            answer: о дру́гій
+
+          - id: at-what-time-10
+            type: listen
+            mode: type
+            text: Об одина́дцятій ве́чора.
+            translation: At eleven in the evening.
+
+          - id: at-what-time-11
+            type: speak
+            text: Я обі́даю о пе́ршій, а вече́ряю о сьо́мій.
+            translation: I have lunch at one and dinner at seven.
+
+    - id: week
+      title: Days of the week
+      tip: >-
+          "On" a day is у (в) with the accusative: у понеді́лок, у четве́р, but у се́реду, у пʼя́тницю, у субо́ту, у
+          неді́лю. The stress of середа́ moves: у се́реду. Days are written in lower case.
+      words:
+          [
+              понеді́лок,
+              вівто́рок,
+              середа́,
+              се́реду,
+              четве́р,
+              пʼя́тниця,
+              пʼя́тницю,
+              субо́та,
+              субо́ту,
+              неді́ля,
+              неді́лю,
+              за́втра,
+              яки́й,
+              обі́даємо,
+          ]
+      exercises:
+          - id: week-01
+            type: choose
+            prompt: Яки́й сього́дні день?
+            choices: ['What day is it today?', 'What time is it?', 'Is it Monday today?']
+            answer: What day is it today?
+
+          - id: week-02
+            type: match
+            pairs:
+                - [понеді́лок, Monday]
+                - [вівто́рок, Tuesday]
+                - [середа́, Wednesday]
+                - [четве́р, Thursday]
+                - [пʼя́тниця, Friday]
+                - [неді́ля, Sunday]
+
+          - id: week-03
+            type: gap
+            text: Сього́дні субо́та, а за́втра ___.
+            translation: 'Today is Saturday, and tomorrow is Sunday.'
+            choices: [неді́ля, понеді́лок, пʼя́тниця]
+            answers: [неді́ля]
+
+          - id: week-04
+            type: gap
+            text: У ___ ми сні́даємо вдо́ма.
+            translation: On Saturday we have breakfast at home.
+            choices: [субо́ту, субо́та]
+            answers: [субо́ту]
+
+          - id: week-05
+            type: translate
+            from: uk
+            prompt: За́втра понеді́лок.
+            answers: ['Tomorrow is Monday.', "It's Monday tomorrow."]
+
+          - id: week-06
+            type: listen
+            mode: pick
+            text: У се́реду і в пʼя́тницю.
+            translation: On Wednesday and on Friday.
+            choices: [У се́реду і в пʼя́тницю., У субо́ту і в неді́лю., У вівто́рок і в четве́р.]
+
+          - id: week-07
+            type: build
+            from: en
+            prompt: On Sunday we have lunch at home.
+            answer: У неді́лю ми обі́даємо вдо́ма.
+            answers: [Ми обі́даємо вдо́ма у неді́лю.]
+            distractors: [неді́ля, обі́даю]
+
+          - id: week-08
+            type: translate
+            from: en
+            prompt: Today is Thursday.
+            answers: [Сього́дні четве́р.]
+
+          - id: week-09
+            type: choose
+            from: en
+            prompt: on Wednesday
+            choices: [у се́реду, у середа́, на се́реду]
+            answer: у се́реду
+
+          - id: week-10
+            type: translate
+            from: uk
+            prompt: Яки́й за́втра день?
+            answers: ['What day is it tomorrow?', 'What day is tomorrow?']
+
+          - id: week-11
+            type: speak
+            text: Сього́дні пʼя́тниця, а за́втра субо́та!
+            translation: 'Today is Friday, and tomorrow is Saturday!'
+
+    - id: morning
+      title: My morning
+      tip: >-
+          Verbs with -ся are done to yourself: вмива́тися, "to wash (yourself)". The -ся comes after the ending: я
+          прокида́юся, ти прокида́єшся, він прокида́ється, ми прокида́ємося. "To go to bed" is ляга́ти спа́ти.
+      words:
+          [
+              прокида́тися,
+              прокида́юся,
+              прокида́єшся,
+              прокида́ється,
+              прокида́ємося,
+              вмива́тися,
+              вмива́юся,
+              одяга́тися,
+              одяга́юся,
+              одяга́ється,
+              спа́ти,
+              ляга́ти,
+              ляга́ю,
+              ляга́єш,
+              ра́но,
+              пі́зно,
+              по́тім,
+              вра́нці,
+          ]
+      exercises:
+          - id: morning-01
+            type: choose
+            prompt: Я прокида́юся о сьо́мій.
+            choices: [I wake up at seven., I go to bed at seven., I get dressed at seven.]
+            answer: I wake up at seven.
+
+          - id: morning-02
+            type: match
+            pairs:
+                - [прокида́тися, to wake up]
+                - [вмива́тися, to wash]
+                - [одяга́тися, to get dressed]
+                - [спа́ти, to sleep]
+                - [пі́зно, late]
+
+          - id: morning-03
+            type: gap
+            text: Ти ___ ра́но?
+            translation: Do you wake up early?
+            choices: [прокида́єшся, прокида́юся, прокида́ється]
+            answers: [прокида́єшся]
+
+          - id: morning-04
+            type: gap
+            text: Я вмива́юся, по́тім ___.
+            translation: I wash, then I get dressed.
+            choices: [одяга́юся, одяга́ється]
+            answers: [одяга́юся]
+
+          - id: morning-05
+            type: translate
+            from: uk
+            prompt: У неді́лю ми прокида́ємося пі́зно.
+            answers:
+                [
+                    'On Sunday[s|] we wake up late.',
+                    'We wake up late on Sunday[s|].',
+                    'On Sunday[s|] we get up late.',
+                    'We get up late on Sunday[s|].',
+                ]
+
+          - id: morning-06
+            type: listen
+            mode: pick
+            text: О котрі́й ти ляга́єш спа́ти?
+            translation: What time do you go to bed?
+            choices: ['О котрі́й ти ляга́єш спа́ти?', 'О котрі́й ти прокида́єшся?', 'Котра́ годи́на?']
+
+          - id: morning-07
+            type: build
+            from: en
+            prompt: I go to bed at eleven.
+            answer: Я ляга́ю спа́ти об одина́дцятій.
+            answers: [Об одина́дцятій я ляга́ю спа́ти.]
+            distractors: [о, ляга́єш]
+
+          - id: morning-08
+            type: translate
+            from: en
+            prompt: She gets dressed.
+            answers: [Вона́ одяга́ється.]
+
+          - id: morning-09
+            type: choose
+            from: en
+            prompt: He wakes up early.
+            choices: [Він прокида́ється ра́но., Він прокида́юся ра́но., Він прокида́ється пі́зно.]
+            answer: Він прокида́ється ра́но.
+
+          - id: morning-10
+            type: listen
+            mode: type
+            text: Вра́нці я пʼю ка́ву.
+            translation: In the morning I drink coffee.
+
+          - id: morning-11
+            type: speak
+            text: Я прокида́юся, вмива́юся і по́тім сні́даю.
+            translation: I wake up, wash and then have breakfast.
+
+    - id: daily
+      title: Always, often, never
+      tip: >-
+          Verbs in -ува́ти swap it for -ую: працюва́ти, я працю́ю, ти працю́єш. Ukrainian uses a double negative with
+          ніко́ли: Я ніко́ли не ди́влюся телеві́зор, "I never watch TV".
+      words:
+          [
+              працюва́ти,
+              працю́ю,
+              працю́єш,
+              працю́є,
+              працю́ють,
+              чита́ти,
+              чита́ю,
+              чита́є,
+              диви́тися,
+              дивлю́ся,
+              ди́вишся,
+              ди́виться,
+              телеві́зор,
+              гуля́ти,
+              гуля́ю,
+              відпочива́ти,
+              відпочива́ю,
+              за́вжди,
+              ча́сто,
+              і́ноді,
+              рі́дко,
+              ніко́ли,
+              вве́чері,
+              або́,
+          ]
+      exercises:
+          - id: daily-01
+            type: choose
+            prompt: Я ча́сто гуля́ю в па́рку.
+            choices: [I often walk in the park., I never walk in the park., I sometimes work in the park.]
+            answer: I often walk in the park.
+
+          - id: daily-02
+            type: match
+            pairs:
+                - [за́вжди, always]
+                - [ча́сто, often]
+                - [і́ноді, sometimes]
+                - [рі́дко, rarely]
+                - [ніко́ли, never]
+
+          - id: daily-03
+            type: gap
+            text: Я ніко́ли ___ дивлю́ся телеві́зор.
+            translation: I never watch TV.
+            choices: [не, ні]
+            answers: [не]
+
+          - id: daily-04
+            type: gap
+            text: Де ти ___?
+            translation: Where do you work?
+            choices: [працю́єш, працю́ю, працю́є]
+            answers: [працю́єш]
+
+          - id: daily-05
+            type: translate
+            from: uk
+            prompt: Вве́чері вона́ чита́є або́ ди́виться телеві́зор.
+            answers:
+                [
+                    'In the evening she reads or watches [TV|television].',
+                    'She reads or watches [TV|television] in the evening.',
+                ]
+
+          - id: daily-06
+            type: listen
+            mode: pick
+            text: Мої́ батьки́ працю́ють у шко́лі.
+            translation: My parents work at a school.
+            choices: [Мої́ батьки́ працю́ють у шко́лі., Мої́ батьки́ працю́ють у ба́нку., Мій та́то працю́є у шко́лі.]
+
+          - id: daily-07
+            type: build
+            from: en
+            prompt: On Saturday I rest.
+            answer: У субо́ту я відпочива́ю.
+            answers: [Я відпочива́ю у субо́ту.]
+            distractors: [працю́ю, субо́та]
+
+          - id: daily-08
+            type: translate
+            from: en
+            prompt: I always read in the evening.
+            answers: ['Я за́вжди чита́ю вве́чері.', 'Вве́чері я за́вжди чита́ю.', 'Я вве́чері за́вжди чита́ю.']
+
+          - id: daily-09
+            type: translate
+            from: en
+            prompt: He never works on Sunday.
+            answers: ['Він ніко́ли не працю́є [у|в] неді́лю.', '[У|В] неді́лю він ніко́ли не працю́є.']
+
+          - id: daily-10
+            type: choose
+            from: en
+            prompt: Do you watch TV? (to a friend)
+            choices: ['Ти ди́вишся телеві́зор?', 'Ти дивлю́ся телеві́зор?', 'Ви ди́вишся телеві́зор?']
+            answer: Ти ди́вишся телеві́зор?
+
+          - id: daily-11
+            type: listen
+            mode: type
+            text: Я рі́дко дивлю́ся телеві́зор.
+            translation: I rarely watch TV.
+
+          - id: daily-12
+            type: speak
+            text: Вве́чері я і́ноді гуля́ю, а і́ноді чита́ю.
+            translation: In the evening I sometimes go for a walk and sometimes read.
+
+reading:
+    title: Мій день
+    text: |
+        Мене́ звуть Андрі́й. У понеді́лок я прокида́юся ра́но, о сьо́мій ра́нку. Я вмива́юся, одяга́юся і сні́даю. На сніда́нок я зазвича́й пʼю ка́ву і їм ка́шу.
+        О девʼя́тій я на робо́ті. Я працю́ю в ба́нку. Обі́даю о пе́ршій, ча́сто в кафе́ по́руч.
+        Вве́чері я гуля́ю в па́рку або́ чита́ю. Телеві́зор я дивлю́ся рі́дко. Спа́ти я ляга́ю об одина́дцятій.
+        У субо́ту і в неді́лю я не працю́ю. Я прокида́юся пі́зно, о деся́тій. Вдо́ма я відпочива́ю, а вве́чері ча́сто вече́ряю в кафе́ або́ вдо́ма.
+        Я люблю́ неді́лю! Але́ за́втра понеді́лок.
+
+test:
+    - id: days-test-01
+      type: choose
+      prompt: О котрі́й ти прокида́єшся?
+      choices: ['What time do you wake up?', 'What time do you go to bed?', 'What time is it?']
+      answer: What time do you wake up?
+
+    - id: days-test-02
+      type: gap
+      text: Я працю́ю у ___.
+      translation: I work on Wednesday.
+      choices: [се́реду, середа́]
+      answers: [се́реду]
+
+    - id: days-test-03
+      type: translate
+      from: uk
+      prompt: Вона́ за́вжди сні́дає о во́сьмій.
+      answers:
+          [
+              'She always has breakfast at eight.',
+              "She always has breakfast at eight o'clock.",
+              'She always eats breakfast at eight.',
+          ]
+
+    - id: days-test-04
+      type: build
+      from: en
+      prompt: In the morning I wash and get dressed.
+      answer: Вра́нці я вмива́юся і одяга́юся.
+      distractors: [одяга́ється, вве́чері]
+
+    - id: days-test-05
+      type: listen
+      mode: pick
+      text: Зара́з деся́та годи́на.
+      translation: "It's ten o'clock now."
+      choices: [Зара́з деся́та годи́на., Зара́з дру́га годи́на., Зара́з деся́тій годи́на.]
+
+    - id: days-test-06
+      type: gap
+      text: Та́то ___ не ди́виться телеві́зор.
+      translation: Dad never watches TV.
+      choices: [ніко́ли, за́вжди]
+      answers: [ніко́ли]
+
+    - id: days-test-07
+      type: translate
+      from: en
+      prompt: What day is it today?
+      answers: ['Яки́й сього́дні день?', 'Яки́й день сього́дні?']
+
+    - id: days-test-08
+      type: choose
+      from: en
+      prompt: at three in the afternoon
+      choices: [о тре́тій дня, о тре́тя дня, о тре́тій ве́чора]
+      answer: о тре́тій дня
+
+    - id: days-test-09
+      type: listen
+      mode: type
+      text: У неді́лю я відпочива́ю.
+      translation: On Sunday I rest.
+      answers: [В неді́лю я відпочива́ю.]
+
+    - id: days-test-10
+      type: translate
+      from: uk
+      prompt: Вони́ працю́ють у понеді́лок і в пʼя́тницю.
+      answers: ['They work on Monday[s|] and [on |]Friday[s|].']
