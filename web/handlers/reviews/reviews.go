@@ -51,6 +51,9 @@ func Store(r *web.Request) *web.Response {
 	if err := actions.ReviewTerm(r, &term, form.Rating); err != nil {
 		return web.Fail(err)
 	}
+	if err := actions.AwardXP(r, models.CurrentUser(r), actions.ReviewXP, 0); err != nil {
+		return web.Fail(err)
+	}
 
 	return web.JSON(term)
 }

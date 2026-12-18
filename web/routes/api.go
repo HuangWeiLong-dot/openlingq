@@ -21,6 +21,12 @@ import (
 	"app/handlers/audioimports"
 	"app/handlers/bookimports"
 	"app/handlers/courses"
+	"app/handlers/dailygoals"
+	"app/handlers/guidedanswers"
+	"app/handlers/guidedattempts"
+	"app/handlers/guidedcompletions"
+	"app/handlers/guidedcourses"
+	"app/handlers/guidedreadings"
 	"app/handlers/lessonaudio"
 	"app/handlers/lessoncompletions"
 	"app/handlers/lessons"
@@ -79,6 +85,16 @@ func API(route *routing.Router, cfg *config.Config) {
 			route.Post("/reviews", reviews.Store)
 			route.Post("/sentences", minedsentences.Store)
 			route.Delete("/sentences/{sentence}", minedsentences.Destroy)
+
+			route.Get("/guided", guidedcourses.Index)
+			route.Get("/guided/courses/{course}", guidedcourses.Show)
+			route.Post("/guided/attempts", guidedattempts.Store)
+			route.Get("/guided/attempts/{attempt}", guidedattempts.Show)
+			route.Post("/guided/attempts/{attempt}/answers", guidedanswers.Store)
+			route.Post("/guided/attempts/{attempt}/completion", guidedcompletions.Store)
+			route.Post("/guided/units/{unit}/reading", guidedreadings.Store)
+			route.Get("/guided/stats", dailygoals.Show)
+			route.Put("/guided/goal", dailygoals.Update)
 		})
 	})
 

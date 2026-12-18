@@ -39,8 +39,14 @@ func Store(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
+	firstTime := lesson.CompletedAt == nil
 	if err := model.Update(r, &lesson, db.Values{"completed_at": date.Now(r)}); err != nil {
 		return web.Fail(err)
+	}
+	if firstTime {
+		if err := actions.AwardXP(r, user, actions.ReadingXP, 0); err != nil {
+			return web.Fail(err)
+		}
 	}
 
 	return web.JSON(map[string]int{"known": known})

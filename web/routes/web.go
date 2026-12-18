@@ -19,11 +19,17 @@ import (
 	"app/handlers/bookimports"
 	"app/handlers/checkouts"
 	"app/handlers/courses"
+	"app/handlers/dailygoals"
 	"app/handlers/dashboard"
 	"app/handlers/discordaccounts"
 	"app/handlers/docsearch"
 	"app/handlers/docspages"
 	"app/handlers/exports"
+	"app/handlers/guidedanswers"
+	"app/handlers/guidedattempts"
+	"app/handlers/guidedcompletions"
+	"app/handlers/guidedcourses"
+	"app/handlers/guidedreadings"
 	"app/handlers/learnpages"
 	"app/handlers/lessonaudio"
 	"app/handlers/lessoncompletions"
@@ -119,6 +125,16 @@ func Web(route *routing.Router, cfg *config.Config) {
 		route.Get("/lookup", lookups.Show).Name("lookup")
 
 		route.Post("/reviews", reviews.Store).Name("reviews.store")
+
+		route.Get("/guided", guidedcourses.Index).Name("guided.index")
+		route.Get("/guided/courses/{course}", guidedcourses.Show).Name("guided.show")
+		route.Post("/guided/attempts", guidedattempts.Store).Name("guided.attempts.store")
+		route.Get("/guided/attempts/{attempt}", guidedattempts.Show).Name("guided.attempts.show")
+		route.Post("/guided/attempts/{attempt}/answers", guidedanswers.Store).Name("guided.answers.store")
+		route.Post("/guided/attempts/{attempt}/completion", guidedcompletions.Store).Name("guided.completion.store")
+		route.Post("/guided/units/{unit}/reading", guidedreadings.Store).Name("guided.reading.store")
+		route.Put("/guided/goal", dailygoals.Update).Name("guided.goal.update")
+
 		route.Post("/sentences", minedsentences.Store).Name("sentences.store")
 		route.Delete("/sentences/{sentence}", minedsentences.Destroy).Name("sentences.destroy")
 

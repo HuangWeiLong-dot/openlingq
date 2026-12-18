@@ -8,12 +8,16 @@ import (
 	"app/models"
 )
 
-// Show greets the user with their progress and where they left off, or asks
-// which language they're learning when they haven't said yet.
+// Show greets the user with their progress, streak and where they left off,
+// or asks which language they're learning when they haven't said yet.
 func Show(r *web.Request) *web.Response {
 	user := models.CurrentUser(r)
+	study, err := actions.StudyStatsOf(r, user)
+	if err != nil {
+		return web.Fail(err)
+	}
 	if user.Language() == "" {
-		return inertia.Render("Dashboard", inertia.Props{"stats": nil, "recent": []models.Lesson{}})
+		return inertia.Render("Dashboard", inertia.Props{"stats": nil, "recent": []models.Lesson{}, "study": study, "guided": nil})
 	}
 
 	stats, err := actions.ProgressStats(r, user, user.Language())
@@ -26,5 +30,10 @@ func Show(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	return inertia.Render("Dashboard", inertia.Props{"stats": stats, "recent": recent})
+	guided, err := actions.ContinueCourse(r, user)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	return inertia.Render("Dashboard", inertia.Props{"stats": stats, "recent": recent, "study": study, "guided": guided})
 }

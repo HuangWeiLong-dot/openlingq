@@ -51,6 +51,15 @@ type Messages struct {
 	TokenNameRequired  string
 	BillingUnavailable string
 
+	// Guided courses.
+	GuidedLessonLocked     string
+	GuidedReadingLocked    string
+	GuidedAttemptFinished  string
+	GuidedAnswerEverything string
+	GuidedNotInLesson      string
+	GuidedGoalInvalid      string
+	GuidedLessonRequired   string
+
 	// The titles and descriptions search engines and link previews show.
 	// SEOLearnTitle and SEOLearnDescription use :language.
 	SEOHome               string
@@ -113,6 +122,14 @@ var en = Messages{
 	TokenNameRequired:  "Please name the token, so you know where it's used.",
 	BillingUnavailable: "We couldn't reach Stripe. Please try again in a moment.",
 
+	GuidedLessonLocked:     "Finish the lessons before this one first, or pass the unit test to skip ahead.",
+	GuidedReadingLocked:    "Finish the unit's lessons to open its reading.",
+	GuidedAttemptFinished:  "This lesson is already finished. Start it again to practise.",
+	GuidedAnswerEverything: "Answer every exercise before finishing the lesson.",
+	GuidedNotInLesson:      "This exercise isn't part of the lesson.",
+	GuidedGoalInvalid:      "Choose a daily goal of 10, 20, 30 or 50 XP.",
+	GuidedLessonRequired:   "Choose a lesson, or a unit for its test.",
+
 	SEOHome:                 "Home",
 	SEOHomeTitle:            "OpenLingQ: the free, open source LingQ alternative",
 	SEOHomeDescription:      "Learn languages through comprehensible input: read and listen to what you love. Import articles, YouTube videos and books, tap the words you don't know, and review them. Free and open source.",
@@ -171,6 +188,14 @@ var fr = Messages{
 	TokenNameRequired:  "Veuillez nommer le jeton, pour savoir où il sert.",
 	BillingUnavailable: "Impossible de joindre Stripe. Réessayez dans un instant.",
 
+	GuidedLessonLocked:     "Terminez d'abord les leçons précédentes, ou réussissez le test de l'unité pour avancer plus vite.",
+	GuidedReadingLocked:    "Terminez les leçons de l'unité pour ouvrir sa lecture.",
+	GuidedAttemptFinished:  "Cette leçon est déjà terminée. Recommencez-la pour vous entraîner.",
+	GuidedAnswerEverything: "Répondez à tous les exercices avant de terminer la leçon.",
+	GuidedNotInLesson:      "Cet exercice ne fait pas partie de la leçon.",
+	GuidedGoalInvalid:      "Choisissez un objectif quotidien de 10, 20, 30 ou 50 XP.",
+	GuidedLessonRequired:   "Choisissez une leçon, ou une unité pour passer son test.",
+
 	SEOHome:                 "Accueil",
 	SEOHomeTitle:            "OpenLingQ : l’alternative gratuite et open source à LingQ",
 	SEOHomeDescription:      "Apprenez une langue par l’input compréhensible : lisez et écoutez ce que vous aimez. Importez des articles, des vidéos YouTube et des livres, touchez les mots inconnus et révisez-les. Gratuit et open source.",
@@ -228,6 +253,14 @@ var es = Messages{
 	TranscriptInvalid:  "No se pudo leer la transcripción hecha en tu dispositivo. Inténtalo de nuevo o deja que el servidor la transcriba.",
 	TokenNameRequired:  "Ponle un nombre al token, para saber dónde se usa.",
 	BillingUnavailable: "No hemos podido contactar con Stripe. Inténtalo de nuevo en un momento.",
+
+	GuidedLessonLocked:     "Termina antes las lecciones anteriores, o aprueba el test de la unidad para saltar adelante.",
+	GuidedReadingLocked:    "Termina las lecciones de la unidad para abrir su lectura.",
+	GuidedAttemptFinished:  "Esta lección ya está terminada. Empiézala otra vez para practicar.",
+	GuidedAnswerEverything: "Responde a todos los ejercicios antes de terminar la lección.",
+	GuidedNotInLesson:      "Este ejercicio no forma parte de la lección.",
+	GuidedGoalInvalid:      "Elige un objetivo diario de 10, 20, 30 o 50 XP.",
+	GuidedLessonRequired:   "Elige una lección, o una unidad para hacer su test.",
 
 	SEOHome:                 "Inicio",
 	SEOHomeTitle:            "OpenLingQ: la alternativa gratuita y de código abierto a LingQ",
