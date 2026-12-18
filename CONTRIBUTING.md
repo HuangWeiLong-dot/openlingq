@@ -27,6 +27,7 @@ cp .env.example .env
 go run . key:generate
 go run . migrate
 go run . db:seed      # test@example.com / password, studying Spanish
+go run . courses:import  # the guided courses
 npm run dev           # http://localhost:8000
 ```
 

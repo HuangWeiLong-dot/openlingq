@@ -63,9 +63,10 @@ Cámbiala si tu servidor usa otro usuario, otra contraseña u otro puerto. Despu
 ```bash
 go run . migrate
 go run . db:seed
+go run . courses:import
 ```
 
-`migrate` se ofrece a crear la base de datos si no existe. El seeder crea `test@example.com`, con la contraseña `password`, que estudia español y tiene una lección para leer.
+`migrate` se ofrece a crear la base de datos si no existe. El seeder crea `test@example.com`, con la contraseña `password`, que estudia español y tiene una lección para leer. `courses:import` carga los [cursos guiados](/docs/courses) de `resources/courses/`; vuelve a ejecutarlo después de cambiar uno.
 
 </Step>
 

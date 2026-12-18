@@ -7,16 +7,16 @@ An open source alternative to LingQ. Try it at [openlingq.richelieu.cloud](https
 
 Read and listen to things you like in the language you're learning. Click the words you don't know. The app remembers them, and brings them back in reviews until they stick.
 
-Import books, articles, YouTube videos and podcasts. Mine the sentences you want to remember. Review with spaced repetition, export to Anki, and take all your data with you. Run it yourself with a single binary or a Docker image. See every screen in [`docs/screenshots`](docs/screenshots/README.md).
+New to a language? Start with a guided course: five-minute lessons from your first words up to A2, in Spanish, Italian, German, Russian, Ukrainian, Greek and Latin, with a daily goal and a streak, and every word joining your reviews. Then import books, articles, YouTube videos and podcasts. Mine the sentences you want to remember. Review with spaced repetition, export to Anki, and take all your data with you. Run it yourself with a single binary or a Docker image. See every screen in [`docs/screenshots`](docs/screenshots/README.md).
 
 ## Documentation
 
 | | |
 | --- | --- |
-| **Get started** | [Quickstart](web/resources/docs/quickstart.mdx) · [Reading](web/resources/docs/reading/index.mdx) · [Importing](web/resources/docs/importing/index.mdx) · [Listening](web/resources/docs/listening.mdx) · [Review and sentence mining](web/resources/docs/review.mdx) · [Your data](web/resources/docs/your-data/export.mdx) |
-| **Self-host** | [Overview](web/resources/docs/self-hosting/index.mdx) · [Docker Compose](web/resources/docs/self-hosting/docker.mdx) · [Single binary](web/resources/docs/self-hosting/binary.mdx) · [Configuration](web/resources/docs/self-hosting/configuration.mdx) · [Backups](web/resources/docs/self-hosting/backups.mdx) · [Upgrading](web/resources/docs/self-hosting/upgrading.mdx) |
+| **Get started** | [Quickstart](web/resources/docs/quickstart.mdx) · [Guided courses](web/resources/docs/courses.mdx) · [Reading](web/resources/docs/reading/index.mdx) · [Importing](web/resources/docs/importing/index.mdx) · [Listening](web/resources/docs/listening.mdx) · [Review and sentence mining](web/resources/docs/review.mdx) · [Your data](web/resources/docs/your-data/export.mdx) |
+| **Self-host** | [Overview](web/resources/docs/self-hosting/index.mdx) · [Docker Compose](web/resources/docs/self-hosting/docker.mdx) · [Single binary](web/resources/docs/self-hosting/binary.mdx) · [Configuration](web/resources/docs/self-hosting/configuration.mdx) · [Speech](web/resources/docs/self-hosting/configuration.mdx#speech) · [Backups](web/resources/docs/self-hosting/backups.mdx) · [Upgrading](web/resources/docs/self-hosting/upgrading.mdx) |
 | **AI assistants** | [Connect Claude or another MCP client](web/resources/docs/mcp/index.mdx) to your vocabulary |
-| **Contribute** | [CONTRIBUTING.md](CONTRIBUTING.md) · [Set up the web app](web/resources/docs/contributing/index.mdx) · [Project layout](web/resources/docs/contributing/project-layout.mdx) · [API](web/api/openapi.yaml) |
+| **Contribute** | [CONTRIBUTING.md](CONTRIBUTING.md) · [Set up the web app](web/resources/docs/contributing/index.mdx) · [Project layout](web/resources/docs/contributing/project-layout.mdx) · [Writing a course](web/resources/docs/contributing/writing-courses.mdx) · [API](web/api/openapi.yaml) |
 | **Help** | [FAQ](web/resources/docs/faq.mdx) · [Discord](https://discord.gg/G7SZgjTDQr) · [Issues](https://github.com/alexisbcz/openlingq/issues) |
 
 The same docs are built into the app, at `/docs` on any OpenLingQ server, in English, French and Spanish.

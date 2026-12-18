@@ -63,9 +63,10 @@ Change it if your server uses another user, password or port. Then run the migra
 ```bash
 go run . migrate
 go run . db:seed
+go run . courses:import
 ```
 
-`migrate` offers to create the database if it doesn't exist. The seeder creates `test@example.com`, with the password `password`, studying Spanish, with one lesson to read.
+`migrate` offers to create the database if it doesn't exist. The seeder creates `test@example.com`, with the password `password`, studying Spanish, with one lesson to read. `courses:import` loads the [guided courses](/docs/courses) from `resources/courses/`; run it again after changing one.
 
 </Step>
 

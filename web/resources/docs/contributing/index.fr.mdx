@@ -63,9 +63,10 @@ Modifiez-la si votre serveur utilise un autre utilisateur, un mot de passe ou un
 ```bash
 go run . migrate
 go run . db:seed
+go run . courses:import
 ```
 
-`migrate` propose de créer la base si elle n’existe pas. Le seeder crée `test@example.com`, avec le mot de passe `password`, qui étudie l’espagnol et a une leçon à lire.
+`migrate` propose de créer la base si elle n’existe pas. Le seeder crée `test@example.com`, avec le mot de passe `password`, qui étudie l’espagnol et a une leçon à lire. `courses:import` charge les [cours guidés](/docs/courses) de `resources/courses/` ; relancez-le après avoir modifié un cours.
 
 </Step>
 
