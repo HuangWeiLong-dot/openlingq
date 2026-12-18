@@ -10,7 +10,9 @@ import (
 // Key is the form answers are compared in: lowercase, without punctuation,
 // with one kind of apostrophe and single spaces. Stress marks never count
 // (молоко́ is молоко), Russian ё matches е, German ä matches ae, and English
-// contractions match their long forms (I'm is I am).
+// contractions match their long forms (I'm is I am). In Latin, macrons and
+// breves never count (rosā is rosa), and i matches j and u matches v, as
+// editions write them either way (Iūlia is Julia, uīnum is vinum).
 func Key(text, language string) string {
 	text = norm.NFD.String(text)
 
@@ -23,6 +25,8 @@ func Key(text, language string) string {
 				continue
 			}
 			b.WriteRune(r)
+		case (r == '\u0304' || r == '\u0306') && language == "la" && isLatin(previous):
+			continue
 		case isApostrophe(r):
 			b.WriteRune('\'')
 		case r == '-' || r == '‐' || r == '‑':
@@ -51,6 +55,8 @@ func Key(text, language string) string {
 		key = strings.NewReplacer("ä", "ae", "ö", "oe", "ü", "ue", "ß", "ss").Replace(key)
 	case "en":
 		key = expandContractions(key)
+	case "la":
+		key = strings.NewReplacer("j", "i", "v", "u").Replace(key)
 	}
 
 	return key
