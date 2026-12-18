@@ -26,18 +26,25 @@ import kotlinx.coroutines.launch
  */
 data class Turns(val queue: List<Exercise>, val done: Int, val retryFrom: Int)
 
-fun remainingTurns(attempt: Attempt, answers: List<GivenAnswer>): Turns {
+fun remainingTurns(attempt: Attempt, answers: List<GivenAnswer>, dueAgain: List<Long>? = null): Turns {
     val given = answers.groupBy { it.exerciseId }
     val fresh = attempt.exercises.filter { given[it.id].isNullOrEmpty() }
-    // A stored answer's `retry` says it was the second try, so a miss waiting for its second
-    // try is a lesson's lone wrong answer (a unit test gives no second try).
-    val again = if (attempt.kind != AttemptKind.Lesson) {
-        emptyList()
-    } else {
-        attempt.exercises.filter { exercise -> given[exercise.id]?.let { it.size == 1 && it[0].verdict == Verdict.Wrong } == true }
+    val again = when {
+        // The server says which exercises wait for their second try, in the attempt's order.
+        dueAgain != null -> {
+            val due = dueAgain.toSet()
+            attempt.exercises.filter { it.id in due && !given[it.id].isNullOrEmpty() }
+        }
+        // Older servers: a stored answer's `retry` says it was the second try, so a miss waiting
+        // for its second try is a lesson's lone wrong answer (a unit test gives no second try).
+        attempt.kind != AttemptKind.Lesson -> emptyList()
+        else -> attempt.exercises.filter { exercise -> given[exercise.id]?.let { it.size == 1 && it[0].verdict == Verdict.Wrong } == true }
     }
     return Turns(fresh + again, attempt.exercises.size - fresh.size, fresh.size)
 }
+
+/** [remainingTurns] of an attempt read back from the server. */
+fun remainingTurns(progress: AttemptProgress) = remainingTurns(progress.attempt, progress.answers, progress.dueAgain)
 
 data class PlayerState(
     val loading: Boolean = true,
@@ -110,7 +117,7 @@ class PlayerViewModel(
     private fun show(progress: AttemptProgress) {
         val attempt = progress.attempt
         attemptId = attempt.id
-        val turns = remainingTurns(attempt, progress.answers)
+        val turns = remainingTurns(progress)
         _state.value = PlayerState(
             loading = false,
             attempt = attempt,

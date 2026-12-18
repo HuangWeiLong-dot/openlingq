@@ -274,4 +274,55 @@ class PlayerViewModelTest {
         assertEquals(2, turns.done)
         assertEquals(2, turns.retryFrom)
     }
+
+    @Test
+    fun aResumedLessonPlaysWhatTheServerSaysIsDueAgain() {
+        val attempt = lesson(1, 2, 3, 4)
+        // 1 was missed and sent back; 2 missed twice; 3 missed on a server that has since
+        // closed its second try (it isn't due again), so only 1 comes back, after 4.
+        val answers = listOf(
+            GivenAnswer(exerciseId = 1, verdict = Verdict.Wrong, comesBack = true),
+            GivenAnswer(exerciseId = 2, verdict = Verdict.Wrong, comesBack = true),
+            GivenAnswer(exerciseId = 2, verdict = Verdict.Wrong, retry = true),
+            GivenAnswer(exerciseId = 3, verdict = Verdict.Wrong),
+        )
+        val source = FakeSource(AttemptProgress(attempt, answers, dueAgain = listOf(1)))
+        val model = PlayerViewModel(source, StartAttempt(lessonId = 3), SavedStateHandle(mapOf(PlayerViewModel.ATTEMPT to 7L)))
+        val state = model.state.value
+        assertEquals(listOf(4L, 1L), state.queue.map { it.id })
+        assertEquals(1, state.retryFrom)
+        assertEquals(4, state.number)
+        assertEquals(5, state.total)
+        model.answer("a")
+        model.next()
+        assertTrue(model.state.value.inRetryRound)
+        assertEquals(1L, model.state.value.current?.id)
+    }
+
+    @Test
+    fun dueAgainKeepsTheAttemptsOrderAndOnlyItsAnsweredExercises() {
+        val attempt = lesson(1, 2, 3)
+        val answers = listOf(
+            GivenAnswer(exerciseId = 3, verdict = Verdict.Wrong, comesBack = true),
+            GivenAnswer(exerciseId = 1, verdict = Verdict.Wrong, comesBack = true),
+        )
+        // Listed out of order, with an unknown id and an unanswered one: neither is played twice.
+        val turns = remainingTurns(attempt, answers, dueAgain = listOf(3, 99, 1, 2))
+        assertEquals(listOf(2L, 1L, 3L), turns.queue.map { it.id })
+        assertEquals(1, turns.retryFrom)
+    }
+
+    @Test
+    fun anEmptyDueAgainMeansNoRetryRound() {
+        val attempt = lesson(1, 2)
+        val turns = remainingTurns(attempt, listOf(GivenAnswer(exerciseId = 1, verdict = Verdict.Wrong)), dueAgain = emptyList())
+        assertEquals(listOf(2L), turns.queue.map { it.id })
+    }
+
+    @Test
+    fun withoutDueAgainTheRetryRoundIsDerivedFromTheAnswers() {
+        val attempt = lesson(1, 2)
+        val answers = listOf(GivenAnswer(exerciseId = 1, verdict = Verdict.Wrong))
+        assertEquals(listOf(2L, 1L), remainingTurns(AttemptProgress(attempt, answers)).queue.map { it.id })
+    }
 }

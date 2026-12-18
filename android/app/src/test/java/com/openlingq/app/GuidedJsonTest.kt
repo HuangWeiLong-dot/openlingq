@@ -16,6 +16,7 @@ import com.openlingq.app.data.Instance
 import com.openlingq.app.data.PathState
 import com.openlingq.app.data.StartAttempt
 import com.openlingq.app.data.Verdict
+import com.openlingq.app.ui.guided.remainingTurns
 import kotlinx.serialization.builtins.ListSerializer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -78,6 +79,23 @@ class GuidedJsonTest {
         val progress = ApiJson.decodeFromString(AttemptProgress.serializer(), fixture("guided-progress.json"))
         assertFalse(progress.finished)
         assertTrue(progress.answers.isNotEmpty())
+        // Recorded before due_again and comes_back: the app derives the retry round itself.
+        assertNull(progress.dueAgain)
+        assertTrue(progress.answers.none { it.comesBack })
+    }
+
+    @Test
+    fun progressWithWhatIsDueAgain() {
+        val progress = ApiJson.decodeFromString(AttemptProgress.serializer(), fixture("guided-progress-due-again.json"))
+        val ids = progress.attempt.exercises.map { it.id }
+        // The first exercise was missed twice, the next two once each and wait for their second try.
+        assertEquals(ids.subList(1, 3), progress.dueAgain)
+        assertEquals(listOf(true, false, true, true), progress.answers.map { it.comesBack })
+        assertEquals(listOf(false, true, false, false), progress.answers.map { it.retry })
+        val turns = remainingTurns(progress)
+        assertEquals(ids.drop(3) + ids.subList(1, 3), turns.queue.map { it.id })
+        assertEquals(3, turns.done)
+        assertEquals(ids.size - 3, turns.retryFrom)
     }
 
     @Test

@@ -199,7 +199,10 @@ data class GivenAnswer(
     val exerciseId: Long,
     val given: String = "",
     val verdict: Verdict = Verdict.Wrong,
+    /** Given in the retry round: the exercise's second answer. */
     val retry: Boolean = false,
+    /** This answer sent its exercise back for a second try (left out by older servers). */
+    val comesBack: Boolean = false,
 )
 
 /** GET /guided/attempts/{id}. */
@@ -207,6 +210,8 @@ data class GivenAnswer(
 data class AttemptProgress(
     val attempt: Attempt,
     val answers: List<GivenAnswer> = emptyList(),
+    /** The exercises waiting for their second try, in the attempt's order; null from older servers. */
+    val dueAgain: List<Long>? = null,
     val finished: Boolean = false,
 )
 

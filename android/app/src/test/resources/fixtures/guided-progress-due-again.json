@@ -1,0 +1,315 @@
+{
+ "attempt": {
+  "id": 1,
+  "kind": "lesson",
+  "course": {
+   "id": 3,
+   "slug": "es-en",
+   "language": "es",
+   "source_language": "en",
+   "title": "Spanish",
+   "description": "From your first hola to everyday conversations. For complete beginners, up to A2.",
+   "cefr": "A1–A2"
+  },
+  "unit": {
+   "id": 24,
+   "title": "First words"
+  },
+  "lesson": {
+   "id": 117,
+   "title": "Hello and goodbye",
+   "tip": "Questions and exclamations in Spanish open with an upside-down mark: ¿…? and ¡…!. Say buenos días until about lunchtime, buenas tardes until dark and buenas noches after dark, both to greet and to say good night."
+  },
+  "new_words": [
+   {
+    "text": "hola",
+    "gloss": "hello; hi",
+    "new": true
+   },
+   {
+    "text": "adiós",
+    "gloss": "goodbye; bye",
+    "new": true
+   },
+   {
+    "text": "buenos días",
+    "gloss": "good morning; hello (until about lunchtime)",
+    "new": true
+   },
+   {
+    "text": "buenas tardes",
+    "gloss": "good afternoon; good evening (until dark)",
+    "new": true
+   },
+   {
+    "text": "buenas noches",
+    "gloss": "good evening; good night (after dark)",
+    "new": true
+   },
+   {
+    "text": "buenos",
+    "gloss": "good (with masculine plural words)",
+    "new": true
+   },
+   {
+    "text": "buenas",
+    "gloss": "good (with feminine plural words)",
+    "new": true
+   },
+   {
+    "text": "días",
+    "gloss": "days",
+    "new": true
+   },
+   {
+    "text": "tardes",
+    "gloss": "afternoons; evenings",
+    "new": true
+   },
+   {
+    "text": "noches",
+    "gloss": "nights",
+    "new": true
+   },
+   {
+    "text": "gracias",
+    "gloss": "thank you; thanks",
+    "new": true
+   },
+   {
+    "text": "hasta luego",
+    "gloss": "see you later; bye",
+    "new": true
+   },
+   {
+    "text": "hasta",
+    "gloss": "until",
+    "new": true
+   },
+   {
+    "text": "luego",
+    "gloss": "later; then",
+    "new": true
+   }
+  ],
+  "exercises": [
+   {
+    "id": 1683,
+    "key": "hello-01",
+    "type": "choose",
+    "prompt": "Hola",
+    "prompt_language": "es",
+    "answer_language": "en",
+    "choices": [
+     "Hello",
+     "Goodbye",
+     "Thank you"
+    ],
+    "words": [
+     {
+      "text": "hola",
+      "gloss": "hello; hi",
+      "new": true
+     }
+    ]
+   },
+   {
+    "id": 1684,
+    "key": "hello-02",
+    "type": "choose",
+    "prompt": "Gracias",
+    "prompt_language": "es",
+    "answer_language": "en",
+    "choices": [
+     "Good night",
+     "Thank you",
+     "See you later"
+    ],
+    "words": [
+     {
+      "text": "gracias",
+      "gloss": "thank you; thanks",
+      "new": true
+     }
+    ]
+   },
+   {
+    "id": 1685,
+    "key": "hello-03",
+    "type": "match",
+    "prompt_language": "es",
+    "answer_language": "es",
+    "pairs": [
+     [
+      "hola",
+      "hello"
+     ],
+     [
+      "adiós",
+      "goodbye"
+     ],
+     [
+      "gracias",
+      "thank you"
+     ],
+     [
+      "buenas noches",
+      "good night"
+     ]
+    ],
+    "words": []
+   },
+   {
+    "id": 1686,
+    "key": "hello-04",
+    "type": "listen",
+    "prompt_language": "es",
+    "answer_language": "es",
+    "choices": [
+     "Buenas tardes.",
+     "Buenos días.",
+     "Buenas noches."
+    ],
+    "text": "Buenos días.",
+    "translation": "Good morning.",
+    "mode": "pick",
+    "words": []
+   },
+   {
+    "id": 1687,
+    "key": "hello-05",
+    "type": "translate",
+    "prompt": "Adiós.",
+    "prompt_language": "es",
+    "answer_language": "en",
+    "words": [
+     {
+      "text": "adiós",
+      "gloss": "goodbye; bye",
+      "new": true
+     }
+    ]
+   },
+   {
+    "id": 1688,
+    "key": "hello-06",
+    "type": "choose",
+    "prompt": "Good night",
+    "prompt_language": "en",
+    "answer_language": "es",
+    "choices": [
+     "Buenos días",
+     "Hasta luego",
+     "Buenas noches"
+    ],
+    "words": []
+   },
+   {
+    "id": 1689,
+    "key": "hello-07",
+    "type": "gap",
+    "prompt_language": "es",
+    "answer_language": "es",
+    "choices": [
+     "tardes",
+     "noches"
+    ],
+    "text": "Buenas ___.",
+    "translation": "Good afternoon.",
+    "words": [
+     {
+      "text": "buenas",
+      "gloss": "good (with feminine plural words)",
+      "new": true
+     }
+    ]
+   },
+   {
+    "id": 1690,
+    "key": "hello-08",
+    "type": "build",
+    "prompt": "Hello, good morning.",
+    "prompt_language": "en",
+    "answer_language": "es",
+    "tiles": [
+     "adiós",
+     "buenos",
+     "días",
+     "Hola",
+     "buenas"
+    ],
+    "words": []
+   },
+   {
+    "id": 1691,
+    "key": "hello-09",
+    "type": "translate",
+    "prompt": "Thank you, see you later!",
+    "prompt_language": "en",
+    "answer_language": "es",
+    "words": []
+   },
+   {
+    "id": 1692,
+    "key": "hello-10",
+    "type": "speak",
+    "prompt_language": "es",
+    "answer_language": "es",
+    "text": "Hola, buenas tardes.",
+    "translation": "Hello, good afternoon.",
+    "words": [
+     {
+      "text": "buenas tardes",
+      "gloss": "good afternoon; good evening (until dark)",
+      "new": true
+     },
+     {
+      "text": "hola",
+      "gloss": "hello; hi",
+      "new": true
+     }
+    ]
+   }
+  ],
+  "pass_mark": 0.8
+ },
+ "answers": [
+  {
+   "id": 1,
+   "exercise_id": 1683,
+   "given": "nope",
+   "verdict": "wrong",
+   "retry": false,
+   "comes_back": true
+  },
+  {
+   "id": 2,
+   "exercise_id": 1683,
+   "given": "nope",
+   "verdict": "wrong",
+   "retry": true,
+   "comes_back": false
+  },
+  {
+   "id": 3,
+   "exercise_id": 1684,
+   "given": "nope",
+   "verdict": "wrong",
+   "retry": false,
+   "comes_back": true
+  },
+  {
+   "id": 4,
+   "exercise_id": 1685,
+   "given": "null",
+   "verdict": "wrong",
+   "retry": false,
+   "comes_back": true
+  }
+ ],
+ "due_again": [
+  1684,
+  1685
+ ],
+ "finished": false
+}
