@@ -14,6 +14,8 @@ final class ScreenshotTests: XCTestCase {
     /// A lesson and a word in it to mine a sentence for.
     private var mineLesson = "19"
     private var mineWord = "rápido"
+    /// The guided course to play; the screenshots play its next lesson.
+    private var guidedCourse = "es-en"
 
     override func setUp() async throws {
         continueAfterFailure = true
@@ -26,6 +28,7 @@ final class ScreenshotTests: XCTestCase {
         newWord = env["OLQ_NEW_WORD"] ?? newWord
         mineLesson = env["OLQ_MINE_LESSON"] ?? mineLesson
         mineWord = env["OLQ_MINE_WORD"] ?? mineWord
+        guidedCourse = env["OLQ_GUIDED_COURSE"] ?? guidedCourse
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         account = ["-OLQServer", server, "-OLQEmail", email, "-OLQPassword", password]
         XCUIDevice.shared.appearance = .light
@@ -44,6 +47,13 @@ final class ScreenshotTests: XCTestCase {
     func test6Review() { reviewScreens() }
     func test7Settings() { settingsScreens() }
     func test8French() { frenchScreen() }
+
+    /// The guided course: Home, the catalogue, the path, a lesson with every
+    /// exercise type, a verdict each way, the retry round, the results, the unit
+    /// test, the reading and the daily goal. Plays the course's next lesson.
+    func test10Guided() { guidedScreens() }
+    func test11GuidedDark() { guidedDarkScreens() }
+    func test12GuidedFrench() { guidedFrenchScreens() }
 
     /// The sign-in screen of a server with Google (TEST_RUNNER_OLQ_GOOGLE_SERVER), light and dark.
     func test9Google() throws {
@@ -70,6 +80,24 @@ final class ScreenshotTests: XCTestCase {
         wait(for: app.staticTexts["word-title"])
         settle()
         shot("42-ipad-reader")
+    }
+
+    func testIPadGuided() {
+        var app = launch(["-OLQTab", "home", "-OLQGuided", guidedCourse])
+        wait(for: app.buttons["path-next"])
+        settle(2)
+        shot("70-ipad-guided-path")
+        app.buttons["path-next"].tap()
+        let player = GuidedPlayer(app: app)
+        player.beginIfAsked()
+        wait(for: player.progress)
+        settle(2)
+        shot("71-ipad-guided-exercise")
+        app.buttons["player-quit"].tap()
+        app = launch(["-OLQTab", "home", "-OLQGuided", "courses"])
+        wait(for: app.buttons["course-\(guidedCourse)"])
+        settle(2)
+        shot("72-ipad-guided-courses")
     }
 
     // MARK: Flows
@@ -344,6 +372,160 @@ final class ScreenshotTests: XCTestCase {
         shot("41-home-fr")
     }
 
+    private func guidedScreens() {
+        var app = launch(["-OLQTab", "home"])
+        let section = app.buttons["home-guided-browse"].exists ? app.buttons["home-guided-browse"] : app.buttons["home-guided-course"]
+        wait(for: app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Hi ")).firstMatch)
+        // Scroll the streak card to the top.
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8))
+        start.press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.42)))
+        wait(for: section, required: false)
+        settle(2)
+        shot("49-home-guided")
+
+        app = launch(["-OLQTab", "home", "-OLQGuided", "courses"])
+        wait(for: app.buttons["course-\(guidedCourse)"])
+        settle(2)
+        shot("50-guided-courses")
+
+        app = launch(["-OLQTab", "home", "-OLQGuided", guidedCourse])
+        let next = app.buttons["path-next"]
+        wait(for: next)
+        settle(2)
+        shot("51-guided-path")
+
+        next.tap()
+        let begin = app.buttons["player-begin"]
+        if begin.waitForExistence(timeout: 10) {
+            settle()
+            shot("52-guided-intro")
+        }
+
+        // Every type before it is answered, then a verdict each way.
+        let player = GuidedPlayer(app: app)
+        let names = ["choose": "53", "translate": "54", "build": "55", "match": "56", "gap": "57", "listen": "58", "speak": "59"]
+        var taken: Set<String> = []
+        var verdicts: Set<String> = []
+        var retry = false
+        player.playToTheEnd(before: { type in
+            if !retry, app.staticTexts["retry-round"].exists {
+                retry = true
+                settle()
+                shot("62-guided-retry-round")
+            }
+            guard let number = names[type], !taken.contains(type) else { return }
+            taken.insert(type)
+            switch type {
+            case "build":
+                app.buttons.matching(identifierPrefix: "tile-").firstMatch.tap()
+            case "translate":
+                player.answerField.tap()
+                player.answerField.typeText("My nme is")
+            default: break
+            }
+            settle()
+            shot("\(number)-guided-\(type)")
+            if type == "translate" {
+                player.answerField.typeText(XCUIKeyboardKey.delete.rawValue.repeated(9))
+            }
+            if type == "build" {
+                app.buttons["sentence-tile-0"].tap()
+            }
+        }, after: { _ in
+            let verdict = app.descendants(matching: .any)["feedback"]
+            guard verdict.waitForExistence(timeout: 10) else { return }
+            let name = verdict.label.hasPrefix("Not quite") ? "60-guided-wrong" : verdict.label.hasPrefix("Correct!") ? "61-guided-right" : nil
+            if let name, !verdicts.contains(name) {
+                verdicts.insert(name)
+                settle()
+                shot(name)
+            }
+        })
+        wait(for: player.results)
+        settle(2)
+        shot("63-guided-results")
+        app.buttons["results-close"].tap()
+
+        let test = app.buttons["unit-test-1"]
+        if test.waitForExistence(timeout: 10) {
+            test.tap()
+            wait(for: player.progress)
+            settle(2)
+            shot("64-guided-unit-test")
+            app.buttons["player-quit"].tap()
+        }
+
+        // The reading opens once the unit is complete: finish its lessons first.
+        let reading = app.buttons["reading-1"]
+        for _ in 0..<6 {
+            app.swipeUp()
+            if reading.waitForExistence(timeout: 3), reading.isEnabled { break }
+            app.swipeDown()
+            app.swipeDown()
+            guard app.buttons["path-next"].waitForExistence(timeout: 5) else { break }
+            app.buttons["path-next"].tap()
+            player.playToTheEnd()
+            guard app.buttons["results-close"].waitForExistence(timeout: 10) else { break }
+            app.buttons["results-close"].tap()
+        }
+        if reading.waitForExistence(timeout: 5), reading.isEnabled {
+            reading.tap()
+            settle(4)
+            shot("65-guided-reading")
+        }
+
+        app = launch(["-OLQTab", "home", "-OLQGuided", guidedCourse, "-OLQNoVoice", "YES"])
+        wait(for: app.buttons["path-next"])
+        app.buttons["path-next"].tap()
+        let meaning = app.staticTexts["listen-meaning"]
+        GuidedPlayer(app: app).playToTheEnd(limit: 20, before: { _ in
+            if meaning.exists, !taken.contains("meaning") {
+                taken.insert("meaning")
+                settle()
+                shot("66-guided-listen-without-voice")
+            }
+        })
+
+        app = launch(["-OLQTab", "settings"])
+        let goal = app.buttons["daily-goal"]
+        wait(for: goal)
+        goal.tap()
+        settle()
+        shot("67-settings-daily-goal")
+    }
+
+    private func guidedDarkScreens() {
+        XCUIDevice.shared.appearance = .dark
+        defer { XCUIDevice.shared.appearance = .light }
+        let app = launch(["-OLQTab", "home", "-OLQGuided", guidedCourse])
+        wait(for: app.buttons["path-next"])
+        settle(2)
+        shot("68-guided-path-dark")
+        app.buttons["path-next"].tap()
+        let player = GuidedPlayer(app: app)
+        player.beginIfAsked()
+        wait(for: player.progress)
+        player.answerCurrent()
+        wait(for: app.descendants(matching: .any)["feedback"])
+        settle()
+        shot("69-guided-exercise-dark")
+        app.buttons["player-quit"].tap()
+    }
+
+    private func guidedFrenchScreens() {
+        let app = launch(["-OLQTab", "home", "-OLQGuided", guidedCourse, "-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR"])
+        wait(for: app.buttons["path-next"])
+        settle(2)
+        shot("73-guided-path-fr")
+        app.buttons["path-next"].tap()
+        let player = GuidedPlayer(app: app)
+        player.beginIfAsked()
+        wait(for: player.progress)
+        settle()
+        shot("74-guided-exercise-fr")
+        app.buttons["player-quit"].tap()
+    }
+
     // MARK: Helpers
 
     private func launch(_ arguments: [String], signIn: Bool = true) -> XCUIApplication {
@@ -378,4 +560,8 @@ private extension XCUIElement {
         guard let text = value as? String, !text.isEmpty else { return }
         typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: text.count))
     }
+}
+
+private extension String {
+    func repeated(_ count: Int) -> String { String(repeating: self, count: count) }
 }
