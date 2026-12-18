@@ -1,0 +1,604 @@
+id: hello
+title: Hello
+description: Greet people at any time of day, give your name, call people by name, and say where you're from.
+cefr: A1
+
+words:
+    # Lesson hello-goodbye
+    - { text: до́брий ра́нок, gloss: good morning }
+    - { text: ра́нок, gloss: morning }
+    - { text: до́брий ве́чір, gloss: good evening }
+    - { text: ве́чір, gloss: evening }
+    - { text: до поба́чення, gloss: goodbye }
+    - { text: до, gloss: to; until; till }
+    - { text: поба́чення, gloss: seeing each other (in до поба́чення); a date }
+    - { text: до зу́стрічі, gloss: see you; see you soon }
+    - { text: зу́стрічі, gloss: meeting (in до зу́стрічі) }
+    - { text: бува́й, gloss: bye (to a friend) }
+    - { text: бува́йте, gloss: bye (to several people) }
+    - { text: на добра́ніч, gloss: good night (when going to bed) }
+    - { text: на, gloss: on; at; to; for }
+    - { text: добра́ніч, gloss: good night (in на добра́ніч) }
+    - { text: будь ла́ска, gloss: please; you're welcome; here you are }
+    - { text: будь, gloss: be (in будь ла́ска) }
+    - { text: ла́ска, gloss: kindness (in будь ла́ска) }
+
+    # Lesson names
+    - { text: мене́ звуть, gloss: my name is (literally they call me) }
+    - { text: мене́, gloss: me }
+    - { text: звуть, gloss: they call (in мене́ звуть), lemma: зва́ти }
+    - { text: зва́ти, gloss: to call (someone by a name) }
+    - { text: як, gloss: how; what (in як тебе́ зва́ти) }
+    - { text: тебе́, gloss: you (to a friend; as the object) }
+    - { text: вас, gloss: 'you (formal, or more than one; as the object)' }
+    - { text: як тебе́ зва́ти, gloss: "what's your name? (to a friend)" }
+    - { text: як вас зва́ти, gloss: "what's your name? (formal)" }
+    - { text: ду́же, gloss: very; very much }
+    - { text: приє́мно, gloss: nice; pleasant }
+    - { text: ду́же приє́мно, gloss: nice to meet you; pleased to meet you }
+    - { text: мені́, gloss: me; to me; for me }
+    - { text: теж, gloss: too; also }
+
+    # Lesson calling
+    - { text: ма́мо, gloss: Mum! (calling or speaking to her), lemma: ма́ма }
+    - { text: та́ту, gloss: Dad! (calling or speaking to him), lemma: та́то }
+    - { text: дру́же, gloss: my friend! (speaking to a man), lemma: друг }
+    - { text: пан, gloss: Mr; sir; gentleman }
+    - { text: па́не, gloss: Mr; sir (speaking to a man), lemma: пан }
+    - { text: па́ні, gloss: Mrs; Ms; madam (also speaking to her) }
+
+    # Lesson how-are-you
+    - { text: ви, gloss: 'you (formal, or more than one)' }
+    - { text: як спра́ви, gloss: 'how are you?; how are things?' }
+    - { text: спра́ви, gloss: things; affairs (in як спра́ви) }
+    - { text: у, gloss: 'in; at; with (у вас, у тебе́)' }
+    - { text: норма́льно, gloss: fine; okay; all right }
+    - { text: чудо́во, gloss: great; wonderful }
+    - { text: пога́но, gloss: bad; badly; not well }
+    - { text: так со́бі, gloss: so-so }
+    - { text: со́бі, gloss: oneself; to oneself (in так со́бі) }
+
+    # Lesson where-from
+    - { text: зві́дки, gloss: where from }
+    - { text: з, gloss: from; with }
+    - { text: зі, gloss: 'from; with (before some groups of consonants, as in зі Льво́ва)' }
+    - { text: не, gloss: not }
+    - { text: украї́нець, gloss: Ukrainian (a man) }
+    - { text: украї́нка, gloss: Ukrainian (a woman) }
+    - { text: англі́єць, gloss: Englishman; English (a man) }
+    - { text: англі́йка, gloss: Englishwoman; English (a woman) }
+    - { text: америка́нець, gloss: American (a man) }
+    - { text: америка́нка, gloss: American (a woman) }
+
+lessons:
+    - id: hello-goodbye
+      title: Hello and goodbye
+      tip: >-
+          До́брий день works all day; до́брий ра́нок is for the morning and до́брий ве́чір for the evening.
+          До поба́чення is the polite goodbye, бува́й the friendly one. Будь ла́ска is both "please" and
+          "you're welcome".
+      words:
+          [
+              до́брий ра́нок,
+              ра́нок,
+              до́брий ве́чір,
+              ве́чір,
+              до поба́чення,
+              до,
+              поба́чення,
+              до зу́стрічі,
+              зу́стрічі,
+              бува́й,
+              бува́йте,
+              на добра́ніч,
+              на,
+              добра́ніч,
+              будь ла́ска,
+              будь,
+              ла́ска,
+          ]
+      exercises:
+          - id: hello-goodbye-01
+            type: choose
+            prompt: До́брий ра́нок!
+            choices: [Good morning!, Good evening!, Good night!]
+            answer: Good morning!
+
+          - id: hello-goodbye-02
+            type: match
+            pairs:
+                - [до поба́чення, goodbye]
+                - [бува́й, bye]
+                - [будь ла́ска, please]
+                - [на добра́ніч, good night]
+                - [до́брий ве́чір, good evening]
+
+          - id: hello-goodbye-03
+            type: listen
+            mode: pick
+            text: До́брий ве́чір!
+            translation: Good evening!
+            choices: [До́брий ве́чір!, До́брий ра́нок!, До́брий день!]
+
+          - id: hello-goodbye-04
+            type: gap
+            text: До ___!
+            translation: Goodbye!
+            choices: [поба́чення, ра́нок]
+            answers: [поба́чення]
+
+          - id: hello-goodbye-05
+            type: translate
+            from: uk
+            prompt: Дя́кую! — Будь ла́ска.
+            answers: ["[Thank you|Thanks]! [You're welcome|Not at all|No problem|My pleasure]."]
+
+          - id: hello-goodbye-06
+            type: choose
+            from: en
+            prompt: Good night!
+            choices: [На добра́ніч!, До́брий ве́чір!, До́брий день!]
+            answer: На добра́ніч!
+
+          - id: hello-goodbye-07
+            type: build
+            from: en
+            prompt: Bye! See you!
+            answer: Бува́й! До зу́стрічі!
+            distractors: [поба́чення, на]
+
+          - id: hello-goodbye-08
+            type: translate
+            from: en
+            prompt: Goodbye!
+            answers: [До поба́чення!]
+
+          - id: hello-goodbye-09
+            type: listen
+            mode: type
+            text: Будь ла́ска.
+            translation: Please.
+
+          - id: hello-goodbye-10
+            type: translate
+            from: uk
+            prompt: На добра́ніч!
+            answers: [Good night!, Night night!]
+
+          - id: hello-goodbye-11
+            type: speak
+            text: До́брий ра́нок! Ка́ва, будь ла́ска.
+            translation: Good morning! Coffee, please.
+
+    - id: names
+      title: What's your name?
+      tip: >-
+          Мене́ звуть Оле́на is "my name is Olena", literally "they call me Olena". Ask a friend Як тебе́
+          зва́ти?, and anyone else Як вас зва́ти?. Ду́же приє́мно is "nice to meet you".
+      words:
+          [
+              мене́ звуть,
+              мене́,
+              звуть,
+              зва́ти,
+              як,
+              тебе́,
+              вас,
+              як тебе́ зва́ти,
+              як вас зва́ти,
+              ду́же,
+              приє́мно,
+              ду́же приє́мно,
+              мені́,
+              теж,
+          ]
+      exercises:
+          - id: names-01
+            type: choose
+            prompt: Як тебе́ зва́ти?
+            choices: ["What's your name?", 'Who is this?', 'Is this your family?']
+            answer: What's your name?
+
+          - id: names-02
+            type: translate
+            from: uk
+            prompt: Мене́ звуть Тара́с.
+            answers: ['[My name is|I am|I am called] Taras.']
+
+          - id: names-03
+            type: build
+            from: en
+            prompt: My name is Olena.
+            answer: Мене́ звуть Оле́на.
+            distractors: [тебе́, як]
+
+          - id: names-04
+            type: gap
+            text: Як ___ зва́ти?
+            translation: "What's your name? (formal)"
+            choices: [вас, мене́]
+            answers: [вас]
+
+          - id: names-05
+            type: match
+            pairs:
+                - [ду́же, very]
+                - [приє́мно, nice]
+                - [теж, too]
+                - [мене́, me]
+                - [як, how]
+
+          - id: names-06
+            type: listen
+            mode: pick
+            text: Ду́же приє́мно.
+            translation: Nice to meet you.
+            choices: [Ду́же приє́мно., Мені́ теж., 'Дя́кую, до́бре.']
+
+          - id: names-07
+            type: translate
+            from: en
+            prompt: "What's your name? (to a friend)"
+            answers: ['Як тебе́ [зва́ти|звуть]?']
+
+          - id: names-08
+            type: choose
+            from: en
+            prompt: Nice to meet you.
+            choices: [Ду́же приє́мно., Будь ла́ска., До поба́чення.]
+            answer: Ду́же приє́мно.
+
+          - id: names-09
+            type: translate
+            from: uk
+            prompt: Мені́ теж ду́же приє́мно.
+            answers: ['[Nice|Pleased] to meet you too.', 'Likewise.', 'Me too.']
+
+          - id: names-10
+            type: translate
+            from: en
+            prompt: My name is Andrii. And yours? (to a friend)
+            answers:
+                - '[Мене́ звуть|Я] Андрі́й. А тебе́?'
+                - '[Мене́ звуть|Я] Андрі́й. А [тебе́ як|як тебе́] [зва́ти|звуть]?'
+
+          - id: names-11
+            type: speak
+            text: Приві́т! Мене́ звуть Окса́на.
+            translation: Hi! My name is Oksana.
+
+    - id: calling
+      title: Calling someone
+      tip: >-
+          When you speak to someone, Ukrainian puts their name in the calling form, the vocative: Оле́на
+          becomes Оле́но, Тара́с becomes Тара́се, Андрі́й becomes Андрі́ю, ма́ма becomes ма́мо and та́то
+          becomes та́ту. The plain form sounds wrong here. Formally, add па́не or па́ні to the first name: па́не
+          Іва́не, па́ні Оле́но.
+      words: [ма́мо, та́ту, дру́же, пан, па́не, па́ні]
+      exercises:
+          - id: calling-01
+            type: choose
+            from: en
+            prompt: Hi, Olena!
+            choices: ['Приві́т, Оле́но!', 'Приві́т, Оле́на!', 'Приві́т, Тара́се!']
+            answer: 'Приві́т, Оле́но!'
+
+          - id: calling-02
+            type: match
+            pairs:
+                - [ма́мо, Mum! (calling her)]
+                - [та́ту, Dad! (calling him)]
+                - [дру́же, my friend! (to a man)]
+                - [па́не, sir!]
+                - [па́ні, madam!]
+
+          - id: calling-03
+            type: gap
+            text: Дя́кую, ___ Іва́не!
+            translation: Thank you, Ivan! (formal)
+            choices: [па́не, пан]
+            answers: [па́не]
+
+          - id: calling-04
+            type: listen
+            mode: pick
+            text: Приві́т, Тара́се!
+            translation: Hi, Taras!
+            choices: ['Приві́т, Тара́се!', 'Приві́т, Оле́но!', 'Приві́т, Андрі́ю!']
+
+          - id: calling-05
+            type: translate
+            from: en
+            prompt: Good morning, Mum!
+            answers: ['До́брий ра́нок, ма́мо!']
+
+          - id: calling-06
+            type: build
+            from: en
+            prompt: Good night, Dad!
+            answer: На добра́ніч, та́ту!
+            distractors: [та́то, ма́мо]
+
+          - id: calling-07
+            type: gap
+            text: Бува́й, ___!
+            translation: Bye, my friend!
+            choices: [дру́же, друг]
+            answers: [дру́же]
+
+          - id: calling-08
+            type: translate
+            from: uk
+            prompt: Дя́кую, па́не Іва́не!
+            answers: ['[Thank you|Thanks], [Ivan|Mr Ivan|sir]!']
+
+          - id: calling-09
+            type: choose
+            prompt: Па́ні Окса́но, ду́же приє́мно.
+            choices: ['Pleased to meet you, Oksana.', 'Thank you, Oksana.', 'Goodbye, Oksana.']
+            answer: Pleased to meet you, Oksana.
+
+          - id: calling-10
+            type: listen
+            mode: type
+            text: Дя́кую, ма́мо!
+            translation: Thanks, Mum!
+
+          - id: calling-11
+            type: speak
+            text: До́брий ве́чір, па́ні Оле́но!
+            translation: Good evening, Olena! (formal)
+
+    - id: how-are-you
+      title: How are you?
+      tip: >-
+          Ти is for family, friends, children and people your age. Ви is for one person you don't know well,
+          someone older or anyone at work or in a shop, and for more than one person. Ask a friend Як
+          спра́ви? and anyone else Як у вас спра́ви?.
+      words: [ви, як спра́ви, спра́ви, у, норма́льно, чудо́во, пога́но, так со́бі, со́бі]
+      exercises:
+          - id: how-are-you-01
+            type: choose
+            prompt: Як спра́ви?
+            choices: ['How are you?', "What's your name?", 'Who is this?']
+            answer: How are you?
+
+          - id: how-are-you-02
+            type: match
+            pairs:
+                - [чудо́во, great]
+                - [пога́но, badly]
+                - [норма́льно, fine]
+                - [так со́бі, so-so]
+                - [ви, you (formal)]
+
+          - id: how-are-you-03
+            type: gap
+            text: Як у ___ спра́ви, па́не Іва́не?
+            translation: How are you, Ivan? (formal)
+            choices: [вас, тебе́]
+            answers: [вас]
+
+          - id: how-are-you-04
+            type: translate
+            from: uk
+            prompt: Дя́кую, чудо́во! А у вас?
+            answers:
+                [
+                    '[Thank you|Thanks], [great|wonderful|very well]! [And you|And how are you|How about you|And how about you]?',
+                ]
+
+          - id: how-are-you-05
+            type: listen
+            mode: pick
+            text: Так со́бі.
+            translation: So-so.
+            choices: [Так со́бі., 'Так, до́бре.', Ду́же пога́но.]
+
+          - id: how-are-you-06
+            type: build
+            from: en
+            prompt: Fine, thanks. And you? (to a friend)
+            answer: Норма́льно, дя́кую. А ти?
+            answers: ['Дя́кую, норма́льно. А ти?']
+            distractors: [ви, вас]
+
+          - id: how-are-you-07
+            type: choose
+            from: en
+            prompt: How are you? (formal)
+            choices: ['Як у вас спра́ви?', 'Як у тебе́ спра́ви?', 'Як вас зва́ти?']
+            answer: Як у вас спра́ви?
+
+          - id: how-are-you-08
+            type: translate
+            from: en
+            prompt: Hi, Taras! How are you?
+            answers:
+                - 'Приві́т, Тара́се! Як [у тебе́ |]спра́ви?'
+                - 'Приві́т, Тара́се! Як ти?'
+
+          - id: how-are-you-09
+            type: translate
+            from: uk
+            prompt: Пога́но.
+            answers: [Badly., Bad., Not well., Not good., Not so good.]
+
+          - id: how-are-you-10
+            type: listen
+            mode: type
+            text: Як у вас спра́ви?
+            translation: How are you? (formal)
+
+          - id: how-are-you-11
+            type: speak
+            text: Ду́же до́бре, дя́кую. А ви?
+            translation: Very well, thank you. And you?
+
+    - id: where-from
+      title: Where are you from?
+      tip: >-
+          To say where you're from, use з with the place's "from" form: Ки́їв, з Ки́єва; Оде́са, з Оде́си;
+          Львів, зі Льво́ва. Words for nationality have a form for a man and one for a woman: украї́нець,
+          украї́нка. Не before a word means not.
+      words: [зві́дки, з, зі, не, украї́нець, украї́нка, англі́єць, англі́йка, америка́нець, америка́нка]
+      exercises:
+          - id: where-from-01
+            type: choose
+            prompt: Зві́дки ви?
+            choices: ['Where are you from?', 'How are you?', "What's your name?"]
+            answer: Where are you from?
+
+          - id: where-from-02
+            type: gap
+            text: Я ___ Ки́єва.
+            translation: I'm from Kyiv.
+            choices: [з, у]
+            answers: [з]
+
+          - id: where-from-03
+            type: match
+            pairs:
+                - [украї́нець, Ukrainian man]
+                - [украї́нка, Ukrainian woman]
+                - [англі́єць, Englishman]
+                - [англі́йка, Englishwoman]
+                - [америка́нка, American woman]
+
+          - id: where-from-04
+            type: translate
+            from: uk
+            prompt: Оле́на украї́нка, з Оде́си.
+            answers:
+                - 'Olena is [a |]Ukrainian [woman |]from Odesa.'
+                - 'Olena is from Odesa, she is Ukrainian.'
+
+          - id: where-from-05
+            type: build
+            from: en
+            prompt: I'm not from Kyiv, I'm from Lviv.
+            answer: Я не з Ки́єва, я зі Льво́ва.
+            distractors: [у, ти]
+
+          - id: where-from-06
+            type: listen
+            mode: pick
+            text: Він англі́єць.
+            translation: He's English.
+            choices: [Він англі́єць., Вона́ англі́йка., Він украї́нець.]
+
+          - id: where-from-07
+            type: translate
+            from: en
+            prompt: Where are you from? (formal)
+            answers: ['Зві́дки ви?', 'Ви зві́дки?']
+
+          - id: where-from-08
+            type: choose
+            from: en
+            prompt: She's American.
+            choices: [Вона́ америка́нка., Вона́ англі́йка., Він америка́нець.]
+            answer: Вона́ америка́нка.
+
+          - id: where-from-09
+            type: translate
+            from: en
+            prompt: I'm Ukrainian. (a woman speaking)
+            answers: [Я украї́нка.]
+
+          - id: where-from-10
+            type: translate
+            from: uk
+            prompt: Ти з Ха́ркова?
+            answers: ['Are you from Kharkiv?']
+
+          - id: where-from-11
+            type: speak
+            text: Я з Ки́єва. А ви зві́дки?
+            translation: "I'm from Kyiv. And where are you from?"
+
+reading:
+    title: Ду́же приє́мно!
+    text: |
+        Тара́с: До́брий ве́чір! Мене́ звуть Тара́с. А вас як зва́ти?
+        Е́мма: Мене́ звуть Е́мма. Ду́же приє́мно.
+        Тара́с: Мені́ теж приє́мно. Зві́дки ви, Е́ммо?
+        Е́мма: Я з Ло́ндона. Я англі́йка. А ви?
+        Тара́с: Я украї́нець, зі Льво́ва. Як у вас спра́ви?
+        Е́мма: Дя́кую, до́бре. А у вас?
+        Тара́с: Чудо́во! А ось моя́ сестра́. Окса́но, приві́т!
+        Окса́на: Приві́т, Тара́се! До́брий ве́чір.
+        Тара́с: Окса́но, це Е́мма. Вона́ з Ло́ндона.
+        Окса́на: Ду́же приє́мно, Е́ммо!
+        Е́мма: Мені́ теж. Ви теж зі Льво́ва?
+        Окса́на: Ні, я не зі Льво́ва. Я з Оде́си.
+        Е́мма: Фо́то, будь ла́ска?
+        Окса́на: Так, до́бре.
+        Е́мма: Дя́кую! До поба́чення!
+        Окса́на: До зу́стрічі! Бува́йте!
+
+test:
+    - id: hello-test-01
+      type: choose
+      prompt: Як вас зва́ти?
+      choices: ["What's your name?", 'Where are you from?', 'How are you?']
+      answer: What's your name?
+
+    - id: hello-test-02
+      type: gap
+      text: До́брий день, ___ Оле́но!
+      translation: Good afternoon, Olena! (formal)
+      choices: [па́ні, па́не]
+      answers: [па́ні]
+
+    - id: hello-test-03
+      type: translate
+      from: uk
+      prompt: Мене́ звуть Мико́ла. Я з Полта́ви.
+      answers: ['[My name is|I am|I am called] Mykola. I am from Poltava.']
+
+    - id: hello-test-04
+      type: build
+      from: en
+      prompt: Hi, Andrii! How are you?
+      answer: Приві́т, Андрі́ю! Як спра́ви?
+      distractors: [Андрі́й, вас]
+
+    - id: hello-test-05
+      type: listen
+      mode: pick
+      text: Я не з Оде́си.
+      translation: I'm not from Odesa.
+      choices: [Я не з Оде́си., Я з Оде́си., Ти не з Оде́си.]
+
+    - id: hello-test-06
+      type: choose
+      from: en
+      prompt: Bye, Mum!
+      choices: ['Бува́й, ма́мо!', 'Бува́й, ма́ма!', 'До́брий ве́чір, ма́мо!']
+      answer: 'Бува́й, ма́мо!'
+
+    - id: hello-test-07
+      type: translate
+      from: en
+      prompt: Nice to meet you, Emma.
+      answers: ['Ду́же приє́мно, Е́ммо.', 'Приє́мно, Е́ммо.']
+
+    - id: hello-test-08
+      type: gap
+      text: Він не украї́нець, він ___.
+      translation: He isn't Ukrainian, he's English.
+      choices: [англі́єць, англі́йка]
+      answers: [англі́єць]
+
+    - id: hello-test-09
+      type: listen
+      mode: type
+      text: Дя́кую, чудо́во.
+      translation: Thanks, great.
+
+    - id: hello-test-10
+      type: translate
+      from: uk
+      prompt: Зві́дки ти, дру́же?
+      answers: ['Where are you from, [my friend|friend|mate|buddy]?']
