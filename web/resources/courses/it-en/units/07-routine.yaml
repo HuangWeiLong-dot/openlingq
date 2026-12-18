@@ -45,7 +45,7 @@ words:
     - { text: vai, gloss: you go (to a friend), lemma: andare }
     - { text: va, gloss: he goes; she goes; you go (formal), lemma: andare }
     - { text: andiamo, gloss: we go; let's go, lemma: andare }
-    - { text: andate, gloss: you go (two or more people), lemma: andare }
+    - { text: andate, gloss: you go (two or more people); gone; went (feminine plural; past of andare), lemma: andare }
     - { text: vanno, gloss: they go, lemma: andare }
     - { text: al, gloss: to the; at the (a + il) }
     - { text: alla, gloss: to the; at the (a + la) }

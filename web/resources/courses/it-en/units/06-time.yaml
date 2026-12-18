@@ -33,7 +33,7 @@ words:
     - { text: sera, gloss: evening }
     - { text: notte, gloss: night }
     - { text: negozi, gloss: shops, lemma: negozio }
-    - { text: aperto, gloss: open }
+    - { text: aperto, gloss: open; opened (past of aprire) }
     - { text: aperta, gloss: open (feminine), lemma: aperto }
 
     # Lesson days

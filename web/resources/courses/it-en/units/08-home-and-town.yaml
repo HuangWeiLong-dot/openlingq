@@ -88,7 +88,7 @@ words:
     - { text: tempo, gloss: time; weather }
     - { text: ritardo, gloss: delay }
     - { text: in ritardo, gloss: late (behind time) }
-    - { text: andata, gloss: going; outward journey }
+    - { text: andata, gloss: outward journey; gone; went (feminine; past of andare) }
     - { text: ritorno, gloss: return }
 
 lessons:
