@@ -1,0 +1,635 @@
+id: family
+title: People and family
+description: Say who people are, learn der, die and das, talk about your family and count to twenty.
+cefr: A1
+
+words:
+    # Lesson be
+    - { text: sein, gloss: to be; his }
+    - { text: bin, gloss: (ich) am, lemma: sein }
+    - { text: bist, gloss: (du) are, lemma: sein }
+    - { text: ist, gloss: '(er, sie, es) is', lemma: sein }
+    - { text: sind, gloss: '(wir, sie, Sie) are', lemma: sein }
+    - { text: seid, gloss: (ihr) are, lemma: sein }
+    - { text: er, gloss: he; it (for der words) }
+    - { text: wir, gloss: we }
+    - { text: ihr, gloss: 'you (to two or more friends); her; Ihr: your (polite)' }
+    - { text: das, gloss: the (with das words); that; this }
+    - { text: wer, gloss: who }
+    - { text: hier, gloss: here }
+    - { text: kommt, gloss: '(er, sie, es) comes; (ihr) come', lemma: kommen }
+    - { text: wohnt, gloss: '(er, sie, es) lives; (ihr) live', lemma: wohnen }
+
+    # Lesson articles
+    - { text: der, gloss: the (with der words) }
+    - { text: die, gloss: 'the (with die words, and with every plural)' }
+    - { text: Mann, gloss: 'der Mann: man; husband' }
+    - { text: Kind, gloss: 'das Kind: child' }
+    - { text: Junge, gloss: 'der Junge: boy' }
+    - { text: Mädchen, gloss: 'das Mädchen: girl' }
+    - { text: Freund, gloss: 'der Freund: friend (a man); boyfriend' }
+    - { text: Freundin, gloss: 'die Freundin: friend (a woman); girlfriend' }
+    - { text: groß, gloss: big; tall }
+    - { text: klein, gloss: small; short }
+    - { text: nett, gloss: nice; kind }
+
+    # Lesson family
+    - { text: Familie, gloss: 'die Familie: family' }
+    - { text: Vater, gloss: 'der Vater: father' }
+    - { text: Mutter, gloss: 'die Mutter: mother' }
+    - { text: Bruder, gloss: 'der Bruder: brother' }
+    - { text: Schwester, gloss: 'die Schwester: sister' }
+    - { text: Sohn, gloss: 'der Sohn: son' }
+    - { text: Tochter, gloss: 'die Tochter: daughter' }
+    - { text: Eltern, gloss: 'die Eltern (plural): parents' }
+    - { text: ein, gloss: a; an (with der and das words); one }
+    - { text: eine, gloss: a; an (with die words); one }
+    - { text: mein, gloss: my (with der and das words) }
+    - { text: meine, gloss: my (with die words and plurals), lemma: mein }
+    - { text: dein, gloss: your (to a friend; with der and das words) }
+    - { text: deine, gloss: your (to a friend; with die words and plurals), lemma: dein }
+    - { text: Ihre, gloss: 'your (polite; with die words and plurals); ihre: her; their' }
+
+    # Lesson numbers
+    - { text: 'null', gloss: zero }
+    - { text: eins, gloss: one }
+    - { text: zwei, gloss: two }
+    - { text: drei, gloss: three }
+    - { text: vier, gloss: four }
+    - { text: fünf, gloss: five }
+    - { text: sechs, gloss: six }
+    - { text: sieben, gloss: seven }
+    - { text: acht, gloss: eight }
+    - { text: neun, gloss: nine }
+    - { text: zehn, gloss: ten }
+    - { text: elf, gloss: eleven }
+    - { text: zwölf, gloss: twelve }
+    - { text: alt, gloss: old }
+    - { text: Jahr, gloss: 'das Jahr: year' }
+    - { text: Jahre, gloss: years, lemma: Jahr }
+    - { text: wie alt, gloss: how old }
+
+    # Lesson siblings
+    - { text: dreizehn, gloss: thirteen }
+    - { text: vierzehn, gloss: fourteen }
+    - { text: fünfzehn, gloss: fifteen }
+    - { text: sechzehn, gloss: sixteen }
+    - { text: siebzehn, gloss: seventeen }
+    - { text: achtzehn, gloss: eighteen }
+    - { text: neunzehn, gloss: nineteen }
+    - { text: zwanzig, gloss: twenty }
+    - { text: haben, gloss: 'to have; (wir, sie, Sie) have' }
+    - { text: habe, gloss: (ich) have, lemma: haben }
+    - { text: hast, gloss: (du) have, lemma: haben }
+    - { text: hat, gloss: '(er, sie, es) has', lemma: haben }
+    - { text: habt, gloss: (ihr) have, lemma: haben }
+    - { text: Brüder, gloss: brothers, lemma: Bruder }
+    - { text: Schwestern, gloss: sisters, lemma: Schwester }
+    - { text: Kinder, gloss: children, lemma: Kind }
+    - { text: Söhne, gloss: sons, lemma: Sohn }
+    - { text: Töchter, gloss: daughters, lemma: Tochter }
+    - { text: Geschwister, gloss: 'die Geschwister (plural): brothers and sisters; siblings' }
+
+lessons:
+    - id: be
+      title: Who is that?
+      tip: >-
+          Sein, to be, is irregular: ich bin, du bist, er, sie and es ist, wir sind, ihr seid,
+          sie and Sie sind. Ihr is the du of several people. A question without a question
+          word starts with the verb: Bist du aus Köln? Most other verbs end in -t after er, sie
+          and es: er kommt, sie wohnt.
+      words: [sein, bin, bist, ist, sind, seid, er, wir, ihr, das, wer, hier, kommt, wohnt]
+      exercises:
+          - id: be-01
+            type: choose
+            prompt: Wer ist das?
+            choices: ['Who is that?', 'Where is he?', 'Who are you?']
+            answer: Who is that?
+
+          - id: be-02
+            type: match
+            pairs:
+                - [ich bin, I am]
+                - [du bist, you are (to a friend)]
+                - [er ist, he is]
+                - [wir sind, we are]
+                - [ihr seid, you are (to friends)]
+
+          - id: be-03
+            type: gap
+            text: Ich ___ Anna.
+            translation: I'm Anna.
+            choices: [bin, bist, ist]
+            answers: [bin]
+
+          - id: be-04
+            type: translate
+            from: de
+            prompt: Das ist Paul. Er ist aus Berlin.
+            answers: ['[That|This] is Paul. He is from Berlin.', '[That|This] is Paul. He comes from Berlin.']
+
+          - id: be-05
+            type: build
+            from: en
+            prompt: We are from Hamburg.
+            answer: Wir sind aus Hamburg.
+            distractors: [seid, ist]
+
+          - id: be-06
+            type: listen
+            mode: pick
+            text: Seid ihr aus Köln?
+            translation: Are you from Cologne? (to two or more friends)
+            choices: ['Seid ihr aus Köln?', 'Sind Sie aus Köln?', 'Sind wir aus Köln?']
+
+          - id: be-07
+            type: translate
+            from: en
+            prompt: Who is that?
+            answers: ['Wer ist das?']
+
+          - id: be-08
+            type: gap
+            text: Du ___ hier.
+            translation: You're here.
+            answers: [bist]
+
+          - id: be-09
+            type: choose
+            from: en
+            prompt: Are you from Vienna, Mrs Weber?
+            choices:
+                ['Sind Sie aus Wien, Frau Weber?', 'Bist du aus Wien, Frau Weber?', 'Seid ihr aus Wien, Frau Weber?']
+            answer: Sind Sie aus Wien, Frau Weber?
+
+          - id: be-10
+            type: translate
+            from: en
+            prompt: We are here.
+            answers: [Wir sind hier.]
+
+          - id: be-11
+            type: translate
+            from: de
+            prompt: Bist du aus Spanien?
+            answers: ['Are you from Spain?', 'Do you come from Spain?']
+
+          - id: be-13
+            type: gap
+            text: Felix ___ in Wien, aber er kommt aus Rom.
+            translation: Felix lives in Vienna, but he's from Rome.
+            answers: [wohnt]
+
+          - id: be-12
+            type: speak
+            text: Das ist Sophie. Sie ist aus Wien.
+            translation: This is Sophie. She's from Vienna.
+
+    - id: articles
+      title: Der, die, das
+      tip: >-
+          Every German noun is der, die or das, and the gender isn't always logical: das
+          Mädchen, the girl. Learn each noun with its article. He, she and it follow the
+          article: der Mann is er, die Frau is sie, das Kind is es.
+      words: [der, die, Mann, Kind, Junge, Mädchen, Freund, Freundin, groß, klein, nett]
+      exercises:
+          - id: articles-01
+            type: choose
+            from: en
+            prompt: the man
+            choices: [der Mann, die Mann, das Mann]
+            answer: der Mann
+
+          - id: articles-02
+            type: match
+            pairs:
+                - [der Mann, the man]
+                - [die Frau, the woman]
+                - [das Kind, the child]
+                - [der Junge, the boy]
+                - [das Mädchen, the girl]
+
+          - id: articles-03
+            type: gap
+            text: ___ Mädchen ist klein.
+            translation: The girl is small.
+            choices: [Das, Die, Der]
+            answers: [Das]
+
+          - id: articles-04
+            type: gap
+            text: ___ Frau ist nett.
+            translation: The woman is nice.
+            choices: [Die, Der, Das]
+            answers: [Die]
+
+          - id: articles-05
+            type: translate
+            from: de
+            prompt: Der Junge ist groß.
+            answers: ['The boy is [big|tall].']
+
+          - id: articles-06
+            type: build
+            from: en
+            prompt: The child is small.
+            answer: Das Kind ist klein.
+            distractors: [Der, groß]
+
+          - id: articles-07
+            type: listen
+            mode: type
+            text: Der Mann ist sehr nett.
+            translation: The man is very nice.
+
+          - id: articles-08
+            type: gap
+            text: Der Mann ist nett. ___ ist aus Rom.
+            translation: The man is nice. He's from Rome.
+            answers: [Er]
+
+          - id: articles-09
+            type: choose
+            prompt: Das Mädchen ist hier.
+            choices: [The girl is here., The boy is here., The girl is small.]
+            answer: The girl is here.
+
+          - id: articles-10
+            type: gap
+            text: Das Kind ist klein. ___ ist sehr nett.
+            translation: The child is small. He or she is very nice.
+            choices: [Es, Er, Sie]
+            answers: [Es]
+
+          - id: articles-11
+            type: translate
+            from: en
+            prompt: The friend (a woman) is from London.
+            answers: [Die Freundin ist aus London.]
+
+          - id: articles-12
+            type: speak
+            text: Der Junge ist groß, aber das Mädchen ist klein.
+            translation: The boy is tall, but the girl is small.
+
+    - id: my-family
+      title: My family
+      tip: >-
+          Ein and eine mean a: ein Bruder (der), eine Schwester (die), ein Kind (das). My and
+          your take the same endings: mein Vater, meine Mutter, mein Kind, and meine Eltern in
+          the plural. The polite your is Ihr, Ihre, with a capital I.
+      words:
+          [Familie, Vater, Mutter, Bruder, Schwester, Sohn, Tochter, Eltern, ein, eine, mein, meine, dein, deine, Ihre]
+      exercises:
+          - id: family-01
+            type: choose
+            prompt: Das ist meine Mutter.
+            choices: [This is my mother., This is my father., This is your mother.]
+            answer: This is my mother.
+
+          - id: family-02
+            type: match
+            pairs:
+                - [Vater, father]
+                - [Mutter, mother]
+                - [Bruder, brother]
+                - [Schwester, sister]
+                - [Eltern, parents]
+
+          - id: family-03
+            type: gap
+            text: Das ist ___ Vater.
+            translation: This is my father.
+            choices: [mein, meine]
+            answers: [mein]
+
+          - id: family-04
+            type: gap
+            text: Das sind ___ Eltern.
+            translation: These are my parents.
+            choices: [meine, mein]
+            answers: [meine]
+
+          - id: family-05
+            type: translate
+            from: de
+            prompt: Ist das dein Bruder?
+            answers: ['Is [that|this] your brother?']
+
+          - id: family-06
+            type: build
+            from: en
+            prompt: This is my family.
+            answer: Das ist meine Familie.
+            distractors: [mein, deine]
+
+          - id: family-07
+            type: listen
+            mode: pick
+            text: Ist das Ihre Tochter?
+            translation: Is that your daughter? (polite)
+            choices: ['Ist das Ihre Tochter?', 'Ist das deine Tochter?', 'Ist das Ihr Sohn?']
+
+          - id: family-08
+            type: translate
+            from: en
+            prompt: Lena is a friend.
+            answers: [Lena ist eine Freundin.]
+
+          - id: family-09
+            type: gap
+            text: Max ist ___ Junge.
+            translation: Max is a boy.
+            answers: [ein]
+
+          - id: family-10
+            type: choose
+            from: en
+            prompt: my son and my daughter
+            choices: [mein Sohn und meine Tochter, meine Sohn und mein Tochter, mein Sohn und mein Tochter]
+            answer: mein Sohn und meine Tochter
+
+          - id: family-11
+            type: translate
+            from: en
+            prompt: Your mother is very nice. (to a friend)
+            answers: [Deine Mutter ist sehr nett.]
+
+          - id: family-12
+            type: speak
+            text: Das ist mein Vater und das ist meine Mutter.
+            translation: This is my father and this is my mother.
+
+    - id: numbers
+      title: Zero to twelve
+      tip: >-
+          Learn null to zwölf by heart: every other number is built from them. Ask Wie alt bist
+          du? and answer Ich bin elf Jahre alt, or just Ich bin elf. One on its own is eins, but
+          before a noun it is ein: ein Jahr.
+      words:
+          ['null', eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn, elf, zwölf, alt, Jahr, Jahre, wie alt]
+      exercises:
+          - id: numbers-01
+            type: match
+            pairs:
+                - [eins, one]
+                - [zwei, two]
+                - [drei, three]
+                - [vier, four]
+                - [fünf, five]
+
+          - id: numbers-02
+            type: match
+            pairs:
+                - [sechs, six]
+                - [sieben, seven]
+                - [acht, eight]
+                - [neun, nine]
+                - [zehn, ten]
+
+          - id: numbers-03
+            type: choose
+            prompt: Wie alt bist du?
+            choices: ['How old are you?', 'How are you?', 'Who are you?']
+            answer: How old are you?
+
+          - id: numbers-04
+            type: translate
+            from: de
+            prompt: Ich bin zwölf Jahre alt.
+            answers: ['I am [twelve|12][ years old|].']
+
+          - id: numbers-05
+            type: gap
+            text: Mein Bruder ist ___ Jahre alt.
+            translation: My brother is eight years old.
+            answers: [acht]
+
+          - id: numbers-06
+            type: build
+            from: en
+            prompt: My daughter is three years old.
+            answer: Meine Tochter ist drei Jahre alt.
+            distractors: [mein, Jahr]
+
+          - id: numbers-07
+            type: listen
+            mode: type
+            text: Ich bin elf.
+            translation: I'm eleven.
+            answers: [Ich bin 11.]
+
+          - id: numbers-08
+            type: translate
+            from: en
+            prompt: How old is your son? (polite)
+            answers: ['Wie alt ist Ihr Sohn?']
+
+          - id: numbers-09
+            type: choose
+            from: en
+            prompt: seven
+            choices: [sieben, sechs, neun]
+            answer: sieben
+
+          - id: numbers-10
+            type: gap
+            text: Das Kind ist ___ Jahr alt.
+            translation: The child is one year old.
+            choices: [ein, eins]
+            answers: [ein]
+
+          - id: numbers-11
+            type: translate
+            from: en
+            prompt: My parents are not old.
+            answers: [Meine Eltern sind nicht alt.]
+
+          - id: numbers-12
+            type: speak
+            text: Meine Schwester ist zehn Jahre alt.
+            translation: My sister is ten years old.
+
+    - id: siblings
+      title: Brothers and sisters
+      tip: >-
+          From 13 to 19 the units come first: dreizehn is three-ten. Sechzehn and siebzehn drop a
+          few letters. Haben, to have: ich habe, du hast, er hat, wir haben, ihr habt. Plurals
+          vary, so learn them too: der Bruder, die Brüder; die Schwester, die Schwestern; das
+          Kind, die Kinder.
+      words:
+          [
+              dreizehn,
+              vierzehn,
+              fünfzehn,
+              sechzehn,
+              siebzehn,
+              achtzehn,
+              neunzehn,
+              zwanzig,
+              haben,
+              habe,
+              hast,
+              hat,
+              habt,
+              Brüder,
+              Schwestern,
+              Kinder,
+              Söhne,
+              Töchter,
+              Geschwister,
+          ]
+      exercises:
+          - id: siblings-01
+            type: match
+            pairs:
+                - [dreizehn, thirteen]
+                - [fünfzehn, fifteen]
+                - [sechzehn, sixteen]
+                - [siebzehn, seventeen]
+                - [zwanzig, twenty]
+
+          - id: siblings-02
+            type: choose
+            prompt: Hast du Geschwister?
+            choices: ['Do you have brothers and sisters?', 'Do you have children?', 'Are you a sister?']
+            answer: Do you have brothers and sisters?
+
+          - id: siblings-03
+            type: gap
+            text: Ich ___ zwei Brüder.
+            translation: I have two brothers.
+            choices: [habe, hast, hat]
+            answers: [habe]
+
+          - id: siblings-04
+            type: translate
+            from: de
+            prompt: Wir haben drei Kinder.
+            answers: ['We [have|have got] [three|3] [children|kids].']
+
+          - id: siblings-05
+            type: build
+            from: en
+            prompt: My sister has two daughters.
+            answer: Meine Schwester hat zwei Töchter.
+            distractors: [Tochter, habe]
+
+          - id: siblings-06
+            type: listen
+            mode: pick
+            text: Er ist neunzehn.
+            translation: He's nineteen.
+            choices: [Er ist neunzehn., Er ist neun., Er ist vierzehn.]
+
+          - id: siblings-07
+            type: translate
+            from: en
+            prompt: Do you have brothers and sisters? (polite)
+            answers: ['Haben Sie Geschwister?']
+
+          - id: siblings-08
+            type: gap
+            text: Paul ___ eine Schwester.
+            translation: Paul has a sister.
+            answers: [hat]
+
+          - id: siblings-09
+            type: choose
+            from: en
+            prompt: the children
+            choices: [die Kinder, das Kinder, die Kind]
+            answer: die Kinder
+
+          - id: siblings-10
+            type: translate
+            from: en
+            prompt: Anna is fifteen years old.
+            answers: ['Anna ist [fünfzehn|15][ Jahre alt|].']
+
+          - id: siblings-11
+            type: translate
+            from: de
+            prompt: Habt ihr Kinder?
+            answers: ['Do you have [children|kids]?', 'Have you got [children|kids]?']
+
+          - id: siblings-12
+            type: speak
+            text: 'Wir haben vier Kinder: zwei Söhne und zwei Töchter.'
+            translation: 'We have four children: two sons and two daughters.'
+
+reading:
+    title: Meine Familie
+    text: |
+        Hallo! Ich heiße Emma und ich bin siebzehn Jahre alt. Ich wohne in Hamburg.
+        Das ist meine Familie. Mein Vater heißt Paul. Er kommt aus Kanada. Meine Mutter heißt Sara. Sie kommt aus Deutschland, aus Köln.
+        Ich habe zwei Brüder und eine Schwester. Mein Bruder Max ist zwanzig. Er wohnt jetzt in München. Mein Bruder Felix ist zwölf. Er ist klein, aber sehr nett. Meine Schwester Mia ist neun Jahre alt.
+        Wer ist das? Das ist Lena. Sie ist meine Freundin. Sie ist auch siebzehn.
+        Und du? Wie alt bist du? Hast du Geschwister? Wie heißen deine Eltern?
+
+test:
+    - id: family-test-01
+      type: gap
+      text: ___ Junge ist zwölf.
+      translation: The boy is twelve.
+      choices: [Der, Die, Das]
+      answers: [Der]
+
+    - id: family-test-02
+      type: translate
+      from: en
+      prompt: This is my brother.
+      answers: [Das ist mein Bruder.]
+
+    - id: family-test-03
+      type: choose
+      prompt: Wir haben zwei Töchter.
+      choices: [We have two daughters., We have two sons., We have twelve daughters.]
+      answer: We have two daughters.
+
+    - id: family-test-04
+      type: gap
+      text: Ihr ___ sehr nett.
+      translation: You're very nice. (to two or more friends)
+      choices: [seid, sind, bist]
+      answers: [seid]
+
+    - id: family-test-05
+      type: build
+      from: en
+      prompt: Is that your mother? (to a friend)
+      answer: Ist das deine Mutter?
+      distractors: [dein, Vater]
+
+    - id: family-test-06
+      type: translate
+      from: de
+      prompt: Meine Eltern haben fünf Kinder.
+      answers: ['My parents [have|have got] [five|5] [children|kids].']
+
+    - id: family-test-07
+      type: gap
+      text: Lena ist ___ Mädchen.
+      translation: Lena is a girl.
+      choices: [ein, eine]
+      answers: [ein]
+
+    - id: family-test-08
+      type: listen
+      mode: type
+      text: Er ist sechzehn Jahre alt.
+      translation: He is sixteen years old.
+      answers: [Er ist 16 Jahre alt.]
+
+    - id: family-test-09
+      type: translate
+      from: en
+      prompt: How old are you? (to a friend)
+      answers: ['Wie alt bist du?']
+
+    - id: family-test-10
+      type: choose
+      from: en
+      prompt: Do you have children? (polite)
+      choices: ['Haben Sie Kinder?', 'Hast du Kinder?', 'Habt ihr Kinder?']
+      answer: Haben Sie Kinder?
