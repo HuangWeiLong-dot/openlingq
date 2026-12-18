@@ -1,0 +1,142 @@
+{
+ "courses": [
+  {
+   "id": 1,
+   "slug": "es-en",
+   "language": "es",
+   "source_language": "en",
+   "title": "Spanish",
+   "description": "From your first hola to everyday conversations. For complete beginners, up to A2.",
+   "cefr": "A1–A2",
+   "units_count": 8,
+   "lessons_count": 40,
+   "completed_count": 1,
+   "enrolled": true
+  },
+  {
+   "id": 2,
+   "slug": "de-en",
+   "language": "de",
+   "source_language": "en",
+   "title": "German",
+   "description": "From your first hallo to telling a friend about your weekend. For complete beginners, up to A2.",
+   "cefr": "A1–A2",
+   "units_count": 7,
+   "lessons_count": 35,
+   "completed_count": 0,
+   "enrolled": false
+  },
+  {
+   "id": 3,
+   "slug": "el-en",
+   "language": "el",
+   "source_language": "en",
+   "title": "Greek",
+   "description": "From the Greek alphabet to everyday conversations. For complete beginners, up to A2.",
+   "cefr": "A1–A2",
+   "units_count": 2,
+   "lessons_count": 10,
+   "completed_count": 0,
+   "enrolled": false
+  },
+  {
+   "id": 4,
+   "slug": "it-en",
+   "language": "it",
+   "source_language": "en",
+   "title": "Italian",
+   "description": "From your first ciao to telling someone about your weekend. For complete beginners, up to A2.",
+   "cefr": "A1–A2",
+   "units_count": 7,
+   "lessons_count": 35,
+   "completed_count": 0,
+   "enrolled": false
+  },
+  {
+   "id": 5,
+   "slug": "ru-en",
+   "language": "ru",
+   "source_language": "en",
+   "title": "Russian",
+   "description": "From the Cyrillic alphabet to everyday conversations. For complete beginners, up to A2.",
+   "cefr": "A1–A2",
+   "units_count": 10,
+   "lessons_count": 50,
+   "completed_count": 0,
+   "enrolled": false
+  },
+  {
+   "id": 6,
+   "slug": "uk-en",
+   "language": "uk",
+   "source_language": "en",
+   "title": "Ukrainian",
+   "description": "From the Cyrillic letters to everyday conversations in Ukrainian. For complete beginners, up to A2.",
+   "cefr": "A1–A2",
+   "units_count": 6,
+   "lessons_count": 30,
+   "completed_count": 0,
+   "enrolled": false
+  }
+ ],
+ "stats": {
+  "streak": 1,
+  "longest": 1,
+  "freezes": 1,
+  "studied_today": true,
+  "today_xp": 10,
+  "daily_goal": 20,
+  "goal_met": false,
+  "total_xp": 10,
+  "week": [
+   {
+    "day": "2026-12-12",
+    "xp": 0,
+    "frozen": false,
+    "goal_met": false
+   },
+   {
+    "day": "2026-12-13",
+    "xp": 0,
+    "frozen": false,
+    "goal_met": false
+   },
+   {
+    "day": "2026-12-14",
+    "xp": 0,
+    "frozen": false,
+    "goal_met": false
+   },
+   {
+    "day": "2026-12-15",
+    "xp": 0,
+    "frozen": false,
+    "goal_met": false
+   },
+   {
+    "day": "2026-12-16",
+    "xp": 0,
+    "frozen": false,
+    "goal_met": false
+   },
+   {
+    "day": "2026-12-17",
+    "xp": 0,
+    "frozen": false,
+    "goal_met": false
+   },
+   {
+    "day": "2026-12-18",
+    "xp": 10,
+    "frozen": false,
+    "goal_met": false
+   }
+  ]
+ },
+ "goals": [
+  10,
+  20,
+  30,
+  50
+ ]
+}

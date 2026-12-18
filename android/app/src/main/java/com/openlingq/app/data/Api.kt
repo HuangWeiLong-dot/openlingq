@@ -109,6 +109,33 @@ interface Api {
     @DELETE("sentences/{id}")
     suspend fun deleteSentence(@Path("id") id: Long): Response<Unit>
 
+    @GET("guided")
+    suspend fun guided(): Catalogue
+
+    @GET("guided/courses/{slug}")
+    suspend fun guidedCourse(@Path("slug") slug: String): CoursePath
+
+    @POST("guided/attempts")
+    suspend fun startAttempt(@Body start: StartAttempt): Attempt
+
+    @GET("guided/attempts/{id}")
+    suspend fun attempt(@Path("id") id: Long): AttemptProgress
+
+    @POST("guided/attempts/{id}/answers")
+    suspend fun answerExercise(@Path("id") id: Long, @Body answer: GuidedAnswer): AnswerResult
+
+    @POST("guided/attempts/{id}/completion")
+    suspend fun completeAttempt(@Path("id") id: Long, @Body zone: TimeZoneBody): AttemptResult
+
+    @POST("guided/units/{id}/reading")
+    suspend fun openReading(@Path("id") unitId: Long): Lesson
+
+    @GET("guided/stats")
+    suspend fun studyStats(): StudyStats
+
+    @PUT("guided/goal")
+    suspend fun setDailyGoal(@Body goal: DailyGoal): StudyStats
+
     companion object {
         fun create(server: String, client: OkHttpClient): Api = Retrofit.Builder()
             .baseUrl(ServerAddress.apiBase(server))

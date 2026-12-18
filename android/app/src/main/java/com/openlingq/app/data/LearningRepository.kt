@@ -137,7 +137,7 @@ class LearningRepository(private val container: AppContainer) {
      * offline. Later writes queue behind earlier ones so the server sees them
      * in the order they were made.
      */
-    private suspend fun <T> submit(method: String, path: String, body: String?, direct: suspend () -> T): T? {
+    internal suspend fun <T> submit(method: String, path: String, body: String?, direct: suspend () -> T): T? {
         if (container.outbox.isEmpty()) {
             try {
                 return direct()
@@ -149,7 +149,7 @@ class LearningRepository(private val container: AppContainer) {
         return null
     }
 
-    private suspend fun <T> load(key: String, serializer: KSerializer<T>, fetch: suspend () -> T): Loaded<T> = try {
+    internal suspend fun <T> load(key: String, serializer: KSerializer<T>, fetch: suspend () -> T): Loaded<T> = try {
         val value = fetch()
         store(key, serializer, value)
         Loaded(value, offline = false)
@@ -157,10 +157,10 @@ class LearningRepository(private val container: AppContainer) {
         cached(key, serializer)?.let { Loaded(it, offline = true) } ?: throw e
     }
 
-    private suspend fun <T> cached(key: String, serializer: KSerializer<T>): T? =
+    internal suspend fun <T> cached(key: String, serializer: KSerializer<T>): T? =
         cache.get(key)?.let { runCatching { ApiJson.decodeFromString(serializer, it.json) }.getOrNull() }
 
-    private suspend fun <T> store(key: String, serializer: KSerializer<T>, value: T) {
+    internal suspend fun <T> store(key: String, serializer: KSerializer<T>, value: T) {
         cache.put(CacheEntry(key, ApiJson.encodeToString(serializer, value), System.currentTimeMillis()))
     }
 

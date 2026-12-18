@@ -1,0 +1,62 @@
+[
+ {
+  "verdict": "correct",
+  "expected": "What's your name?",
+  "note": "",
+  "retry": false
+ },
+ {
+  "verdict": "wrong",
+  "expected": "I am Ana.",
+  "note": "",
+  "retry": true
+ },
+ {
+  "verdict": "wrong",
+  "expected": "Me llamo Pablo.",
+  "note": "",
+  "retry": true
+ },
+ {
+  "verdict": "wrong",
+  "expected": "llamo",
+  "note": "",
+  "retry": true
+ },
+ {
+  "verdict": "near_miss",
+  "expected": "",
+  "note": "match",
+  "retry": false
+ },
+ {
+  "verdict": "skipped",
+  "expected": "¿Cómo te llamas?",
+  "note": "",
+  "retry": false
+ },
+ {
+  "verdict": "wrong",
+  "expected": "¿Cómo te llamas tú?",
+  "note": "",
+  "retry": true
+ },
+ {
+  "verdict": "wrong",
+  "expected": "Mucho gusto.",
+  "note": "",
+  "retry": true
+ },
+ {
+  "verdict": "wrong",
+  "expected": "And you? My name is Carlos.",
+  "note": "",
+  "retry": true
+ },
+ {
+  "verdict": "skipped",
+  "expected": "Hola, me llamo Ana. Mucho gusto.",
+  "note": "",
+  "retry": false
+ }
+]

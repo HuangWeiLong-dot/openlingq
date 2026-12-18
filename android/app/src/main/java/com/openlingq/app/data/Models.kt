@@ -23,7 +23,30 @@ data class Instance(
     val providers: Providers = Providers(),
     val languages: List<Language> = emptyList(),
     val desertant: DesertAntSettings = DesertAntSettings(),
+    val speech: SpeechOffer = SpeechOffer(),
 )
+
+/** The languages to speak with Gradium's Phonon on the device, and where their files are. */
+@Serializable
+data class SpeechOffer(val phonon: List<PhononLanguage> = emptyList())
+
+@Serializable
+data class PhononLanguage(
+    val language: String,
+    val model: String = "",
+    /** The checkpoint's commit: a new one means new files. */
+    val revision: String = "",
+    val license: String = "",
+    val sampleRate: Int = 24_000,
+    val files: PhononFiles = PhononFiles(),
+    val voice: PhononVoiceFile = PhononVoiceFile(),
+)
+
+@Serializable
+data class PhononFiles(val config: String = "", val tokenizer: String = "", @SerialName("weights_q8") val weightsQ8: String = "")
+
+@Serializable
+data class PhononVoiceFile(val name: String = "", val url: String = "")
 
 /**
  * Desert Ant Labs' on-device models (desertant.com). Servers from before the
@@ -68,7 +91,14 @@ data class Profile(val user: User, val due: Int = 0)
 data class StudyLanguage(val language: String)
 
 @Serializable
-data class Dashboard(val stats: Stats? = null, val recent: List<Lesson> = emptyList())
+data class Dashboard(
+    val stats: Stats? = null,
+    val recent: List<Lesson> = emptyList(),
+    /** The streak, XP and daily goal; servers from before guided courses leave it out. */
+    val study: StudyStats? = null,
+    /** The guided course played last in the study language. */
+    val guided: CourseProgress? = null,
+)
 
 @Serializable
 data class Stats(

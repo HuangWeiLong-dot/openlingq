@@ -1,0 +1,299 @@
+{
+ "id": 2,
+ "kind": "lesson",
+ "course": {
+  "id": 1,
+  "slug": "es-en",
+  "language": "es",
+  "source_language": "en",
+  "title": "Spanish",
+  "description": "From your first hola to everyday conversations. For complete beginners, up to A2.",
+  "cefr": "A1–A2"
+ },
+ "unit": {
+  "id": 1,
+  "title": "First words"
+ },
+ "lesson": {
+  "id": 2,
+  "title": "What's your name?",
+  "tip": "Me llamo Ana literally means \"I call myself Ana\". Use tú, and te llamas, with friends, family, children and people your age."
+ },
+ "new_words": [
+  {
+   "text": "me llamo",
+   "gloss": "my name is (literally I call myself)",
+   "new": true
+  },
+  {
+   "text": "te llamas",
+   "gloss": "your name is (literally you call yourself)",
+   "new": true
+  },
+  {
+   "text": "me",
+   "gloss": "me; myself",
+   "new": true
+  },
+  {
+   "text": "te",
+   "gloss": "you; yourself (to a friend)",
+   "new": true
+  },
+  {
+   "text": "llamo",
+   "gloss": "I call",
+   "new": true
+  },
+  {
+   "text": "llamas",
+   "gloss": "you call",
+   "new": true
+  },
+  {
+   "text": "llamar",
+   "gloss": "to call (llamarse is to be called)",
+   "new": true
+  },
+  {
+   "text": "cómo",
+   "gloss": "how",
+   "new": true
+  },
+  {
+   "text": "yo",
+   "gloss": "I",
+   "new": true
+  },
+  {
+   "text": "tú",
+   "gloss": "you (to a friend, family, children)",
+   "new": true
+  },
+  {
+   "text": "y",
+   "gloss": "and",
+   "new": true
+  },
+  {
+   "text": "mucho gusto",
+   "gloss": "nice to meet you",
+   "new": true
+  },
+  {
+   "text": "mucho",
+   "gloss": "much; a lot",
+   "new": true
+  },
+  {
+   "text": "gusto",
+   "gloss": "pleasure; taste",
+   "new": true
+  }
+ ],
+ "exercises": [
+  {
+   "id": 11,
+   "key": "names-01",
+   "type": "choose",
+   "prompt": "¿Cómo te llamas?",
+   "prompt_language": "es",
+   "answer_language": "en",
+   "choices": [
+    "What's your name?",
+    "Where are you from?",
+    "How are you?"
+   ],
+   "words": [
+    {
+     "text": "te llamas",
+     "gloss": "your name is (literally you call yourself)",
+     "new": true
+    },
+    {
+     "text": "cómo",
+     "gloss": "how",
+     "new": true
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "key": "names-02",
+   "type": "translate",
+   "prompt": "Me llamo Ana.",
+   "prompt_language": "es",
+   "answer_language": "en",
+   "words": [
+    {
+     "text": "me llamo",
+     "gloss": "my name is (literally I call myself)",
+     "new": true
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "key": "names-03",
+   "type": "build",
+   "prompt": "My name is Pablo.",
+   "prompt_language": "en",
+   "answer_language": "es",
+   "tiles": [
+    "llamo",
+    "Pablo",
+    "te",
+    "Me",
+    "llamas"
+   ],
+   "words": []
+  },
+  {
+   "id": 14,
+   "key": "names-04",
+   "type": "gap",
+   "prompt_language": "es",
+   "answer_language": "es",
+   "choices": [
+    "llamas",
+    "llamo"
+   ],
+   "text": "Me ___ Lucía.",
+   "translation": "My name is Lucía.",
+   "words": [
+    {
+     "text": "me",
+     "gloss": "me; myself",
+     "new": true
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "key": "names-05",
+   "type": "match",
+   "prompt_language": "es",
+   "answer_language": "es",
+   "pairs": [
+    [
+     "yo",
+     "I"
+    ],
+    [
+     "tú",
+     "you"
+    ],
+    [
+     "y",
+     "and"
+    ],
+    [
+     "mucho gusto",
+     "nice to meet you"
+    ]
+   ],
+   "words": []
+  },
+  {
+   "id": 16,
+   "key": "names-06",
+   "type": "listen",
+   "prompt_language": "es",
+   "answer_language": "es",
+   "text": "¿Cómo te llamas?",
+   "translation": "What's your name?",
+   "mode": "type",
+   "words": []
+  },
+  {
+   "id": 17,
+   "key": "names-07",
+   "type": "translate",
+   "prompt": "And you? What's your name?",
+   "prompt_language": "en",
+   "answer_language": "es",
+   "words": []
+  },
+  {
+   "id": 18,
+   "key": "names-08",
+   "type": "choose",
+   "prompt": "Nice to meet you.",
+   "prompt_language": "en",
+   "answer_language": "es",
+   "choices": [
+    "Hasta luego.",
+    "Me llamo Ana.",
+    "Mucho gusto."
+   ],
+   "words": []
+  },
+  {
+   "id": 19,
+   "key": "names-09",
+   "type": "build",
+   "prompt": "Yo me llamo Carlos, ¿y tú?",
+   "prompt_language": "es",
+   "answer_language": "en",
+   "tiles": [
+    "Carlos",
+    "is",
+    "your",
+    "are",
+    "name",
+    "My",
+    "you",
+    "and"
+   ],
+   "words": [
+    {
+     "text": "me llamo",
+     "gloss": "my name is (literally I call myself)",
+     "new": true
+    },
+    {
+     "text": "yo",
+     "gloss": "I",
+     "new": true
+    },
+    {
+     "text": "y",
+     "gloss": "and",
+     "new": true
+    },
+    {
+     "text": "tú",
+     "gloss": "you (to a friend, family, children)",
+     "new": true
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "key": "names-10",
+   "type": "speak",
+   "prompt_language": "es",
+   "answer_language": "es",
+   "text": "Hola, me llamo Ana. Mucho gusto.",
+   "translation": "Hello, my name is Ana. Nice to meet you.",
+   "words": [
+    {
+     "text": "me llamo",
+     "gloss": "my name is (literally I call myself)",
+     "new": true
+    },
+    {
+     "text": "mucho gusto",
+     "gloss": "nice to meet you",
+     "new": true
+    },
+    {
+     "text": "hola",
+     "gloss": "hello; hi",
+     "new": false
+    }
+   ]
+  }
+ ],
+ "pass_mark": 0.8
+}

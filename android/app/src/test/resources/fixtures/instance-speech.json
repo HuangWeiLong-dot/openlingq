@@ -1,0 +1,201 @@
+{
+ "name": "OpenLingQ",
+ "registration": true,
+ "providers": {
+  "google": true
+ },
+ "languages": [
+  {
+   "code": "ar",
+   "name": "Arabic",
+   "spaceless": false,
+   "rtl": true
+  },
+  {
+   "code": "zh",
+   "name": "Chinese",
+   "spaceless": true,
+   "rtl": false
+  },
+  {
+   "code": "cs",
+   "name": "Czech",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "da",
+   "name": "Danish",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "nl",
+   "name": "Dutch",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "en",
+   "name": "English",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "fi",
+   "name": "Finnish",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "fr",
+   "name": "French",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "de",
+   "name": "German",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "el",
+   "name": "Greek",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "he",
+   "name": "Hebrew",
+   "spaceless": false,
+   "rtl": true
+  },
+  {
+   "code": "hi",
+   "name": "Hindi",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "id",
+   "name": "Indonesian",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "it",
+   "name": "Italian",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "ja",
+   "name": "Japanese",
+   "spaceless": true,
+   "rtl": false
+  },
+  {
+   "code": "ko",
+   "name": "Korean",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "la",
+   "name": "Latin",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "no",
+   "name": "Norwegian",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "pl",
+   "name": "Polish",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "pt",
+   "name": "Portuguese",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "ro",
+   "name": "Romanian",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "ru",
+   "name": "Russian",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "es",
+   "name": "Spanish",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "sv",
+   "name": "Swedish",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "th",
+   "name": "Thai",
+   "spaceless": true,
+   "rtl": false
+  },
+  {
+   "code": "tr",
+   "name": "Turkish",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "uk",
+   "name": "Ukrainian",
+   "spaceless": false,
+   "rtl": false
+  },
+  {
+   "code": "vi",
+   "name": "Vietnamese",
+   "spaceless": false,
+   "rtl": false
+  }
+ ],
+ "desertant": {
+  "enabled": true,
+  "api_key": ""
+ },
+ "speech": {
+  "phonon": [
+   {
+    "language": "en",
+    "model": "gradium/phonon-31m-en",
+    "revision": "0a1604157a6c659480e779361a61f809451d0d49",
+    "license": "apache-2.0",
+    "sample_rate": 24000,
+    "files": {
+     "config": "https://huggingface.co/gradium/phonon-31m-en/resolve/0a1604157a6c659480e779361a61f809451d0d49/config.json",
+     "tokenizer": "https://huggingface.co/gradium/phonon-31m-en/resolve/0a1604157a6c659480e779361a61f809451d0d49/tokenizer.json",
+     "weights_q8": "https://huggingface.co/gradium/phonon-31m-en/resolve/0a1604157a6c659480e779361a61f809451d0d49/model.q8.gguf"
+    },
+    "voice": {
+     "name": "Hadley",
+     "url": "https://huggingface.co/gradium/phonon-voices/resolve/48cc4f312168a83651a71485b58640f09ad4bc36/voices/bXwrkHhURL1VFJdG.safetensors"
+    }
+   }
+  ]
+ }
+}
