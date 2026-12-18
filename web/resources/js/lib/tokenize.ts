@@ -23,7 +23,10 @@ function segmenter(language: string): Intl.Segmenter {
     return s;
 }
 
-/** The key a word is saved under; stress marks over Cyrillic vowels don't count (молоко́ is молоко). */
+/**
+ * The key a word is saved under. Marks written only for learners don't count:
+ * stress marks over Cyrillic vowels (молоко́ is молоко) and Latin macrons (rosā is rosa).
+ */
 export function normalize(text: string): string {
     return stripStress(text)
         .replace(/^[\p{P}\p{S}\s]+|[\p{P}\p{S}\s]+$/gu, '')
@@ -32,13 +35,14 @@ export function normalize(text: string): string {
 }
 
 export function stripStress(text: string): string {
-    if (!/[\u0300\u0301ѐѝ]/u.test(text)) {
+    if (!/[\u0300\u0301\u0304ѐѝāēīōūȳĀĒĪŌŪȲ]/u.test(text)) {
         return text;
     }
 
     return text
         .normalize('NFD')
         .replace(/(\p{Script=Cyrillic})[\u0300\u0301]/gu, '$1')
+        .replace(/([aeiouyAEIOUY])\u0304/gu, '$1')
         .normalize('NFC');
 }
 

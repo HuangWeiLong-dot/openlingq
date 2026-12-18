@@ -57,8 +57,8 @@ func Sentences(paragraph string) []string {
 }
 
 // Normalize returns the key a word or phrase is stored under: lowercase, with
-// surrounding punctuation, repeated spaces and the stress marks of Cyrillic
-// words removed, so молоко́ is the same word as молоко.
+// surrounding punctuation, repeated spaces and the marks written for learners
+// removed, so молоко́ is the same word as молоко and rosā as rosa.
 func Normalize(term string) string {
 	term = strings.TrimFunc(term, func(r rune) bool {
 		return unicode.IsPunct(r) || unicode.IsSpace(r) || unicode.IsSymbol(r)
@@ -67,10 +67,12 @@ func Normalize(term string) string {
 	return strings.ToLower(collapseSpaces(StripStress(term)))
 }
 
-// StripStress removes the acute and grave stress marks written over Cyrillic
-// vowels for learners. Other accents, like Spanish ones, are letters and stay.
+// StripStress removes the marks that only guide a learner's pronunciation:
+// the acute and grave stress marks over Cyrillic vowels, and the macrons
+// that mark long vowels in Latin. Real texts mostly leave them out. Other
+// accents, like Spanish ones, are letters and stay.
 func StripStress(text string) string {
-	if !strings.ContainsAny(text, "\u0301\u0300ѐѝ") {
+	if !strings.ContainsAny(text, "\u0301\u0300\u0304ѐѝāēīōūȳĀĒĪŌŪȲ") {
 		return text
 	}
 
@@ -78,6 +80,9 @@ func StripStress(text string) string {
 	var previous rune
 	for _, r := range norm.NFD.String(text) {
 		if (r == '\u0301' || r == '\u0300') && unicode.Is(unicode.Cyrillic, previous) {
+			continue
+		}
+		if r == '\u0304' && strings.ContainsRune("aeiouyAEIOUY", previous) {
 			continue
 		}
 		if !unicode.Is(unicode.Mn, r) {
