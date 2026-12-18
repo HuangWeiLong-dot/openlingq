@@ -57,6 +57,10 @@ import com.openlingq.app.data.SessionState
 import com.openlingq.app.ui.components.Loading
 import com.openlingq.app.ui.components.OfflineBanner
 import com.openlingq.app.ui.components.appContainer
+import com.openlingq.app.data.StartAttempt
+import com.openlingq.app.ui.guided.CoursesScreen
+import com.openlingq.app.ui.guided.PathScreen
+import com.openlingq.app.ui.guided.PlayerScreen
 import com.openlingq.app.ui.home.HomeScreen
 import com.openlingq.app.ui.library.CourseScreen
 import com.openlingq.app.ui.library.ImportScreen
@@ -79,6 +83,17 @@ import kotlinx.serialization.Serializable
 @Serializable object LanguageRoute
 @Serializable data class ReaderRoute(val id: Long)
 @Serializable data class CourseRoute(val id: Long, val title: String)
+@Serializable object CoursesRoute
+@Serializable data class GuidedPathRoute(val slug: String, val title: String)
+
+/** A lesson ([lessonId]) or a unit test ([unitId]) to play; the other is -1. */
+@Serializable data class PlayerRoute(val lessonId: Long = -1, val unitId: Long = -1) {
+    val start get() = StartAttempt(lessonId = lessonId.takeIf { it > 0 }, unitId = unitId.takeIf { it > 0 })
+
+    companion object {
+        fun of(start: StartAttempt) = PlayerRoute(start.lessonId ?: -1, start.unitId ?: -1)
+    }
+}
 
 private data class Tab(
     val route: Any,
@@ -203,6 +218,9 @@ private fun AppNavHost(nav: NavHostController) {
                 onOpenLesson = { nav.navigate(ReaderRoute(it)) },
                 onReview = { nav.navigate(ReviewRoute) { launchSingleTop = true } },
                 onImport = { nav.navigate(ImportRoute) },
+                onCourses = { nav.navigate(CoursesRoute) },
+                onOpenCourse = { slug, title -> nav.navigate(GuidedPathRoute(slug, title)) },
+                onPlay = { nav.navigate(PlayerRoute.of(it)) },
             )
         }
         composable<LibraryRoute> {
@@ -210,6 +228,7 @@ private fun AppNavHost(nav: NavHostController) {
                 onOpenLesson = { nav.navigate(ReaderRoute(it)) },
                 onOpenCourse = { id, title -> nav.navigate(CourseRoute(id, title)) },
                 onImport = { nav.navigate(ImportRoute) },
+                onGuidedCourses = { nav.navigate(CoursesRoute) },
             )
         }
         composable<VocabularyRoute> { VocabularyScreen() }
@@ -234,6 +253,38 @@ private fun AppNavHost(nav: NavHostController) {
                 title = route.title,
                 onBack = { nav.popBackStack() },
                 onOpenLesson = { nav.navigate(ReaderRoute(it)) },
+            )
+        }
+        composable<CoursesRoute> {
+            CoursesScreen(
+                onBack = { nav.popBackStack() },
+                onOpenCourse = { slug, title -> nav.navigate(GuidedPathRoute(slug, title)) },
+            )
+        }
+        composable<GuidedPathRoute> { entry ->
+            val route = entry.toRoute<GuidedPathRoute>()
+            PathScreen(
+                slug = route.slug,
+                title = route.title,
+                onBack = { nav.popBackStack() },
+                onPlay = { nav.navigate(PlayerRoute.of(it)) },
+                onOpenReading = { nav.navigate(ReaderRoute(it)) },
+            )
+        }
+        composable<PlayerRoute> { entry ->
+            PlayerScreen(
+                start = entry.toRoute<PlayerRoute>().start,
+                onClose = { nav.popBackStack() },
+                onCourse = { slug, title ->
+                    // Back to the path the lesson was opened from, or to its course's path from Home.
+                    if (nav.previousBackStackEntry?.destination?.hasRoute<GuidedPathRoute>() == true) {
+                        nav.popBackStack()
+                    } else {
+                        nav.navigate(GuidedPathRoute(slug, title)) { popUpTo<PlayerRoute> { inclusive = true } }
+                    }
+                },
+                onPlayNext = { next -> nav.navigate(PlayerRoute.of(next)) { popUpTo<PlayerRoute> { inclusive = true } } },
+                onReview = { nav.navigate(ReviewRoute) { popUpTo<PlayerRoute> { inclusive = true } } },
             )
         }
         composable<ReaderRoute> { entry ->

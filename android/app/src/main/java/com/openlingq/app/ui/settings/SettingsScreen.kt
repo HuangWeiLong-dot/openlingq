@@ -1,10 +1,13 @@
 package com.openlingq.app.ui.settings
 
+import android.os.Build
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
@@ -13,31 +16,37 @@ import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.TrackChanges
 import androidx.compose.material.icons.outlined.Translate
-import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.openlingq.app.BuildConfig
@@ -47,11 +56,13 @@ import com.openlingq.app.ondevice.OnDeviceModels
 import com.openlingq.app.ui.components.Readable
 import com.openlingq.app.ui.components.appContainer
 import com.openlingq.app.ui.components.openInBrowser
-import android.os.Build
-import kotlinx.coroutines.launch
 import com.openlingq.app.ui.theme.neutralTextButtonColors
+import kotlinx.coroutines.launch
 
 private const val SOURCE_CODE = "https://github.com/alexisbcz/openlingq"
+
+/** The daily goals the server accepts, in XP (PUT /guided/goal). */
+private val GOALS = listOf(10, 20, 30, 50)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -68,6 +79,9 @@ fun SettingsScreen(onChangeLanguage: () -> Unit) {
         languageName(code, session.instance?.languages?.firstOrNull { it.code == code }?.name ?: code, appLocale())
     }
     var confirmSignOut by remember { mutableStateOf(false) }
+    var dailyGoal by remember { mutableStateOf<Int?>(null) }
+    var choosingGoal by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { dailyGoal = runCatching { container.guided.stats().value.dailyGoal }.getOrNull() }
 
     Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.nav_settings)) }) }) { padding ->
         Readable(Modifier.padding(padding).fillMaxSize()) {
@@ -81,6 +95,15 @@ fun SettingsScreen(onChangeLanguage: () -> Unit) {
                     stringResource(R.string.sign_out),
                     null,
                     onClick = { confirmSignOut = true },
+                )
+
+                HorizontalDivider(Modifier.padding(vertical = 8.dp))
+                Header(stringResource(R.string.guided_title))
+                Row(
+                    Icons.Outlined.TrackChanges,
+                    stringResource(R.string.guided_goal_label),
+                    dailyGoal?.let { stringResource(R.string.guided_goal_option, it) } ?: stringResource(R.string.guided_goal_hint),
+                    onClick = { choosingGoal = true },
                 )
 
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -125,6 +148,36 @@ fun SettingsScreen(onChangeLanguage: () -> Unit) {
                 Row(Icons.Outlined.Info, stringResource(R.string.settings_version), BuildConfig.VERSION_NAME)
             }
         }
+    }
+
+    if (choosingGoal) {
+        AlertDialog(
+            onDismissRequest = { choosingGoal = false },
+            title = { Text(stringResource(R.string.guided_goal_label)) },
+            text = {
+                Column(Modifier.selectableGroup()) {
+                    Text(
+                        stringResource(R.string.guided_goal_hint),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(bottom = 8.dp),
+                    )
+                    GOALS.forEach { goal ->
+                        ListItem(
+                            modifier = Modifier.selectable(selected = goal == dailyGoal, role = Role.RadioButton) {
+                                choosingGoal = false
+                                dailyGoal = goal
+                                container.scope.launch { runCatching { container.guided.setGoal(goal) } }
+                            },
+                            leadingContent = { RadioButton(selected = goal == dailyGoal, onClick = null) },
+                            headlineContent = { Text(stringResource(R.string.guided_goal_option, goal)) },
+                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        )
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = { TextButton(colors = neutralTextButtonColors(), onClick = { choosingGoal = false }) { Text(stringResource(R.string.cancel)) } },
+        )
     }
 
     if (confirmSignOut) {

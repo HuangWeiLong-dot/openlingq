@@ -90,6 +90,33 @@ class OnDeviceModels(private val context: Context) {
         }
     }
 
+    private var speech: Voz? = null
+
+    /**
+     * What the learner said in [samples] (mono, 16 kHz), for a speaking
+     * exercise. Unlike [transcribe], the recognizer stays loaded between
+     * sentences until [releaseSpeech], since a lesson asks for several.
+     */
+    suspend fun transcribeSpeech(samples: FloatArray, settings: DesertAntSettings, onDownloading: () -> Unit): String =
+        withContext(Dispatchers.Default) {
+            configure(settings)
+            val voz = synchronized(this@OnDeviceModels) { speech ?: Voz(context).also { speech = it } }
+            if (!voz.isDownloaded()) {
+                onDownloading()
+                voz.download()
+            }
+            voz.transcribe(samples, AudioDecoder.SAMPLE_RATE.toDouble()).words
+                .map { it.text.trim() }
+                .filter { it.isNotEmpty() }
+                .joinToString(" ")
+        }
+
+    /** Frees the speaking exercises' recognizer and the hundreds of megabytes it holds. */
+    fun releaseSpeech() {
+        val voz = synchronized(this) { speech.also { speech = null } }
+        runCatching { voz?.close() }
+    }
+
     companion object {
         private const val TAG = "OnDeviceModels"
 

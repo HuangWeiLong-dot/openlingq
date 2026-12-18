@@ -1,7 +1,9 @@
 package com.openlingq.app
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
+import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -9,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.openlingq.app.data.GoogleSignIn
 import com.openlingq.app.ui.OpenLingQRoot
+import com.openlingq.app.ui.components.HardwareKeys
 import com.openlingq.app.ui.theme.OpenLingQTheme
 import kotlinx.coroutines.launch
 
@@ -27,6 +30,10 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    // Lint's RestrictedApi misreads this public Activity method as androidx.core's.
+    @SuppressLint("RestrictedApi")
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean = HardwareKeys.dispatch(event) || super.dispatchKeyEvent(event)
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)

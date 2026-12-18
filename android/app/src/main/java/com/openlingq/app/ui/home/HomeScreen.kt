@@ -36,7 +36,17 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.openlingq.app.R
+import com.openlingq.app.data.CourseProgress
+import com.openlingq.app.data.StartAttempt
 import com.openlingq.app.data.Stats
+import com.openlingq.app.data.StudyStats
+import com.openlingq.app.ui.guided.GoalProgress
+import com.openlingq.app.ui.guided.guidedColors
+import com.openlingq.app.ui.guided.streakText
+import com.openlingq.app.ui.theme.neutralOutlinedButtonColors
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material.icons.outlined.LocalFireDepartment
+import androidx.compose.material.icons.outlined.School
 import com.openlingq.app.ui.components.EmptyState
 import com.openlingq.app.ui.settings.appLocale
 import com.openlingq.app.ui.settings.languageName
@@ -54,6 +64,9 @@ fun HomeScreen(
     onOpenLesson: (Long) -> Unit,
     onReview: () -> Unit,
     onImport: () -> Unit,
+    onCourses: () -> Unit = {},
+    onOpenCourse: (slug: String, title: String) -> Unit = { _, _ -> },
+    onPlay: (StartAttempt) -> Unit = {},
     model: HomeViewModel = viewModel(),
 ) {
     val state by model.state.collectAsStateWithLifecycle()
@@ -98,6 +111,9 @@ fun HomeScreen(
                     ) {
                         val stats = dashboard.stats ?: Stats()
                         item { ReviewCard(stats.due, onReview) }
+                        dashboard.study?.let { study ->
+                            item { GuidedCard(study, dashboard.guided, onCourses, onOpenCourse, onPlay) }
+                        }
                         if (dashboard.recent.isEmpty()) {
                             item {
                                 EmptyState(
@@ -169,6 +185,74 @@ private fun ReviewCard(due: Int, onReview: () -> Unit) {
             Button(onClick = onReview, modifier = Modifier.fillMaxWidth()) {
                 Text(pluralStringResource(R.plurals.review_words, due, due))
                 Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, Modifier.padding(start = 8.dp))
+            }
+        }
+    }
+}
+
+/** The streak, today's XP against the goal, and the guided course to carry on with. */
+@Composable
+private fun GuidedCard(
+    study: StudyStats,
+    course: CourseProgress?,
+    onCourses: () -> Unit,
+    onOpenCourse: (String, String) -> Unit,
+    onPlay: (StartAttempt) -> Unit,
+) {
+    val colors = guidedColors()
+    SectionCard(null) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Icon(
+                Icons.Outlined.LocalFireDepartment,
+                null,
+                tint = if (study.streak > 0) colors.streak else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Column(Modifier.weight(1f)) {
+                Text(streakText(study.streak), style = MaterialTheme.typography.titleMedium)
+                if (!study.studiedToday && study.streak > 0) {
+                    Text(
+                        stringResource(R.string.guided_study_today),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+        GoalProgress(study)
+        if (course != null) {
+            Column(
+                Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).clickable { onOpenCourse(course.slug, course.title) },
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(course.title, style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(R.string.guided_progress, course.completedCount, course.lessonsCount),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            val next = course.next
+            if (next != null) {
+                Button(onClick = { onPlay(StartAttempt(lessonId = next.id)) }, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.guided_home_next, next.title), maxLines = 2)
+                    Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, Modifier.padding(start = 8.dp))
+                }
+            }
+            OutlinedButton(colors = neutralOutlinedButtonColors(), onClick = onCourses, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.guided_browse))
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(stringResource(R.string.guided_home_start), style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(R.string.guided_home_start_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Button(onClick = onCourses, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Outlined.School, null)
+                Text(stringResource(R.string.guided_browse), Modifier.padding(start = 8.dp))
             }
         }
     }
