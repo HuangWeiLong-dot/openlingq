@@ -1,0 +1,627 @@
+id: alphabet
+title: 'Reading Greek: the letters'
+description: 'Read and type all 24 letters of the Greek alphabet through real words, with the stress mark and the final ς.'
+cefr: A1
+
+words:
+    # Lesson letters-familiar
+    - { text: ένα, gloss: 'one; a, an (with neuter words)' }
+    - { text: όνομα, gloss: name }
+    - { text: μάτι, gloss: eye }
+    - { text: κάτι, gloss: something }
+    - { text: τι, gloss: what }
+    - { text: μόνο, gloss: only; just }
+    - { text: μαμά, gloss: mum; mom }
+    - { text: ναι, gloss: 'yes' }
+
+    # Lesson letters-tricky
+    - { text: νερό, gloss: water }
+    - { text: τυρί, gloss: cheese }
+    - { text: χέρι, gloss: hand }
+    - { text: μέρα, gloss: day }
+    - { text: τρένο, gloss: train }
+    - { text: μετρό, gloss: metro; underground; subway }
+    - { text: ταβέρνα, gloss: taverna; tavern }
+    - { text: μικρό, gloss: small; little (with neuter words) }
+    - { text: βροχή, gloss: rain }
+    - { text: όχι, gloss: no; not }
+
+    # Lesson letters-new
+    - { text: γάλα, gloss: milk }
+    - { text: δέκα, gloss: ten }
+    - { text: θάλασσα, gloss: sea }
+    - { text: λεμόνι, gloss: lemon }
+    - { text: σπίτι, gloss: house; home }
+    - { text: φίλος, gloss: friend (a man or boy) }
+    - { text: δρόμος, gloss: road; street }
+    - { text: λάδι, gloss: oil; olive oil }
+    - { text: γιαγιά, gloss: grandma; grandmother }
+
+    # Lesson letters-last
+    - { text: ταξί, gloss: taxi }
+    - { text: ψωμί, gloss: bread }
+    - { text: ψάρι, gloss: fish }
+    - { text: ώρα, gloss: hour; time (of the day) }
+    - { text: ζάχαρη, gloss: sugar }
+    - { text: έξι, gloss: six }
+    - { text: ξέρω, gloss: I know; to know }
+    - { text: παρακαλώ, gloss: "please; you're welcome" }
+    - { text: ορίστε, gloss: 'here you are; pardon?' }
+    - { text: τώρα, gloss: now }
+    - { text: εδώ, gloss: here }
+
+    # Lesson letters-stress
+    - { text: πού, gloss: where }
+    - { text: πώς, gloss: how }
+    - { text: πότε, gloss: when }
+    - { text: ποτέ, gloss: never; ever }
+    - { text: αλλά, gloss: but }
+    - { text: Ελλάδα, gloss: Greece }
+    - { text: ελληνικά, gloss: Greek (the language); in Greek }
+    - { text: καλημέρα, gloss: good morning; hello (until about noon) }
+    - { text: καλησπέρα, gloss: good evening; good afternoon (from about noon) }
+    - { text: καληνύχτα, gloss: good night }
+    - { text: πόσο, gloss: how much }
+
+lessons:
+    - id: letters-familiar
+      title: Letters you know
+      tip: >-
+          Eight Greek letters look and sound much like English ones: Α α (a in
+          "father"), Ε ε (e in "met"), Ι ι (ee), Κ κ (k), Μ μ (m), Ν ν (n, though the
+          small one looks like a v), Ο ο (o) and Τ τ (t). The mark over a vowel, the
+          tonos, shows the stressed syllable: όνομα is Ó-no-ma. Two vowels together
+          can make one sound: αι is e, so ναι, "yes", is "ne". To type Greek, add the
+          Greek keyboard on your phone or computer.
+      words: [ένα, όνομα, μάτι, κάτι, τι, μόνο, μαμά, ναι]
+      exercises:
+          - id: letters-familiar-01
+            type: match
+            pairs:
+                - [ένα, one]
+                - [όνομα, name]
+                - [μάτι, eye]
+                - [μαμά, mum]
+
+          - id: letters-familiar-02
+            type: choose
+            prompt: Όνομα
+            choices: [Name, Eye, Mum]
+            answer: Name
+
+          - id: letters-familiar-03
+            type: choose
+            from: en
+            prompt: Something
+            choices: [Κάτι, Μάτι, Μόνο]
+            answer: Κάτι
+
+          - id: letters-familiar-04
+            type: choose
+            prompt: Ναι.
+            choices: [Yes., No., Only.]
+            answer: Yes.
+
+          - id: letters-familiar-05
+            type: listen
+            mode: pick
+            text: 'Ναι, μαμά.'
+            translation: 'Yes, Mum.'
+            choices: ['Ναι, μαμά.', 'Ναι, μόνο ένα.', 'Τι, μαμά;']
+
+          - id: letters-familiar-06
+            type: listen
+            mode: type
+            text: Όνομα.
+            translation: Name.
+
+          - id: letters-familiar-07
+            type: translate
+            from: en
+            prompt: eye
+            answers: [μάτι]
+
+          - id: letters-familiar-08
+            type: gap
+            text: Μόνο ___.
+            translation: Only one.
+            choices: [ένα, τι]
+            answers: [ένα]
+
+          - id: letters-familiar-09
+            type: translate
+            prompt: Τι;
+            answers: ['What?']
+
+          - id: letters-familiar-10
+            type: build
+            from: en
+            prompt: Only one name.
+            answer: Μόνο ένα όνομα.
+            distractors: [μάτι, τι]
+
+          - id: letters-familiar-11
+            type: listen
+            mode: type
+            text: Κάτι.
+            translation: Something.
+
+          - id: letters-familiar-12
+            type: translate
+            prompt: 'Ναι, μόνο ένα.'
+            answers: ['Yes, only one.', 'Yes, just one.']
+
+          - id: letters-familiar-13
+            type: speak
+            text: 'Ναι, μαμά.'
+            translation: 'Yes, Mum.'
+
+    - id: letters-tricky
+      title: Letters that trick you
+      tip: >-
+          These letters look English but sound different. Η η is ee, Ρ ρ is a rolled
+          r, Υ υ is ee too, Χ χ is a rasping h, as in Scottish "loch", and Β β is v.
+          So νερό, "water", reads ne-RO, and όχι, "no", is Ó-hee. Careful: ναι is yes,
+          όχι is no.
+      words: [νερό, τυρί, χέρι, μέρα, τρένο, μετρό, ταβέρνα, μικρό, βροχή, όχι]
+      exercises:
+          - id: letters-tricky-01
+            type: match
+            pairs:
+                - [νερό, water]
+                - [τυρί, cheese]
+                - [χέρι, hand]
+                - [μέρα, day]
+                - [τρένο, train]
+
+          - id: letters-tricky-02
+            type: choose
+            prompt: Ταβέρνα
+            choices: [Taverna, Train, Water]
+            answer: Taverna
+
+          - id: letters-tricky-03
+            type: choose
+            from: en
+            prompt: Metro
+            choices: [Μετρό, Τρένο, Νερό]
+            answer: Μετρό
+
+          - id: letters-tricky-04
+            type: choose
+            prompt: Όχι.
+            choices: [No., Yes., Rain.]
+            answer: No.
+
+          - id: letters-tricky-05
+            type: listen
+            mode: pick
+            text: Ένα νερό.
+            translation: A bottle of water.
+            choices: [Ένα νερό., Ένα τυρί., Ένα χέρι.]
+
+          - id: letters-tricky-06
+            type: listen
+            mode: type
+            text: Βροχή.
+            translation: Rain.
+
+          - id: letters-tricky-07
+            type: translate
+            from: en
+            prompt: cheese
+            answers: [τυρί]
+
+          - id: letters-tricky-08
+            type: gap
+            text: Ένα ___ νερό.
+            translation: A small bottle of water.
+            choices: [μικρό, μέρα]
+            answers: [μικρό]
+
+          - id: letters-tricky-09
+            type: translate
+            prompt: Ένα μικρό τρένο.
+            answers: ['[A|One] [small|little] train.']
+
+          - id: letters-tricky-10
+            type: build
+            from: en
+            prompt: 'No, only water.'
+            answer: 'Όχι, μόνο νερό.'
+            distractors: [ναι, τυρί]
+
+          - id: letters-tricky-11
+            type: translate
+            from: en
+            prompt: 'Yes, water.'
+            answers: ['Ναι, νερό.']
+
+          - id: letters-tricky-12
+            type: listen
+            mode: type
+            text: Μετρό.
+            translation: Metro.
+
+          - id: letters-tricky-13
+            type: speak
+            text: Ένα μικρό νερό.
+            translation: A small bottle of water.
+
+    - id: letters-new
+      title: New shapes
+      tip: >-
+          Γ γ is a soft gh, and a y before e and i sounds: γιαγιά is ya-YA. Δ δ is th
+          as in "this", Θ θ th as in "think", Λ λ is l, Π π is p and Φ φ is f. Σ σ is
+          s, and at the end of a word it is written ς: σπίτι, but φίλος.
+      words: [γάλα, δέκα, θάλασσα, λεμόνι, σπίτι, φίλος, δρόμος, λάδι, γιαγιά]
+      exercises:
+          - id: letters-new-01
+            type: match
+            pairs:
+                - [γάλα, milk]
+                - [θάλασσα, sea]
+                - [λεμόνι, lemon]
+                - [σπίτι, house]
+                - [φίλος, friend]
+
+          - id: letters-new-02
+            type: choose
+            prompt: Δέκα
+            choices: [Ten, Milk, Oil]
+            answer: Ten
+
+          - id: letters-new-03
+            type: choose
+            from: en
+            prompt: Road
+            choices: [Δρόμος, Φίλος, Λάδι]
+            answer: Δρόμος
+
+          - id: letters-new-04
+            type: listen
+            mode: pick
+            text: Θάλασσα.
+            translation: Sea.
+            choices: [Θάλασσα., Γάλα., Λάδι.]
+
+          - id: letters-new-05
+            type: listen
+            mode: type
+            text: Σπίτι.
+            translation: House.
+
+          - id: letters-new-06
+            type: listen
+            mode: type
+            text: Φίλος.
+            translation: Friend.
+
+          - id: letters-new-07
+            type: translate
+            from: en
+            prompt: ten
+            answers: [δέκα]
+
+          - id: letters-new-08
+            type: translate
+            prompt: 'Γιαγιά!'
+            answers: ['Grandma!', 'Granny!', 'Gran!', 'Grandmother!']
+
+          - id: letters-new-09
+            type: gap
+            text: Ένα ___.
+            translation: A lemon.
+            choices: [λεμόνι, φίλος]
+            answers: [λεμόνι]
+
+          - id: letters-new-10
+            type: build
+            from: en
+            prompt: A small house.
+            answer: Ένα μικρό σπίτι.
+            distractors: [φίλος, δρόμος]
+
+          - id: letters-new-11
+            type: translate
+            prompt: Μόνο γάλα.
+            answers: [Only milk., Just milk.]
+
+          - id: letters-new-12
+            type: choose
+            from: en
+            prompt: Friend
+            choices: [Φίλος, Δρόμος, Γάλα]
+            answer: Φίλος
+
+          - id: letters-new-13
+            type: translate
+            from: en
+            prompt: 'milk, oil, lemon'
+            answers: ['γάλα, λάδι, λεμόνι']
+
+          - id: letters-new-14
+            type: speak
+            text: Ένα μικρό σπίτι.
+            translation: A small house.
+
+    - id: letters-last
+      title: The last letters
+      tip: >-
+          Ξ ξ is ks, as in "taxi", and Ψ ψ is ps. Ω ω is o, exactly like ο, and Ζ ζ is
+          z. Now you have all 24 letters: Α Β Γ Δ Ε Ζ Η Θ Ι Κ Λ Μ Ν Ξ Ο Π Ρ Σ Τ Υ Φ Χ
+          Ψ Ω.
+      words: [ταξί, ψωμί, ψάρι, ώρα, ζάχαρη, έξι, ξέρω, παρακαλώ, ορίστε, τώρα, εδώ]
+      exercises:
+          - id: letters-last-01
+            type: match
+            pairs:
+                - [ταξί, taxi]
+                - [ψωμί, bread]
+                - [ψάρι, fish]
+                - [ώρα, hour]
+                - [έξι, six]
+
+          - id: letters-last-02
+            type: choose
+            prompt: Ζάχαρη
+            choices: [Sugar, Bread, Fish]
+            answer: Sugar
+
+          - id: letters-last-03
+            type: choose
+            from: en
+            prompt: Bread
+            choices: [Ψωμί, Ψάρι, Ταξί]
+            answer: Ψωμί
+
+          - id: letters-last-04
+            type: listen
+            mode: pick
+            text: 'Ένα ταξί, παρακαλώ.'
+            translation: 'A taxi, please.'
+            choices: ['Ένα ταξί, παρακαλώ.', 'Ένα ψάρι, παρακαλώ.', 'Ένα ψωμί, παρακαλώ.']
+
+          - id: letters-last-05
+            type: listen
+            mode: type
+            text: Ψάρι.
+            translation: Fish.
+
+          - id: letters-last-06
+            type: translate
+            from: en
+            prompt: six
+            answers: [έξι]
+
+          - id: letters-last-07
+            type: translate
+            prompt: Ξέρω.
+            answers: [I know.]
+
+          - id: letters-last-08
+            type: choose
+            prompt: Ορίστε.
+            choices: [Here you are., Please., I know.]
+            answer: Here you are.
+
+          - id: letters-last-09
+            type: build
+            from: en
+            prompt: I know something.
+            answer: Ξέρω κάτι.
+            distractors: [τι, ώρα]
+
+          - id: letters-last-10
+            type: translate
+            prompt: Τι ώρα;
+            answers: ['What time?', 'What time is it?']
+
+          - id: letters-last-11
+            type: gap
+            text: 'Ένα νερό, ___.'
+            translation: 'A water, please.'
+            choices: [παρακαλώ, ορίστε]
+            answers: [παρακαλώ]
+
+          - id: letters-last-12
+            type: translate
+            from: en
+            prompt: 'Bread, please.'
+            answers: ['Ψωμί, παρακαλώ.', 'Ένα ψωμί, παρακαλώ.']
+
+          - id: letters-last-13
+            type: listen
+            mode: type
+            text: 'Ναι, εδώ.'
+            translation: 'Yes, here.'
+
+          - id: letters-last-14
+            type: speak
+            text: 'Ζάχαρη, παρακαλώ.'
+            translation: 'Sugar, please.'
+
+    - id: letters-stress
+      title: 'Stress, capitals and greetings'
+      tip: >-
+          Every word of two syllables or more has a tonos on its stressed vowel,
+          always one of the last three. It can change the meaning: πότε is "when?" and
+          ποτέ "never". Greek's question mark looks like an English semicolon: Πού;
+          Words in capitals drop the tonos: ΤΑΞΙ is ταξί. On a computer's Greek
+          keyboard, press the ; key and then the vowel to add a tonos; on a phone,
+          hold the vowel. An answer typed without the tonos still counts, and you'll
+          see how it is spelt.
+      words: [πού, πώς, πότε, ποτέ, αλλά, Ελλάδα, ελληνικά, καλημέρα, καλησπέρα, καληνύχτα, πόσο]
+      exercises:
+          - id: letters-stress-01
+            type: match
+            pairs:
+                - [πού, where]
+                - [πώς, how]
+                - [πότε, when]
+                - [ποτέ, never]
+                - [αλλά, but]
+
+          - id: letters-stress-02
+            type: choose
+            prompt: Πότε;
+            choices: ['When?', Never., 'Where?']
+            answer: 'When?'
+
+          - id: letters-stress-03
+            type: choose
+            from: en
+            prompt: 'Never!'
+            choices: ['Ποτέ!', Πότε;, Πού;]
+            answer: 'Ποτέ!'
+
+          - id: letters-stress-04
+            type: gap
+            text: Ξέρω ___.
+            translation: I know Greek.
+            choices: [ελληνικά, Ελλάδα]
+            answers: [ελληνικά]
+
+          - id: letters-stress-05
+            type: choose
+            from: en
+            prompt: 'A sign reads ΨΩΜΙ. Which word is it?'
+            choices: [ψωμί, ψάρι, ταξί]
+            answer: ψωμί
+
+          - id: letters-stress-06
+            type: translate
+            from: en
+            prompt: 'Write ΕΛΛΗΝΙΚΑ in small letters, with its tonos.'
+            answers: [ελληνικά]
+
+          - id: letters-stress-07
+            type: listen
+            mode: pick
+            text: 'Καλημέρα!'
+            translation: 'Good morning!'
+            choices: ['Καλημέρα!', 'Καλησπέρα!', 'Καληνύχτα!']
+
+          - id: letters-stress-08
+            type: listen
+            mode: type
+            text: Πόσο;
+            translation: 'How much?'
+
+          - id: letters-stress-09
+            type: translate
+            prompt: Ξέρω ελληνικά.
+            answers: [I know Greek., I speak Greek.]
+
+          - id: letters-stress-10
+            type: translate
+            from: en
+            prompt: 'Where?'
+            answers: [Πού;]
+
+          - id: letters-stress-11
+            type: build
+            from: en
+            prompt: 'I know, but when?'
+            answer: 'Ξέρω, αλλά πότε;'
+            distractors: [ποτέ, πού]
+
+          - id: letters-stress-12
+            type: translate
+            prompt: 'Καληνύχτα, γιαγιά!'
+            answers: ['Good night, [Grandma|Granny|Gran|Grandmother]!']
+
+          - id: letters-stress-13
+            type: choose
+            from: en
+            prompt: 'Good evening!'
+            choices: ['Καλησπέρα!', 'Καλημέρα!', 'Καληνύχτα!']
+            answer: 'Καλησπέρα!'
+
+          - id: letters-stress-14
+            type: speak
+            text: 'Καλημέρα! Ένα νερό, παρακαλώ.'
+            translation: 'Good morning! A water, please.'
+
+# The unit's graded reading: only words the course has taught so far.
+reading:
+    title: Ταβέρνα «Θάλασσα»
+    text: |
+        Νίκος: Καλησπέρα!
+        Μαρία: Καλησπέρα, Νίκο! Ορίστε, ένα μικρό νερό.
+        Νίκος: Ένα ψάρι, παρακαλώ.
+        Μαρία: Ναι. Ψωμί;
+        Νίκος: Ναι, παρακαλώ. Λάδι, λεμόνι;
+        Μαρία: Ναι, ορίστε: ψωμί, λάδι, λεμόνι. Τυρί;
+        Νίκος: Όχι, μόνο ψάρι.
+        Μαρία: Ορίστε, ψάρι.
+        Νίκος: Πόσο;
+        Μαρία: Δέκα.
+        Νίκος: Ορίστε. Καληνύχτα!
+        Μαρία: Καληνύχτα, Νίκο!
+
+# The unit test: new sentences from the whole unit.
+test:
+    - id: alphabet-test-01
+      type: choose
+      prompt: Θάλασσα
+      choices: [Sea, Milk, Street]
+      answer: Sea
+
+    - id: alphabet-test-02
+      type: choose
+      from: en
+      prompt: Water
+      choices: [Νερό, Μέρα, Τυρί]
+      answer: Νερό
+
+    - id: alphabet-test-03
+      type: listen
+      mode: pick
+      text: Ένα μικρό σπίτι.
+      translation: A small house.
+      choices: [Ένα μικρό σπίτι., Ένα μικρό ψάρι., Ένα μικρό τρένο.]
+
+    - id: alphabet-test-04
+      type: listen
+      mode: type
+      text: 'Καλησπέρα!'
+      translation: 'Good evening!'
+
+    - id: alphabet-test-05
+      type: translate
+      from: en
+      prompt: 'A fish, please.'
+      answers: ['Ένα ψάρι, παρακαλώ.']
+
+    - id: alphabet-test-06
+      type: gap
+      text: ___ ώρα;
+      translation: 'What time?'
+      choices: [Τι, Πού]
+      answers: [Τι]
+
+    - id: alphabet-test-07
+      type: translate
+      prompt: Όχι τώρα.
+      answers: [Not now., 'No, not now.']
+
+    - id: alphabet-test-08
+      type: build
+      from: en
+      prompt: 'Only bread, please.'
+      answer: 'Μόνο ψωμί, παρακαλώ.'
+      distractors: [ψάρι, ορίστε]
+
+    - id: alphabet-test-09
+      type: translate
+      from: en
+      prompt: 'Good night!'
+      answers: ['Καληνύχτα!']
+
+    - id: alphabet-test-10
+      type: choose
+      from: en
+      prompt: 'A sign reads ΤΑΞΙ. Which word is it?'
+      choices: [ταξί, έξι, ψάρι]
+      answer: ταξί
