@@ -1,0 +1,690 @@
+id: shopping
+title: Shopping and money
+description: Count to a hundred, ask what things cost, buy food and clothes, and pay.
+cefr: A1
+
+words:
+    # Lesson prices
+    - { text: einundzwanzig, gloss: twenty-one }
+    - { text: zweiundzwanzig, gloss: twenty-two }
+    - { text: fünfundzwanzig, gloss: twenty-five }
+    - { text: dreißig, gloss: thirty }
+    - { text: vierzig, gloss: forty }
+    - { text: fünfundvierzig, gloss: forty-five }
+    - { text: fünfzig, gloss: fifty }
+    - { text: sechzig, gloss: sixty }
+    - { text: siebzig, gloss: seventy }
+    - { text: achtzig, gloss: eighty }
+    - { text: neunzig, gloss: ninety }
+    - { text: neunundneunzig, gloss: ninety-nine }
+    - { text: hundert, gloss: a hundred; one hundred }
+    - { text: Euro, gloss: 'der Euro: euro; euros (no plural after a number)' }
+    - { text: Cent, gloss: 'der Cent: cent' }
+    - { text: kosten, gloss: to cost; (sie) cost }
+    - { text: kostet, gloss: costs, lemma: kosten }
+    - { text: wie viel, gloss: how much }
+    - { text: viel, gloss: much; a lot }
+    - { text: teuer, gloss: expensive }
+    - { text: billig, gloss: cheap }
+
+    # Lesson supermarket
+    - { text: kaufen, gloss: 'to buy; (wir, sie, Sie) buy' }
+    - { text: kaufe, gloss: (ich) buy, lemma: kaufen }
+    - { text: kaufst, gloss: (du) buy, lemma: kaufen }
+    - { text: kauft, gloss: '(er, sie, es) buys; (ihr) buy', lemma: kaufen }
+    - { text: brauchen, gloss: 'to need; (wir, sie, Sie) need' }
+    - { text: brauche, gloss: (ich) need, lemma: brauchen }
+    - { text: brauchst, gloss: (du) need, lemma: brauchen }
+    - { text: braucht, gloss: '(er, sie, es) needs; (ihr) need', lemma: brauchen }
+    - { text: Supermarkt, gloss: 'der Supermarkt: supermarket' }
+    - { text: Kilo, gloss: 'das Kilo: kilo' }
+    - { text: Flasche, gloss: 'die Flasche: bottle' }
+    - { text: Brötchen, gloss: 'das Brötchen: bread roll; bread rolls' }
+    - { text: Tomate, gloss: 'die Tomate: tomato' }
+    - { text: Tomaten, gloss: tomatoes, lemma: Tomate }
+    - { text: Kartoffel, gloss: 'die Kartoffel: potato' }
+    - { text: Kartoffeln, gloss: potatoes, lemma: Kartoffel }
+    - { text: Ei, gloss: 'das Ei: egg' }
+    - { text: Eier, gloss: eggs, lemma: Ei }
+    - { text: sonst noch etwas, gloss: 'anything else?' }
+    - { text: sonst, gloss: else; otherwise }
+    - { text: alles, gloss: everything; all }
+
+    # Lesson clothes
+    - { text: Hose, gloss: 'die Hose: trousers; pants (one pair)' }
+    - { text: Jacke, gloss: 'die Jacke: jacket' }
+    - { text: Hemd, gloss: 'das Hemd: shirt' }
+    - { text: T-Shirt, gloss: 'das T-Shirt: T-shirt' }
+    - { text: Kleid, gloss: 'das Kleid: dress' }
+    - { text: Pullover, gloss: 'der Pullover: jumper; sweater' }
+    - { text: Schuh, gloss: 'der Schuh: shoe' }
+    - { text: Schuhe, gloss: shoes, lemma: Schuh }
+    - { text: Farbe, gloss: 'die Farbe: colour; color' }
+    - { text: welche, gloss: which; what (with die words) }
+    - { text: rot, gloss: red }
+    - { text: blau, gloss: blue }
+    - { text: grün, gloss: green }
+    - { text: schwarz, gloss: black }
+    - { text: weiß, gloss: white }
+    - { text: grau, gloss: grey; gray }
+    - { text: braun, gloss: brown }
+
+    # Lesson like-it
+    - { text: finden, gloss: 'to find; to think (of something); (wir, sie, Sie) find' }
+    - { text: finde, gloss: (ich) find; (ich) think, lemma: finden }
+    - { text: findest, gloss: (du) find; (du) think, lemma: finden }
+    - { text: findet, gloss: '(er, sie, es) finds; thinks', lemma: finden }
+    - { text: ihn, gloss: him; it (for der words) }
+    - { text: dich, gloss: you (to a friend; as an object) }
+    - { text: meinen, gloss: my (der words in the accusative), lemma: mein }
+    - { text: deinen, gloss: your (to a friend; der words in the accusative), lemma: dein }
+    - { text: für, gloss: for }
+    - { text: schön, gloss: beautiful; nice; pretty }
+    - { text: zu, gloss: too (before an adjective); to }
+    - { text: lang, gloss: long }
+    - { text: kurz, gloss: short }
+    - { text: passen, gloss: to fit; (sie) fit }
+    - { text: passt, gloss: fits, lemma: passen }
+
+    # Lesson pay
+    - { text: Kasse, gloss: 'die Kasse: till; checkout' }
+    - { text: Verkäufer, gloss: 'der Verkäufer: shop assistant (a man)' }
+    - { text: Verkäuferin, gloss: 'die Verkäuferin: shop assistant (a woman)' }
+    - { text: machen, gloss: 'to make; to do; (wir, sie, Sie) make' }
+    - { text: mache, gloss: (ich) make; (ich) do, lemma: machen }
+    - { text: machst, gloss: (du) make; (du) do, lemma: machen }
+    - { text: macht, gloss: '(er, sie, es) makes; does; comes to (a price)', lemma: machen }
+    - { text: zahle, gloss: (ich) pay, lemma: zahlen }
+    - { text: Karte, gloss: 'die Karte: card; ticket; map' }
+    - { text: bar, gloss: in cash }
+    - { text: Geld, gloss: 'das Geld: money' }
+    - { text: Tüte, gloss: 'die Tüte: bag (from a shop)' }
+
+lessons:
+    - id: prices
+      title: How much is it?
+      tip: >-
+          Above twenty, the unit comes first and joins the ten with und, all in one word:
+          einundzwanzig is one-and-twenty, fünfundvierzig five-and-forty. Thirty is dreißig,
+          with ß. For prices, Euro comes in the middle and takes no plural: 2,50 € is zwei Euro
+          fünfzig.
+      words:
+          [
+              einundzwanzig,
+              zweiundzwanzig,
+              fünfundzwanzig,
+              dreißig,
+              vierzig,
+              fünfundvierzig,
+              fünfzig,
+              sechzig,
+              siebzig,
+              achtzig,
+              neunzig,
+              neunundneunzig,
+              hundert,
+              Euro,
+              Cent,
+              kosten,
+              kostet,
+              wie viel,
+              viel,
+              teuer,
+              billig,
+          ]
+      exercises:
+          - id: prices-01
+            type: match
+            pairs:
+                - [dreißig, thirty]
+                - [vierzig, forty]
+                - [fünfzig, fifty]
+                - [neunzig, ninety]
+                - [hundert, a hundred]
+
+          - id: prices-02
+            type: choose
+            prompt: Wie viel kostet das?
+            choices: ['How much is that?', 'How old is that?', 'What is that?']
+            answer: How much is that?
+
+          - id: prices-03
+            type: translate
+            from: de
+            prompt: Das kostet zwanzig Euro.
+            answers: ['[That|It] [costs|is] [twenty|20] [euros|euro].']
+
+          - id: prices-04
+            type: gap
+            text: Der Wein kostet ___ Euro.
+            translation: The wine costs 21 euros.
+            answers: [einundzwanzig, '21']
+
+          - id: prices-05
+            type: listen
+            mode: pick
+            text: Das kostet achtzig Euro.
+            translation: That costs eighty euros.
+            choices: [Das kostet achtzig Euro., Das kostet achtzehn Euro., Das kostet acht Euro.]
+
+          - id: prices-06
+            type: build
+            from: en
+            prompt: How much does the cheese cost?
+            answer: Wie viel kostet der Käse?
+            distractors: [kosten, den]
+
+          - id: prices-07
+            type: choose
+            from: en
+            prompt: forty-five
+            choices: [fünfundvierzig, fünfundzwanzig, vierzig]
+            answer: fünfundvierzig
+
+          - id: prices-08
+            type: translate
+            from: en
+            prompt: That's very expensive!
+            answers: ['Das ist sehr teuer!']
+
+          - id: prices-09
+            type: gap
+            text: Das ist nicht teuer, das ist ___.
+            translation: That's not expensive, it's cheap.
+            choices: [billig, teuer, viel]
+            answers: [billig]
+
+          - id: prices-10
+            type: translate
+            from: de
+            prompt: Ein Kaffee kostet zwei Euro fünfzig.
+            answers: ['[A|One] coffee [costs|is] [two euros fifty|two fifty|2.50 euros|2.50].']
+
+          - id: prices-11
+            type: translate
+            from: en
+            prompt: The wine costs twenty-five euros.
+            answers: ['Der Wein kostet [fünfundzwanzig|25] Euro.']
+
+          - id: prices-12
+            type: speak
+            text: Wie viel kostet das? Neunundneunzig Euro.
+            translation: How much does that cost? Ninety-nine euros.
+
+    - id: supermarket
+      title: At the supermarket
+      tip: >-
+          A quantity goes straight before the food, with no word for of: ein Kilo Tomaten, eine
+          Flasche Wasser, zwei Brötchen. Kaufen and brauchen are regular, and what you buy or
+          need is in the accusative: Ich brauche einen Salat.
+      words:
+          [
+              kaufen,
+              kaufe,
+              kaufst,
+              kauft,
+              brauchen,
+              brauche,
+              brauchst,
+              braucht,
+              Supermarkt,
+              Kilo,
+              Flasche,
+              Brötchen,
+              Tomate,
+              Tomaten,
+              Kartoffel,
+              Kartoffeln,
+              Ei,
+              Eier,
+              sonst noch etwas,
+              sonst,
+              alles,
+          ]
+      exercises:
+          - id: supermarket-01
+            type: choose
+            prompt: Ich brauche Milch.
+            choices: [I need milk., I'm buying milk., I have milk.]
+            answer: I need milk.
+
+          - id: supermarket-02
+            type: match
+            pairs:
+                - [kaufen, to buy]
+                - [brauchen, to need]
+                - [Flasche, bottle]
+                - [Brötchen, bread roll]
+                - [alles, everything]
+
+          - id: supermarket-03
+            type: gap
+            text: Wir ___ ein Kilo Tomaten.
+            translation: We need a kilo of tomatoes.
+            choices: [brauchen, braucht, brauche]
+            answers: [brauchen]
+
+          - id: supermarket-04
+            type: translate
+            from: en
+            prompt: A bottle of water, please.
+            answers: ['Eine Flasche Wasser, bitte.']
+
+          - id: supermarket-05
+            type: build
+            from: en
+            prompt: I'm buying six bread rolls.
+            answer: Ich kaufe sechs Brötchen.
+            distractors: [kaufst, Brot]
+
+          - id: supermarket-06
+            type: listen
+            mode: type
+            text: Sonst noch etwas?
+            translation: Anything else?
+
+          - id: supermarket-07
+            type: translate
+            from: de
+            prompt: Nein, danke, das ist alles.
+            answers: ['No, [thank you|thanks], that is [all|everything|it].']
+
+          - id: supermarket-08
+            type: gap
+            text: Was ___ du?
+            translation: What do you need?
+            answers: [brauchst]
+
+          - id: supermarket-09
+            type: choose
+            from: en
+            prompt: She's buying eggs and potatoes.
+            choices: [Sie kauft Eier und Kartoffeln., Sie kauft Eier und Tomaten., Sie kauft Brot und Kartoffeln.]
+            answer: Sie kauft Eier und Kartoffeln.
+
+          - id: supermarket-10
+            type: translate
+            from: en
+            prompt: I need a kilo of apples.
+            answers: [Ich brauche ein Kilo Äpfel.]
+
+          - id: supermarket-11
+            type: translate
+            from: de
+            prompt: Paul kauft zwei Kilo Kartoffeln.
+            answers: ['Paul [buys|is buying] [two|2] [kilos|kilo|kilograms] of potatoes.']
+
+          - id: supermarket-12
+            type: speak
+            text: Ich kaufe eine Flasche Milch und zehn Eier.
+            translation: I'm buying a bottle of milk and ten eggs.
+
+    - id: clothes
+      title: Clothes and colours
+      tip: >-
+          Clothes have genders to learn too: der Pullover, die Jacke, das Hemd, and the plural
+          die Schuhe. Die Hose is one pair of trousers. After sein, a colour takes no ending: Die
+          Jacke ist rot.
+      words:
+          [
+              Hose,
+              Jacke,
+              Hemd,
+              T-Shirt,
+              Kleid,
+              Pullover,
+              Schuh,
+              Schuhe,
+              Farbe,
+              welche,
+              rot,
+              blau,
+              grün,
+              schwarz,
+              weiß,
+              grau,
+              braun,
+          ]
+      exercises:
+          - id: clothes-01
+            type: match
+            pairs:
+                - [Hose, trousers]
+                - [Jacke, jacket]
+                - [Hemd, shirt]
+                - [Kleid, dress]
+                - [Schuhe, shoes]
+
+          - id: clothes-02
+            type: match
+            pairs:
+                - [rot, red]
+                - [blau, blue]
+                - [schwarz, black]
+                - [weiß, white]
+                - [grün, green]
+
+          - id: clothes-03
+            type: choose
+            prompt: Die Hose ist schwarz.
+            choices: [The trousers are black., The trousers are blue., The jacket is black.]
+            answer: The trousers are black.
+
+          - id: clothes-04
+            type: gap
+            text: ___ Kleid ist rot.
+            translation: The dress is red.
+            choices: [Das, Die, Der]
+            answers: [Das]
+
+          - id: clothes-05
+            type: translate
+            from: de
+            prompt: Der Pullover ist grau.
+            answers: ['The [jumper|sweater|pullover] is [grey|gray].']
+
+          - id: clothes-06
+            type: build
+            from: en
+            prompt: The shoes are brown.
+            answer: Die Schuhe sind braun.
+            distractors: [ist, Schuh]
+
+          - id: clothes-07
+            type: listen
+            mode: pick
+            text: Welche Farbe hat die Jacke?
+            translation: What colour is the jacket?
+            choices: ['Welche Farbe hat die Jacke?', 'Welche Farbe hat das Hemd?', 'Wie viel kostet die Jacke?']
+
+          - id: clothes-08
+            type: translate
+            from: en
+            prompt: The T-shirt is white.
+            answers: [Das T-Shirt ist weiß.]
+
+          - id: clothes-09
+            type: gap
+            text: Die Jacke ist nicht rot, sie ist ___.
+            translation: The jacket isn't red, it's blue.
+            answers: [blau]
+
+          - id: clothes-10
+            type: choose
+            from: en
+            prompt: The shirt is white.
+            choices: [Das Hemd ist weiß., Der Hemd ist weiß., Die Hemd ist weiß.]
+            answer: Das Hemd ist weiß.
+
+          - id: clothes-11
+            type: translate
+            from: en
+            prompt: What colour are the shoes?
+            answers: ['Welche Farbe haben die Schuhe?']
+
+          - id: clothes-12
+            type: speak
+            text: Die Hose ist blau und das Hemd ist weiß.
+            translation: The trousers are blue and the shirt is white.
+
+    - id: like-it
+      title: What do you think of it?
+      tip: >-
+          Pronouns take the accusative too: der Pullover becomes ihn, while die Jacke stays sie
+          and das Hemd es. Für, for, is always followed by the accusative: für meinen Vater, für
+          dich. Zu before an adjective means too: zu lang.
+      words: [finden, finde, findest, findet, ihn, dich, meinen, deinen, für, schön, zu, lang, kurz, passen, passt]
+      exercises:
+          - id: like-it-01
+            type: choose
+            prompt: Wie findest du die Jacke?
+            choices: ['What do you think of the jacket?', 'Where is the jacket?', 'How much is the jacket?']
+            answer: What do you think of the jacket?
+
+          - id: like-it-02
+            type: gap
+            text: Wie findest du den Pullover? Ich finde ___ sehr schön.
+            translation: What do you think of the jumper? I think it's very nice.
+            choices: [ihn, er, es]
+            answers: [ihn]
+
+          - id: like-it-03
+            type: translate
+            from: de
+            prompt: Die Hose ist zu lang.
+            answers: ['The [trousers|pants] are too long.']
+
+          - id: like-it-04
+            type: match
+            pairs:
+                - [schön, beautiful]
+                - [lang, long]
+                - [kurz, short]
+                - [für, for]
+                - [passen, to fit]
+
+          - id: like-it-05
+            type: build
+            from: en
+            prompt: The jacket is for my brother.
+            answer: Die Jacke ist für meinen Bruder.
+            distractors: [mein, meine]
+
+          - id: like-it-06
+            type: listen
+            mode: type
+            text: Das Kleid passt sehr gut.
+            translation: The dress fits very well.
+
+          - id: like-it-07
+            type: gap
+            text: Ich kaufe den Pullover für ___ Vater.
+            translation: I'm buying the jumper for my father.
+            choices: [meinen, mein, meine]
+            answers: [meinen]
+
+          - id: like-it-08
+            type: translate
+            from: en
+            prompt: I think the shoes are too expensive.
+            answers: [Ich finde die Schuhe zu teuer., 'Ich finde, die Schuhe sind zu teuer.']
+
+          - id: like-it-09
+            type: choose
+            from: en
+            prompt: The shirt doesn't fit.
+            choices: [Das Hemd passt nicht., Das Hemd passt gut., Das Hemd ist nicht schön.]
+            answer: Das Hemd passt nicht.
+
+          - id: like-it-10
+            type: gap
+            text: Das Kleid ist schön. Ich nehme ___.
+            translation: The dress is lovely. I'll take it.
+            answers: [es]
+
+          - id: like-it-11
+            type: translate
+            from: de
+            prompt: Findest du den Pullover schön?
+            answers:
+                - 'Do you think the [jumper|sweater|pullover] is [nice|beautiful|pretty|lovely]?'
+                - 'Do you like the [jumper|sweater|pullover]?'
+
+          - id: like-it-12
+            type: translate
+            from: en
+            prompt: That's for you. (to a friend)
+            answers: [Das ist für dich., Es ist für dich.]
+
+          - id: like-it-13
+            type: speak
+            text: Die Jacke ist schön, aber sie ist zu kurz.
+            translation: The jacket is lovely, but it's too short.
+
+    - id: pay
+      title: At the till
+      tip: >-
+          At the till you'll hear Das macht… Euro, that comes to, and Bar oder mit Karte?, cash
+          or card? Machen, to make or to do, is regular: ich mache, du machst, er macht.
+      words: [Kasse, Verkäufer, Verkäuferin, machen, mache, machst, macht, zahle, Karte, bar, Geld, Tüte]
+      exercises:
+          - id: pay-01
+            type: choose
+            prompt: Bar oder mit Karte?
+            choices: ['Cash or card?', 'Together or separately?', 'Anything else?']
+            answer: Cash or card?
+
+          - id: pay-02
+            type: match
+            pairs:
+                - [Karte, card]
+                - [Geld, money]
+                - [Tüte, bag]
+                - [Kasse, till]
+                - [bar, in cash]
+
+          - id: pay-03
+            type: gap
+            text: Das ___ zwölf Euro.
+            translation: That comes to twelve euros.
+            choices: [macht, mache, machst]
+            answers: [macht]
+
+          - id: pay-04
+            type: translate
+            from: de
+            prompt: Ich zahle mit Karte.
+            answers: ['I [pay|will pay|am paying] [by|with] card.']
+
+          - id: pay-05
+            type: build
+            from: en
+            prompt: I'm paying in cash.
+            answer: Ich zahle bar.
+            distractors: [zahlen, Karte]
+
+          - id: pay-06
+            type: listen
+            mode: pick
+            text: Brauchen Sie eine Tüte?
+            translation: Do you need a bag?
+            choices: ['Brauchen Sie eine Tüte?', 'Brauchen Sie eine Karte?', 'Haben Sie eine Tüte?']
+
+          - id: pay-07
+            type: translate
+            from: en
+            prompt: That comes to thirty euros.
+            answers: ['Das macht [dreißig|30] Euro.']
+
+          - id: pay-08
+            type: gap
+            text: Ich habe kein ___.
+            translation: I have no money.
+            answers: [Geld]
+
+          - id: pay-09
+            type: translate
+            from: en
+            prompt: Where is the till?
+            answers: ['Wo ist die Kasse?']
+
+          - id: pay-10
+            type: choose
+            from: en
+            prompt: What are you doing? (to a friend)
+            choices: ['Was machst du?', 'Was macht du?', 'Was mache du?']
+            answer: Was machst du?
+
+          - id: pay-11
+            type: translate
+            from: de
+            prompt: Nein, danke, ich brauche keine Tüte.
+            answers: ["No, [thank you|thanks], I [don't need a|need no] bag."]
+
+          - id: pay-12
+            type: speak
+            text: Das macht neunzehn Euro. Bar oder mit Karte?
+            translation: That comes to nineteen euros. Cash or card?
+
+reading:
+    title: Ein Pullover für Max
+    text: |
+        Mia und Lena sind in Leipzig. Mia kauft einen Pullover für Max. Max ist ihr Bruder.
+        Lena: Wie findest du den Pullover hier? Er ist blau.
+        Mia: Ich finde ihn schön, aber er ist zu groß. Max ist klein.
+        Lena: Und der hier? Er ist grün und nicht so groß.
+        Mia: Ja, der ist schön! Wie viel kostet er?
+        Lena: Fünfundvierzig Euro.
+        Mia: Das ist nicht billig, aber auch nicht zu teuer. Ich nehme ihn.
+        Verkäuferin: Das macht fünfundvierzig Euro. Brauchen Sie eine Tüte?
+        Mia: Nein, danke. Ich zahle mit Karte.
+        Verkäuferin: Danke schön!
+        Lena: Und jetzt? Ich habe Hunger!
+        Mia: Ich auch. Ich möchte einen Kaffee und einen Kuchen. Und du?
+        Lena: Ich nehme eine Suppe und ein Wasser.
+
+test:
+    - id: shopping-test-01
+      type: choose
+      from: en
+      prompt: ninety-nine
+      choices: [neunundneunzig, neunzig, neunzehn]
+      answer: neunundneunzig
+
+    - id: shopping-test-02
+      type: translate
+      from: en
+      prompt: How much does the dress cost?
+      answers: ['Wie viel kostet das Kleid?', 'Was kostet das Kleid?']
+
+    - id: shopping-test-03
+      type: gap
+      text: Ich finde den Pullover schön. Ich nehme ___.
+      translation: I like the jumper. I'll take it.
+      choices: [ihn, er, sie]
+      answers: [ihn]
+
+    - id: shopping-test-04
+      type: build
+      from: en
+      prompt: We need a bottle of milk.
+      answer: Wir brauchen eine Flasche Milch.
+      distractors: [braucht, einen]
+
+    - id: shopping-test-05
+      type: translate
+      from: de
+      prompt: Die Schuhe sind zu teuer.
+      answers: ['The shoes are too expensive.']
+
+    - id: shopping-test-06
+      type: gap
+      text: Das T-Shirt ist für ___ Bruder.
+      translation: The T-shirt is for your brother. (to a friend)
+      choices: [deinen, dein, deine]
+      answers: [deinen]
+
+    - id: shopping-test-07
+      type: listen
+      mode: type
+      text: Das macht sechzig Euro.
+      translation: That comes to sixty euros.
+      answers: [Das macht 60 Euro.]
+
+    - id: shopping-test-08
+      type: choose
+      prompt: Welche Farbe hat das Hemd?
+      choices: ['What colour is the shirt?', 'How much is the shirt?', 'Does the shirt fit?']
+      answer: What colour is the shirt?
+
+    - id: shopping-test-09
+      type: translate
+      from: en
+      prompt: I'm paying by card.
+      answers: [Ich zahle mit Karte.]
+
+    - id: shopping-test-10
+      type: gap
+      text: Die Jacke ___ nicht.
+      translation: The jacket doesn't fit.
+      answers: [passt]
