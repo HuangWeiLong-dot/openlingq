@@ -13,7 +13,7 @@ words:
     - { text: λέμε, gloss: we say; we talk, lemma: λέω }
     - { text: λέω, gloss: I say; to say; to tell }
     - { text: καλό βράδυ, gloss: have a good evening }
-    - { text: καλό, gloss: good (with neuter words) }
+    - { text: καλό, gloss: good (with neuter words), lemma: καλός }
     - { text: βράδυ, gloss: evening }
 
     # Lesson names

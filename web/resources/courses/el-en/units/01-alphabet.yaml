@@ -22,7 +22,7 @@ words:
     - { text: τρένο, gloss: train }
     - { text: μετρό, gloss: metro; underground; subway }
     - { text: ταβέρνα, gloss: taverna; tavern }
-    - { text: μικρό, gloss: small; little (with neuter words) }
+    - { text: μικρό, gloss: small; little (with neuter words), lemma: μικρός }
     - { text: βροχή, gloss: rain }
     - { text: όχι, gloss: no; not }
 
