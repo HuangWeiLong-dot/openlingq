@@ -11,6 +11,9 @@ Un curso guiado es una carpeta de archivos YAML en `web/resources/courses/`. Est
 web/resources/courses/
 └── es-en/                  the course id: language taught, then the language it is taught from
     ├── course.yaml         the course, and the order of its units
+    ├── i18n/
+    │   ├── fr.yaml         its titles, descriptions and tips in French
+    │   └── es.yaml         … and in Spanish
     └── units/
         ├── 01-first-words.yaml
         ├── 02-family.yaml
@@ -248,6 +251,31 @@ Quien aprende lee `text` en voz alta. `answers` puede añadir otras frases corre
   text: Hola, buenas tardes.
   translation: Hello, good afternoon.
 ```
+
+## Traducciones
+
+Los ejercicios de un curso están escritos en su idioma de origen, y así se quedan. Lo que los rodea, la descripción del curso, los títulos y descripciones de sus unidades, los títulos de sus lecciones y sus consejos, se muestra en el idioma de la interfaz del alumno cuando el curso tiene una traducción para él. Cada traducción es un archivo `i18n/<locale>.yaml`, para cada idioma de la interfaz salvo el de origen (`fr` y `es` para un curso desde el inglés), ordenado por id de unidad y de lección:
+
+```yaml
+# web/resources/courses/es-en/i18n/fr.yaml
+description: De votre premier hola aux conversations de tous les jours. Pour les grands débutants, jusqu’au niveau A2.
+units:
+    first-words:            # the unit's id
+        title: Premiers mots
+        description: Dire bonjour et au revoir, donner son nom, dire d’où l’on vient et demander comment ça va.
+        lessons:
+            hello:          # the lesson's id
+                title: Bonjour et au revoir
+                tip: >-
+                    En espagnol, les questions et les exclamations s’ouvrent par un signe à l’envers…
+```
+
+- Omite `title` cuando el curso lleva el nombre de su idioma (`Spanish`): la aplicación muestra entonces el nombre del idioma en el idioma de la interfaz (*Espagnol*, *Español*). Ponlo para cualquier otro título.
+- Traduce un consejo entero, y deja sus ejemplos en el idioma que se enseña tal como están.
+- En francés, pon un espacio de no separación (U+00A0) antes de `:` y dentro de « », y uno estrecho (U+202F) antes de `;`, `?` y `!`. En español, abre las preguntas y las exclamaciones con ¿ y ¡.
+- Cuando cambie el texto en inglés, cambia también las traducciones: la importación compara todos los archivos del curso, traducciones incluidas.
+
+El validador avisa de un archivo, una unidad, una lección o un campo que faltan, y de los espacios normales en la tipografía francesa; falla con una unidad o una lección desconocida, un consejo para una lección que no lo tiene, un texto vacío, un archivo para el propio idioma del curso o para un idioma que la interfaz no tiene. Las aplicaciones y la API reciben estos textos en el idioma de la cabecera `Accept-Language`.
 
 ## Trampas del YAML
 

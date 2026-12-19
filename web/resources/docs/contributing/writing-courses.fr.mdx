@@ -11,6 +11,9 @@ Un cours guidé est un dossier de fichiers YAML dans `web/resources/courses/`. C
 web/resources/courses/
 └── es-en/                  the course id: language taught, then the language it is taught from
     ├── course.yaml         the course, and the order of its units
+    ├── i18n/
+    │   ├── fr.yaml         its titles, descriptions and tips in French
+    │   └── es.yaml         … and in Spanish
     └── units/
         ├── 01-first-words.yaml
         ├── 02-family.yaml
@@ -248,6 +251,31 @@ L’apprenant lit `text` à voix haute. `answers` peut ajouter d’autres phrase
   text: Hola, buenas tardes.
   translation: Hello, good afternoon.
 ```
+
+## Traductions
+
+Les exercices d’un cours sont écrits dans sa langue source, et le restent. Ce qui les entoure, la description du cours, les titres et descriptions de ses unités, les titres de ses leçons et leurs astuces, s’affiche dans la langue de l’interface de l’apprenant quand le cours a une traduction pour elle. Chaque traduction est un fichier `i18n/<locale>.yaml`, pour chaque langue de l’interface sauf la langue source (`fr` et `es` pour un cours depuis l’anglais), rangé par identifiant d’unité et de leçon :
+
+```yaml
+# web/resources/courses/es-en/i18n/fr.yaml
+description: De votre premier hola aux conversations de tous les jours. Pour les grands débutants, jusqu’au niveau A2.
+units:
+    first-words:            # the unit's id
+        title: Premiers mots
+        description: Dire bonjour et au revoir, donner son nom, dire d’où l’on vient et demander comment ça va.
+        lessons:
+            hello:          # the lesson's id
+                title: Bonjour et au revoir
+                tip: >-
+                    En espagnol, les questions et les exclamations s’ouvrent par un signe à l’envers…
+```
+
+- Omettez `title` quand le cours porte le nom de sa langue (`Spanish`) : l’application affiche alors le nom de la langue dans la langue de l’interface (*Espagnol*, *Español*). Donnez-le pour tout autre titre.
+- Traduisez une astuce en entier, et gardez ses exemples dans la langue enseignée tels quels.
+- En français, mettez une espace insécable (U+00A0) avant `:` et à l’intérieur des « », et une espace fine insécable (U+202F) avant `;`, `?` et `!`. En espagnol, ouvrez les questions et les exclamations par ¿ et ¡.
+- Quand le texte anglais change, changez aussi les traductions : l’import compare tous les fichiers du cours, traductions comprises.
+
+Le validateur avertit d’un fichier, d’une unité, d’une leçon ou d’un champ manquants, et des espaces ordinaires de la typographie française ; il échoue sur une unité ou une leçon inconnue, une astuce pour une leçon qui n’en a pas, un texte vide, un fichier pour la langue du cours lui-même ou pour une langue que l’interface n’a pas. Les applications et l’API reçoivent ces textes dans la langue de l’en-tête `Accept-Language`.
 
 ## Pièges du YAML
 

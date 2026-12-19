@@ -11,6 +11,9 @@ A guided course is a folder of YAML files in `web/resources/courses/`. This page
 web/resources/courses/
 └── es-en/                  the course id: language taught, then the language it is taught from
     ├── course.yaml         the course, and the order of its units
+    ├── i18n/
+    │   ├── fr.yaml         its titles, descriptions and tips in French
+    │   └── es.yaml         … and in Spanish
     └── units/
         ├── 01-first-words.yaml
         ├── 02-family.yaml
@@ -246,6 +249,31 @@ The learner reads `text` aloud. `answers` may add other right sentences.
   text: Hola, buenas tardes.
   translation: Hello, good afternoon.
 ```
+
+## Translations
+
+The exercises of a course are written in its source language, and stay so. What is around them, the course's description, the titles and descriptions of its units, the titles of its lessons and their tips, is shown in the learner's interface language when the course has a translation for it. Each translation is a file `i18n/<locale>.yaml`, for every interface language but the source language (`fr` and `es` for a course from English), keyed by unit and lesson id:
+
+```yaml
+# web/resources/courses/es-en/i18n/fr.yaml
+description: De votre premier hola aux conversations de tous les jours. Pour les grands débutants, jusqu’au niveau A2.
+units:
+    first-words:            # the unit's id
+        title: Premiers mots
+        description: Dire bonjour et au revoir, donner son nom, dire d’où l’on vient et demander comment ça va.
+        lessons:
+            hello:          # the lesson's id
+                title: Bonjour et au revoir
+                tip: >-
+                    En espagnol, les questions et les exclamations s’ouvrent par un signe à l’envers…
+```
+
+- Leave out `title` when the course is named after its language (`Spanish`): the app then shows the language's name in the interface language (*Espagnol*, *Español*). Give it for any other title.
+- Translate a tip in full, and keep its examples in the language taught exactly as they are.
+- In French, put a no-break space (U+00A0) before `:` and inside « », and a narrow one (U+202F) before `;`, `?` and `!`. In Spanish, open questions and exclamations with ¿ and ¡.
+- When the English text changes, change the translations too: the import compares every file of the course, translations included.
+
+The validator warns about a missing file, unit, lesson or field, and about plain spaces in French typography; it fails on an unknown unit or lesson, a tip for a lesson that has none, a blank text, a file for the course's own language or for a language the interface doesn't have. The apps and the API get these texts in the language of the `Accept-Language` header.
 
 ## YAML pitfalls
 
