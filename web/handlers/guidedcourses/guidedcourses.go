@@ -6,6 +6,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/actions"
+	"app/i18n"
 	"app/models"
 )
 
@@ -19,7 +20,7 @@ type Catalogue struct {
 func Index(r *web.Request) *web.Response {
 	user := models.CurrentUser(r)
 
-	courses, err := actions.GuidedCourses(r, user)
+	courses, err := actions.GuidedCourses(r, user, string(i18n.FromRequest(r)))
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -49,7 +50,7 @@ func Show(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
-	path, err := actions.CoursePath(r, user, course)
+	path, err := actions.CoursePath(r, user, course, string(i18n.FromRequest(r)))
 	if err != nil {
 		return web.Fail(err)
 	}

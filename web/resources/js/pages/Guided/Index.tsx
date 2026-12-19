@@ -68,7 +68,7 @@ function CourseCard({ course }: { course: CourseSummary }) {
             className="w-full"
             title={
                 <Link href={`/guided/courses/${course.slug}`} className="hover:underline">
-                    <span lang="en">{course.title}</span>
+                    {course.title}
                 </Link>
             }
             description={course.description}

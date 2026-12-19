@@ -33,4 +33,5 @@ var All = []db.Migration{
 	{Name: "2026_12_18_100008_create_guided_answers_table", Run: createGuidedAnswersTable},
 	{Name: "2026_12_18_100009_create_study_days_table", Run: createStudyDaysTable},
 	{Name: "2026_12_18_100010_add_study_goals_to_users_table", Run: addStudyGoalsToUsersTable},
+	{Name: "2026_12_19_100000_add_translations_to_guided_tables", Run: addTranslationsToGuidedTables},
 }

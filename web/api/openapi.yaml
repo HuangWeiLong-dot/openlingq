@@ -12,6 +12,14 @@ info:
         Errors are JSON. Validation errors answer 422 with
         `{ "message": "...", "errors": { "field": ["..."] } }`, in the language of
         the `Accept-Language` header (en, fr or es).
+
+        The guided courses answer in that language too: the titles and
+        descriptions of courses and units, and the titles and tips of lessons,
+        come translated where the course has a translation, and as written
+        (English) where it doesn't. A course named after its language takes
+        that language's name (Italien, Italiano). The exercises, their
+        glosses, readings and answers don't change: they are in the language
+        taught and the one it is taught from.
     license:
         name: AGPL-3.0-only
 servers:
@@ -1086,8 +1094,8 @@ components:
                 slug: { type: string, examples: [es-en] }
                 language: { type: string, description: The language taught. }
                 source_language: { type: string, description: The language it is taught from. }
-                title: { type: string }
-                description: { type: string }
+                title: { type: string, description: 'In the Accept-Language language, such as Espagnol for fr.' }
+                description: { type: string, description: In the Accept-Language language where translated. }
                 cefr: { type: string, examples: [A1–A2] }
         CourseSummary:
             allOf:
@@ -1104,7 +1112,7 @@ components:
             required: [slug, title, language, lessons_count, completed_count, next]
             properties:
                 slug: { type: string }
-                title: { type: string }
+                title: { type: string, description: In the Accept-Language language where translated. }
                 language: { type: string }
                 lessons_count: { type: integer }
                 completed_count: { type: integer }
@@ -1118,7 +1126,7 @@ components:
             properties:
                 id: { type: integer }
                 slug: { type: string }
-                title: { type: string }
+                title: { type: string, description: In the Accept-Language language where translated. }
                 position: { type: integer }
                 state: { type: string, enum: [locked, available, completed] }
                 tested_out: { type: boolean, description: Completed by passing the unit test. }
@@ -1144,15 +1152,15 @@ components:
                 id: { type: integer }
                 slug: { type: string }
                 position: { type: integer }
-                title: { type: string }
-                description: { type: string }
+                title: { type: string, description: In the Accept-Language language where translated. }
+                description: { type: string, description: In the Accept-Language language where translated. }
                 cefr: { type: string }
                 state: { type: string, enum: [locked, available, completed] }
                 words_count: { type: integer }
                 lessons:
                     type: array
                     items: { $ref: '#/components/schemas/PathLesson' }
-                reading_title: { type: string }
+                reading_title: { type: string, description: In the language taught. }
                 reading_lesson_id:
                     description: The library lesson of the reading, once opened.
                     type: [integer, 'null']
@@ -1220,15 +1228,19 @@ components:
                     type: object
                     properties:
                         id: { type: integer }
-                        title: { type: string }
+                        title: { type: string, description: In the Accept-Language language where translated. }
                 lesson:
                     description: Null for a unit test.
                     oneOf:
                         - type: object
                           properties:
                               id: { type: integer }
-                              title: { type: string }
-                              tip: { type: [string, 'null'], description: A short grammar or usage note to show first. }
+                              title: { type: string, description: In the Accept-Language language where translated. }
+                              tip:
+                                  type: [string, 'null']
+                                  description: >-
+                                      A short grammar or usage note to show first, in the Accept-Language language
+                                      where translated. Its examples stay in the language taught.
                         - type: 'null'
                 new_words:
                     description: The words the lesson teaches, to show before it starts.

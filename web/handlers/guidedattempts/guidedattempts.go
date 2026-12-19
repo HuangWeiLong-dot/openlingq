@@ -46,7 +46,7 @@ func Store(r *web.Request) *web.Response {
 		if err != nil {
 			return web.Fail(err)
 		}
-		view, err = actions.StartLesson(r, user, lesson)
+		view, err = actions.StartLesson(r, user, lesson, string(i18n.FromRequest(r)))
 		if errors.Is(err, actions.ErrLessonLocked) {
 			return web.Abortf(http.StatusForbidden, "%s", i18n.T(r).GuidedLessonLocked)
 		}
@@ -58,7 +58,7 @@ func Store(r *web.Request) *web.Response {
 		if err != nil {
 			return web.Fail(err)
 		}
-		if view, err = actions.StartTest(r, user, unit); err != nil {
+		if view, err = actions.StartTest(r, user, unit, string(i18n.FromRequest(r))); err != nil {
 			return web.Fail(err)
 		}
 	}
@@ -78,7 +78,7 @@ func Show(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	view, err := actions.ShowAttempt(r, attempt)
+	view, err := actions.ShowAttempt(r, attempt, string(i18n.FromRequest(r)))
 	if err != nil {
 		return web.Fail(err)
 	}

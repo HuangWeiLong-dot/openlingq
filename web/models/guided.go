@@ -12,16 +12,19 @@ import (
 // GuidedCourse is a course imported from resources/courses: a path of units
 // for beginners, taught from another language.
 type GuidedCourse struct {
-	ID             int64     `json:"id"`
-	Slug           string    `json:"slug"`
-	Language       string    `json:"language"`
-	SourceLanguage string    `json:"source_language"`
-	Title          string    `json:"title"`
-	Description    string    `json:"description"`
-	CEFR           string    `json:"cefr" db:"cefr"`
-	ContentHash    string    `json:"-"`
-	CreatedAt      time.Time `json:"-"`
-	UpdatedAt      time.Time `json:"-"`
+	ID             int64  `json:"id"`
+	Slug           string `json:"slug"`
+	Language       string `json:"language"`
+	SourceLanguage string `json:"source_language"`
+	Title          string `json:"title"`
+	Description    string `json:"description"`
+	CEFR           string `json:"cefr" db:"cefr"`
+	ContentHash    string `json:"-"`
+	// Translations hold the title and description in the other interface
+	// languages; In picks one.
+	Translations db.JSON[guided.Texts] `json:"-"`
+	CreatedAt    time.Time             `json:"-"`
+	UpdatedAt    time.Time             `json:"-"`
 
 	Units []GuidedUnit `json:"units,omitzero" model:"has_many"`
 }
@@ -37,6 +40,7 @@ type GuidedUnit struct {
 	Words          db.JSON[[]guided.Word] `json:"-"`
 	ReadingTitle   string                 `json:"reading_title"`
 	ReadingText    string                 `json:"-"`
+	Translations   db.JSON[guided.Texts]  `json:"-"`
 	CreatedAt      time.Time              `json:"-"`
 	UpdatedAt      time.Time              `json:"-"`
 
@@ -44,18 +48,19 @@ type GuidedUnit struct {
 }
 
 type GuidedLesson struct {
-	ID             int64             `json:"id"`
-	GuidedCourseID int64             `json:"-"`
-	GuidedUnitID   int64             `json:"unit_id"`
-	Slug           string            `json:"slug"`
-	Position       int64             `json:"position"`
-	Title          string            `json:"title"`
-	Tip            *string           `json:"tip"`
-	Words          db.JSON[[]string] `json:"-"`
-	CreatedAt      time.Time         `json:"-"`
-	UpdatedAt      time.Time         `json:"-"`
-	Exercises      []GuidedExercise  `json:"-" model:"has_many"`
-	ExercisesCount *int              `json:"exercises_count,omitzero" model:"count"`
+	ID             int64                 `json:"id"`
+	GuidedCourseID int64                 `json:"-"`
+	GuidedUnitID   int64                 `json:"unit_id"`
+	Slug           string                `json:"slug"`
+	Position       int64                 `json:"position"`
+	Title          string                `json:"title"`
+	Tip            *string               `json:"tip"`
+	Words          db.JSON[[]string]     `json:"-"`
+	Translations   db.JSON[guided.Texts] `json:"-"`
+	CreatedAt      time.Time             `json:"-"`
+	UpdatedAt      time.Time             `json:"-"`
+	Exercises      []GuidedExercise      `json:"-" model:"has_many"`
+	ExercisesCount *int                  `json:"exercises_count,omitzero" model:"count"`
 }
 
 type GuidedExercise struct {
@@ -69,6 +74,47 @@ type GuidedExercise struct {
 	Data           db.JSON[guided.Exercise] `json:"-"`
 	CreatedAt      time.Time                `json:"-"`
 	UpdatedAt      time.Time                `json:"-"`
+}
+
+// In is the course with its title and description in an interface language,
+// as written where it has no translation into it.
+func (c GuidedCourse) In(locale string) GuidedCourse {
+	if text, ok := c.Translations.V[locale]; ok {
+		c.Title = translated(text.Title, c.Title)
+		c.Description = translated(text.Description, c.Description)
+	}
+
+	return c
+}
+
+// In is the unit with its title and description in an interface language.
+func (u GuidedUnit) In(locale string) GuidedUnit {
+	if text, ok := u.Translations.V[locale]; ok {
+		u.Title = translated(text.Title, u.Title)
+		u.Description = translated(text.Description, u.Description)
+	}
+
+	return u
+}
+
+// In is the lesson with its title and tip in an interface language.
+func (l GuidedLesson) In(locale string) GuidedLesson {
+	if text, ok := l.Translations.V[locale]; ok {
+		l.Title = translated(text.Title, l.Title)
+		if l.Tip != nil && text.Tip != "" {
+			l.Tip = &text.Tip
+		}
+	}
+
+	return l
+}
+
+func translated(text, original string) string {
+	if text != "" {
+		return text
+	}
+
+	return original
 }
 
 // GuidedEnrollment records that a user started a course.

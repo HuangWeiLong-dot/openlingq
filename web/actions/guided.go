@@ -1,6 +1,7 @@
 package actions
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -13,6 +14,8 @@ import (
 	"go.laravel.com/date"
 	"go.laravel.com/db"
 	"go.laravel.com/model"
+	"golang.org/x/text/collate"
+	"golang.org/x/text/language"
 
 	"app/guided"
 	"app/models"
@@ -77,20 +80,30 @@ func importCourse(ctx context.Context, course guided.Course, force bool) (Import
 		return result, nil
 	}
 
+	courseTexts := guided.Texts{}
+	for _, locale := range course.TranslatedLocales() {
+		courseTexts[locale] = course.TextIn(locale)
+	}
 	if err := model.Update(ctx, &row, db.Values{
 		"language": course.Language, "source_language": course.From, "title": course.Title,
 		"description": course.Description, "cefr": course.CEFR, "content_hash": course.Hash,
+		"translations": db.NewJSON(courseTexts),
 	}); err != nil {
 		return result, err
 	}
 
 	var unitSlugs, lessonSlugs, exerciseSlugs []string
 	for u, unit := range course.Units {
+		unitTexts := guided.Texts{}
+		for _, locale := range course.TranslatedLocales() {
+			unitTexts[locale] = course.UnitTextIn(unit, locale)
+		}
 		unitRow, _, err := model.UpdateOrCreate[models.GuidedUnit](ctx,
 			db.Values{"guided_course_id": row.ID, "slug": unit.ID},
 			db.Values{
 				"position": u + 1, "title": unit.Title, "description": unit.Description, "cefr": unit.CEFR,
 				"words": db.NewJSON(unit.Words), "reading_title": unit.Reading.Title, "reading_text": unit.Reading.Text,
+				"translations": db.NewJSON(unitTexts),
 			},
 		)
 		if err != nil {
@@ -100,9 +113,14 @@ func importCourse(ctx context.Context, course guided.Course, force bool) (Import
 		result.Units++
 
 		for l, lesson := range unit.Lessons {
+			lessonTexts := guided.Texts{}
+			for _, locale := range course.TranslatedLocales() {
+				lessonTexts[locale] = course.LessonTextIn(unit, lesson, locale)
+			}
 			values := db.Values{
 				"guided_unit_id": unitRow.ID, "position": l + 1, "title": lesson.Title,
 				"tip": nilIfBlank(lesson.Tip), "words": db.NewJSON(nonNil(lesson.Words)),
+				"translations": db.NewJSON(lessonTexts),
 			}
 			lessonRow, _, err := model.UpdateOrCreate[models.GuidedLesson](ctx,
 				db.Values{"guided_course_id": row.ID, "slug": lesson.ID}, values)
@@ -164,10 +182,11 @@ type CourseSummary struct {
 	Enrolled  bool `json:"enrolled"`
 }
 
-// GuidedCourses lists every imported course, the user's study language first.
-func GuidedCourses(ctx context.Context, user *models.User) ([]CourseSummary, error) {
-	return db.Select[CourseSummary](ctx, `
-		select c.id, c.slug, c.language, c.source_language, c.title, c.description, c.cefr,
+// GuidedCourses lists every imported course in an interface language, the
+// user's study language first, then by title.
+func GuidedCourses(ctx context.Context, user *models.User, locale string) ([]CourseSummary, error) {
+	courses, err := db.Select[CourseSummary](ctx, `
+		select c.id, c.slug, c.language, c.source_language, c.title, c.description, c.cefr, c.translations,
 			(select count(*) from guided_units u where u.guided_course_id = c.id) as units,
 			(select count(*) from guided_lessons l where l.guided_course_id = c.id) as lessons,
 			(select count(*) from guided_lesson_completions lc
@@ -175,8 +194,33 @@ func GuidedCourses(ctx context.Context, user *models.User) ([]CourseSummary, err
 				where l.guided_course_id = c.id and lc.user_id = ?) as completed,
 			exists(select 1 from guided_enrollments e where e.guided_course_id = c.id and e.user_id = ?) as enrolled
 		from guided_courses c
-		order by (c.language = ?) desc, c.title, c.id`,
-		user.ID, user.ID, user.Language())
+		order by c.id`,
+		user.ID, user.ID)
+	if err != nil {
+		return nil, err
+	}
+
+	for i := range courses {
+		courses[i].GuidedCourse = courses[i].In(locale)
+	}
+	titles := collate.New(language.Make(locale))
+	slices.SortStableFunc(courses, func(a, b CourseSummary) int {
+		if first := cmp.Compare(boolRank(b.Language == user.Language()), boolRank(a.Language == user.Language())); first != 0 {
+			return first
+		}
+
+		return titles.CompareString(a.Title, b.Title)
+	})
+
+	return courses, nil
+}
+
+func boolRank(b bool) int {
+	if b {
+		return 1
+	}
+
+	return 0
 }
 
 // Lesson and unit states on the path.
@@ -226,10 +270,11 @@ func FindGuidedCourse(ctx context.Context, slug string) (models.GuidedCourse, er
 	return model.Query[models.GuidedCourse]().WhereEq("slug", slug).First(ctx)
 }
 
-// CoursePath reads a course's units and lessons with what the user has done:
-// lessons open one after the other, the first one not done being the next.
-func CoursePath(ctx context.Context, user *models.User, course models.GuidedCourse) (Path, error) {
-	path := Path{Course: course, Units: []PathUnit{}}
+// CoursePath reads a course's units and lessons with what the user has done,
+// in an interface language: lessons open one after the other, the first one
+// not done being the next.
+func CoursePath(ctx context.Context, user *models.User, course models.GuidedCourse, locale string) (Path, error) {
+	path := Path{Course: course.In(locale), Units: []PathUnit{}}
 
 	units, err := model.Query[models.GuidedUnit]().WhereEq("guided_course_id", course.ID).OrderBy("position").Get(ctx)
 	if err != nil {
@@ -260,6 +305,7 @@ func CoursePath(ctx context.Context, user *models.User, course models.GuidedCour
 	}
 
 	for _, unit := range units {
+		unit = unit.In(locale)
 		pathUnit := PathUnit{
 			ID: unit.ID, Slug: unit.Slug, Position: unit.Position, Title: unit.Title,
 			Description: unit.Description, CEFR: unit.CEFR, Words: len(unit.Words.V),
@@ -276,6 +322,7 @@ func CoursePath(ctx context.Context, user *models.User, course models.GuidedCour
 			if lesson.GuidedUnitID != unit.ID {
 				continue
 			}
+			lesson = lesson.In(locale)
 			p := PathLesson{ID: lesson.ID, Slug: lesson.Slug, Title: lesson.Title, Position: lesson.Position, State: Locked}
 			if lesson.ExercisesCount != nil {
 				p.Exercises = *lesson.ExercisesCount
@@ -351,12 +398,12 @@ type AttemptLesson struct {
 }
 
 // StartLesson begins playing a lesson the user has reached.
-func StartLesson(ctx context.Context, user *models.User, lesson models.GuidedLesson) (AttemptView, error) {
+func StartLesson(ctx context.Context, user *models.User, lesson models.GuidedLesson, locale string) (AttemptView, error) {
 	course, err := model.Find[models.GuidedCourse](ctx, lesson.GuidedCourseID)
 	if err != nil {
 		return AttemptView{}, err
 	}
-	path, err := CoursePath(ctx, user, course)
+	path, err := CoursePath(ctx, user, course, locale)
 	if err != nil {
 		return AttemptView{}, err
 	}
@@ -369,12 +416,12 @@ func StartLesson(ctx context.Context, user *models.User, lesson models.GuidedLes
 		return AttemptView{}, err
 	}
 
-	return startAttempt(ctx, user, course, lesson.GuidedUnitID, &lesson, models.LessonAttempt, exercises, rand.Uint64())
+	return startAttempt(ctx, user, course, lesson.GuidedUnitID, &lesson, models.LessonAttempt, exercises, rand.Uint64(), locale)
 }
 
 // StartTest begins a unit's test, which any unit not yet done offers: passing
 // it completes the unit and the ones before it.
-func StartTest(ctx context.Context, user *models.User, unit models.GuidedUnit) (AttemptView, error) {
+func StartTest(ctx context.Context, user *models.User, unit models.GuidedUnit, locale string) (AttemptView, error) {
 	course, err := model.Find[models.GuidedCourse](ctx, unit.GuidedCourseID)
 	if err != nil {
 		return AttemptView{}, err
@@ -409,10 +456,10 @@ func StartTest(ctx context.Context, user *models.User, unit models.GuidedUnit) (
 		drawn = guided.DrawTest(ordered, seed)
 	}
 
-	return startAttempt(ctx, user, course, unit.ID, nil, models.TestAttempt, drawn, seed)
+	return startAttempt(ctx, user, course, unit.ID, nil, models.TestAttempt, drawn, seed, locale)
 }
 
-func startAttempt(ctx context.Context, user *models.User, course models.GuidedCourse, unitID int64, lesson *models.GuidedLesson, kind models.AttemptKind, exercises []models.GuidedExercise, seed uint64) (AttemptView, error) {
+func startAttempt(ctx context.Context, user *models.User, course models.GuidedCourse, unitID int64, lesson *models.GuidedLesson, kind models.AttemptKind, exercises []models.GuidedExercise, seed uint64, locale string) (AttemptView, error) {
 	attempt := models.GuidedAttempt{
 		UserID:         user.ID,
 		GuidedCourseID: course.ID,
@@ -428,11 +475,11 @@ func startAttempt(ctx context.Context, user *models.User, course models.GuidedCo
 		return AttemptView{}, err
 	}
 
-	return attemptView(ctx, attempt, course, lesson, exercises)
+	return attemptView(ctx, attempt, course, lesson, exercises, locale)
 }
 
 // ShowAttempt reads back an attempt, to resume it after a reload.
-func ShowAttempt(ctx context.Context, attempt models.GuidedAttempt) (AttemptView, error) {
+func ShowAttempt(ctx context.Context, attempt models.GuidedAttempt, locale string) (AttemptView, error) {
 	course, err := model.Find[models.GuidedCourse](ctx, attempt.GuidedCourseID)
 	if err != nil {
 		return AttemptView{}, err
@@ -450,10 +497,10 @@ func ShowAttempt(ctx context.Context, attempt models.GuidedAttempt) (AttemptView
 		return AttemptView{}, err
 	}
 
-	return attemptView(ctx, attempt, course, lesson, exercises)
+	return attemptView(ctx, attempt, course, lesson, exercises, locale)
 }
 
-func attemptView(ctx context.Context, attempt models.GuidedAttempt, course models.GuidedCourse, lesson *models.GuidedLesson, exercises []models.GuidedExercise) (AttemptView, error) {
+func attemptView(ctx context.Context, attempt models.GuidedAttempt, course models.GuidedCourse, lesson *models.GuidedLesson, exercises []models.GuidedExercise, locale string) (AttemptView, error) {
 	content, err := courseContent(ctx, course)
 	if err != nil {
 		return AttemptView{}, err
@@ -468,14 +515,15 @@ func attemptView(ctx context.Context, attempt models.GuidedAttempt, course model
 	view := AttemptView{
 		ID:        attempt.ID,
 		Kind:      attempt.Kind,
-		Course:    course,
-		Unit:      AttemptUnit{ID: unit.ID, Title: unit.Title},
+		Course:    course.In(locale),
+		Unit:      AttemptUnit{ID: unit.ID, Title: unit.In(locale).Title},
 		NewWords:  []guided.Gloss{},
 		Exercises: []guided.View{},
 		PassMark:  PassMark,
 	}
 	if lesson != nil {
-		view.Lesson = &AttemptLesson{ID: lesson.ID, Title: lesson.Title, Tip: lesson.Tip}
+		shown := lesson.In(locale)
+		view.Lesson = &AttemptLesson{ID: lesson.ID, Title: shown.Title, Tip: shown.Tip}
 		for _, text := range lesson.Words.V {
 			if word, ok := glossary.Entry(text); ok {
 				fresh[word.ID(course.Language)] = true
@@ -665,7 +713,7 @@ type MistakeView struct {
 //
 // finishedAt is when the device finished it, for a lesson finished offline:
 // its XP counts on that day when StudyDayAt allows. nil means now.
-func CompleteAttempt(ctx context.Context, user *models.User, attempt models.GuidedAttempt, finishedAt *time.Time) (Completion, error) {
+func CompleteAttempt(ctx context.Context, user *models.User, attempt models.GuidedAttempt, finishedAt *time.Time, locale string) (Completion, error) {
 	course, err := model.Find[models.GuidedCourse](ctx, attempt.GuidedCourseID)
 	if err != nil {
 		return Completion{}, err
@@ -718,7 +766,7 @@ func CompleteAttempt(ctx context.Context, user *models.User, attempt models.Guid
 
 	if attempt.FinishedAt != nil {
 		completion.XP, completion.Passed = attempt.XP, attempt.Passed
-		return finishCompletion(ctx, user, course, completion)
+		return finishCompletion(ctx, user, course, completion, locale)
 	}
 
 	switch attempt.Kind {
@@ -781,11 +829,11 @@ func CompleteAttempt(ctx context.Context, user *models.User, attempt models.Guid
 		return Completion{}, err
 	}
 
-	return finishCompletion(ctx, user, course, completion)
+	return finishCompletion(ctx, user, course, completion, locale)
 }
 
-func finishCompletion(ctx context.Context, user *models.User, course models.GuidedCourse, completion Completion) (Completion, error) {
-	path, err := CoursePath(ctx, user, course)
+func finishCompletion(ctx context.Context, user *models.User, course models.GuidedCourse, completion Completion, locale string) (Completion, error) {
+	path, err := CoursePath(ctx, user, course, locale)
 	if err != nil {
 		return completion, err
 	}
@@ -1023,12 +1071,12 @@ func lessonState(path Path, lessonID int64) string {
 // OpenReading puts a finished unit's reading in the user's library, in a book
 // named after the course, and returns its lesson. Opening it again returns
 // the same lesson, unless the user deleted it.
-func OpenReading(ctx context.Context, user *models.User, unit models.GuidedUnit) (models.Lesson, error) {
+func OpenReading(ctx context.Context, user *models.User, unit models.GuidedUnit, locale string) (models.Lesson, error) {
 	course, err := model.Find[models.GuidedCourse](ctx, unit.GuidedCourseID)
 	if err != nil {
 		return models.Lesson{}, err
 	}
-	path, err := CoursePath(ctx, user, course)
+	path, err := CoursePath(ctx, user, course, locale)
 	if err != nil {
 		return models.Lesson{}, err
 	}
@@ -1064,7 +1112,7 @@ func OpenReading(ctx context.Context, user *models.User, unit models.GuidedUnit)
 			}
 		}
 		if book.ID == 0 {
-			book = models.Course{UserID: user.ID, Language: course.Language, Title: course.Title}
+			book = models.Course{UserID: user.ID, Language: course.Language, Title: course.In(locale).Title}
 			if err := model.Create(ctx, &book); err != nil {
 				return models.Lesson{}, err
 			}
@@ -1131,7 +1179,7 @@ type CourseProgress struct {
 
 // ContinueCourse is the course in the user's study language they played
 // last, or nil when they haven't started one.
-func ContinueCourse(ctx context.Context, user *models.User) (*CourseProgress, error) {
+func ContinueCourse(ctx context.Context, user *models.User, locale string) (*CourseProgress, error) {
 	courses, err := db.Select[models.GuidedCourse](ctx, `
 		select c.* from guided_courses c
 		join guided_enrollments e on e.guided_course_id = c.id
@@ -1143,11 +1191,11 @@ func ContinueCourse(ctx context.Context, user *models.User) (*CourseProgress, er
 		return nil, err
 	}
 
-	path, err := CoursePath(ctx, user, courses[0])
+	path, err := CoursePath(ctx, user, courses[0], locale)
 	if err != nil {
 		return nil, err
 	}
-	progress := &CourseProgress{Slug: courses[0].Slug, Title: courses[0].Title, Language: courses[0].Language, Next: path.Next}
+	progress := &CourseProgress{Slug: courses[0].Slug, Title: path.Course.Title, Language: courses[0].Language, Next: path.Next}
 	for _, unit := range path.Units {
 		for _, lesson := range unit.Lessons {
 			progress.Lessons++

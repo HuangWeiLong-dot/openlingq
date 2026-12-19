@@ -51,7 +51,7 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	completion, err := actions.CompleteAttempt(r, user, attempt, finishedAt)
+	completion, err := actions.CompleteAttempt(r, user, attempt, finishedAt, string(i18n.FromRequest(r)))
 	if errors.Is(err, actions.ErrAttemptUnfinished) {
 		return web.Invalid("attempt", i18n.T(r).GuidedAnswerEverything)
 	}

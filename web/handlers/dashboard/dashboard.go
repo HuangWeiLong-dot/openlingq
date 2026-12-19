@@ -5,6 +5,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/actions"
+	"app/i18n"
 	"app/models"
 )
 
@@ -30,7 +31,7 @@ func Show(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	guided, err := actions.ContinueCourse(r, user)
+	guided, err := actions.ContinueCourse(r, user, string(i18n.FromRequest(r)))
 	if err != nil {
 		return web.Fail(err)
 	}

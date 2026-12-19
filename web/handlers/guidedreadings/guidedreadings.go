@@ -20,7 +20,7 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	lesson, err := actions.OpenReading(r, models.CurrentUser(r), unit)
+	lesson, err := actions.OpenReading(r, models.CurrentUser(r), unit, string(i18n.FromRequest(r)))
 	if errors.Is(err, actions.ErrReadingLocked) {
 		return web.Abortf(http.StatusForbidden, "%s", i18n.T(r).GuidedReadingLocked)
 	}
