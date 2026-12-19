@@ -57,7 +57,7 @@ const fr: Strings = {
 };
 
 const es: Strings = {
-    docs: 'Documentation',
+    docs: 'Documentación',
     search: 'Buscar',
     searchPlaceholder: 'Buscar en la documentación…',
     searchLoading: 'Cargando el índice…',
