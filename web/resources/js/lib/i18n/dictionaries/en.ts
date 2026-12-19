@@ -589,6 +589,7 @@ const en = {
                 heard: 'We heard: “{text}”',
                 micDenied: "The microphone isn't available. Skip this one, or allow it and try again.",
                 glossary: 'Word meanings',
+                enterKey: 'Enter',
                 instructions: {
                     choose: 'Choose the right translation',
                     translate: 'Write this in {language}',
@@ -632,7 +633,7 @@ const en = {
                 },
                 mistakes: 'What to look at again',
                 youAnswered: 'You answered:',
-                next: 'Next lesson',
+                next: 'Next lesson: {title}',
                 backToCourse: 'Back to the course',
                 reading: 'Read the unit’s text',
                 review: 'Review your words',

@@ -597,6 +597,7 @@ const es: Dictionary = {
                 micDenied:
                     'El micrófono no está disponible. Salta este ejercicio, o permite el micrófono y vuelve a intentarlo.',
                 glossary: 'Significado de las palabras',
+                enterKey: 'Intro',
                 instructions: {
                     choose: 'Elige la traducción correcta',
                     translate: 'Escribe esto en {language}',
@@ -640,7 +641,7 @@ const es: Dictionary = {
                 },
                 mistakes: 'Para repasar',
                 youAnswered: 'Respondiste:',
-                next: 'Siguiente lección',
+                next: 'Siguiente lección: {title}',
                 backToCourse: 'Volver al curso',
                 reading: 'Leer el texto de la unidad',
                 review: 'Repasar tus palabras',

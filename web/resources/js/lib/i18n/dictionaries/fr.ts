@@ -595,6 +595,7 @@ const fr: Dictionary = {
                 heard: 'Nous avons entendu : « {text} »',
                 micDenied: 'Le micro n’est pas disponible. Passez cet exercice, ou autorisez le micro et réessayez.',
                 glossary: 'Sens des mots',
+                enterKey: 'Entrée',
                 instructions: {
                     choose: 'Choisissez la bonne traduction',
                     translate: 'Écrivez ceci en {language}',
@@ -638,7 +639,7 @@ const fr: Dictionary = {
                 },
                 mistakes: 'À revoir',
                 youAnswered: 'Vous avez répondu :',
-                next: 'Leçon suivante',
+                next: 'Leçon suivante : {title}',
                 backToCourse: 'Retour au cours',
                 reading: 'Lire le texte de l’unité',
                 review: 'Réviser vos mots',

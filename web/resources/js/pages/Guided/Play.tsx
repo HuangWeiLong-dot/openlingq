@@ -180,7 +180,7 @@ function Intro({ attempt, onBegin }: { attempt: AttemptView; onBegin: () => void
             description={attempt.unit.title}
             footer={
                 <span className="flex w-full items-center justify-end gap-2">
-                    <Kbd>Enter</Kbd>
+                    <Kbd>{t.app.guided.player.enterKey}</Kbd>
                     <Button ref={button} onClick={onBegin}>
                         {t.app.guided.player.begin}
                         <ArrowRightIcon />
@@ -417,7 +417,7 @@ function ExerciseCard({ attempt, view, number, total, onResult, onNext }: CardPr
                 footer={
                     result ? (
                         <span className="flex w-full items-center justify-end gap-2">
-                            <Kbd>Enter</Kbd>
+                            <Kbd>{t.app.guided.player.enterKey}</Kbd>
                             <Button ref={next} type="submit">
                                 {t.app.guided.player.next}
                                 <ArrowRightIcon />
@@ -442,7 +442,7 @@ function ExerciseCard({ attempt, view, number, total, onResult, onNext }: CardPr
                             )}
                             {view.type !== 'match' && (
                                 <span className="flex items-center gap-2">
-                                    <Kbd>Enter</Kbd>
+                                    <Kbd>{t.app.guided.player.enterKey}</Kbd>
                                     <Button type="submit" disabled={!draft || sending}>
                                         {sending && <Spinner />}
                                         {t.app.guided.player.check}
@@ -1152,7 +1152,7 @@ function Results({
                                 }}
                             >
                                 {starting && <Spinner />}
-                                {copy.next}: {completion.next.title}
+                                {format(copy.next, { title: completion.next.title })}
                                 <ArrowRightIcon />
                             </Button>
                         )}
