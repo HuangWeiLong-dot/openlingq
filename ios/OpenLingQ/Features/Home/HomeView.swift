@@ -129,9 +129,9 @@ struct HomeView: View {
 
     private func load() async {
         loadedRevision = session.vocabularyRevision
-        if dashboard == nil { dashboard = session.cache.load("dashboard") }
+        if dashboard == nil { dashboard = session.cache.load(Session.dashboardKey) }
         do {
-            dashboard = try await session.fetch(.get("dashboard"), cacheKey: "dashboard")
+            dashboard = try await session.fetch(.get("dashboard"), cacheKey: Session.dashboardKey)
             error = nil
             if let due = dashboard?.stats?.due { session.due = due }
         } catch {
@@ -290,4 +290,9 @@ private struct GuidedSection: View {
             }
         }
     }
+}
+
+extension Session {
+    /// The dashboard names the course in the interface language, so its cache is kept by it.
+    static var dashboardKey: String { "dashboard-\(APIClient.acceptLanguage)" }
 }

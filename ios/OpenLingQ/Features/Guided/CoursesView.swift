@@ -85,7 +85,7 @@ struct CoursesView: View {
     }
 
     private func load() async {
-        if catalogue == nil { catalogue = session.cache.load(Session.guidedCatalogueKey) }
+        if catalogue == nil { catalogue = session.cache.load(Session.guidedCatalogueKey()) }
         do {
             catalogue = try await session.guidedCatalogue()
             error = nil

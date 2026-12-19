@@ -539,3 +539,12 @@ struct ExerciseHelperTests {
         #expect(PlayRequest.lesson(4).cacheKey != PlayRequest.test(unit: 4).cacheKey)
     }
 }
+
+@MainActor struct GuidedCacheTests {
+    @Test func theCourseTextsAreCachedByInterfaceLanguage() {
+        #expect(Session.guidedCatalogueKey(language: "en") != Session.guidedCatalogueKey(language: "fr"))
+        #expect(Session.guidedPathKey("es-en", language: "fr") != Session.guidedPathKey("es-en", language: "es"))
+        #expect(Session.guidedPathKey("es-en", language: "fr") != Session.guidedPathKey("it-en", language: "fr"))
+        #expect(Session.dashboardKey.hasSuffix(APIClient.acceptLanguage))
+    }
+}

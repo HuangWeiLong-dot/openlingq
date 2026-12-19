@@ -29,8 +29,11 @@ enum PlayRequest: Hashable, Identifiable, Sendable {
 }
 
 extension Session {
-    static func guidedPathKey(_ slug: String) -> String { "guided-path-\(slug)" }
-    static let guidedCatalogueKey = "guided"
+    // The course texts come in the interface language, so their cache is kept by it.
+    static func guidedPathKey(_ slug: String, language: String = APIClient.acceptLanguage) -> String {
+        "guided-path-\(slug)-\(language)"
+    }
+    static func guidedCatalogueKey(language: String = APIClient.acceptLanguage) -> String { "guided-\(language)" }
 
     /// The user's time zone, so "today" on the server is today here.
     static var timeZone: String { TimeZone.current.identifier }
@@ -47,7 +50,7 @@ extension Session {
     }
 
     func guidedCatalogue() async throws(APIError) -> GuidedCatalogue {
-        try await fetch(.get("guided"), cacheKey: Self.guidedCatalogueKey)
+        try await fetch(.get("guided"), cacheKey: Self.guidedCatalogueKey())
     }
 
     func guidedPath(_ slug: String) async throws(APIError) -> GuidedPath {
