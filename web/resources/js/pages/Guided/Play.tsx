@@ -204,7 +204,9 @@ function Intro({ attempt, onBegin }: { attempt: AttemptView; onBegin: () => void
                                     {word.text}
                                     <ListenButton text={word.text} language={attempt.course.language} small />
                                 </dt>
-                                <dd className="text-muted-foreground">{word.gloss}</dd>
+                                <dd lang={attempt.course.source_language} className="text-muted-foreground">
+                                    {word.gloss}
+                                </dd>
                             </div>
                         ))}
                     </dl>
@@ -276,7 +278,15 @@ function VoiceProgress({ language }: { language: string }) {
 }
 
 /** The meanings of the words in a target-language text, under it. */
-function Glossary({ words, language }: { words: Gloss[] | null; language: string }) {
+function Glossary({
+    words,
+    language,
+    glossLanguage,
+}: {
+    words: Gloss[] | null;
+    language: string;
+    glossLanguage: string;
+}) {
     const { t } = useI18n();
     if (!words || words.length === 0) {
         return null;
@@ -293,7 +303,9 @@ function Glossary({ words, language }: { words: Gloss[] | null; language: string
                         <dt lang={language} className="font-medium">
                             {word.text}
                         </dt>
-                        <dd className="text-muted-foreground">{word.gloss}</dd>
+                        <dd lang={glossLanguage} className="text-muted-foreground">
+                            {word.gloss}
+                        </dd>
                     </div>
                 ))}
             </dl>
@@ -506,21 +518,21 @@ function ExerciseBody(props: BodyProps) {
         case 'choose':
             return (
                 <>
-                    <Prompt view={props.view} />
+                    <Prompt view={props.view} glossLanguage={props.attempt.course.source_language} />
                     <Choices {...props} choices={props.view.choices ?? []} language={props.view.answer_language} />
                 </>
             );
         case 'translate':
             return (
                 <>
-                    <Prompt view={props.view} />
+                    <Prompt view={props.view} glossLanguage={props.attempt.course.source_language} />
                     <TypedAnswer {...props} language={props.view.answer_language} />
                 </>
             );
         case 'build':
             return (
                 <>
-                    <Prompt view={props.view} />
+                    <Prompt view={props.view} glossLanguage={props.attempt.course.source_language} />
                     <WordBank {...props} />
                 </>
             );
@@ -535,7 +547,7 @@ function ExerciseBody(props: BodyProps) {
     }
 }
 
-function Prompt({ view }: { view: ExerciseView }) {
+function Prompt({ view, glossLanguage }: { view: ExerciseView; glossLanguage: string }) {
     const target = view.prompt_language !== 'en';
 
     return (
@@ -544,7 +556,7 @@ function Prompt({ view }: { view: ExerciseView }) {
                 {target && <ListenButton text={view.prompt ?? ''} language={view.prompt_language} small />}
                 {view.prompt}
             </p>
-            {target && <Glossary words={view.words} language={view.prompt_language} />}
+            {target && <Glossary words={view.words} language={view.prompt_language} glossLanguage={glossLanguage} />}
         </div>
     );
 }
@@ -838,7 +850,7 @@ function Match({ view, attempt, disabled, onSubmit }: BodyProps) {
 /** A sentence with a gap, to type into or to fill from choices. */
 function Gap(props: BodyProps) {
     const { t } = useI18n();
-    const { view, disabled, onDraft } = props;
+    const { view, attempt, disabled, onDraft } = props;
     const [before, after] = (view.text ?? '').split('___');
     const [text, setText] = useState('');
     const [picked, setPicked] = useState<string | null>(null);
@@ -871,8 +883,16 @@ function Gap(props: BodyProps) {
                 )}
                 {after}
             </p>
-            {view.translation && <p className="text-muted-foreground">{view.translation}</p>}
-            <Glossary words={view.words} language={view.prompt_language} />
+            {view.translation && (
+                <p lang={attempt.course.source_language} className="text-muted-foreground">
+                    {view.translation}
+                </p>
+            )}
+            <Glossary
+                words={view.words}
+                language={view.prompt_language}
+                glossLanguage={attempt.course.source_language}
+            />
             {view.choices && (
                 <Choices
                     {...props}
@@ -912,7 +932,9 @@ function Listen(props: BodyProps) {
                     <ListenButton text={text} language={language} slowly />
                 </div>
             ) : (
-                <p className="text-2xl leading-snug text-pretty">{view.translation}</p>
+                <p lang={props.attempt.course.source_language} className="text-2xl leading-snug text-pretty">
+                    {view.translation}
+                </p>
             )}
             {view.mode === 'pick' ? (
                 <Choices {...props} choices={view.choices ?? []} language={language} />
@@ -935,7 +957,7 @@ type Recording =
  * Say the sentence: it is recorded and transcribed on the device with Voz,
  * then checked like any answer. Where Voz can't run, it can only be skipped.
  */
-function Speak({ view, disabled, onDraft }: BodyProps) {
+function Speak({ view, attempt, disabled, onDraft }: BodyProps) {
     const { t, format } = useI18n();
     const { desertant } = usePage().props;
     const language = view.prompt_language;
@@ -984,8 +1006,12 @@ function Speak({ view, disabled, onDraft }: BodyProps) {
                 <ListenButton text={view.text ?? ''} language={language} small />
                 {view.text}
             </p>
-            {view.translation && <p className="text-muted-foreground">{view.translation}</p>}
-            <Glossary words={view.words} language={language} />
+            {view.translation && (
+                <p lang={attempt.course.source_language} className="text-muted-foreground">
+                    {view.translation}
+                </p>
+            )}
+            <Glossary words={view.words} language={language} glossLanguage={attempt.course.source_language} />
             {available ? (
                 <div className="flex flex-col gap-2">
                     {state.step === 'recording' ? (
