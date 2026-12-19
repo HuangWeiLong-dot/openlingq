@@ -1,0 +1,454 @@
+# The Spanish texts of the course: its titles, descriptions and tips, by
+# unit and lesson id. The exercises stay as written. See
+# docs/contributing/writing-courses (Translations).
+description: >-
+    De las letras cirílicas a las conversaciones de todos los días en ucraniano. Para principiantes
+    absolutos, hasta el nivel A2.
+units:
+    letters:
+        title: Las letras y las primeras palabras
+        description: Leer el alfabeto ucraniano con palabras reales, unas pocas letras cada vez.
+        lessons:
+            letters-familiar:
+                title: Letras conocidas
+                tip: >-
+                    El ucraniano se escribe en cirílico: 33 letras y un apóstrofo. А, К, М, О y Т se
+                    parecen a las nuestras y suenan casi igual; Е es la e de “mesa”, e І, la i de
+                    “sí”. El ucraniano no tiene artículos, y normalmente tampoco verbo “ser” o
+                    “estar” en presente: кіт там es “el gato está allí”. La tilde de а́ solo marca
+                    la sílaba tónica: los ucranianos no la escriben, y nunca necesitas teclearla.
+            letters-false-friends:
+                title: Letras que engañan
+                tip: >-
+                    Estas letras parecen latinas, pero no lo son: В es una v como la inglesa, con
+                    los dientes sobre el labio; Н es n; Р es una r vibrante; С es s; У es la u de
+                    “luna”, y Х es una jota suave, aspirada. И es una i breve y abierta, casi una e:
+                    ти, ми, син.
+            letters-new-shapes:
+                title: Formas nuevas
+                tip: >-
+                    Г es una h suave y sonora, como en el inglés “hello”: га́рно. Ґ es la g fuerte
+                    de “gato”, y es poco frecuente: ґа́нок. Б es b, Д d, З una s sonora (como la z
+                    inglesa de “zoo”), Л l y П p. A partir de ahora, algunos ejercicios te piden
+                    escribir en ucraniano: añade el teclado ucraniano en tu dispositivo.
+            letters-soft:
+                title: Ya, yu, ye, yi
+                tip: >-
+                    Я, Ю, Є y Ї suenan ya, yu, ye y yi; Й es una y breve, como en “hoy”. Ь no suena:
+                    ablanda la letra que lo precede, como en день. El apóstrofo mantiene dura y
+                    separada la letra que va antes de я, ю, є o ї: сімʼя́ se lee “sim-ya”. Escríbelo
+                    con cualquier tecla de apóstrofo.
+            letters-last:
+                title: Las últimas letras
+                tip: >-
+                    Ж suena como la j francesa de “jour”; Ц es ts; Ч, ch; Ш, la sh inglesa de
+                    “show”; Щ, shch, como al final de борщ, y Ф, f. Це significa “esto es” o “es”:
+                    Це чай, “esto es té”. Чи es “o” en una pregunta.
+    hello:
+        title: Hola
+        description: >-
+            Saludar a cualquier hora del día, decir tu nombre, llamar a la gente por su nombre y
+            decir de dónde eres.
+        lessons:
+            hello-goodbye:
+                title: Hola y adiós
+                tip: >-
+                    До́брий день sirve para todo el día; до́брий ра́нок es para la mañana, y до́брий
+                    ве́чір, para la tarde y la noche. До поба́чення es la despedida cortés, y
+                    бува́й, la amistosa. Будь ла́ска significa a la vez “por favor” y “de nada”.
+            names:
+                title: ¿Cómo te llamas?
+                tip: >-
+                    Мене́ звуть Оле́на es “me llamo Olena”, literalmente “me llaman Olena”. A un
+                    amigo se le pregunta Як тебе́ зва́ти?, y a cualquier otra persona, Як вас
+                    зва́ти? Ду́же приє́мно es “encantado de conocerte”.
+            calling:
+                title: Llamar a alguien
+                tip: >-
+                    Cuando te diriges a alguien, el ucraniano pone su nombre en una forma especial,
+                    el vocativo: Оле́на pasa a Оле́но, Тара́с a Тара́се, Андрі́й a Андрі́ю, ма́ма a
+                    ма́мо y та́то a та́ту. La forma normal suena mal en este caso. Para hablar con
+                    respeto, se añade па́не o па́ні delante del nombre: па́не Іва́не, па́ні Оле́но.
+            how-are-you:
+                title: ¿Cómo estás?
+                tip: >-
+                    Ти es para la familia, los amigos, los niños y la gente de tu edad. Ви es para
+                    una persona a la que no conoces bien, alguien mayor o cualquiera en el trabajo o
+                    en una tienda, y para más de una persona. A un amigo se le pregunta Як спра́ви?,
+                    y a cualquier otra persona, Як у вас спра́ви?
+            where-from:
+                title: ¿De dónde eres?
+                tip: >-
+                    Para decir de dónde eres, usa з con la forma “de” del lugar: Ки́їв, з Ки́єва;
+                    Оде́са, з Оде́си; Львів, зі Льво́ва. Los gentilicios tienen una forma para
+                    hombre y otra para mujer: украї́нець, украї́нка. Не delante de una palabra
+                    significa “no”.
+    family:
+        title: La familia y las personas
+        description: >-
+            Presentar a tu familia, decir qué son las cosas y dónde están, y describir personas y
+            lugares.
+        lessons:
+            my-family:
+                title: Mi familia
+                tip: >-
+                    Para presentar a alguien, di це y quién es: Це моя́ дружи́на, “esta es mi
+                    mujer”. Мій va con un hombre o un niño, y моя́, con una mujer o una niña. Ді́ти,
+                    “hijos”, “niños”, es el plural de дити́на.
+            gender:
+                title: Masculino, femenino o neutro
+                tip: >-
+                    Todo sustantivo es masculino, femenino o neutro, y він, вона́ y воно́ pueden
+                    referirse a cosas. La mayoría de los masculinos terminan en consonante
+                    (телефо́н); la mayoría de los femeninos, en -а o -я (су́мка), y la mayoría de
+                    los neutros, en -о o -е (вікно́, мо́ре).
+            whose:
+                title: Mi, tu, nuestro
+                tip: >-
+                    “Mi”, “tu” y “nuestro” concuerdan con el sustantivo: мій брат, моя́ сестра́,
+                    моє́ мі́сто, мої́ ді́ти. Твій es el “tu” de un amigo, y ваш, el “su” de usted o
+                    el “vuestro”. Його́ (su, de él), її́ (su, de ella) y ї́хній (su, de ellos) no
+                    cambian en esta unidad.
+            plurals:
+                title: Más de uno
+                tip: >-
+                    La mayoría de los plurales terminan en -и o -і: су́мка, су́мки; кни́жка,
+                    кни́жки. Los sustantivos neutros llevan -а o -я: вікно́, ві́кна; мі́сто, міста́.
+                    El acento cambia a menudo de sitio, como en сестра́, се́стри. Algunos plurales
+                    son irregulares: друг, дру́зі; дити́на, ді́ти.
+            describing:
+                title: Grande y pequeño, viejo y nuevo
+                tip: >-
+                    Los adjetivos concuerdan con su sustantivo: -ий con un masculino (нови́й
+                    телефо́н), -а con un femenino (нова́ су́мка), -е con un neutro (нове́ мі́сто) y
+                    -і en plural (нові́ кни́жки). Para describir algo, pon el adjetivo detrás: Дім
+                    стари́й, “la casa es vieja”.
+    numbers:
+        title: Los números y la edad
+        description: Contar hasta cien, decir la edad de la gente y decir lo que tienes.
+        lessons:
+            zero-to-ten:
+                title: Del cero al diez
+                tip: >-
+                    Uno y dos concuerdan con el sustantivo: оди́н брат, одна́ сестра́, одне́ фо́то;
+                    два брати́, pero дві кни́жки con palabras femeninas. Tres y cuatro nunca
+                    cambian.
+            teens:
+                title: Del once al veinte
+                tip: >-
+                    Del once al diecinueve, los números terminan en -на́дцять, y el acento siempre
+                    cae en на: одина́дцять, двана́дцять, пʼятна́дцять. Dos palabras llevan
+                    apóstrofo: пʼятна́дцять y девʼятна́дцять.
+            tens:
+                title: Hasta cien
+                tip: >-
+                    Las decenas son una sola palabra, y las unidades van detrás, como en español:
+                    два́дцять оди́н es 21, со́рок пʼять 45. Fíjate en со́рок, 40, y девʼяно́сто, 90,
+                    que no siguen el modelo.
+            age:
+                title: ¿Cuántos años tienes?
+                tip: >-
+                    La edad se dice “a” la persona: Мені́ два́дцять ро́ків, literalmente “a mí
+                    veinte años”. La palabra “años” sigue al último número: 1 рік, de 2 a 4 ро́ки,
+                    de 5 a 20 ро́ків, y luego otra vez según la última cifra: два́дцять оди́н рік,
+                    три́дцять два ро́ки, со́рок пʼять ро́ків.
+            having:
+                title: Tengo
+                tip: >-
+                    “Tener” se dice у ме́не є, literalmente “junto a mí hay”: У ме́не є брат. A un
+                    amigo se le pregunta У те́бе є…?, y a cualquier otra persona, У вас є…? Junto a
+                    una vocal, у suele pasar a в: А в те́бе? Para decir que no: Ні, нема́є.
+    food:
+        title: Comida y bebida
+        description: Decir qué comes y qué bebes, pedir en una cafetería y decir lo que te gusta.
+        lessons:
+            drinks:
+                title: ¿Qué bebes?
+                tip: >-
+                    Como en español, la terminación del verbo dice quién hace la acción, así que se
+                    puede omitir el pronombre: Пʼю чай, “bebo té”. El presente significa tanto
+                    “bebo” como “estoy bebiendo”. Пи́ти se conjuga я пʼю, ти пʼєш, він пʼє, ми
+                    пʼємо́, ви пʼєте́, вони́ пʼють.
+            eating:
+                title: ¿Qué comes?
+                tip: >-
+                    Lo que comes, bebes o quieres va en acusativo. Los sustantivos femeninos cambian
+                    -а en -у y -я en -ю: ри́ба, Я їм ри́бу; карто́пля, Я їм карто́плю. Las cosas
+                    masculinas y los sustantivos neutros no cambian: Я їм борщ, Я пʼю молоко́. Ї́сти
+                    es irregular: я їм, ти їси́, він їсть, ми їмо́, ви їсте́, вони́ їдя́ть.
+            ordering:
+                title: En una cafetería
+                tip: >-
+                    Хоті́ти se conjuga я хочу́, ти хо́чеш, він хо́че, ми хо́чемо, ви хо́чете, вони́
+                    хо́чуть. Para pedir algo, di Мо́жна…?, “¿me pone…?”, o nómbralo sin más con будь
+                    ла́ска. Los números también van en acusativo: одна́ ка́ва, pero Одну́ ка́ву,
+                    будь ла́ска.
+            likes:
+                title: Me encanta el borsch
+                tip: >-
+                    Люби́ти es un verbo del segundo grupo, con -иш y -ить: я люблю́, ти лю́биш, він
+                    лю́бить, ми лю́бимо, ви лю́бите, вони́ лю́блять. Significa “querer” y también
+                    “gustar” una comida, y lleva acusativo: Я люблю́ ка́ву. Antes de comer se dice
+                    Смачно́го!
+            meals:
+                title: Desayuno, comida y cena
+                tip: >-
+                    Los verbos en -ати se conjugan como сні́дати: я сні́даю, ти сні́даєш, він
+                    сні́дає, ми сні́даємо, ви сні́даєте, вони́ сні́дають. “De desayuno” se dice на
+                    сніда́нок, y la comida lleva acusativo: на обі́д, на вече́рю.
+    home:
+        title: La casa y la ciudad
+        description: Decir dónde vives, qué hay en tu casa y dónde están las personas y las cosas en la ciudad.
+        lessons:
+            live:
+                title: ¿Dónde vives?
+                tip: >-
+                    El lugar donde está algo va en locativo, después de у (в) o на. La mayoría de
+                    los sustantivos terminan en -і: Ки́їв, у Ки́єві; Оде́са, в Оде́сі; мі́сто, у
+                    мі́сті; село́, у селі́. Жи́ти se conjuga я живу́, ти живе́ш, він живе́, ми
+                    живемо́, ви живете́, вони́ живу́ть.
+            rooms:
+                title: Mi piso
+                tip: >-
+                    Algunos lugares llevan на, no у: на ку́хні, “en la cocina”. Los sustantivos
+                    masculinos en -ок suelen llevar -у: буди́нок, у буди́нку. Los sustantivos
+                    blandos en -я también terminan en -і: спа́льня, у спа́льні.
+            furniture:
+                title: En la mesa, en el armario
+                tip: >-
+                    El ucraniano suele decir cómo están colocadas las cosas: Кни́жка лежи́ть на
+                    столі́, “el libro está (tumbado) en la mesa”; Ша́фа стої́ть у кімна́ті, “el
+                    armario está (de pie) en la habitación”. En inglés, di simplemente is.
+            town:
+                title: En la ciudad
+                tip: >-
+                    Delante de la -і del locativo, к pasa a ц: апте́ка, в апте́ці. Los parques, los
+                    bancos y los mercados llevan -у: у па́рку, у ба́нку, на ри́нку. El trabajo, la
+                    calle, el mercado y correos llevan на: на робо́ті, на ву́лиці.
+            describing-places:
+                title: En una calle tranquila
+                tip: >-
+                    En locativo, los adjetivos terminan en -ому con sustantivos masculinos y
+                    neutros, y en -ій con femeninos: у вели́кому мі́сті, у нові́й кварти́рі, на
+                    ти́хій ву́лиці.
+    shopping:
+        title: Compras y dinero
+        description: Decir lo que no hay, pedir cantidades y precios, comprar en el mercado y elegir ropa.
+        lessons:
+            there-is-no:
+                title: No hay leche
+                tip: >-
+                    Después de нема́є, “no hay”, el sustantivo va en genitivo. La -а femenina pasa a
+                    -и y la -я a -і: ка́ва, нема́є ка́ви; карто́пля, нема́є карто́плі. Los
+                    sustantivos masculinos y neutros llevan -а (хліб, хлі́ба; молоко́, молока́),
+                    pero muchas palabras masculinas que nombran sustancias llevan -у: цу́кор,
+                    цу́кру; сік, со́ку.
+            how-much:
+                title: Un kilo de manzanas
+                tip: >-
+                    Las cantidades llevan genitivo: пля́шка води́, кілогра́м карто́плі. A partir de
+                    cinco, y después de скі́льки, los números llevan genitivo plural: пʼять я́блук,
+                    де́сять яє́ць. Dos, tres y cuatro llevan plural: три я́блука.
+            prices:
+                title: ¿Cuánto cuesta?
+                tip: >-
+                    Скі́льки ко́штує…? pregunta el precio de una cosa, y Скі́льки ко́штують…?, el de
+                    varias. Los precios van en гри́вні, con la regla de ро́ки y ро́ків: одна́
+                    гри́вня, дві гри́вні, пʼять гри́вень, два́дцять одна́ гри́вня.
+            at-the-market:
+                title: En el mercado
+                tip: >-
+                    Да́йте, будь ла́ска… (“deme, por favor…”) es la forma cortés de pedir en una
+                    tienda, con acusativo: Да́йте пля́шку води́. Візьму́ es “me llevo”. Тре́ба es
+                    “hace falta”: Мені́ тре́ба купи́ти хліб.
+            clothes:
+                title: Ropa y colores
+                tip: >-
+                    Цей, ця, ці (“este”, “esta”, “estos”) concuerdan con el sustantivo: цей
+                    телефо́н, ця су́кня, ці штани́. Algunos adjetivos son blandos y terminan en -ій,
+                    -я, -і: си́ній, си́ня, си́ні. Como complemento directo, todas las palabras
+                    femeninas llevan -у: Я візьму́ цю черво́ну су́кню.
+    days:
+        title: La hora y la vida diaria
+        description: Decir la hora, nombrar los días de la semana y hablar de tu día de la mañana a la noche.
+        lessons:
+            what-time:
+                title: ¿Qué hora es?
+                tip: >-
+                    Las horas se cuentan con “primera”, “segunda”, “tercera”…, todas en femenino,
+                    porque годи́на (hora) es femenino: Зара́з сьо́ма годи́на, “ahora son las siete”,
+                    o solo Сьо́ма.
+            at-what-time:
+                title: A las siete de la mañana
+                tip: >-
+                    “A” una hora se dice о, u об delante de vocal, y la hora lleva -ій: о сьо́мій, о
+                    дру́гій, об одина́дцятій. Añade ра́нку, дня o ве́чора para decir en qué parte
+                    del día: о во́сьмій ра́нку, о сьо́мій ве́чора.
+            week:
+                title: Los días de la semana
+                tip: >-
+                    Para un día concreto se usa у (в) con acusativo: у понеді́лок, у четве́р, pero у
+                    се́реду, у пʼя́тницю, у субо́ту, у неді́лю. El acento de середа́ cambia de
+                    sitio: у се́реду. Los días se escriben con minúscula.
+            morning:
+                title: Mi mañana
+                tip: >-
+                    Los verbos con -ся recaen sobre uno mismo: вмива́тися, “lavarse”. El -ся va
+                    después de la terminación: я прокида́юся, ти прокида́єшся, він прокида́ється, ми
+                    прокида́ємося. “Irse a la cama” es ляга́ти спа́ти.
+            daily:
+                title: Siempre, a menudo, nunca
+                tip: >-
+                    Los verbos en -ува́ти cambian esta terminación por -ую: працюва́ти, я працю́ю,
+                    ти працю́єш. Como el español, el ucraniano usa la doble negación con ніко́ли: Я
+                    ніко́ли не дивлю́ся телеві́зор, “nunca veo la tele”.
+    getting-around:
+        title: Moverse
+        description: >-
+            Viajar en autobús, en tren y en metro, ir a algún sitio con alguien, preguntar el camino
+            y comprar un billete.
+        lessons:
+            by-bus:
+                title: En autobús, en tren
+                tip: >-
+                    El medio de transporte va en instrumental: авто́бус, авто́бусом; маши́на,
+                    маши́ною; трамва́й, трамва́єм. Ї́хати es ir en un vehículo: Я ї́ду на робо́ту
+                    авто́бусом. El destino lleva acusativo: на робо́ту, у шко́лу. Метро́ y таксі́
+                    nunca cambian.
+            with-someone:
+                title: Con un amigo
+                tip: >-
+                    З (“con”) lleva instrumental. Los sustantivos masculinos y neutros terminan en
+                    -ом o -ем: з дру́гом, з молоко́м. Los femeninos terminan en -ою o -ею: з ма́мою,
+                    з сестро́ю. “Conmigo” es зі мно́ю, y “contigo” o “con usted”, з тобо́ю o з
+                    ва́ми.
+            the-way:
+                title: Preguntar el camino
+                tip: >-
+                    A los desconocidos se les habla de ви: Ви́бачте, скажі́ть, будь ла́ска, як
+                    дійти́ до вокза́лу? До (“a”, “hasta”) lleva genitivo: вокза́л, до вокза́лу;
+                    зупи́нка, до зупи́нки. Las instrucciones corteses terminan en -іть: іді́ть,
+                    поверні́ть.
+            going:
+                title: Ir y volver a ir
+                tip: >-
+                    El ucraniano tiene dos verbos para cada forma de ir. Іти́ y ї́хати son un solo
+                    trayecto, ahora: Я йду в парк, “voy al parque”. Ходи́ти y ї́здити son trayectos
+                    que se repiten: Я ча́сто ходжу́ в парк. Después de vocal, іду́ pasa a йду, como
+                    en я йду. Куди́? pregunta “¿adónde?”.
+            tickets:
+                title: Un billete a Leópolis
+                tip: >-
+                    En la taquilla, di adónde vas con до y genitivo: оди́н квито́к до Льво́ва, до
+                    Оде́си. Коли́? pregunta “¿cuándo?”. “Ida y vuelta” es туди́ і наза́д.
+    work-and-free-time:
+        title: Trabajo, estudios y tiempo libre
+        description: Decir a qué te dedicas y qué estudias, qué idiomas hablas, qué te gusta y qué sabes hacer.
+        lessons:
+            jobs:
+                title: ¿A qué te dedicas?
+                tip: >-
+                    La profesión se puede decir en nominativo, Я лі́кар, o con працюва́ти e
+                    instrumental: Я працю́ю лі́карем. Muchas profesiones tienen forma femenina:
+                    вчи́телька, лі́карка, програмі́стка. Ким ти працю́єш? pregunta a qué se dedica
+                    alguien.
+            languages:
+                title: ¿Hablas ucraniano?
+                tip: >-
+                    “En ucraniano” es украї́нською: Я розмовля́ю украї́нською. Un idioma que
+                    estudias es el complemento directo: Я ви́вчаю украї́нську мо́ву. Вчи́тися es
+                    estudiar en un centro: Я вчу́ся в університе́ті.
+            liking:
+                title: Me gusta
+                tip: >-
+                    “Me gusta” funciona como en español: Мені́ подо́бається му́зика. La persona a
+                    quien le gusta va en dativo: мені́, тобі́, йому́, їй, нам, вам, їм, y los
+                    sustantivos llevan -і o -ові: ма́ма, ма́мі; брат, бра́тові. Para varias cosas se
+                    usa подо́баються: Мені́ подо́баються кві́ти. Regalar a alguien también lleva
+                    dativo: Я дару́ю ма́мі кві́ти.
+            hobbies:
+                title: El tiempo libre
+                tip: >-
+                    Гра́ти lleva у (в) con un juego, Я гра́ю у футбо́л, y на con un instrumento: Я
+                    гра́ю на гіта́рі. “En mi tiempo libre” es у ві́льний час.
+            can:
+                title: Puedo, sé
+                tip: >-
+                    Могти́ es “poder”, en el sentido de ser capaz o estar libre: Я не мо́жу за́втра,
+                    “mañana no puedo”. Вмі́ти es “saber” hacer algo: Я вмі́ю пла́вати, “sé nadar”.
+                    Los dos van con infinitivo: мо́жу прийти́, вмі́ю танцюва́ти.
+    weather-and-health:
+        title: El tiempo, las estaciones y la salud
+        description: Hablar del tiempo y de las estaciones, decir cómo te sientes y contar lo que hiciste ayer.
+        lessons:
+            weather:
+                title: ¿Qué tiempo hace?
+                tip: >-
+                    El tiempo se dice con palabras en -о y sin sujeto: Сього́дні хо́лодно, “hoy hace
+                    frío”. La lluvia y la nieve “andan”: Іде́ дощ, “llueve”. A partir de cinco, las
+                    temperaturas llevan гра́дусів: два́дцять гра́дусів, мі́нус пʼять гра́дусів.
+            seasons:
+                title: Las estaciones
+                tip: >-
+                    Cada estación tiene una palabra para decir “en”: зима́, взи́мку; весна́,
+                    навесні́; лі́то, влі́тку; о́сінь, восени́. Пора́ ро́ку es una estación del año.
+            was:
+                title: Ayer hizo frío
+                tip: >-
+                    El pasado concuerda en género, no en persona: я був (dicho por un hombre), я
+                    була́ (por una mujer), було́ хо́лодно, ми були́. La mayoría de los verbos
+                    cambian -ти por -в, -ла, -ло, -ли: чита́ти, чита́в, чита́ла, чита́ли. “Llovió”
+                    es йшов дощ.
+            feeling-ill:
+                title: ¿Cómo te sientes?
+                tip: >-
+                    El dolor se dice “junto a mí duele”: У ме́не боли́ть голова́, “me duele la
+                    cabeza”; para varias cosas, боля́ть: У ме́не боля́ть но́ги. Почува́тися es
+                    “sentirse”: Я почува́юся до́бре. A alguien enfermo se le desea Оду́жуйте!, “¡que
+                    te mejores!”.
+            what-did-you-do:
+                title: ¿Qué hiciste?
+                tip: >-
+                    Para decir que fuiste a algún sitio y volviste, usa ходи́ти o ї́здити en pasado:
+                    Вчо́ра я ходи́ла до лі́каря, “ayer fui al médico”. En pasado, los verbos
+                    reflexivos terminan en -вся o -лася: він диви́вся, вона́ диви́лася.
+    travel-and-plans:
+        title: Viajes y planes
+        description: >-
+            Distinguir las acciones terminadas de las que están en curso, hablar del futuro, planear
+            un viaje y decir lo que harás.
+        lessons:
+            done:
+                title: Hacer y terminar de hacer
+                tip: >-
+                    La mayoría de los verbos van en parejas. El imperfectivo habla de un proceso o
+                    de una costumbre: Я чита́ла кни́жку, “estaba leyendo un libro”. El perfectivo
+                    habla de una acción hecha, con su resultado: Я прочита́ла кни́жку, “he leído el
+                    libro (hasta el final)”. Muchos perfectivos añaden un prefijo: чита́ти,
+                    прочита́ти; писа́ти, написа́ти; роби́ти, зроби́ти.
+            will-be:
+                title: Estaré trabajando
+                tip: >-
+                    El futuro de un verbo imperfectivo tiene dos formas que significan lo mismo:
+                    бу́ду працюва́ти y, en una sola palabra, працюва́тиму (-тимеш, -тиме, -тимемо,
+                    -тимете, -тимуть). Dice lo que estará pasando: За́втра я працюва́тиму, “mañana
+                    estaré trabajando”. Бу́ду, solo, es “estaré”: За́втра я бу́ду вдо́ма.
+            will-do:
+                title: Compraré los billetes
+                tip: >-
+                    Un verbo perfectivo no tiene presente: sus formas de presente son el futuro de
+                    una acción hecha una vez. Я куплю́ квитки́, “compraré los billetes”; Ми пої́демо
+                    до Льво́ва, “iremos a Leópolis”. Así que “escribiré” es напишу́ (una vez, hasta
+                    el final) o писа́тиму (estaré escribiendo).
+            trip:
+                title: Un viaje
+                tip: >-
+                    “En la playa”, “junto al mar”, es на мо́рі, y “en la montaña”, в гора́х. “De
+                    vacaciones”, fuera del trabajo, es у відпу́стці, e irse de vacaciones es ї́хати
+                    у відпу́стку.
+            plans:
+                title: Planes para el fin de semana
+                tip: >-
+                    Якщо́ es “si”. Donde el español usa el presente después de “si”, el ucraniano
+                    usa el futuro: Якщо́ бу́де те́пло, ми пі́демо на пляж, “si hace calor, iremos a
+                    la playa”. Пі́демо y пої́демо también significan “vamos”.

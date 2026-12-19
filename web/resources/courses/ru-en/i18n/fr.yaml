@@ -1,0 +1,496 @@
+# The French texts of the course: its titles, descriptions and tips, by
+# unit and lesson id. The exercises stay as written. See
+# docs/contributing/writing-courses (Translations).
+description: >-
+    De l’alphabet cyrillique aux conversations de tous les jours. Pour les grands débutants,
+    jusqu’au niveau A2.
+units:
+    alphabet:
+        title: Lire le cyrillique
+        description: Lire l’alphabet russe à travers de vrais mots, groupe de lettres par groupe de lettres.
+        lessons:
+            letters-familiar:
+                title: Des lettres familières
+                tip: >-
+                    Six lettres russes ressemblent aux nôtres et se prononcent presque pareil : А (a
+                    comme dans « papa »), К (k), М (m), О (o), Т (t) et Э (è comme dans « mère »).
+                    Le signe sur une voyelle indique la syllabe accentuée, comme dans ма́ма : les
+                    livres russes ne l’écrivent pas, et vous ne le tapez jamais. Pour écrire en
+                    russe, ajoutez le clavier russe sur votre appareil.
+            letters-false-friends:
+                title: Des lettres trompeuses
+                tip: >-
+                    Ces lettres ressemblent à des lettres latines mais se prononcent autrement : В
+                    se dit v, Е se dit yé (comme dans « yéti »), Н se dit n, Р est un r roulé, С se
+                    dit s, У se dit ou (comme dans « loup ») et Х se dit comme la jota espagnole ou
+                    le ch allemand de « Bach ». Ainsi нет se lit « niet » et сок « sok ». Un о non
+                    accentué se prononce а : она́ se lit « aNA ».
+            letters-new-shapes:
+                title: De nouvelles formes
+                tip: >-
+                    Ces lettres sont nouvelles : Б (b), Г (g dur, comme dans « gare »), Д (d), З
+                    (z), И (i), Й (un y bref, comme dans « paille »), Л (l), П (p) et Ф (f). Le
+                    russe n’a pas d’articles, et pas de verbe « être » dans des phrases comme
+                    « Па́па до́ма » : « papa est à la maison ».
+            letters-hushing:
+                title: Les chuintantes
+                tip: >-
+                    Ж se dit comme le j de « jour », Ш comme le ch de « chat », Щ est un chtch long
+                    et mouillé, Ч se dit tch et Ц ts. Ы n’a pas d’équivalent en français : dites
+                    « i » en tirant la langue vers l’arrière. Что, « quoi », se prononce « chto ».
+            letters-soft:
+                title: Les lettres molles
+                tip: >-
+                    Я (ia), Ю (iou), Ё (io) et Е (ié) sont des voyelles précédées d’un son y. Ё est
+                    toujours accentué, et souvent imprimé Е : vous pouvez taper е pour ё. Ь, le
+                    signe mou, ne se prononce pas : il mouille la lettre qui le précède, comme dans
+                    ночь. Ъ, le signe dur, est rare : il sépare un son y de ce qui précède, comme
+                    dans подъе́зд.
+    greetings:
+        title: Bonjour et présentations
+        description: >-
+            Saluer, donner son nom, demander comment ça va, dire d’où l’on vient, et choisir entre
+            ты et вы.
+        lessons:
+            hello:
+                title: Bonjour et au revoir
+                tip: >-
+                    Здра́вствуйте est le bonjour qui convient à tout le monde, le bonjour poli : son
+                    premier в ne se prononce pas, « ZDRAST-vouï-tié ». Приве́т, « salut », et пока́,
+                    « à plus », se disent aux amis et à la famille. До свида́ния est un au revoir
+                    pour tout le monde.
+            names:
+                title: Comment tu t’appelles ?
+                tip: >-
+                    Меня́ зову́т А́нна veut dire mot à mot « on m’appelle Anna ». On demande à un
+                    ami ou à un enfant Как тебя́ зову́т?, et à un adulte qu’on connaît peu Как вас
+                    зову́т?
+            how:
+                title: Comment ça va ?
+                tip: >-
+                    Как дела́? veut dire « comment ça va ? », entre amis. À quelqu’un qu’on vouvoie,
+                    on dit Как у вас дела́? On répond Хорошо́, спаси́бо, et on retourne la question
+                    avec А ты? ou А вы? Les Russes y répondent souvent franchement, pas seulement
+                    par « bien ».
+            polite:
+                title: Tu et vous
+                tip: >-
+                    Comme le français, le russe a deux mots pour « tu » et « vous ». Ты s’emploie
+                    avec un ami, un parent ou un enfant ; вы avec tous les autres, et avec plusieurs
+                    personnes. Le вы poli va avec le prénom et le patronyme, formé sur le prénom du
+                    père : А́нна Петро́вна, Ива́н Петро́вич. On ne passe au ты que lorsque l’autre
+                    le propose.
+            where-from:
+                title: D’où venez-vous ?
+                tip: >-
+                    Отку́да вы? veut dire « d’où venez-vous ? ». On répond Я из Москвы́, « je viens
+                    de Moscou » : après из, un nom change de terminaison, et vous verrez pourquoi
+                    dans une unité suivante. La plupart des mots de nationalité ont une forme pour
+                    un homme et une autre pour une femme : ру́сский, ру́сская.
+    home:
+        title: Les choses et la maison
+        description: >-
+            Nommer les objets d’un appartement, et apprendre les trois genres, « mon » et « ton »,
+            les adjectifs et le pluriel.
+        lessons:
+            gender:
+                title: Masculin, féminin ou neutre
+                tip: >-
+                    Chaque nom russe est masculin, féminin ou neutre, et sa terminaison l’indique en
+                    général. La plupart des noms terminés par une consonne sont masculins (стол),
+                    ceux en -а ou -я féminins (кни́га, ку́хня), ceux en -о ou -е neutres (окно́,
+                    мо́ре). Les mots en -ь peuvent être masculins ou féminins : день est masculin,
+                    ночь féminin. Он, она́ et оно́ veulent tous dire « il » ou « elle » pour les
+                    choses.
+            whose:
+                title: Mon, ton, son
+                tip: >-
+                    Мой, твой et ваш changent de terminaison avec le genre de ce qui est possédé :
+                    мой стол, моя́ кни́га, моё окно́. Твой est le « ton » qu’on dit à un ami, ваш le
+                    « votre » poli ou pluriel. Его́, « son » (à lui), et её, « son » (à elle), ne
+                    changent jamais. Dans его́, le г se prononce в : « iéVO ».
+            adjectives:
+                title: Grand et petit
+                tip: >-
+                    Les adjectifs s’accordent avec leur nom : но́вый дом, но́вая кварти́ра, но́вое
+                    окно́. La terminaison du masculin est -ый, ou -ой quand elle est accentuée
+                    (большо́й), ou -ий après к, г, х, ж, ш, щ et ч (ма́ленький, хоро́ший). Le russe
+                    n’a pas de verbe « être » au présent : Дом большо́й veut dire « la maison est
+                    grande ».
+            plurals:
+                title: Deux et plus
+                tip: >-
+                    La plupart des noms masculins et féminins forment leur pluriel en -ы : стол,
+                    столы́ ; ко́мната, ко́мнаты. Après к, г, х, ж, ш, щ et ч, on écrit -и : кни́га,
+                    кни́ги. Les noms neutres prennent -а : окно́, о́кна. L’accent tonique se déplace
+                    souvent. Au pluriel, les adjectifs se terminent en -ые ou -ие pour tous les
+                    genres, et мой devient мои́.
+            flat:
+                title: Mon appartement
+                tip: >-
+                    Како́й demande « quel genre de ? » ou « quel ? » et s’accorde comme un
+                    adjectif : како́й дом?, кака́я ку́хня?, како́е окно́?, каки́е ко́мнаты? Здесь et
+                    там veulent dire « ici » et « là-bas ».
+    family:
+        title: La famille et les nombres
+        description: Parler de sa famille, dire ce qu’on a, compter jusqu’à cent et dire son âge.
+        lessons:
+            relatives:
+                title: Ma famille
+                tip: >-
+                    Ма́ма et па́па sont les mots pour appeler ses parents ; мать et оте́ц veulent
+                    dire « mère » et « père », pour parler d’eux. Дочь, мать et ночь se terminent
+                    par un signe mou et sont féminins. Le pluriel de ребёнок, « enfant », est un
+                    autre mot : де́ти.
+            have:
+                title: J’ai un frère
+                tip: >-
+                    Pour dire « j’ai », le russe dit « chez moi il y a » : у меня́ есть брат. Avec
+                    « lui », « elle » et « eux », on ajoute un н : у него́, у неё, у них. Dans une
+                    réponse, есть suffit : У тебя́ есть сестра́? Да, есть.
+            one-to-ten:
+                title: De un à dix
+                tip: >-
+                    « Un » s’accorde comme un adjectif : оди́н брат, одна́ сестра́, одно́ окно́.
+                    « Deux » se dit два, ou две devant les mots féminins. Après два, три et четы́ре,
+                    le nom change de terminaison : два бра́та, две сестры́. Vous apprendrez la règle
+                    complète plus tard ; pour l’instant, retenez ces formes.
+            eleven-to-forty:
+                title: De onze à quarante
+                tip: >-
+                    Les nombres de onze à dix-neuf, c’est « un-sur-dix », « deux-sur-dix » et ainsi
+                    de suite, en un seul mot : оди́ннадцать, двена́дцать. Leur accent tombe toujours
+                    sur -на́-. Les nombres comme 21 ou 35 s’écrivent en mots qui se suivent :
+                    два́дцать оди́н, три́дцать пять.
+            age:
+                title: Quel âge as-tu ?
+                tip: >-
+                    L’âge se dit avec мне, « à moi » : Мне два́дцать лет, « j’ai vingt ans ». Тебе́,
+                    вам, ему́ et ей veulent dire « à toi », « à vous », « à lui » et « à elle ». Le
+                    mot « an » dépend du nombre : 1, 21, 31 prennent год ; 2 à 4, 22 à 24 prennent
+                    го́да ; 5 à 20, 25 à 30 prennent лет.
+    work-study:
+        title: Le travail, les études et les langues
+        description: >-
+            Dire ce qu’on fait, quelles langues on parle, ce qu’on étudie et ce qu’on aime : le
+            présent.
+        lessons:
+            i-read:
+                title: Je lis, tu lis
+                tip: >-
+                    Les verbes changent de terminaison avec la personne. La plupart des verbes en
+                    -ать se conjuguent comme чита́ть, « lire » : я чита́ю, ты чита́ешь, он чита́ет,
+                    мы чита́ем, вы чита́ете, они́ чита́ют. On enlève -ть et on ajoute les
+                    terminaisons. Comme en français, le présent veut dire aussi « être en train
+                    de » : Я чита́ю, c’est « je lis » et « je suis en train de lire ».
+            languages:
+                title: Vous parlez russe ?
+                tip: >-
+                    Certains verbes, comme говори́ть, « parler », prennent des terminaisons en -и- :
+                    я говорю́, ты говори́шь, он говори́т, мы говори́м, вы говори́те, они́ говоря́т.
+                    « En russe » s’écrit en un mot avec un trait d’union : по-ру́сски,
+                    по-англи́йски.
+            jobs:
+                title: Que faites-vous dans la vie ?
+                tip: >-
+                    On demande Кто вы по профе́ссии?, « quel est votre métier ? », et on répond sans
+                    verbe : Я врач, « je suis médecin ». Certains métiers ont un mot pour une femme
+                    (журнали́стка), d’autres un seul mot pour les deux (врач).
+            study:
+                title: J’apprends le russe
+                tip: >-
+                    Учи́ть veut dire « apprendre » une matière ou une langue : я учу́, ты у́чишь,
+                    они́ у́чат. Après ч, ш, щ et ж, le russe écrit -у et -ат, et non -ю et -ят.
+                    Писа́ть, « écrire », change son с en ш : я пишу́, ты пи́шешь.
+            likes:
+                title: J’adore lire
+                tip: >-
+                    Люби́ть veut dire « aimer », les gens comme les choses : я люблю́ чай. Suivi
+                    d’un verbe, il dit ce qu’on aime faire : я люблю́ чита́ть. Ses formes ajoutent
+                    un л : я люблю́, ты лю́бишь. Смотре́ть, « regarder », est accentué sur -о́- à
+                    toutes les formes sauf la première : я смотрю́, ты смо́тришь.
+    where:
+        title: Où ? En ville
+        description: >-
+            Dire où sont les gens et les choses, où l’on habite et travaille, et de quoi on parle :
+            le prépositionnel.
+        lessons:
+            in-the-park:
+                title: Au parc, à l’école
+                tip: >-
+                    Les noms russes changent de terminaison selon leur rôle dans la phrase : ces
+                    formes s’appellent des cas. Après в, « dans », un lieu se met au prépositionnel.
+                    La plupart des noms se terminent simplement en -е : парк, в па́рке ; шко́ла, в
+                    шко́ле. Les noms en -ия se terminent en -ии : Росси́я, в Росси́и. Les mots venus
+                    d’autres langues, comme кафе́ et метро́, ne changent jamais.
+            at-work:
+                title: Au travail, à la gare
+                tip: >-
+                    Certains lieux prennent на, « sur », au lieu de в : на рабо́те, « au travail »,
+                    на по́чте, « à la poste », на у́лице, « dehors », на вокза́ле, « à la gare », на
+                    ры́нке, « au marché ». Le nom prend la même terminaison qu’après в. Apprenez
+                    quelle préposition va avec chaque lieu.
+            live:
+                title: Où habites-tu ?
+                tip: >-
+                    Жить, « vivre », « habiter », ajoute un в : я живу́, ты живёшь, он живёт, мы
+                    живём, вы живёте, они́ живу́т. Ses formes en ё sont souvent imprimées avec е :
+                    живе́шь. Les lieux suivent la règle que vous connaissez : го́род, в го́роде ;
+                    Ло́ндон, в Ло́ндоне.
+            about:
+                title: De quoi parlez-vous ?
+                tip: >-
+                    О, « de », « au sujet de », prend lui aussi le prépositionnel : о рабо́те, о
+                    фи́льме. Devant une voyelle, il devient об : об А́нне. On demande о чём?, « de
+                    quoi ? », pour les choses, et о ком?, « de qui ? », pour les personnes.
+            on-the-table:
+                title: Sur la table, dans l’armoire
+                tip: >-
+                    Les adjectifs et les mots « mon », « ton », « notre » changent aussi : в
+                    большо́м го́роде, в ма́ленькой кварти́ре, в моём до́ме, в на́шей ко́мнате.
+                    Quelques noms courts prennent un -у́ accentué après в et на : в шкафу́, « dans
+                    l’armoire ». Les noms féminins en -ь se terminent en -и : на крова́ти.
+    food:
+        title: Manger et le café
+        description: >-
+            Nommer les aliments et les boissons, dire ce qu’on veut, manger et boire, commander au
+            café et parler des gens qu’on connaît : l’accusatif.
+        lessons:
+            food-words:
+                title: Le pain, le lait et l’eau
+                tip: >-
+                    Ко́фе est masculin, bien qu’il se termine en -е, et il ne change jamais :
+                    вку́сный ко́фе. Вку́сный, « bon », « délicieux », s’accorde comme tout
+                    adjectif : вку́сный хлеб, вку́сная ка́ша, вку́сное молоко́. Вку́сно tout seul
+                    veut dire « c’est bon ! ».
+            want:
+                title: Je veux de l’eau
+                tip: >-
+                    Ce qu’on veut, mange, voit ou aime est le complément d’objet du verbe, et se met
+                    à l’accusatif. Les noms féminins changent -а en -у et -я en -ю : вода́, я хочу́
+                    во́ду. Les choses masculines et les noms neutres ne changent pas : я хочу́ чай,
+                    я хочу́ молоко́. Хоте́ть, « vouloir », est irrégulier : хочу́, хо́чешь, хо́чет,
+                    хоти́м, хоти́те, хотя́т.
+            eat-drink:
+                title: Manger et boire
+                tip: >-
+                    Есть, « manger », est irrégulier : я ем, ты ешь, он ест, мы еди́м, вы еди́те,
+                    они́ едя́т. Пить, « boire », donne я пью, ты пьёшь, он пьёт, мы пьём, вы пьёте,
+                    они́ пьют. Есть veut aussi dire « il y a » : le contexte vous dit lequel.
+            cafe:
+                title: Au café
+                tip: >-
+                    Pour commander, nommez ce que vous voulez après мне, « pour moi » : Мне ко́фе,
+                    пожа́луйста. Да́йте, « donnez », est poli avec пожа́луйста : Да́йте,
+                    пожа́луйста, меню́. Avant un repas, les Russes se souhaitent Прия́тного
+                    аппети́та!
+            people-object:
+                title: Je t’aime
+                tip: >-
+                    Les personnes et les animaux sont « animés » : au masculin, ils prennent -а ou
+                    -я à l’accusatif : я ви́жу бра́та, « je vois mon frère ». Au féminin, ils
+                    changent comme les choses : я люблю́ ма́му. Les pronoms : меня́, тебя́, его́,
+                    её, нас, вас, их. Я тебя́ люблю́ veut dire « je t’aime ».
+    shopping:
+        title: Les achats et l’argent
+        description: >-
+            Demander les prix, compter en roubles, dire ce qu’il n’y a pas, acheter à la bouteille
+            et au kilo, et choisir des vêtements : le génitif.
+        lessons:
+            how-much:
+                title: Combien ça coûte ?
+                tip: >-
+                    Ско́лько сто́ит? veut dire « combien ça coûte ? », et Ско́лько сто́ят? pour
+                    plusieurs choses. Le mot рубль change après les nombres, comme год : оди́н
+                    рубль, два рубля́, пять рубле́й. Les centaines s’écrivent en un mot : сто,
+                    две́сти, три́ста, четы́реста, пятьсо́т.
+            no-bread:
+                title: Il n’y a pas de pain
+                tip: >-
+                    Нет suivi d’un nom veut dire « il n’y a pas de », et le nom se met au génitif :
+                    нет хле́ба, « il n’y a pas de pain ». Les noms masculins et neutres se terminent
+                    en -а (ou -я), les féminins en -ы (ou -и) : нет молока́, нет воды́, нет ры́бы.
+                    Ко́фе et метро́ ne changent jamais.
+            dont-have:
+                title: Je n’ai pas de voiture
+                tip: >-
+                    « Je n’ai pas » se dit у меня́ нет, et ce qu’on n’a pas se met au génitif : у
+                    меня́ нет маши́ны. Де́ньги, « l’argent », est toujours au pluriel : у меня́ нет
+                    де́нег. Вре́мя, « le temps », est neutre, avec des formes irrégulières :
+                    вре́мени.
+            bottle:
+                title: Une bouteille d’eau
+                tip: >-
+                    Le génitif sert aussi à dire « de » : буты́лка воды́, « une bouteille d’eau »,
+                    кварти́ра ма́мы, « l’appartement de maman ». Après мно́го, « beaucoup », et
+                    ма́ло, « peu », on emploie aussi le génitif : мно́го воды́. Буты́лка devient
+                    буты́лку quand c’est le complément d’objet : Да́йте буты́лку молока́.
+            clothes:
+                title: Les vêtements et les couleurs
+                tip: >-
+                    Э́тот, « ce », s’accorde lui aussi : э́тот сви́тер, э́та ку́ртка, э́то пла́тье,
+                    э́ти брю́ки. Си́ний, « bleu foncé », est un adjectif mou : си́няя, си́нее. Un
+                    adjectif féminin complément d’objet se termine en -ую : Я хочу́ купи́ть кра́сную
+                    руба́шку.
+    time:
+        title: L’heure et la journée
+        description: >-
+            Dire l’heure, nommer les jours, décrire sa journée avec les verbes pronominaux, et dire
+            ce qu’on a fait : le passé.
+        lessons:
+            what-time:
+                title: Quelle heure est-il ?
+                tip: >-
+                    Кото́рый час? et Ско́лько вре́мени? demandent tous deux l’heure. L’heure suit la
+                    règle que vous connaissez avec год et рубль : час (1, 21), два часа́ (2 à 4),
+                    пять часо́в (5 à 20). « À » une heure se dit в : в семь часо́в, « à sept
+                    heures ».
+            days:
+                title: Les jours de la semaine
+                tip: >-
+                    « Lundi » se dit в понеде́льник. Les jours féminins prennent l’accusatif : в
+                    сре́ду, в пя́тницу, в суббо́ту. Devant вто́рник, в devient во : во вто́рник. Les
+                    jours s’écrivent avec une minuscule.
+            morning:
+                title: Ma matinée
+                tip: >-
+                    Les verbes en -ся sont pronominaux : l’action porte sur soi-même. просыпа́ться,
+                    « se réveiller » : я просыпа́юсь, ты просыпа́ешься, он просыпа́ется. Après une
+                    voyelle, -ся devient -сь. Встава́ть, « se lever », perd son -ва- : я встаю́, ты
+                    встаёшь. У́тром, днём, ве́чером et но́чью veulent dire « le matin »,
+                    « l’après-midi », « le soir » et « la nuit ».
+            evening:
+                title: Le déjeuner, le dîner, le coucher
+                tip: >-
+                    Обе́дать veut dire « déjeuner », le repas principal du milieu de journée, et
+                    у́жинать « dîner ». Avec никогда́, « jamais », le verbe prend aussi не, comme
+                    avec « ne… jamais » : Я никогда́ не ем мя́со, « je ne mange jamais de viande ».
+            yesterday:
+                title: Qu’as-tu fait hier ?
+                tip: >-
+                    Le passé est facile : on enlève le -ть du verbe et on ajoute -л pour un homme,
+                    -ла pour une femme, -ли pour plusieurs personnes ou pour вы : он чита́л, она́
+                    чита́ла, они́ чита́ли. « Être » a un passé : был, была́, бы́ло, бы́ли. Certains
+                    verbes déplacent leur accent : жил, mais жила́.
+    getting-around:
+        title: Se déplacer
+        description: >-
+            Dire où l’on va, à pied ou en bus, tous les jours ou en ce moment, et demander son
+            chemin : les verbes de mouvement.
+        lessons:
+            where-to:
+                title: Où vas-tu ?
+                tip: >-
+                    Где? demande « où ? », куда́? « où ça, vers où ? ». Après куда́, в et на
+                    prennent l’accusatif, et non le prépositionnel : я в шко́ле, « je suis à
+                    l’école », mais я иду́ в шко́лу, « je vais à l’école ». « À la maison », avec un
+                    mouvement, se dit домо́й. Идти́ veut dire « aller à pied », en ce moment, dans
+                    une seule direction : я иду́, ты идёшь, они́ иду́т.
+            by-bus:
+                title: En bus, en train
+                tip: >-
+                    Е́хать veut dire « aller » avec un moyen de transport, en ce moment : я е́ду, ты
+                    е́дешь, они́ е́дут. Le moyen de transport prend на et le prépositionnel : на
+                    авто́бусе, « en bus », на по́езде, « en train », на метро́, на такси́. On va
+                    dans une ville avec в : Мы е́дем в Москву́.
+            every-day:
+                title: Tous les jours
+                tip: >-
+                    Chaque verbe de mouvement a un partenaire pour les trajets fréquents, ou
+                    aller-retour : ходи́ть pour идти́, е́здить pour е́хать. Я иду́ в шко́лу veut
+                    dire « je suis en route pour l’école » ; Я хожу́ в шко́лу, « je vais à
+                    l’école », tous les jours. Dans е́зжу, зж se prononce comme un ж long.
+            going-out:
+                title: Sortir
+                tip: >-
+                    Au passé, ходи́л et е́здил veulent dire qu’on y est allé et qu’on est revenu :
+                    Вчера́ я ходи́л в кино́, « hier, je suis allé au cinéma ». Кино́ ne change
+                    jamais. Les concerts prennent на : на конце́рт, на конце́рте.
+            the-way:
+                title: Demander son chemin
+                tip: >-
+                    Иди́те et поверни́те, « allez » et « tournez », sont des impératifs polis, pour
+                    вы. Ря́дом veut dire « tout près », « à côté » ; бли́зко et далеко́ veulent dire
+                    « près » et « loin ». Извини́те, где здесь метро́? est la façon simple de
+                    demander.
+    weather-health:
+        title: Les goûts, la météo et la santé
+        description: >-
+            Dire ce qu’on aime, appeler et aider les gens, parler de la météo et des saisons, et
+            dire au médecin où l’on a mal : le datif.
+        lessons:
+            i-like:
+                title: Moscou me plaît
+                tip: >-
+                    « J’aime » se dit Мне нра́вится, mot à mot « ça me plaît » : la personne qui
+                    aime est au datif (мне, тебе́, ему́, ей, нам, вам, им), et ce qu’on aime est le
+                    sujet. Avec une chose au pluriel, le verbe est au pluriel : Мне нра́вятся
+                    фи́льмы.
+            to-mum:
+                title: J’appelle maman
+                tip: >-
+                    Le datif désigne la personne à qui l’on donne, écrit ou téléphone, ou que l’on
+                    aide : Я звоню́ ма́ме, « je téléphone à maman ». Les noms masculins se terminent
+                    en -у (бра́ту), les féminins en -е (сестре́). К, « vers », « chez » (une
+                    personne), prend aussi le datif : Я иду́ к врачу́, « je vais chez le médecin ».
+            weather:
+                title: Quel temps fait-il ?
+                tip: >-
+                    Les phrases sur la météo n’ont pas de sujet : Хо́лодно, « il fait froid ». Pour
+                    dire ce qu’on ressent, on met la personne au datif : Мне хо́лодно, « j’ai
+                    froid ». La pluie et la neige « marchent » : Идёт дождь, « il pleut ».
+            seasons:
+                title: L’hiver et l’été
+                tip: >-
+                    Les saisons sont зима́, весна́, ле́то et о́сень. « En hiver » se dit en un mot :
+                    зимо́й, tout comme весно́й, ле́том et о́сенью. Les hivers russes sont longs :
+                    Зимо́й у нас мно́го сне́га.
+            health:
+                title: Chez le médecin
+                tip: >-
+                    « J’ai mal à la tête » se dit У меня́ боли́т голова́ : la partie qui fait mal
+                    est le sujet. Как вы себя́ чу́вствуете? veut dire « comment vous
+                    sentez-vous ? ». На́до, « il faut », prend la personne au datif : Вам на́до
+                    отдыха́ть, « il faut que vous vous reposiez ».
+    plans:
+        title: Les loisirs, les projets et les voyages
+        description: >-
+            Dire avec qui l’on fait les choses et ce qu’on fait de son temps libre, distinguer les
+            actions achevées des autres, et parler de projets et de voyages : l’instrumental,
+            l’aspect et le futur.
+        lessons:
+            with:
+                title: Avec un ami
+                tip: >-
+                    С, « avec », prend l’instrumental. Les noms masculins et neutres se terminent en
+                    -ом (с дру́гом, с молоко́м), les féminins en -ой (с ма́мой, с сестро́й). Les
+                    pronoms donnent со мной, с тобо́й, с ним, с ней, с на́ми, с ва́ми. Мы с дру́гом
+                    veut dire « mon ami et moi ». С удово́льствием!, « avec plaisir ! », sert à
+                    accepter une invitation.
+            hobbies:
+                title: Le temps libre
+                tip: >-
+                    Certains verbes prennent l’instrumental sans préposition : занима́ться спо́ртом,
+                    « faire du sport », интересова́ться исто́рией, « s’intéresser à l’histoire »,
+                    рабо́тать врачо́м, « travailler comme médecin ». Занима́ться est pronominal : я
+                    занима́юсь, ты занима́ешься, он занима́ется.
+            finished:
+                title: Achevé ou non
+                tip: >-
+                    La plupart des verbes vont par paires. L’imperfectif (чита́ть) exprime un
+                    déroulement ou une habitude ; le perfectif (прочита́ть) une action unique, faite
+                    et terminée. Вчера́ я чита́л кни́гу : « hier, je lisais un livre ». Я прочита́л
+                    кни́гу : « j’ai lu le livre », en entier. Уже́ veut dire « déjà » ; ещё не,
+                    « pas encore ».
+            future:
+                title: Demain, je travaillerai
+                tip: >-
+                    Le futur d’un verbe imperfectif se forme avec бу́ду et l’infinitif : я бу́ду
+                    рабо́тать, ты бу́дешь, он бу́дет, мы бу́дем, вы бу́дете, они́ бу́дут. Seul,
+                    бу́ду veut dire « je serai » : За́втра я бу́ду до́ма.
+            trip:
+                title: Un voyage à Pétersbourg
+                tip: >-
+                    Un verbe perfectif n’a pas de présent : ses formes du présent sont le futur. Я
+                    куплю́ биле́т veut dire « j’achèterai un billet », я позвоню́ « j’appellerai »,
+                    мы пое́дем « nous irons ». Че́рез неде́лю veut dire « dans une semaine ».

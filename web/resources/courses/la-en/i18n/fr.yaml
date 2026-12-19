@@ -1,0 +1,478 @@
+# The French texts of the course: its titles, descriptions and tips, by
+# unit and lesson id. The exercises stay as written. See
+# docs/contributing/writing-courses (Translations).
+description: >-
+    Le latin classique tel que le parlaient les Romains, de votre premier salvē à de petites
+    histoires sur l’école, la famille, Rome et les voyages. Pour les grands débutants, jusqu’au
+    niveau A2.
+units:
+    sounds-and-greetings:
+        title: Les sons et les salutations
+        description: >-
+            Dire bonjour et au revoir, donner son nom, et apprendre à lire le latin à voix haute
+            comme les Romains du temps de Cicéron.
+        lessons:
+            hello:
+                title: Bonjour et au revoir
+                tip: >-
+                    Ce cours prononce le latin comme Cicéron. Prononcez toutes les lettres : c est
+                    toujours dur comme k (Cicerō se dit KI-ké-rô), g est toujours dur comme dans
+                    « gare », et v se prononce comme le w anglais, presque « ou » (valē se dit
+                    OUA-lé). On dit salvē et valē à une personne, salvēte et valēte à plusieurs.
+            names:
+                title: Comment tu t’appelles ?
+                tip: >-
+                    Un trait sur une voyelle, un macron, indique qu’elle est longue : tenez-la
+                    environ deux fois plus longtemps. Ā long est un a tenu, ē un é tenu, ī un i
+                    tenu, ō un ô fermé, ū un ou tenu. Les Romains n’écrivaient pas les macrons, vous
+                    n’avez donc pas à les taper, et leur unique lettre V servait à la fois pour u et
+                    pour v : tapez l’une ou l’autre, et i ou j pour le i de Iūlia (YOU-li-a). Pour
+                    donner son nom, on dit mihi nōmen est, « à moi le nom est ».
+            people:
+                title: Les filles, les garçons, les femmes et les hommes
+                tip: >-
+                    Certaines voyelles vont par deux : ae se dit aï (Caesar se dit KAÏ-sar), au se
+                    dit aou, oe se dit oï. Les consonnes doubles se prononcent deux fois plus
+                    longtemps : puella se dit pou-EL-la. Et chaque voyelle compte : poēta a trois
+                    syllabes, po-É-ta.
+            how:
+                title: Comment ça va ?
+                tip: >-
+                    Les Romains demandaient quid agis?, « que fais-tu ? », pour dire « comment ça
+                    va ? ». Dans un mot de deux syllabes, l’accent tombe sur la première (BE-ne).
+                    Dans les mots plus longs, il tombe sur l’avant-dernière syllabe quand elle est
+                    longue (a-MĪ-cus, pu-EL-la), sinon sur celle d’avant (FĒ-mi-na).
+            friends:
+                title: Voici mon ami
+                tip: >-
+                    Le latin n’a pas d’articles : amīcus veut dire « un ami » ou « l’ami ». Les mots
+                    qui désignent des hommes et des garçons se terminent souvent en -us, ceux qui
+                    désignent des femmes et des filles en -a, et les mots qui les décrivent
+                    suivent : amīcus meus, amīca mea. Pour s’adresser à Marcus, on dit Marce : les
+                    noms en -us se terminent en -e quand on appelle quelqu’un. Ajoutez -ne au
+                    premier mot pour poser une question fermée : estne?, « est-ce ? ».
+    family:
+        title: La famille
+        description: >-
+            Parler de sa famille, dire où sont les gens, compter jusqu’à dix, et décrire des
+            personnes avec des mots qui s’accordent.
+        lessons:
+            my-family:
+                title: Ma famille
+                tip: >-
+                    Chaque nom latin est masculin, féminin ou neutre. Les pères, les frères et les
+                    fils sont masculins, les mères, les sœurs et les filles féminines, même quand le
+                    mot ne se termine pas en -us ou en -a : pater meus, māter mea. La familia, c’est
+                    toute la maisonnée.
+            we:
+                title: Où êtes-vous ?
+                tip: >-
+                    Voici esse en entier : sum, es, est ; sumus, estis, sunt. Le latin indique la
+                    personne dans la terminaison du verbe, si bien qu’on n’ajoute ego, tū, nōs et
+                    vōs que pour insister : sumus veut dire « nous sommes ». Domī veut dire « à la
+                    maison » et Rōmae « à Rome » : ils n’ont pas besoin de préposition.
+            plural:
+                title: Frères et sœurs
+                tip: >-
+                    Au pluriel, les mots en -a se terminent en -ae (puella, puellae) et les mots en
+                    -us ou -er en -ī (amīcus, amīcī ; puer, puerī). Les mots comme frāter et soror
+                    prennent -ēs : frātrēs, sorōrēs. Un groupe d’hommes et de femmes est masculin :
+                    amīcī.
+            describe:
+                title: Grand et petit, bon et fatigué
+                tip: >-
+                    Les adjectifs s’accordent avec leur nom : -us au masculin, -a au féminin, et au
+                    pluriel -ī et -ae : puer laetus, puella laeta, puerī laetī, puellae laetae. Ils
+                    se placent en général après le nom. Avec père, mère, frère et sœur, on emploie
+                    la terminaison qui correspond au sexe de la personne.
+            numbers:
+                title: De un à dix
+                tip: >-
+                    Un et deux s’accordent aussi : ūnus frāter, ūna soror ; duo frātrēs, duae
+                    sorōrēs. À partir de trois, les nombres ne changent pas : trēs, quattuor,
+                    quīnque. Pour dire qu’on a quelque chose, le latin dit que la chose est à soi :
+                    mihi sunt duae sorōrēs, « j’ai deux sœurs ».
+    at-home:
+        title: À la maison
+        description: >-
+            Dire où l’on habite et ce qu’on fait à la maison, avec les verbes en -āre, et nommer ce
+            sur quoi porte l’action avec l’accusatif.
+        lessons:
+            live:
+                title: J’habite, tu travailles
+                tip: >-
+                    Un verbe latin indique qui fait l’action par sa terminaison : habitō,
+                    « j’habite » ; habitās, « tu habites » ; habitat, « il » ou « elle habite ». Le
+                    verbe seul forme donc une phrase, et ego et tū ne servent qu’à insister. Les
+                    verbes de ce type, dont la forme du dictionnaire se termine en -āre, forment la
+                    première conjugaison. La maison d’un Romain en ville est une domus ; une vīlla
+                    est une maison à la campagne.
+            we-work:
+                title: Nous travaillons, ils se promènent
+                tip: >-
+                    Au pluriel, -mus veut dire « nous », -tis « vous » (à plusieurs) et -nt
+                    « ils » : labōrāmus, labōrātis, labōrant. Les mots qui disent la fréquence,
+                    comme saepe (souvent) et numquam (jamais), se placent en général juste devant le
+                    verbe.
+            object:
+                title: Papa prépare le dîner
+                tip: >-
+                    Ce sur quoi porte le verbe, son complément d’objet, change de terminaison : -a
+                    devient -am, -us devient -um. Māter cēnam parat : « maman prépare le dîner ».
+                    Puer equum spectat : « le garçon regarde le cheval ». Cette forme s’appelle
+                    l’accusatif, et elle vient en général avant le verbe.
+            more:
+                title: Des roses et des cadeaux
+                tip: >-
+                    Les compléments au pluriel se terminent en -ās et -ōs : rosās, equōs. Les mots
+                    neutres, comme cubiculum (chambre) et dōnum (cadeau), ont la même forme comme
+                    sujet et comme complément, et leur pluriel se termine en -a : dōna.
+            order:
+                title: Qui salue qui ?
+                tip: >-
+                    Comme les terminaisons montrent qui fait quoi, le latin peut déplacer ses mots.
+                    Marcus Iūliam salūtat, Iūliam Marcus salūtat et Iūliam salūtat Marcus veulent
+                    tous dire « Marcus salue Julia ». L’ordre habituel met le sujet en premier et le
+                    verbe à la fin ; placer un mot en tête lui donne du poids : Iūliam Marcus
+                    salūtat, « c’est Julia que Marcus salue ».
+    food:
+        title: Les repas
+        description: >-
+            Dire ce qu’on a, ce qu’on veut et ce qu’on aime manger, commander à l’auberge, et dire à
+            qui sont les choses avec le génitif.
+        lessons:
+            have:
+                title: Qu’avons-nous ?
+                tip: >-
+                    Les verbes dont la forme du dictionnaire se termine en -ēre, la deuxième
+                    conjugaison, gardent leur e : habeō, habēs, habet, habēmus, habētis, habent.
+                    Beaucoup de noms forment leur complément en -em, comme pānis, « le pain » :
+                    pānem habeō, « j’ai du pain ». Multī, « beaucoup de », s’accorde comme tout
+                    adjectif.
+            want:
+                title: Que veux-tu ?
+                tip: >-
+                    Velle, « vouloir », est irrégulier : volō, vīs, vult ; volumus, vultis, volunt.
+                    Quid vīs? demande ce que quelqu’un veut. Les mots neutres en -um, comme ōvum et
+                    pōmum, ont un pluriel en -a : ōva, pōma. Lac (le lait) et mel (le miel) sont
+                    neutres aussi.
+            table:
+                title: À table
+                tip: >-
+                    Mihi placet, « ça me plaît », est la façon latine de dire qu’on aime une chose :
+                    vīnum mihi placet, « le vin me plaît ». Bibere, « boire », appartient à une
+                    autre famille de verbes, la troisième conjugaison : bibit, « il boit », bibunt,
+                    « ils boivent ». Vous verrez toute la famille dans l’unité suivante.
+            whose:
+                title: Le vin de papa, le pain de maman
+                tip: >-
+                    Pour dire à qui est une chose, le latin emploie le génitif : -ae pour les mots
+                    en a, -ī pour les mots en us, -is pour les autres. Vīnum patris, « le vin du
+                    père » ; cēna familiae, « le dîner de la famille » ; equus Marcī, « le cheval de
+                    Marcus ». Ainsi puellae veut dire « les filles » ou « de la fille », et le reste
+                    de la phrase indique lequel.
+            inn:
+                title: À l’auberge
+                tip: >-
+                    Quand on appelle quelqu’un, un mot en -us se termine en -e (Marce, amīce), mais
+                    la plupart des autres mots ne changent pas : caupō!, « aubergiste ! ». Les
+                    adjectifs neutres se terminent en -um comme leurs noms : vīnum bonum. Les
+                    Romains achetaient des plats chauds et du vin dans une taberna, une petite
+                    échoppe ouverte sur la rue : in tabernā, « à l’auberge ».
+    school:
+        title: À l’école
+        description: >-
+            Lire, écrire, écouter et apprendre dans une école romaine, avec les troisième et
+            quatrième conjugaisons, et donner des choses aux gens avec le datif.
+        lessons:
+            read:
+                title: Lire et écrire
+                tip: >-
+                    La troisième conjugaison a un e bref à l’infinitif (legere, « lire ») et un i
+                    bref dans la plupart des terminaisons : legō, legis, legit, legimus, legitis,
+                    legunt. Liber, « le livre », perd son e devant une terminaison : librum, librōs.
+            learn:
+                title: Nous apprenons le latin
+                tip: >-
+                    Un enfant romain apprenait à lire au lūdus, l’école d’un magister. In lūdō, « à
+                    l’école » : après in, un lieu en -us prend -ō ; in lūdum, « vers l’école »,
+                    prend -um. Latīnē veut dire « en latin », et linguam Latīnam discimus, « nous
+                    apprenons la langue latine ».
+            hear:
+                title: Écouter, venir, dormir
+                tip: >-
+                    La quatrième conjugaison garde un ī long : audīre, « entendre » ; audiō, audīs,
+                    audit, audīmus, audītis, audiunt. Veniō, « je viens », en fait partie. Prononcez
+                    māne avec un a long : MÂ-né, « le matin ».
+            do:
+                title: Les devoirs
+                tip: >-
+                    Quelques verbes de la troisième conjugaison, comme facere (faire) et capere
+                    (prendre), ajoutent un i devant certaines terminaisons : faciō, facis, facit,
+                    facimus, facitis, faciunt. Quid facis?, « que fais-tu ? », est la question de
+                    tous les jours.
+            give:
+                title: Au maître
+                tip: >-
+                    La personne à qui l’on donne ou dit quelque chose se met au datif : -ae pour les
+                    mots en a, -ō pour les mots en us, -ī pour les autres, et -īs au pluriel.
+                    Magistrō librum dō, « je donne le livre au maître ». Vous connaissez déjà deux
+                    datifs : mihi et tibi.
+    in-the-city:
+        title: En ville
+        description: >-
+            Se repérer dans Rome, aller quelque part et en revenir, dire avec qui l’on est, et dire
+            ce qu’on peut et ne peut pas faire.
+        lessons:
+            to:
+                title: Au forum
+                tip: >-
+                    Aller quelque part demande l’accusatif : ad forum, « au forum » ; in urbem,
+                    « dans la ville ». Quō? demande « où ça, vers où ? ». Les mots comme urbs, « la
+                    ville », forment leur complément en -em : urbem. Le forum était le cœur d’une
+                    ville romaine, avec ses temples, ses boutiques et ses tribunaux.
+            from:
+                title: Hors du temple
+                tip: >-
+                    Le lieu où l’on est, et le lieu d’où l’on vient, prennent l’ablatif : -ā, -ō ou
+                    -e. In forō, « dans le forum » ; ex urbe, « hors de la ville » ; ā templō,
+                    « loin du temple ». In a donc deux sens : in urbem, « vers la ville », et in
+                    urbe, « dans la ville ». Devant une consonne, ex et ab peuvent se réduire à ē et
+                    ā.
+            with:
+                title: Avec des amis, sans argent
+                tip: >-
+                    Cum, « avec », et sine, « sans », prennent aussi l’ablatif : cum patre, « avec
+                    papa » ; sine pecūniā, « sans argent » ; cum amīcīs, « avec des amis », car
+                    l’ablatif pluriel se termine en -īs ou -ibus. « Avec moi » et « avec toi »
+                    s’écrivent en un mot, cum placé après : mēcum, tēcum.
+            can:
+                title: Je ne peux pas venir aujourd’hui
+                tip: >-
+                    Posse, « pouvoir », c’est esse précédé de pot-, qui devient pos- devant un s :
+                    possum, potes, potest, possumus, potestis, possunt. Comme en français, il se
+                    construit avec un infinitif : venīre nōn possum, « je ne peux pas venir ».
+                    Prope, « près de », prend l’accusatif : prope forum.
+            getting-around:
+                title: Se déplacer
+                tip: >-
+                    Les noms de villes, et domus, « la maison », n’ont pas besoin de préposition :
+                    Rōmam, « à Rome » (on y va) ; Rōmā, « de Rome » ; Rōmae, « à Rome » (on y est) ;
+                    domum, « à la maison » ; domō, « de chez soi ». L’ablatif seul dit aussi comment
+                    on voyage : equō, « à cheval » ; raedā, « en voiture » ; pedibus, « à pied ».
+    a-roman-day:
+        title: Une journée romaine
+        description: >-
+            Dire l’heure à la romaine, parler de sa journée du matin au soir, et dire ce qui se
+            passait autrefois avec l’imparfait.
+        lessons:
+            hours:
+                title: Quelle heure est-il ?
+                tip: >-
+                    Les Romains divisaient le jour en douze heures, comptées à partir du lever du
+                    soleil : hōra prīma était le petit matin et hōra sexta midi, quelle que soit la
+                    saison. Quota hōra est? demande l’heure ; hōrā tertiā, avec un ā final long,
+                    veut dire « à la troisième heure » : l’ablatif dit quand. Ante et post,
+                    « avant » et « après », prennent l’accusatif : post hōram sextam.
+            day-and-night:
+                title: Le jour et la nuit
+                tip: >-
+                    Diēs, « le jour », et rēs, « la chose », appartiennent à la cinquième
+                    déclinaison : diēs, diem, diē. L’ablatif seul dit quand (nocte, « la nuit » ; eō
+                    diē, « ce jour-là »), et l’accusatif dit pendant combien de temps : tōtum diem
+                    labōrat, « il travaille toute la journée ».
+            routine:
+                title: Du matin au soir
+                tip: >-
+                    Manus, « la main », est de la quatrième déclinaison : manus, manūs, manum. Avec
+                    un ū long, manūs veut dire « les mains ». Thermae, « les thermes », n’existe
+                    qu’au pluriel : les Romains y allaient l’après-midi pour se laver, nager, jouer
+                    et retrouver des amis.
+            was:
+                title: Hier, j’étais fatigué
+                tip: >-
+                    L’imparfait de esse est eram, erās, erat, erāmus, erātis, erant : « j’étais »,
+                    « tu étais ». Heri, « hier », et ōlim, « autrefois », placent un récit dans le
+                    passé, et tum, « alors », le poursuit.
+            used-to:
+                title: Ce que nous faisions
+                tip: >-
+                    L’imparfait dit ce qui était en train de se passer ou ce qui se faisait
+                    d’habitude, comme en français. Il ajoute -ba- devant les terminaisons, avec -m
+                    pour « je » : ambulābam, « je me promenais » ; ambulābat, « il se promenait » ;
+                    ambulābant, « ils se promenaient ». Les verbes des troisième et quatrième
+                    conjugaisons ont -ēba- : legēbam, veniēbant.
+    weather-and-seasons:
+        title: La météo et les saisons
+        description: >-
+            Parler du temps qu’il fait et des saisons, découvrir vraiment la troisième déclinaison,
+            et décrire les choses avec des adjectifs comme omnis et ingēns.
+        lessons:
+            weather:
+                title: Quel temps fait-il ?
+                tip: >-
+                    Pour demander le temps qu’il fait, le latin dit quāle est caelum?, « comment est
+                    le ciel ? ». Caelum est neutre, ses adjectifs se terminent donc en -um : caelum
+                    serēnum, « un ciel clair ». Les verbes de la météo n’ont pas de sujet du tout :
+                    pluit, « il pleut » ; ningit, « il neige ».
+            seasons:
+                title: Les quatre saisons
+                tip: >-
+                    Beaucoup de noms de la troisième déclinaison changent de radical après le
+                    nominatif : aestās, « l’été », aestātis, « de l’été » ; hiems, « l’hiver »,
+                    hiemis ; tempus, « le temps », temporis, et au pluriel tempora. Leur ablatif se
+                    termine en -e et dit quand : aestāte, « en été » ; hieme, « en hiver ».
+            nature:
+                title: Les arbres, les fleurs et les fleuves
+                tip: >-
+                    La troisième déclinaison au complet : arbor, « l’arbre », arborem (complément),
+                    arboris (de), arborī (à), arbore (par, dans) ; au pluriel arborēs, arborum,
+                    arboribus. Les noms neutres comme flūmen, « le fleuve », gardent la même forme
+                    comme complément et forment leur pluriel en -a : flūmina.
+            all:
+                title: Tout le monde, tout
+                tip: >-
+                    Les adjectifs de la troisième déclinaison se terminent en -is au masculin et au
+                    féminin, et en -e au neutre : omnis, omne. Leur pluriel est en -ēs, et en -ia au
+                    neutre : omnēs, « tout le monde » ; omnia, « tout ». Ingēns, « immense », a une
+                    seule forme pour les trois genres : flūmen ingēns, arbor ingēns.
+            outdoors:
+                title: Qu’il pleuve ou qu’il fasse beau
+                tip: >-
+                    Sī, « si », relie deux propositions : sī pluit, domī manēmus, « s’il pleut, nous
+                    restons à la maison ». Gaudēre, « se réjouir », met ce dont on se réjouit à
+                    l’ablatif : sōle gaudēmus, « nous profitons du soleil ». En été, les Romains qui
+                    le pouvaient quittaient la ville pour la mer et les collines.
+    health:
+        title: Le corps et la santé
+        description: >-
+            Nommer les parties du corps, dire où l’on a mal, et donner des conseils et des ordres
+            avec l’impératif, à la maison et chez le médecin.
+        lessons:
+            body:
+                title: La tête, les yeux, les pieds
+                tip: >-
+                    Corpus, « le corps », et caput, « la tête », sont des noms neutres de la
+                    troisième déclinaison, comme tempus. Pēs, « le pied », donne pedēs, « les
+                    pieds », et dēns, « la dent », dentēs. Duo s’accorde avec ce qu’il compte : duōs
+                    oculōs, duās manūs.
+            pain:
+                title: Qu’est-ce qui ne va pas ?
+                tip: >-
+                    En latin, ce qui fait mal est le sujet de dolet, « ça fait mal », et la personne
+                    qui a mal se met au datif : caput mihi dolet, « j’ai mal à la tête » ; pedēs
+                    mihi dolent, « j’ai mal aux pieds ». Quid tibi est?, « qu’est-ce que tu as ? »,
+                    demande ce qui ne va pas.
+            do-this:
+                title: Viens ici !
+                tip: >-
+                    Pour demander à une personne de faire quelque chose, on emploie le radical seul
+                    du verbe : ambulā!, « marche ! » ; sedē!, « assieds-toi ! » ; audī!,
+                    « écoute ! » ; et à la troisième conjugaison, -e : bibe!, « bois ! ». Quatre
+                    verbes courants perdent ce e : dīc!, « dis ! » ; fac!, « fais ! » ; dūc!,
+                    « conduis ! » ; fer!, « porte ! ». Écrit sans macron, venī s’écrit aussi vēnī,
+                    « je suis venu » : dans le lecteur, c’est un seul mot.
+            all-of-you:
+                title: Écoutez, tous !
+                tip: >-
+                    Quand on parle à plusieurs personnes, on ajoute -te : venīte!, « venez ! » ;
+                    audīte!, « écoutez ! » ; et à la troisième conjugaison -ite : bibite! Pour dire
+                    « ne… pas », on emploie nōlī (à une personne) ou nōlīte (à plusieurs) avec un
+                    infinitif : nōlī clāmāre!, « ne crie pas ! » ; nōlīte timēre!, « n’ayez pas
+                    peur ! ».
+            doctor:
+                title: Chez le médecin
+                tip: >-
+                    Mē et tē sont les formes de complément de ego et tū : medicus mē cūrat, « le
+                    médecin me soigne ». Valē, « au revoir », est l’impératif de valēre, « être en
+                    bonne santé » : un au revoir romain veut dire « porte-toi bien ». Les médecins
+                    romains étaient souvent grecs, et ils prescrivaient le repos, un régime, des
+                    bains et de l’exercice.
+    yesterday:
+        title: Ce qui s’est passé hier
+        description: >-
+            Raconter ce qu’on a fait et ce qui s’est passé, aux jeux, au théâtre et aux thermes,
+            avec le parfait, et faire un récit avec le parfait et l’imparfait ensemble.
+        lessons:
+            walked:
+                title: Je me suis promené, nous avons travaillé
+                tip: >-
+                    Le parfait dit ce qui s’est passé, une fois et c’est fini. Les verbes de la
+                    première conjugaison ajoutent -v- et leurs propres terminaisons : ambulāvī, « je
+                    me suis promené » ; ambulāvistī, ambulāvit, ambulāvimus, ambulāvistis,
+                    ambulāvērunt. Ambulāvī peut aussi se traduire par « je me promenai ».
+            saw:
+                title: J’ai vu, j’ai fait, j’ai dit
+                tip: >-
+                    Beaucoup de verbes forment leur parfait sur un nouveau radical, qu’on apprend
+                    avec le verbe : esse, fuī ; vidēre, vīdī ; facere, fēcī ; dīcere, dīxī. Les
+                    terminaisons sont toujours -ī, -istī, -it, -imus, -istis, -ērunt. Fuit, « il y
+                    eut », « il était une fois », commence bien des histoires.
+            games:
+                title: Aux jeux
+                tip: >-
+                    Les lūdī, « les jeux », étaient les grands spectacles publics de Rome : courses
+                    de chars au Circus Maximus, pièces de théâtre. Les Romains soutenaient des
+                    équipes de course selon leur couleur, avant tout les Verts (prasinī) et les
+                    Bleus (venetī). Certains parfaits redoublent leur premier son : currere,
+                    cucurrī, « courir ».
+            came:
+                title: Ils sont venus, nous sommes partis
+                tip: >-
+                    Certains parfaits ne font qu’allonger une voyelle : venit, « il vient », et
+                    vēnit, « il est venu » ; legit, « il lit », et lēgit, « il a lu ». Écrits sans
+                    macron, comme le faisaient les Romains, ils se ressemblent, et c’est le récit
+                    qui dit lequel est voulu. D’autres changent davantage : manēre, mānsī ;
+                    discēdere, discessī.
+            story:
+                title: Soudain, un voleur !
+                tip: >-
+                    Un récit a besoin des deux passés : l’imparfait plante le décor, ce qui était en
+                    train de se passer, et le parfait dit ce qui est arrivé. Dormiēbam, et subitō
+                    fūr intrāvit : « je dormais, et soudain un voleur est entré ». Avec dum,
+                    « pendant que », les Romains gardaient le présent, même dans un récit : dum
+                    Marcus legit, Iūlia intrāvit, « pendant que Marcus lisait, Julia est entrée ».
+    a-journey:
+        title: Un voyage en Grèce
+        description: >-
+            Préparer un voyage par terre et par mer avec le futur, et lire quelques mots romains
+            célèbres, en voyant pourquoi le latin peut mettre ses mots presque dans n’importe quel
+            ordre.
+        lessons:
+            will-walk:
+                title: Demain, nous nous promènerons
+                tip: >-
+                    Aux première et deuxième conjugaisons, le futur ajoute -b- et les terminaisons
+                    -ō, -is, -it, -imus, -itis, -unt : ambulābō, « je me promènerai » ; vidēbis,
+                    « tu verras ». Crās, « demain », et posteā, « ensuite », aident à placer un
+                    projet dans l’avenir.
+            will-be:
+                title: Je serai à Athènes
+                tip: >-
+                    Le futur de esse est erō, eris, erit, erimus, eritis, erunt, et posse le suit :
+                    poterō, poteris, poterit. Là où le français dit « s’il pleut », le latin, plus
+                    logique, dit « s’il pleuvra » : sī pluet.
+            will-come:
+                title: Quand viendras-tu ?
+                tip: >-
+                    Aux troisième et quatrième conjugaisons, le futur a -am pour « je » et -ē-
+                    ensuite : veniam, « je viendrai » ; veniēs, veniet, veniēmus, veniētis, venient.
+                    Ainsi veniet veut dire « il viendra », et venit « il vient » : une seule voyelle
+                    indique le temps.
+            journey:
+                title: Par terre et par mer
+                tip: >-
+                    Pour aller de Rome en Grèce, un Romain voyageait par la route jusqu’à
+                    Brundisium, puis en bateau de l’autre côté de la mer. -que, accroché à un mot,
+                    veut dire « et » : terrā marīque, « par terre et par mer ». Mare, « la mer »,
+                    est neutre ; portus, « le port », est de la quatrième déclinaison : portus,
+                    portum, portū.
+            famous-words:
+                title: Des mots célèbres
+                tip: >-
+                    Trois formules célèbres, brèves comme les aimaient les Romains : le vēnī, vīdī,
+                    vīcī de César (tel que le rapporte Suétone), le carpe diem d’Horace, et les
+                    premiers mots d’un poème de Catulle, ōdī et amō. Ce sont les terminaisons, et
+                    non l’ordre, qui portent le sens : les poètes et les orateurs placent donc le
+                    mot le plus important en tête ou à la fin : magnam vīdimus nāvem insiste sur la
+                    taille du navire.

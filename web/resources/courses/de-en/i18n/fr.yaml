@@ -1,0 +1,478 @@
+# The French texts of the course: its titles, descriptions and tips, by
+# unit and lesson id. The exercises stay as written. See
+# docs/contributing/writing-courses (Translations).
+description: >-
+    De votre premier hallo jusqu’à raconter votre week-end à un ami. Pour les grands débutants,
+    jusqu’au niveau A2.
+units:
+    first-words:
+        title: Premiers mots
+        description: >-
+            Dire bonjour et au revoir, donner son nom, dire d’où l’on vient et où l’on habite, et
+            demander comment ça va.
+        lessons:
+            hello:
+                title: Bonjour et au revoir
+                tip: >-
+                    En allemand, les noms commencent toujours par une majuscule : der Morgen, der
+                    Tag, die Nacht. On dit guten Morgen jusqu’à dix heures environ, guten Tag dans
+                    la journée et guten Abend le soir ; gute Nacht se dit au moment d’aller se
+                    coucher. Tschüss est familier, auf Wiedersehen poli.
+            names:
+                title: Comment tu t’appelles ?
+                tip: >-
+                    On dit du aux amis, à la famille, aux enfants et aux gens de son âge, et Sie,
+                    toujours avec une majuscule, aux adultes qu’on ne connaît pas, au travail et
+                    dans les magasins. La terminaison du verbe change avec la personne : ich heiße,
+                    du heißt, Sie heißen. La lettre ß se prononce comme ss, et vous pouvez taper ss
+                    à la place.
+            from:
+                title: D’où viens-tu ?
+                tip: >-
+                    La plupart des verbes prennent les mêmes terminaisons : ich komme, du kommst,
+                    Sie kommen. On emploie aus pour le pays ou la ville d’où l’on vient : Ich komme
+                    aus Österreich. Herr et Frau se placent devant un nom de famille, avec Sie :
+                    Woher kommen Sie, Frau Weber?
+            live:
+                title: Où habites-tu ?
+                tip: >-
+                    Wohnen veut dire « habiter » quelque part, et se construit avec in : Ich wohne
+                    in Köln. Nicht rend une phrase négative et se place après le verbe : Ich wohne
+                    nicht in Köln. Auch veut dire « aussi », et se place lui aussi après le verbe :
+                    Ich wohne auch in Köln.
+            how:
+                title: Comment ça va ?
+                tip: >-
+                    On demande à un ami Wie geht's? ou Wie geht es dir?, et à un adulte qu’on
+                    vouvoie Wie geht es Ihnen? La réponse commence par mir, « à moi » : Mir geht es
+                    gut, ou simplement Gut, danke. Es geht veut dire « comme ci, comme ça ».
+    family:
+        title: Les gens et la famille
+        description: >-
+            Dire qui sont les gens, apprendre der, die et das, parler de sa famille et compter
+            jusqu’à vingt.
+        lessons:
+            be:
+                title: Qui est-ce ?
+                tip: >-
+                    Sein, « être », est irrégulier : ich bin, du bist, er, sie et es ist, wir sind,
+                    ihr seid, sie et Sie sind. Ihr est le du de plusieurs personnes. Une question
+                    sans mot interrogatif commence par le verbe : Bist du aus Köln? La plupart des
+                    autres verbes se terminent en -t après er, sie et es : er kommt, sie wohnt.
+            articles:
+                title: Der, die, das
+                tip: >-
+                    Chaque nom allemand est der, die ou das, et le genre n’est pas toujours
+                    logique : das Mädchen, « la fille », est neutre. Apprenez chaque nom avec son
+                    article. « Il », « elle » et le neutre « es » suivent l’article : der Mann
+                    devient er, die Frau devient sie, das Kind devient es.
+            my-family:
+                title: Ma famille
+                tip: >-
+                    Ein et eine veulent dire « un » et « une » : ein Bruder (der), eine Schwester
+                    (die), ein Kind (das). « Mon » et « ton » prennent les mêmes terminaisons : mein
+                    Vater, meine Mutter, mein Kind, et meine Eltern au pluriel. Le « votre » de
+                    politesse est Ihr, Ihre, avec un I majuscule.
+            numbers:
+                title: De zéro à douze
+                tip: >-
+                    Apprenez null à zwölf par cœur : tous les autres nombres sont construits à
+                    partir d’eux. On demande Wie alt bist du? et on répond Ich bin elf Jahre alt, ou
+                    simplement Ich bin elf. « Un » tout seul se dit eins, mais devant un nom ein :
+                    ein Jahr.
+            siblings:
+                title: Frères et sœurs
+                tip: >-
+                    De 13 à 19, les unités viennent en premier : dreizehn, c’est « trois-dix ».
+                    Sechzehn et siebzehn perdent quelques lettres. Haben, « avoir » : ich habe, du
+                    hast, er hat, wir haben, ihr habt. Les pluriels varient, apprenez-les aussi :
+                    der Bruder, die Brüder ; die Schwester, die Schwestern ; das Kind, die Kinder.
+    food:
+        title: Manger et boire
+        description: Dire ce qu’on aime manger et boire, commander au café et apprendre l’accusatif.
+        lessons:
+            drinks:
+                title: Café ou thé ?
+                tip: >-
+                    Gern après un verbe dit qu’on aime faire quelque chose : Ich trinke gern Kaffee,
+                    « j’aime boire du café ». Gerne est le même mot. Nicht gern dit qu’on n’aime
+                    pas. Trinken est régulier : ich trinke, du trinkst, er trinkt.
+            eat:
+                title: Qu’est-ce que tu aimes manger ?
+                tip: >-
+                    Certains verbes changent de voyelle après du et er : essen, du isst, er isst. On
+                    pose la question avec was, « quoi » : Was isst du gern? Oder propose un choix :
+                    Fisch oder Fleisch?
+            order:
+                title: Un café, s’il vous plaît
+                tip: >-
+                    Ce qu’on a, ce qu’on prend ou ce qu’on veut est à l’accusatif. Seuls les mots en
+                    der changent : der Kaffee devient den Kaffee, et ein Kaffee devient einen
+                    Kaffee. Die, das et les pluriels ne changent pas : Ich möchte eine Suppe und ein
+                    Wasser. Nehmen change de voyelle : du nimmst, er nimmt.
+            none:
+                title: Pas de viande, merci
+                tip: >-
+                    Kein est la négation de ein, avec les mêmes terminaisons : kein Fleisch, keine
+                    Milch, keinen Kaffee. Pour le reste, on emploie nicht : Der Kuchen ist nicht
+                    lecker. Comme le français, l’allemand dit « avoir faim » et « avoir soif » :
+                    Hunger haben, Durst haben.
+            cafe:
+                title: Au café
+                tip: >-
+                    On commande avec Ich hätte gern… ou Ich möchte…, et bitte. Le serveur vous
+                    vouvoie, et vous le vouvoyez aussi. Pour payer, dites Die Rechnung, bitte ou Wir
+                    möchten zahlen ; on vous demandera Zusammen oder getrennt?, une seule addition
+                    ou séparément ?
+    shopping:
+        title: Les achats et l’argent
+        description: Compter jusqu’à cent, demander les prix, acheter à manger et des vêtements, et payer.
+        lessons:
+            prices:
+                title: Combien ça coûte ?
+                tip: >-
+                    Au-delà de vingt, l’unité vient en premier et se joint à la dizaine par und, le
+                    tout en un seul mot : einundzwanzig, c’est « un-et-vingt », fünfundvierzig
+                    « cinq-et-quarante ». Trente se dit dreißig, avec ß. Dans les prix, Euro se
+                    place au milieu et ne prend pas de pluriel : 2,50 € se dit zwei Euro fünfzig.
+            supermarket:
+                title: Au supermarché
+                tip: >-
+                    Une quantité se place directement devant l’aliment, sans équivalent de « de » :
+                    ein Kilo Tomaten, eine Flasche Wasser, zwei Brötchen. Kaufen et brauchen sont
+                    réguliers, et ce qu’on achète ou ce dont on a besoin est à l’accusatif : Ich
+                    brauche einen Salat.
+            clothes:
+                title: Les vêtements et les couleurs
+                tip: >-
+                    Les vêtements ont aussi un genre à apprendre : der Pullover, die Jacke, das
+                    Hemd, et au pluriel die Schuhe. Die Hose désigne un pantalon. Après sein, une
+                    couleur ne prend pas de terminaison : Die Jacke ist rot.
+            like-it:
+                title: Qu’est-ce que tu en penses ?
+                tip: >-
+                    Les pronoms prennent aussi l’accusatif : der Pullover devient ihn, tandis que
+                    die Jacke reste sie et das Hemd es. Für, « pour », est toujours suivi de
+                    l’accusatif : für meinen Vater, für dich. Zu devant un adjectif veut dire
+                    « trop » : zu lang.
+            pay:
+                title: À la caisse
+                tip: >-
+                    À la caisse, vous entendrez Das macht… Euro, « ça fait… euros », et Bar oder mit
+                    Karte?, « en espèces ou par carte ? ». Machen, « faire », est régulier : ich
+                    mache, du machst, er macht.
+    time:
+        title: L’heure et les dates
+        description: >-
+            Dire l’heure, nommer les jours et les mois, dire quand les choses ont lieu et à quelle
+            fréquence.
+        lessons:
+            clock:
+                title: Quelle heure est-il ?
+                tip: >-
+                    Halb regarde vers l’heure suivante : halb vier veut dire « trois heures et
+                    demie », et non quatre heures et demie. Viertel nach drei veut dire « trois
+                    heures et quart », Viertel vor vier « quatre heures moins le quart », et zehn
+                    nach sechs « six heures dix ». Es ist drei Uhr : Uhr ne prend pas de pluriel.
+            when:
+                title: Ça commence quand ?
+                tip: >-
+                    On emploie um avec les heures : um acht Uhr. Dans une phrase affirmative
+                    allemande, le verbe est toujours en deuxième position. Quand un complément de
+                    temps vient en premier, le sujet passe après le verbe : Ich arbeite heute
+                    devient Heute arbeite ich.
+            days:
+                title: Les jours de la semaine
+                tip: >-
+                    Les jours sont tous des mots en der, et on les emploie avec am : am Montag, am
+                    Wochenende. Le verbe reste en deuxième position : Am Samstag habe ich frei. Zeit
+                    haben, « avoir le temps », est la façon allemande de dire qu’on est libre.
+            months:
+                title: Les mois et les anniversaires
+                tip: >-
+                    Les mois sont des mots en der et prennent im : im Mai, im Dezember. Pour une
+                    date, on dit am avec un ordinal en -ten jusqu’à 19 et en -sten à partir de 20 :
+                    am zweiten Mai, am zwanzigsten Juni. Premier et troisième sont irréguliers : am
+                    ersten, am dritten.
+            often:
+                title: Toujours, souvent, jamais
+                tip: >-
+                    Immer, oft, manchmal et nie se placent en général après le verbe : Ich gehe oft
+                    ins Kino. Mettez-en un en tête, et le verbe le suit immédiatement : Manchmal
+                    gehe ich ins Kino. Leider, « malheureusement », permet de dire non poliment.
+    routine:
+        title: La journée
+        description: Parler de sa journée, du lever au coucher, avec des verbes qui se séparent en deux.
+        lessons:
+            morning:
+                title: Se lever
+                tip: >-
+                    Certains verbes commencent par une particule qui se détache : aufstehen, « se
+                    lever ». Dans une phrase affirmative, le verbe se place en deuxième position et
+                    sa particule tout à la fin : Ich stehe um sieben Uhr auf. Zuerst, dann et danach
+                    mettent la matinée dans l’ordre, et le verbe reste en deuxième position après
+                    eux.
+            workday:
+                title: Le travail et les courses
+                tip: >-
+                    Anfangen, « commencer », et einkaufen, « faire les courses », se séparent de la
+                    même façon : Die Arbeit fängt um neun an. Ich kaufe am Samstag ein. Nach Hause
+                    veut dire « à la maison » après un verbe de mouvement, et zu Hause « chez soi »,
+                    sans mouvement.
+            evening:
+                title: Le soir
+                tip: >-
+                    Fernsehen se sépare comme les autres : Ich sehe fern. Sehen, lesen et schlafen
+                    changent de voyelle après du et er : du siehst, er liest, sie schläft.
+            calls:
+                title: Tu viens avec nous ?
+                tip: >-
+                    Dans une question, le verbe vient en premier, ou juste après le mot
+                    interrogatif, et sa particule va toujours tout à la fin : Wann stehst du auf?
+                    Kommst du mit? Rufst du mich an?
+            usually:
+                title: Tous les jours
+                tip: >-
+                    Les expressions de temps sans préposition sont à l’accusatif : jeden Tag, jeden
+                    Morgen, jeden Abend. Dauern dit combien de temps dure une chose : Der Film
+                    dauert zwei Stunden.
+    home:
+        title: Le logement
+        description: >-
+            Décrire son appartement et ses meubles, dire où sont les choses avec le datif, et
+            accueillir un invité.
+        lessons:
+            rooms:
+                title: Mon appartement
+                tip: >-
+                    Es gibt veut dire « il y a », et ce qui suit est à l’accusatif : Es gibt einen
+                    Balkon. On demande Gibt es…? et on répond avec kein s’il n’y en a pas : Es gibt
+                    keinen Garten.
+            furniture:
+                title: Les meubles
+                tip: >-
+                    Les meubles aussi s’apprennent avec leur article : der Tisch, der Stuhl, der
+                    Schrank, die Lampe, die Tür, das Sofa, das Regal, das Fenster. Möbel, « les
+                    meubles », est un pluriel : Die Möbel sind neu.
+            where:
+                title: Où est-ce ?
+                tip: >-
+                    L’endroit où se trouve une chose se dit au datif après in, an, auf, unter,
+                    neben, hinter, vor et zwischen. Der et das deviennent dem, et die devient der :
+                    auf dem Tisch, im Schrank (in dem), an der Wand. Là où le français dit souvent
+                    « est », l’allemand dit « est couché », « est debout » ou « est accroché » : Das
+                    Buch liegt auf dem Tisch.
+            neighbourhood:
+                title: En ville ou à la campagne ?
+                tip: >-
+                    Ein et mein prennent aussi les terminaisons du datif : in einem Haus, in einer
+                    Wohnung, bei meinem Bruder, bei meiner Schwester. Bei veut dire « chez ». Auf
+                    dem Land veut dire « à la campagne », et im Zentrum « dans le centre ».
+            visit:
+                title: Entre !
+                tip: >-
+                    Pour demander quelque chose à un ami, on prend la forme de du sans -st et on la
+                    met en tête : du kommst devient Komm rein! Les verbes qui changent e en i le
+                    gardent : nimm, de nehmen. Avec Sie, le verbe vient en premier et Sie le suit :
+                    Kommen Sie rein! Mal rend une demande plus amicale : Schau mal!
+    city:
+        title: Se déplacer
+        description: >-
+            Trouver son chemin en ville, demander la route, voyager en bus et en train, et dire ce
+            qu’on peut et doit faire.
+        lessons:
+            places:
+                title: En ville
+                tip: >-
+                    Pour demander son chemin, commencez par Entschuldigung et vouvoyez :
+                    Entschuldigung, wo ist die Post? In der Nähe veut dire « près d’ici », et weit
+                    « loin ». Les lieux ont un genre comme tous les noms : der Bahnhof, die Post,
+                    das Museum.
+            directions:
+                title: À gauche, à droite, tout droit
+                tip: >-
+                    Les indications emploient la forme de Sie avec le verbe en tête : Gehen Sie
+                    geradeaus, dann links. Zu, « à », prend le datif et se contracte avec
+                    l’article : zu dem devient zum, zu der devient zur. Wie komme ich zum Bahnhof?
+                    veut dire « comment je vais à la gare ? ».
+            transport:
+                title: En bus, en train
+                tip: >-
+                    Fahren veut dire aller avec un véhicule, gehen aller à pied. Fahren change a en
+                    ä après du et er : du fährst, er fährt. Le véhicule prend mit et le datif : mit
+                    dem Bus, mit der U-Bahn. « À pied » se dit zu Fuß.
+            must:
+                title: Pouvoir et devoir
+                tip: >-
+                    Können, « pouvoir », et müssen, « devoir », se placent en deuxième position, et
+                    le verbe principal va à la fin, à l’infinitif : Ich muss in Köln umsteigen. Ich
+                    kann hier eine Fahrkarte kaufen. Avec ich et er, ils n’ont pas de terminaison :
+                    ich kann, er muss.
+            station:
+                title: À la gare
+                tip: >-
+                    Ankommen et abfahren se séparent comme aufstehen : Der Zug fährt um zehn ab und
+                    kommt um zwölf an. Après un verbe de modalité, ils restent entiers : Wir müssen
+                    um sechs abfahren. Au guichet, vous entendrez Einfach oder hin und zurück?,
+                    « aller simple ou aller-retour ? ».
+    work:
+        title: Le travail et les études
+        description: >-
+            Dire ce qu’on fait et où, parler des langues et de ses projets, et donner des raisons
+            avec weil et dass.
+        lessons:
+            jobs:
+                title: Que fais-tu dans la vie ?
+                tip: >-
+                    La plupart des métiers ajoutent -in pour une femme : Lehrer, Lehrerin ; Arzt,
+                    Ärztin. Après sein, un métier se dit sans article, comme en français : Ich bin
+                    Ärztin, « je suis médecin ». On demande Was sind Sie von Beruf? ou, à un ami,
+                    Was bist du von Beruf?
+            workplace:
+                title: Où travailles-tu ?
+                tip: >-
+                    Als veut dire « comme » : Ich arbeite als Koch. Le lieu de travail prend in ou
+                    bei avec le datif : in einem Büro, in einer Firma, im Krankenhaus, bei Siemens.
+                    Un collègue est un Kollege, une collègue une Kollegin, et au pluriel on dit
+                    Kollegen.
+            languages:
+                title: Tu parles allemand ?
+                tip: >-
+                    Sprechen change e en i après du et er : du sprichst, er spricht. Les langues
+                    s’emploient sans article et se terminent en -isch, sauf Deutsch. Lernen veut
+                    dire « apprendre », à l’école ou seul ; studieren ne s’emploie que pour
+                    l’université.
+            plans:
+                title: Envies et projets
+                tip: >-
+                    Wollen, « vouloir », fonctionne comme können : ich will, du willst, er will, et
+                    l’autre verbe va à la fin : Ich will in Berlin arbeiten. Attention : ich will
+                    veut dire « je veux », et non le « I will » anglais du futur. Werden veut dire
+                    « devenir » : Er will Arzt werden.
+            because:
+                title: Parce que…
+                tip: >-
+                    Weil, « parce que », et dass, « que », renvoient le verbe à la fin de leur
+                    partie de phrase : Ich lerne Deutsch, weil ich in Berlin arbeite. Ich glaube,
+                    dass der Kurs gut ist. Ils sont toujours précédés d’une virgule.
+    free-time:
+        title: Les loisirs et la météo
+        description: >-
+            Parler de ses loisirs et de ce qu’on préfère, de la météo et des saisons, et dire ce
+            qu’on fait quand il pleut.
+        lessons:
+            hobbies:
+                title: Les loisirs
+                tip: >-
+                    Spielen s’emploie pour les jeux, les sports et les instruments, sans article :
+                    Ich spiele Fußball, Ich spiele Gitarre. Hören veut dire « écouter » : Ich höre
+                    Musik. Sport machen veut dire « faire du sport ».
+            favourite:
+                title: Ce que je préfère
+                tip: >-
+                    Gern dit qu’on aime faire quelque chose, lieber qu’on préfère, et am liebsten
+                    qu’on aime par-dessus tout : Ich lese gern, ich male lieber, aber am liebsten
+                    fotografiere ich. Freizeit, « le temps libre », est un mot en die : in deiner
+                    Freizeit.
+            weather:
+                title: Quel temps fait-il ?
+                tip: >-
+                    Les verbes de la météo prennent es : es regnet, « il pleut » ; es schneit, « il
+                    neige ». Die Sonne scheint veut dire « le soleil brille ». Les températures se
+                    disent en Grad : Es ist zwanzig Grad.
+            seasons:
+                title: Les saisons
+                tip: >-
+                    Les saisons sont des mots en der et prennent im, comme les mois : im Sommer, im
+                    Winter. Aller quelque part demande l’accusatif : ans Meer (an das), in die
+                    Berge. Ski fahren, mot à mot « conduire des skis », veut dire « faire du ski ».
+            if-it-rains:
+                title: S’il pleut…
+                tip: >-
+                    Wenn, « si » ou « quand », renvoie le verbe à la fin comme weil. Quand la partie
+                    avec wenn vient en premier, le verbe principal suit directement la virgule :
+                    Wenn es regnet, bleibe ich zu Hause. Lust haben veut dire « avoir envie » : Hast
+                    du Lust?
+    health:
+        title: La santé
+        description: >-
+            Nommer les parties du corps, dire où l’on a mal, aller chez le médecin, et donner et
+            suivre des conseils.
+        lessons:
+            body:
+                title: Le corps
+                tip: >-
+                    Les parties du corps ont un genre à apprendre, comme tous les noms : der Kopf,
+                    der Bauch, das Bein, das Auge, die Hand. Beaucoup de pluriels ajoutent -e ou
+                    -en, parfois avec un Umlaut : die Hand, die Hände ; der Zahn, die Zähne.
+            hurts:
+                title: Où as-tu mal ?
+                tip: >-
+                    L’allemand dit que la partie du corps « fait mal à » quelqu’un, au datif : Mir
+                    tut der Kopf weh, « j’ai mal à la tête ». Au pluriel, le verbe tun s’accorde :
+                    Mir tun die Beine weh. On peut aussi employer Schmerzen, toujours au pluriel :
+                    Ich habe Kopfschmerzen.
+            doctor:
+                title: Chez le médecin
+                tip: >-
+                    Seit, « depuis », se construit avec le présent, parce que la maladie dure
+                    encore, comme en français : Ich habe seit gestern Fieber, « j’ai de la fièvre
+                    depuis hier ». Seit prend le datif : seit zwei Tagen. Beim Arzt veut dire « chez
+                    le médecin ».
+            advice:
+                title: Qu’est-ce que je dois faire ?
+                tip: >-
+                    Sollen dit ce qu’on est censé faire, souvent parce que quelqu’un l’a demandé :
+                    Der Arzt sagt, ich soll im Bett bleiben. Il fonctionne comme müssen : ich soll,
+                    du sollst, er soll. Les médecins donnent leurs conseils à l’impératif de Sie :
+                    Nehmen Sie die Tabletten! À un ami : Bleib im Bett! Et on lui souhaite Gute
+                    Besserung!
+            better:
+                title: Se sentir mieux
+                tip: >-
+                    « Se sentir » se dit fühlen avec mich ou dich : Ich fühle mich besser. Wie
+                    fühlst du dich? Dürfen veut dire « avoir le droit de » et fonctionne comme
+                    können : Sie dürfen nicht rauchen, « vous n’avez pas le droit de fumer ».
+    past-and-plans:
+        title: Le passé et les projets
+        description: Raconter son week-end et ses vacances avec le Perfekt, et parler de ses projets d’avenir.
+        lessons:
+            did:
+                title: Qu’est-ce que tu as fait ?
+                tip: >-
+                    Le Perfekt est le passé de la conversation en allemand : haben en deuxième
+                    position, et le participe passé tout à la fin : Ich habe Tennis gespielt. Les
+                    verbes réguliers le forment avec ge- et -t : machen, gemacht ; kaufen, gekauft.
+                    Arbeiten ajoute -et : gearbeitet.
+            ate:
+                title: Mangé, vu, rencontré
+                tip: >-
+                    Beaucoup de verbes courants ont un participe en -en, souvent avec une autre
+                    voyelle : essen, gegessen ; trinken, getrunken ; sprechen, gesprochen ; treffen,
+                    getroffen. Apprenez chacun avec son verbe.
+            went:
+                title: Où es-tu allé ?
+                tip: >-
+                    Les verbes qui expriment un déplacement d’un lieu à un autre, ainsi que bleiben,
+                    prennent sein au lieu de haben : Ich bin nach Wien gefahren. Wir sind zu Hause
+                    geblieben. Was ist passiert?, « qu’est-ce qui s’est passé ? », prend aussi sein.
+            split-past:
+                title: Levé, arrivé, visité
+                tip: >-
+                    Avec les verbes séparables, ge- se place au milieu : aufstehen, aufgestanden ;
+                    einkaufen, eingekauft. Les verbes qui commencent par be- ou ver-, et les verbes
+                    en -ieren, ne prennent pas du tout ge- : besuchen, besucht ; studieren,
+                    studiert ; fotografieren, fotografiert.
+            was:
+                title: C’était comment ?
+                tip: >-
+                    Pour sein et haben, l’allemand préfère en général le prétérit au Perfekt : ich
+                    war, du warst, wir waren ; ich hatte, du hattest, wir hatten. Wie war dein
+                    Urlaub? Er war super!
+            future:
+                title: Les projets
+                tip: >-
+                    L’allemand emploie souvent le présent pour le futur, avec un mot de temps :
+                    Morgen fahre ich nach Wien. Pour les projets et les prévisions, on met werden en
+                    deuxième position et l’infinitif à la fin : Ich werde nächstes Jahr in Berlin
+                    studieren. Vorhaben, « prévoir », se sépare : Was hast du vor?

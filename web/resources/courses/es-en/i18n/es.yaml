@@ -1,0 +1,433 @@
+# The Spanish texts of the course: its titles, descriptions and tips, by
+# unit and lesson id. The exercises stay as written. See
+# docs/contributing/writing-courses (Translations).
+description: >-
+    De tu primer hola a las conversaciones de todos los días. Para principiantes absolutos, hasta el
+    nivel A2.
+units:
+    first-words:
+        title: Primeras palabras
+        description: Saludar y despedirse, decir tu nombre y de dónde eres, y preguntar a alguien cómo está.
+        lessons:
+            hello:
+                title: Hola y adiós
+                tip: >-
+                    En español, las preguntas y las exclamaciones se abren con un signo invertido:
+                    ¿…? y ¡…!. Buenos días se dice hasta la hora de comer, más o menos; buenas
+                    tardes, hasta que oscurece, y buenas noches, cuando ya es de noche, tanto para
+                    saludar como para despedirse antes de dormir.
+            names:
+                title: ¿Cómo te llamas?
+                tip: >-
+                    Me llamo Ana quiere decir, literalmente, que una persona se llama a sí misma
+                    Ana. Con amigos, familia, niños y gente de tu edad se usa tú, y te llamas.
+            from:
+                title: ¿De dónde eres?
+                tip: >-
+                    Ser es uno de los dos verbos que en español corresponden a “to be” en inglés.
+                    Dice quién es alguien: su nombre, de dónde es, su nacionalidad. Las palabras
+                    para personas suelen cambiar la terminación en femenino: español, española;
+                    mexicano, mexicana.
+            how:
+                title: ¿Cómo estás?
+                tip: >-
+                    Estar es el otro verbo que corresponde a “to be”: dice cómo está alguien ahora.
+                    Estoy bien, pero soy español. ¿Qué tal? es una pregunta amable que sirve con
+                    cualquiera.
+            people:
+                title: Este es mi amigo
+                tip: >-
+                    Usted se usa con las personas a las que se trata de forma respetuosa, con el
+                    mismo verbo que él y ella: usted es, usted está. Cuando se habla de alguien,
+                    señor y señora llevan el y la: el señor López, la señora García.
+    family:
+        title: La familia y los números
+        description: Hablar de tu familia, contar hasta veinte y decir cuántos años tienes.
+        lessons:
+            family-members:
+                title: Mi familia
+                tip: >-
+                    Todo sustantivo español es masculino o femenino, y el artículo concuerda con él:
+                    el padre, la madre. En plural, el pasa a los y la pasa a las. El masculino
+                    plural también nombra un grupo mixto: los padres son el padre y la madre; los
+                    hermanos, los hermanos y las hermanas. Mi pasa a mis delante de un plural: mis
+                    padres.
+            have:
+                title: Tengo un hermano
+                tip: >-
+                    Tener se conjuga tengo, tienes, tiene. Un y una son los artículos indefinidos:
+                    un hijo, una hija. Para decir que no tienes ninguno, pon no delante del verbo y
+                    quita un o una: No tengo hijos.
+            count:
+                title: Del uno al diez
+                tip: >-
+                    Uno es el número, pero delante de un sustantivo masculino se convierte en un, y
+                    delante de uno femenino en una: un perro, una hermana. Cuántos y cuántas
+                    concuerdan con el sustantivo: ¿cuántos perros?, ¿cuántas hermanas?
+            age:
+                title: ¿Cuántos años tienes?
+                tip: >-
+                    En español, la edad se dice con tener: Tengo veinte años. En inglés, en cambio,
+                    se usa el verbo “to be”: “I am twenty”. A un amigo se le pregunta ¿Cuántos años
+                    tienes?, y a alguien a quien tratas de usted, ¿Cuántos años tiene?
+            whose:
+                title: Mis padres, tus hermanas
+                tip: >-
+                    Mi, tu y su añaden una -s delante de un sustantivo en plural: mis padres, tus
+                    hermanas, sus hijos. Su significa de él, de ella, de ellos o de usted: su
+                    hermano puede ser el hermano de ella o el de usted. Se llama viene de llamarse,
+                    igual que me llamo.
+    food:
+        title: Comida y bebida
+        description: Nombrar comidas y bebidas, decir lo que te gusta y pedir en una cafetería.
+        lessons:
+            food-words:
+                title: Pan, queso y fruta
+                tip: >-
+                    Los sustantivos terminados en -o suelen ser masculinos y los terminados en -a
+                    femeninos, pero no siempre, así que conviene aprender cada sustantivo con su
+                    artículo: el pan, la carne, el arroz. El plural añade -s después de vocal: las
+                    manzanas, los huevos.
+            want:
+                title: Un café, por favor
+                tip: >-
+                    Quiero sirve para pedir algo, y por favor lo hace más cortés: Quiero un café,
+                    por favor. Este curso dice jugo, como en América Latina; en España se dice zumo,
+                    y se aceptan las dos palabras.
+            like:
+                title: Me gusta el chocolate
+                tip: >-
+                    Gustar funciona al revés que “to like” en inglés: me gusta el café es, en
+                    inglés, “I like coffee”, con la persona como sujeto. Se dice gusta para una cosa
+                    y gustan para varias (me gustan las manzanas), y se mantiene el artículo: me
+                    gusta el queso.
+            eat:
+                title: Yo como, tú bebes
+                tip: >-
+                    Comer y beber son verbos regulares en -er: se quita -er y se añade -o para yo,
+                    -es para tú y -e para él, ella y usted. Como, comes, come; bebo, bebes, bebe.
+            cafe:
+                title: En la cafetería
+                tip: >-
+                    Para pedir, di lo que quieres y para quién: Para mí, un té. El camarero puede
+                    preguntar ¿Algo más? y decir Aquí tiene. La cuenta, por favor sirve para pedir
+                    la cuenta.
+    work-and-study:
+        title: El trabajo y los estudios
+        description: >-
+            Decir qué idiomas hablas, dónde vives y trabajas, a qué te dedicas, y hablar de
+            nosotros, ellos y ustedes.
+        lessons:
+            speak:
+                title: ¿Hablas español?
+                tip: >-
+                    Los verbos regulares en -ar, como hablar, quitan -ar y añaden -o para yo, -as
+                    para tú y -a para él, ella y usted: hablo, hablas, habla. Los idiomas se
+                    escriben con minúscula: hablo inglés.
+            live:
+                title: ¿Dónde vives?
+                tip: >-
+                    Vivir es un verbo regular en -ir: vivo, vives, vive. En sirve para decir dónde
+                    está algo o alguien: vivo en Madrid, trabajo en una oficina.
+            jobs:
+                title: ¿A qué te dedicas?
+                tip: >-
+                    Después de ser, la profesión va sin artículo: soy médica, no soy una médica. La
+                    mayoría de las profesiones tienen una forma para hombre y otra para mujer
+                    (médico, médica); estudiante es igual para los dos.
+            we:
+                title: Nosotros y ellos
+                tip: >-
+                    Con nosotros, los verbos en -ar terminan en -amos, los verbos en -er en -emos y
+                    los verbos en -ir en -imos: hablamos, comemos, vivimos. Con ellos, los verbos en
+                    -ar terminan en -an y los demás en -en: hablan, comen, viven. Nosotras y ellas
+                    son solo para grupos de mujeres.
+            study:
+                title: Estudiantes, y ustedes
+                tip: >-
+                    Para hablar a varias personas, este curso usa ustedes, que se dice en todas
+                    partes, con el verbo de ellos: ¿Ustedes hablan inglés? En España, entre amigos,
+                    se dice vosotros, con sus propias terminaciones (vosotros habláis, sois);
+                    también se aceptan las respuestas con vosotros.
+    time:
+        title: La hora y las fechas
+        description: Contar hasta cien, decir la hora y hablar de días, meses y cumpleaños.
+        lessons:
+            tens:
+                title: Hasta cien
+                tip: >-
+                    Del 21 al 29, los números se escriben en una sola palabra: veintidós,
+                    veintiocho. A partir del 31, las decenas y las unidades se unen con y: treinta y
+                    dos, cuarenta y cinco. El número cien, solo, es cien.
+            clock:
+                title: ¿Qué hora es?
+                tip: >-
+                    Se dice es la una para la una y son las … para todas las demás horas: son las
+                    tres. Los minutos se suman con y y se restan con menos: son las cuatro y media,
+                    son las cinco menos cuarto.
+            schedule:
+                title: ¿A qué hora?
+                tip: >-
+                    Para decir a qué hora pasa algo, se usa a: a las ocho, ¿a qué hora? Para decir
+                    en qué parte del día, añade de la mañana, de la tarde o de la noche: a las ocho
+                    de la noche. Sin hora, se dice por la mañana.
+            days:
+                title: Los días de la semana
+                tip: >-
+                    Los días son masculinos y se escriben con minúscula. Para un día concreto se
+                    dice el lunes, y para todos los lunes, los lunes, sin preposición. De lunes a
+                    viernes, los días no cambian en plural; sábado y domingo añaden -s.
+            dates:
+                title: Los meses y los cumpleaños
+                tip: >-
+                    Una fecha se dice con el, el número, de y el mes: el cinco de mayo. Los meses se
+                    escriben con minúscula. Para el primer día del mes, en América Latina se dice el
+                    primero y en España el uno: se aceptan las dos formas.
+    daily-routine:
+        title: El día a día
+        description: >-
+            Contar tu día, desde que te levantas hasta que te acuestas, y decir con qué frecuencia
+            haces las cosas.
+        lessons:
+            wake-up:
+                title: Me levanto a las siete
+                tip: >-
+                    Los verbos reflexivos, como levantarse, llevan un pronombre que concuerda con la
+                    persona: me levanto, te levantas, se levanta. El pronombre va delante del verbo:
+                    ¿A qué hora te levantas?
+            breakfast:
+                title: El desayuno
+                tip: >-
+                    Desayuno es a la vez el sustantivo y la forma de desayunar para yo. Para contar
+                    la mañana en orden, usa primero, luego y después: Primero me ducho, luego
+                    desayuno. Antes de y después de van con infinitivo: antes de desayunar.
+            stem:
+                title: Duermo, vuelvo
+                tip: >-
+                    Algunos verbos cambian la vocal de la raíz cuando lleva el acento: la e pasa a
+                    ie (empezar, empiezo) y la o pasa a ue (volver, vuelvo; dormir, duermo;
+                    acostarse, me acuesto). Con nosotros, el acento se desplaza y la vocal no
+                    cambia: volvemos, dormimos.
+            often:
+                title: Siempre, a veces, nunca
+                tip: >-
+                    Siempre, a veces y nunca dicen con qué frecuencia. Nunca va delante del verbo
+                    (nunca desayuno), o detrás con no delante (no desayuno nunca): las dos frases
+                    significan lo mismo.
+            evening:
+                title: Por la noche
+                tip: >-
+                    Algunos verbos muy comunes solo son irregulares con yo: hacer da hago; salir,
+                    salgo, y ver, veo. Las demás formas son regulares: haces, sales, ves.
+    home:
+        title: La casa
+        description: >-
+            Describir tu casa y sus habitaciones, decir dónde están las cosas y distinguir ser de
+            estar.
+        lessons:
+            rooms:
+                title: Mi apartamento
+                tip: >-
+                    Hay sirve para una cosa o para muchas: hay una cocina, hay dos baños. Este curso
+                    dice apartamento, que se entiende en todas partes; en España también se dice
+                    piso, y en México y Argentina, departamento. Se aceptan las tres palabras.
+            furniture:
+                title: ¿Dónde están las llaves?
+                tip: >-
+                    Estar sirve para decir dónde está algo: el libro está en la mesa. Hay sirve para
+                    decir que hay algo en un lugar: hay un libro en la mesa. Por eso estar va con el
+                    y la, y hay con un, una o un número.
+            where-exactly:
+                title: Al lado del sofá
+                tip: >-
+                    De y el se unen en del, y a y el en al: al lado del sofá. La, los y las nunca se
+                    unen: al lado de la cama.
+            describe:
+                title: Un sofá grande y cómodo
+                tip: >-
+                    Los adjetivos suelen ir después del sustantivo y concuerdan con él: un sofá
+                    nuevo, una casa bonita, dos habitaciones grandes. Los adjetivos terminados en
+                    -e, como grande, son iguales en masculino y en femenino.
+            ser-estar:
+                title: Limpio, abierto, en el centro
+                tip: >-
+                    Ser describe cómo es algo: la cocina es pequeña. Estar dice cómo está en este
+                    momento, o dónde está: la cocina está sucia, la casa está en el centro.
+    city:
+        title: Moverse por la ciudad
+        description: >-
+            Encontrar lugares en la ciudad, decir adónde vas y cómo, seguir indicaciones y decir lo
+            que tienes que hacer.
+        lessons:
+            places:
+                title: En la ciudad
+                tip: >-
+                    Para parar a alguien en la calle, di disculpe (de usted) o perdón. ¿Hay un banco
+                    por aquí? pregunta si hay un banco cerca; ¿Dónde está el banco? pregunta dónde
+                    está uno que ya conoces.
+            go:
+                title: ¿Adónde vas?
+                tip: >-
+                    Ir es irregular: voy, vas, va, vamos, van. El lugar adonde se va lleva a, y a
+                    con el se convierte en al: voy a la playa, voy al cine. ¿Adónde vas? pregunta
+                    adónde va alguien.
+            transport:
+                title: En autobús, en tren, a pie
+                tip: >-
+                    El medio de transporte se dice con en: en autobús, en tren; pero se dice a pie.
+                    Este curso dice carro, como casi toda América Latina; en España se dice coche, y
+                    en Argentina, auto. Tomar el autobús se dice en todas partes, y coger en España.
+                    Se aceptan todas estas palabras.
+            directions:
+                title: Gire a la izquierda
+                tip: >-
+                    Para dar indicaciones a un desconocido se usa el imperativo de usted: siga todo
+                    recto, gire a la derecha, tome la primera calle. A un amigo se le dice sigue,
+                    gira, toma. En América Latina se dice a menudo todo derecho.
+            have-to:
+                title: Tengo que comprar un boleto
+                tip: >-
+                    Tener que con infinitivo dice lo que alguien tiene que hacer: tengo que
+                    trabajar. Hay que con infinitivo dice lo que hay que hacer, en general: hay que
+                    comprar un boleto. Este curso dice boleto, como en América Latina; en España se
+                    dice billete.
+    shopping:
+        title: De compras
+        description: Comprar ropa, hablar de colores y tallas, preguntar precios y pagar.
+        lessons:
+            clothes:
+                title: ¿Qué llevas puesto?
+                tip: >-
+                    Llevar sirve para la ropa que tienes puesta y también para lo que cargas: hoy
+                    llevo una camisa blanca. Pantalones va en plural, como “trousers” en inglés: los
+                    pantalones.
+            colours:
+                title: Los colores
+                tip: >-
+                    Los colores van después del sustantivo y concuerdan con él, como los demás
+                    adjetivos: una falda roja, zapatos negros. Los colores terminados en -e o en
+                    consonante (verde, azul, gris) solo cambian en plural: verdes, azules, grises.
+            prices:
+                title: ¿Cuánto cuesta?
+                tip: >-
+                    Pregunta ¿Cuánto cuesta? para una cosa y ¿Cuánto cuestan? para varias: costar
+                    cambia la o en ue, como volver. Después de cien vienen ciento uno, ciento
+                    veinte…; luego doscientos, quinientos y mil.
+            this-that:
+                title: ¿Este o ese?
+                tip: >-
+                    Este y esta señalan algo que está cerca de ti; ese y esa, algo que está más
+                    cerca de la otra persona. En plural: estos, estas, esos, esas. Preferir cambia
+                    la e en ie, como empezar: prefiero.
+            pay:
+                title: Me lo llevo
+                tip: >-
+                    Lo y la sustituyen a una cosa ya nombrada y van delante del verbo: ¿El vestido?
+                    Lo compro. ¿La camisa? La compro. En una tienda, Me lo llevo o Me la llevo
+                    significa que decides comprarlo.
+    free-time:
+        title: El tiempo y el ocio
+        description: >-
+            Hablar del tiempo y de las estaciones, de tus aficiones y de lo que te encanta, y hacer
+            planes con amigos.
+        lessons:
+            weather:
+                title: ¿Qué tiempo hace?
+                tip: >-
+                    Para hablar del tiempo se usa casi siempre hacer: hace frío, hace calor, hace
+                    sol, hace buen tiempo. La lluvia y la nieve tienen sus propios verbos: llueve,
+                    nieva. Se pregunta ¿Qué tiempo hace?
+            seasons:
+                title: El verano y el invierno
+                tip: >-
+                    Calor y frío son sustantivos, así que se dice mucho: hace mucho calor, nunca muy
+                    calor. En Argentina o en Chile las estaciones van al revés: el verano es de
+                    diciembre a febrero.
+            hobbies:
+                title: El tiempo libre
+                tip: >-
+                    Jugar cambia la u en ue (juego, juegas) y lleva a delante del juego: juego al
+                    fútbol. En gran parte de América Latina se quita la a (juego fútbol), y se
+                    aceptan las dos formas. Para la música se usa tocar: toco la guitarra.
+            love-it:
+                title: Me encanta bailar
+                tip: >-
+                    Gustar y encantar van con infinitivo para las actividades: me gusta nadar, me
+                    encanta bailar. Encantar es un gustar más fuerte. Para estar de acuerdo, di a mí
+                    también, o a mí tampoco después de una frase negativa.
+            plans:
+                title: ¿Qué vas a hacer?
+                tip: >-
+                    Ir a con infinitivo sirve para hablar de planes: voy a nadar; ¿qué vas a hacer?
+                    Para invitar a alguien, pregunta ¿Quieres venir? y responde ¡Claro! o Lo siento,
+                    no puedo.
+    health:
+        title: La salud
+        description: >-
+            Nombrar las partes del cuerpo, decir qué te duele y cómo te sientes, y dar consejos
+            sencillos.
+        lessons:
+            body:
+                title: El cuerpo
+                tip: >-
+                    Mano es femenino aunque termina en -o: la mano. Para describir los ojos o el
+                    pelo de alguien, el español usa tener y el artículo, no mi ni su: tengo los ojos
+                    verdes, tiene el pelo largo.
+            hurt:
+                title: Me duele la cabeza
+                tip: >-
+                    Doler funciona como gustar: me duele la cabeza, y me duelen los pies para más de
+                    una cosa. Se usa el artículo, no mi: me duele la espalda.
+            ill:
+                title: Estoy enfermo
+                tip: >-
+                    Estar enfermo usa estar porque dice cómo estás ahora. Fiebre, tos y gripe van
+                    con tener: tengo fiebre, tengo tos, tengo gripe.
+            hungry:
+                title: Tengo hambre
+                tip: >-
+                    El español dice tener hambre, mientras que el inglés usa el verbo “to be”: “I am
+                    hungry”. Lo mismo pasa con tengo sed, tengo sueño, tengo frío. Son sustantivos,
+                    así que se dice mucho o mucha: tengo mucho sueño, tengo mucha hambre.
+            advice:
+                title: Deberías descansar
+                tip: >-
+                    Deber con infinitivo sirve para dar consejos: debes descansar. Es más suave que
+                    tener que. Para desear que alguien se mejore, di ¡Que te mejores! o ¡Cuídate!, y
+                    de usted, ¡Cuídese!
+    travel:
+        title: Los viajes y el pasado
+        description: Hablar de viajes y vacaciones, y contar lo que hiciste ayer, la semana pasada y hace años.
+        lessons:
+            holidays:
+                title: De vacaciones
+                tip: >-
+                    Vacaciones siempre va en plural: las vacaciones. Se dice estar de vacaciones e
+                    ir de vacaciones. Visitar lleva el lugar directamente: visitar Colombia.
+            past-ar:
+                title: Ayer hablé con Ana
+                tip: >-
+                    El pretérito indefinido cuenta lo que pasó y ya terminó: ayer hablé con Ana. Los
+                    verbos regulares en -ar terminan en -é, -aste, -ó, -amos, -aron: hablé,
+                    hablaste, habló, hablamos, hablaron. Ojo con la tilde: hablo es presente y
+                    habló, pasado.
+            past-er-ir:
+                title: Comimos y salimos
+                tip: >-
+                    Los verbos regulares en -er y en -ir comparten las terminaciones del pretérito:
+                    -í, -iste, -ió, -imos, -ieron. Comí, comiste, comió, comimos, comieron; viví,
+                    vivió, vivieron. Con nosotros, los verbos en -ir son iguales que en presente:
+                    salimos puede ser presente o pasado.
+            went:
+                title: Fui, hice, tuve
+                tip: >-
+                    Ir y ser comparten el mismo pretérito: fui, fuiste, fue, fuimos, fueron. Fui a
+                    Lima cuenta un viaje, y fue genial dice cómo estuvo algo. Hacer (hice, hizo),
+                    tener (tuve) y estar (estuve) también son irregulares, y no llevan tilde.
+            ago:
+                title: Hace dos años
+                tip: >-
+                    Hace con una cantidad de tiempo sirve para decir cuándo pasó algo, y va delante:
+                    fui a México hace dos años. ¿Qué tal el viaje? pregunta cómo fue un viaje; se
+                    responde con fue: fue genial. A una persona que conoces se la nombra con a:
+                    conocí a Ana.

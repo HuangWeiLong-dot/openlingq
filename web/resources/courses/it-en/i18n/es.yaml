@@ -1,0 +1,482 @@
+# The Spanish texts of the course: its titles, descriptions and tips, by
+# unit and lesson id. The exercises stay as written. See
+# docs/contributing/writing-courses (Translations).
+description: >-
+    De tu primer ciao a contarle a alguien tu fin de semana. Para principiantes absolutos, hasta el
+    nivel A2.
+units:
+    first-words:
+        title: Primeras palabras
+        description: >-
+            Saludar y despedirse, decir tu nombre y de dónde eres, preguntar a alguien cómo está y
+            hablar con cortesía con Lei.
+        lessons:
+            hello:
+                title: Hola y adiós
+                tip: >-
+                    Ciao sirve para saludar y para despedirse, con amigos y familia. Buongiorno se
+                    dice hasta media tarde, y buonasera a partir de entonces, tanto al llegar como
+                    al irse; buonanotte es solo para cuando alguien se va a dormir. Arrivederci es
+                    una despedida cortés.
+            names:
+                title: ¿Cómo te llamas?
+                tip: >-
+                    Mi chiamo Marco quiere decir “me llamo Marco”. Se usa tu, y ti chiami, con
+                    amigos, familia, niños y gente de tu edad. Como en español, el verbo italiano ya
+                    dice quién habla, así que io y tu se suelen omitir: sirven para dar énfasis.
+            from:
+                title: ¿De dónde eres?
+                tip: >-
+                    Essere es “ser”: sono, sei, è. Di con una ciudad dice de dónde es alguien: Sono
+                    di Roma. Muchos gentilicios cambian en femenino, italiano e italiana, pero los
+                    terminados en -e no: inglese. Para negar, se pone non delante del verbo.
+            how:
+                title: ¿Cómo estás?
+                tip: >-
+                    Para decir cómo estás, el italiano usa stare, como el español estar: Sto bene,
+                    “estoy bien”. Come stai? se le pregunta a un amigo. Anche significa “también”, y
+                    anche io se suele escribir anch’io.
+            formal:
+                title: Hablar con cortesía
+                tip: >-
+                    Lei es el usted italiano: se usa con quien no conoces bien, en tiendas y
+                    oficinas. Lei lleva el mismo verbo que lui y lei, “él” y “ella”: Lei è, Lei sta,
+                    Lei si chiama. Delante de un apellido, signore pasa a signor: Buongiorno, signor
+                    Moretti.
+    people-and-things:
+        title: Personas y cosas
+        description: >-
+            Decir “un” y “el” con palabras masculinas y femeninas, formar el plural, describir cosas
+            y decir quiénes somos.
+        lessons:
+            a-and-an:
+                title: Un libro, una amiga
+                tip: >-
+                    Todo sustantivo italiano es masculino o femenino. La mayoría de los masculinos
+                    terminan en -o y llevan un, o uno delante de s + consonante y de z: un libro,
+                    uno zaino. La mayoría de los femeninos terminan en -a y llevan una, que se
+                    escribe un' delante de vocal: una penna, un'amica. Los sustantivos en -e pueden
+                    ser de cualquiera de los dos géneros: uno studente.
+            the:
+                title: La casa, el agua
+                tip: >-
+                    El artículo determinado sigue el mismo patrón: il libro, lo zaino (lo donde se
+                    usaría uno), la casa. Delante de vocal, lo y la pasan a l': l'amico, l'acqua.
+                    Dov'è…? pregunta dónde está algo.
+            plurals:
+                title: Dos, tres, muchos
+                tip: >-
+                    El plural cambia la terminación: -o pasa a -i (libro, libri), -a pasa a -e
+                    (casa, case), -e pasa a -i (cane, cani). El artículo pasa a i para il, a gli
+                    para lo y para l' masculino, y a le para la y para l' femenino: i libri, gli
+                    zaini, gli amici, le amiche. Amico pasa a amici, pero amica pasa a amiche.
+            describing:
+                title: Pequeño, grande, nuevo
+                tip: >-
+                    Los adjetivos suelen ir después del sustantivo y concuerdan con él: un libro
+                    nuovo, una casa nuova, i libri nuovi, le case nuove. Los adjetivos en -e tienen
+                    una sola forma para los dos géneros, y -i en plural: grande, grandi. Igual que
+                    amico, simpatico hace el plural simpatici y simpatiche.
+            we:
+                title: Somos amigos
+                tip: >-
+                    Essere completo: io sono, tu sei, lui y lei è, noi siamo, voi siete, loro sono.
+                    Voi es “vosotros” o “ustedes”, para dos o más personas, y sono significa a la
+                    vez “soy” y “son”. Los gentilicios también concuerdan: Siamo italiani, siamo
+                    italiane.
+    numbers:
+        title: Los números y la edad
+        description: Contar hasta cien, decir lo que tienes y cuántos años tienes, y dar un número de teléfono.
+        lessons:
+            count:
+                title: Del uno al diez
+                tip: >-
+                    Los números no cambian: due gatti, tre case. Uno sirve para contar, y delante de
+                    un sustantivo funciona como el artículo “un”: un gatto, una casa. Quanti?
+                    pregunta “¿cuántos?” con sustantivos masculinos, y quante? con femeninos. C'è es
+                    “hay” para una cosa, y ci sono para varias.
+            have:
+                title: Tengo, tengo hambre
+                tip: >-
+                    Avere es “tener”: ho, hai, ha, abbiamo, avete, hanno. La h nunca se pronuncia.
+                    Como en español, el italiano dice algunas sensaciones con avere: ho fame, “tengo
+                    hambre”; ho freddo, “tengo frío”.
+            age:
+                title: ¿Cuántos años tienes?
+                tip: >-
+                    La edad se dice con avere, como en español: Ho diciotto anni, “tengo dieciocho
+                    años”. A un amigo se le pregunta Quanti anni hai?, y a alguien a quien tratas de
+                    Lei, Quanti anni ha?
+            tens:
+                title: Hasta cien
+                tip: >-
+                    A partir de cuarenta, las decenas terminan en -anta: quaranta, cinquanta. Las
+                    unidades se añaden directamente: ventidue, trentacinque. Venti, trenta… pierden
+                    la última vocal delante de uno y otto (ventuno, ventotto), y un tre final lleva
+                    tilde: ventitré. Qual è, “cuál es”, se escribe sin apóstrofo.
+            phone:
+                title: El número de teléfono
+                tip: >-
+                    Los números de teléfono se leen cifra a cifra, o de dos en dos: tre tre otto,
+                    cinque due… Scusi es “disculpe” a alguien a quien tratas de Lei, y scusa a un
+                    amigo. Per favore es “por favor”. Come, scusi? es un “¿perdón?” cortés cuando no
+                    has entendido algo.
+    family:
+        title: La familia y el trabajo
+        description: >-
+            Hablar de tu familia con “mi”, “tu” y “su”, decir dónde vive la gente y a qué se dedica,
+            y describirla.
+        lessons:
+            my-family:
+                title: Mi familia
+                tip: >-
+                    Mio y mia, “mi”, concuerdan con la persona o la cosa que se posee, no con quien
+                    la posee: mio padre, mia madre. Con un solo familiar no se pone artículo: mio
+                    fratello, mia sorella. Fratelli es “hermanos”, también en el sentido de hermanos
+                    y hermanas.
+            yours:
+                title: Tu familia, su familia
+                tip: >-
+                    En los demás casos el artículo se mantiene: il mio libro, la tua casa, y también
+                    con los familiares en plural: i miei nonni, i tuoi figli. Suo y sua significan
+                    “su”, de él, de ella o de usted; como mio, concuerdan con lo que se posee: sua
+                    moglie es “su mujer” y suo marito, “su marido”.
+            live:
+                title: ¿Dónde vives?
+                tip: >-
+                    La mayoría de los verbos terminan en -are. Se quita -are y se añade -o, -i, -a,
+                    -iamo, -ate, -ano: parlo, parli, parla, parliamo, parlate, parlano. En la forma
+                    en -ano, el acento se queda donde estaba: PARlano, Abitano. Se vive a en una
+                    ciudad e in en un país: abito a Roma, in Italia.
+            work:
+                title: ¿A qué te dedicas?
+                tip: >-
+                    Che lavoro fai? le pregunta a un amigo a qué se dedica; a alguien a quien tratas
+                    de Lei, Che lavoro fa? La profesión se dice con essere y sin artículo, como en
+                    español: sono medico, è insegnante. Lavoro es “trabajo”, del verbo y el
+                    sustantivo. Muchos lugares llevan in sin artículo: in banca, in ufficio, in
+                    ospedale.
+            looks:
+                title: Alto, joven, casado
+                tip: >-
+                    Bello, “guapo”, “bonito”, sirve para personas y cosas. Un po' significa “un
+                    poco”: è un po' basso, “es un poco bajo”. Sposato concuerda como cualquier
+                    adjetivo: Marco è sposato, Anna è sposata con Luca.
+    food:
+        title: Comida y bebida
+        description: Pedir en el bar y en un restaurante, decir qué comes y qué bebes, y pedir pan o fruta.
+        lessons:
+            bar:
+                title: En el bar
+                tip: >-
+                    Vorrei, “querría”, es la forma cortés de pedir algo: Vorrei un caffè, per
+                    favore. Un caffè es un café solo, un expreso. Las palabras que terminan en vocal
+                    acentuada no cambian en plural: un caffè, due caffè. Di pasa a d' delante de
+                    vocal: un bicchiere d'acqua.
+            eat:
+                title: ¿Qué comes?
+                tip: >-
+                    Mangiare es un verbo regular en -are, pero mangi conserva una sola i, igual que
+                    mangiamo. Para hablar de una comida en general, el italiano mantiene el
+                    artículo, como el español: Il pesce è buono, “el pescado está bueno”. Buono
+                    concuerda como cualquier adjetivo: la pizza è buona.
+            drink:
+                title: Tomo una copa de vino
+                tip: >-
+                    Los verbos en -ere terminan en -o, -i, -e, -iamo, -ete, -ono: prendo, prendi,
+                    prende, prendiamo, prendete, prendono. Prendere, “tomar”, sirve también para
+                    pedir: prendo un caffè. Bere, “beber”, se forma sobre bev-: bevo, bevi, beve,
+                    beviamo. Che cosa prendi? le pregunta a un amigo qué va a tomar.
+            some:
+                title: Pan, unas manzanas
+                tip: >-
+                    Di unido al artículo indica una cantidad indeterminada, que en español no lleva
+                    artículo o lleva “unos”: del pane, dello zucchero, della frutta, dell'acqua, dei
+                    pomodori, degli spinaci, delle mele. La forma sigue al artículo: il pane, del
+                    pane; le mele, delle mele. Uovo es masculino, pero su plural es femenino: le
+                    uova.
+            restaurant:
+                title: En el restaurante
+                tip: >-
+                    En el restaurante, el camarero te trata de Lei: Che cosa prende? y Da bere?, “¿y
+                    de beber?”. Se pide con per me… o vorrei…, y la cuenta con Il conto, per favore.
+                    El primo es el plato de pasta, de arroz o la sopa, y el secondo, la carne o el
+                    pescado.
+    time:
+        title: La hora y las fechas
+        description: Decir la hora, cuándo abren y cierran las cosas, los días y los meses, y dar una fecha.
+        lessons:
+            clock:
+                title: ¿Qué hora es?
+                tip: >-
+                    Che ore sono? Se responde con sono le y la hora: sono le tre, porque ore es
+                    plural. La una, el mediodía y la medianoche llevan è: è l'una, è mezzogiorno, è
+                    mezzanotte. Los minutos se suman con e y se restan con meno: le sei e mezza, le
+                    otto meno un quarto.
+            when:
+                title: ¿A qué hora?
+                tip: >-
+                    A che ora? es “¿a qué hora?”. “A” una hora se dice alle, a unido a le: alle
+                    nove; pero all'una y a mezzogiorno. “De… a…” se dice dalle… alle…: dalle nove
+                    alle cinque. Se dice di mattina, del pomeriggio, di sera, di notte: alle otto di
+                    sera.
+            days:
+                title: Los días de la semana
+                tip: >-
+                    Los días son masculinos, salvo domenica, y se escriben con minúscula. Lunedì
+                    solo significa “el lunes”, el de esta semana; il lunedì significa “los lunes”,
+                    todas las semanas. Los días en -dì llevan el acento al final y no cambian en
+                    plural.
+            dates:
+                title: Los meses y las fechas
+                tip: >-
+                    Las fechas llevan il y el número: il tre maggio, il venti luglio. El primer día
+                    del mes es il primo: il primo gennaio. Los meses se escriben con minúscula, y
+                    “en mayo” se dice a maggio o in maggio. Quando? es “¿cuándo?”.
+            leave:
+                title: El tren sale a las ocho
+                tip: >-
+                    Los verbos en -ire terminan en -o, -i, -e, -iamo, -ite, -ono: parto, parti,
+                    parte, partiamo, partite, partono. Muchos, como finire, añaden -isc- en todas
+                    las formas salvo las de noi y voi: finisco, finisci, finisce, finiamo, finite,
+                    finiscono. Partire per es “salir hacia”: parto per Roma.
+    routine:
+        title: Mi día
+        description: >-
+            Describir tu día, desde que te despiertas hasta que te acuestas, y decir adónde vas y
+            con qué frecuencia haces las cosas.
+        lessons:
+            wake:
+                title: Me despierto, me levanto
+                tip: >-
+                    Los verbos reflexivos llevan un pronombre delante del verbo, como mi chiamo: mi
+                    sveglio, ti svegli, si sveglia, ci svegliamo, vi svegliate, si svegliano. Non va
+                    delante del pronombre: non mi alzo. Di solito es “normalmente”.
+            ready:
+                title: El desayuno y la ducha
+                tip: >-
+                    Fare es irregular: faccio, fai, fa, facciamo, fate, fanno. Muchas cosas
+                    cotidianas lo usan: fare colazione, “desayunar”, fare la doccia, “ducharse”. Con
+                    un verbo reflexivo, una parte del cuerpo lleva artículo y no posesivo, como en
+                    español: mi lavo i denti, “me lavo los dientes”.
+            go:
+                title: ¿Adónde vas?
+                tip: >-
+                    Andare es irregular: vado, vai, va, andiamo, andate, vanno. “A” una ciudad se
+                    dice a: vado a Roma. Con lugares se usa a o in, y a se une al artículo: a casa,
+                    a scuola, al mercato, alla banca, all'università; pero in ufficio, in palestra,
+                    in banca.
+            often:
+                title: Siempre, a menudo, nunca
+                tip: >-
+                    Non… mai es “nunca”: non bevo mai caffè, con non delante del verbo y mai detrás.
+                    Sempre es “siempre”, spesso “a menudo”, a volte o qualche volta “a veces”. Ogni,
+                    “cada”, nunca cambia: ogni giorno, ogni settimana.
+            evening:
+                title: Por la noche
+                tip: >-
+                    Pranzo y cena son la comida del mediodía y la cena, y pranzare y cenare son los
+                    verbos: ceno alle otto. Leggere tiene una g fuerte en leggo y leggono, y suave
+                    en leggi y legge. Andare a letto es “irse a la cama”.
+    home-and-town:
+        title: La casa y la ciudad
+        description: >-
+            Describir tu casa y dónde están las cosas, encontrar lugares en la ciudad, seguir
+            indicaciones y tomar el autobús o el tren.
+        lessons:
+            home:
+                title: Mi piso
+                tip: >-
+                    Camera da letto es “dormitorio”: da dice para qué sirve algo. Una planta es un
+                    piano, y “en” una planta se dice al: al primo piano, al secondo piano, al terzo
+                    piano. La planta baja es el piano terra, así que el primo piano está un tramo de
+                    escalera más arriba.
+            where:
+                title: En la mesa, debajo de la cama
+                tip: >-
+                    In y su se unen al artículo, igual que a y di: nel soggiorno (in + il), nella
+                    cucina, nell'armadio, sul tavolo (su + il), sulla sedia. Accanto a es “al lado
+                    de” y davanti a “delante de”: accanto al letto. Sotto y dietro no necesitan nada
+                    detrás: sotto il letto.
+            town:
+                title: En la ciudad
+                tip: >-
+                    C'è… qui vicino? pregunta si hay uno cerca. Città termina en vocal acentuada,
+                    así que no cambia en plural: due città. Vicino a es “cerca de” y lontano da
+                    “lejos de”, y se unen al artículo: vicino alla stazione, lontano dal centro.
+            directions:
+                title: Gire a la izquierda
+                tip: >-
+                    Las indicaciones a alguien a quien tratas de Lei usan formas especiales: vada,
+                    “vaya”, giri, “gire”, prenda, “tome”. Sempre dritto es “todo recto”, a destra y
+                    a sinistra “a la derecha” y “a la izquierda”: prenda la seconda a destra. Fino a
+                    es “hasta”.
+            transport:
+                title: En autobús, en tren
+                tip: >-
+                    Con un medio de transporte se usa in sin artículo: in treno, in autobus, in
+                    macchina, in bicicletta; pero a piedi. Para un autobús o un tren se usa
+                    prendere: prendo l'autobus. In ritardo es “con retraso”; un billete de ida y
+                    vuelta es un andata e ritorno.
+    shopping:
+        title: Compras y dinero
+        description: >-
+            Nombrar prendas y colores, preguntar precios, señalar este y ese, y comprar algo en una
+            tienda.
+        lessons:
+            clothes:
+                title: ¿Qué llevas puesto?
+                tip: >-
+                    Pantaloni y scarpe son plurales, como pantalones y zapatos: i pantaloni sono
+                    nuovi. Portare es “llevar” una prenda, y también “traer”: porto una giacca,
+                    “llevo una chaqueta”. Vestito es un vestido, o un traje de hombre.
+            colours:
+                title: Rojo, negro, blanco
+                tip: >-
+                    La mayoría de los colores concuerdan como los adjetivos en -o o en -e: una gonna
+                    rossa, delle scarpe nere, i pantaloni verdi. Blu y rosa nunca cambian: una
+                    giacca blu, delle magliette rosa. Bianco conserva el sonido fuerte en plural:
+                    bianchi, bianche. Di che colore è? es “¿de qué color es?”.
+            prices:
+                title: ¿Cuánto cuesta?
+                tip: >-
+                    Quanto costa? para una cosa, quanto costano? para varias. Euro no cambia en
+                    plural: un euro, venti euro. Los precios se leen con e: tre euro e cinquanta.
+                    Troppo es “demasiado”: è troppo caro.
+            this-and-that:
+                title: ¿Este o ese?
+                tip: >-
+                    Questo concuerda como un adjetivo: questo, questa, questi, queste. Quello, “ese”
+                    o “aquel”, cambia como el artículo: quel cappotto (il), quello zaino (lo),
+                    quella gonna (la), quell'armadio (l'), y en plural quei, quegli, quelle. Più
+                    sirve para comparar: più grande, “más grande”.
+            shop:
+                title: ¿Me lo puedo probar?
+                tip: >-
+                    Potere y volere son irregulares: posso, puoi, può; voglio, vuoi, vuole. Los dos
+                    van con infinitivo: posso provare?, “¿me lo puedo probar?”. Los pronombres “lo”,
+                    “la”, “los” y “las” van delante del verbo y concuerdan con la cosa: la giacca?
+                    La prendo. I pantaloni? Li prendo. Le scarpe? Le prendo.
+    free-time:
+        title: El tiempo y el ocio
+        description: >-
+            Hablar del tiempo y de las estaciones, decir lo que te gusta, hacer deporte y música, e
+            invitar a un amigo a salir.
+        lessons:
+            weather:
+                title: ¿Qué tiempo hace?
+                tip: >-
+                    Para el tiempo se usa sobre todo fare, como hacer en español: Che tempo fa? Fa
+                    caldo, fa freddo, fa bel tempo. Bello pasa a bel delante de la mayoría de los
+                    sustantivos masculinos: un bel giorno. Piove, “llueve”, y nevica, “nieva”, no
+                    llevan sujeto. C'è il sole y c'è vento dicen que hace sol o viento.
+            seasons:
+                title: Primavera, verano, otoño, invierno
+                tip: >-
+                    “En verano” se dice in estate o d'estate, y lo mismo con las demás estaciones:
+                    in inverno, d'inverno. Estate y stagione terminan en -e pero son femeninos:
+                    l'estate, la stagione. Preferito, “favorito”, va detrás del sustantivo: la mia
+                    stagione preferita.
+            likes:
+                title: Me gusta
+                tip: >-
+                    Mi piace funciona como “me gusta”: lo que te gusta es el sujeto. Por eso se dice
+                    mi piace il caffè, pero mi piacciono i gatti para varios. Delante de un verbo se
+                    usa piace: mi piace leggere. A un amigo se le pregunta Ti piace?, y al mi piace
+                    de otra persona se responde e a te? Le piace significa “a ella le gusta” o, a
+                    alguien a quien tratas de Lei, “a usted le gusta”; gli piace es “a él le gusta”.
+            play:
+                title: El fútbol y la guitarra
+                tip: >-
+                    Giocare a es “jugar” a un juego o a un deporte: gioco a calcio, a tennis.
+                    Suonare es “tocar” un instrumento: suono la chitarra, il pianoforte. Giocare
+                    añade una h para que la c siga sonando fuerte: giochi, giochiamo.
+            invite:
+                title: ¿Quieres venir?
+                tip: >-
+                    Vuoi venire…? sirve para invitar a un amigo. Se acepta con volentieri!, “¡con
+                    mucho gusto!”, o se rechaza con mi dispiace, non posso, “lo siento, no puedo”.
+                    Venire es irregular: vengo, vieni, viene, veniamo, venite, vengono. Perché,
+                    siempre con é, significa a la vez “¿por qué?” y “porque”.
+    the-past:
+        title: ¿Qué hiciste?
+        description: >-
+            Decir lo que hiciste ayer y la semana pasada con el passato prossimo, con avere y con
+            essere, y contar un fin de semana.
+        lessons:
+            with-avere:
+                title: Ayer comí pasta
+                tip: >-
+                    El passato prossimo es el pasado de todos los días: avere y un participio. Los
+                    verbos en -are forman el participio en -ato: ho mangiato, hai parlato, abbiamo
+                    lavorato. Significa tanto “comí” como “he comido”. Non va delante de avere: non
+                    ho mangiato.
+            irregular:
+                title: Hice, vi, escribí
+                tip: >-
+                    Los verbos en -ere suelen hacer -uto (avere, avuto; bere, bevuto) y los verbos
+                    en -ire, -ito (dormire, dormito; finire, finito). Muchos verbos cotidianos son
+                    irregulares, así que hay que aprenderlos de memoria: fare, fatto; prendere,
+                    preso; leggere, letto; vedere, visto; scrivere, scritto; dire, detto; chiudere,
+                    chiuso.
+            with-essere:
+                title: Fui, ella llegó
+                tip: >-
+                    Los verbos de ir, venir y llegar a ser llevan essere: andare, venire, arrivare,
+                    partire, tornare, uscire, y el propio essere. El participio concuerda entonces
+                    con el sujeto: Marco è andato, Giulia è andata, siamo andati, le ragazze sono
+                    tornate. Sono nato es “nací”.
+            ago:
+                title: Esta mañana, hace dos días
+                tip: >-
+                    Los verbos reflexivos también llevan essere, con el pronombre delante: mi sono
+                    alzato, “me levanté”, ci siamo svegliati. “Hace” se dice fa, detrás del tiempo:
+                    due giorni fa, un anno fa. Scorso concuerda con su sustantivo: la settimana
+                    scorsa, l'anno scorso.
+            story:
+                title: ¿Qué tal te fue?
+                tip: >-
+                    Un relato se encadena con prima, poi, dopo y alla fine. Mi è piaciuto, “me
+                    gustó”, concuerda con lo que gustó, como siempre con piacere: mi è piaciuta la
+                    città, mi sono piaciuti i musei. Com'è andata? es “¿qué tal fue?”. Delante de
+                    vocal, e suele pasar a ed: ed è arrivato.
+    health-and-travel:
+        title: La salud y las vacaciones
+        description: >-
+            Decir qué te duele y seguir los consejos del médico, planear unas vacaciones con el
+            futuro y reservar una habitación de hotel.
+        lessons:
+            body:
+                title: Me duele la cabeza
+                tip: >-
+                    Mi fa male la testa es “me duele la cabeza”; también se puede decir ho mal di
+                    testa. Cuando duele más de una cosa, se dice mi fanno male: mi fanno male i
+                    piedi. Algunas partes del cuerpo tienen plurales irregulares: la mano, le mani;
+                    il braccio, le braccia.
+            doctor:
+                title: En el médico
+                tip: >-
+                    Dovere, “deber”, “tener que”, es irregular: devo, devi, deve, dobbiamo, dovete,
+                    devono, con un infinitivo detrás: devo riposare. El médico te trata de Lei: Come
+                    si sente? Puedes responder mi sento meglio, “me siento mejor”, o sono stanco,
+                    “estoy cansado”.
+            holidays:
+                title: De vacaciones
+                tip: >-
+                    Andare in vacanza es “irse de vacaciones”. Se dice al mare, “a la playa”, pero
+                    in montagna, “a la montaña”, y all'estero, “al extranjero”. Se viaja in aereo,
+                    como in treno.
+            plans:
+                title: El próximo verano
+                tip: >-
+                    Los verbos regulares forman el futuro con -ò, -ai, -à, -emo, -ete, -anno, y los
+                    verbos en -are cambian la a en e: visitare, visiterò; partire, partirò. Essere,
+                    andare y fare tienen formas cortas: sarò, andrò, farò. Para planes ya fijados,
+                    los italianos usan a menudo el presente: domani parto.
+            hotel:
+                title: He reservado una habitación
+                tip: >-
+                    En el hotel te tratarán de Lei. Ho prenotato una camera a nome Esposito es “he
+                    reservado una habitación a nombre de Esposito”. Una camera singola es para una
+                    persona, y una camera doppia, para dos. Compreso concuerda: la colazione è
+                    compresa?

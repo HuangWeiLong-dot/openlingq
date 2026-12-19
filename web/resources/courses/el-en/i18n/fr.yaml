@@ -1,0 +1,482 @@
+# The French texts of the course: its titles, descriptions and tips, by
+# unit and lesson id. The exercises stay as written. See
+# docs/contributing/writing-courses (Translations).
+description: >-
+    De l’alphabet grec aux conversations de tous les jours. Pour les grands débutants, jusqu’au
+    niveau A2.
+units:
+    alphabet:
+        title: 'Lire le grec : les lettres'
+        description: >-
+            Lire et taper les 24 lettres de l’alphabet grec à travers de vrais mots, avec l’accent
+            et le ς final.
+        lessons:
+            letters-familiar:
+                title: Des lettres que vous connaissez
+                tip: >-
+                    Huit lettres grecques ressemblent aux nôtres et se prononcent presque pareil : Α
+                    α (a comme dans « papa »), Ε ε (è comme dans « mère »), Ι ι (i), Κ κ (k), Μ μ
+                    (m), Ν ν (n, même si la minuscule ressemble à un v), Ο ο (o) et Τ τ (t). Le
+                    signe sur une voyelle, le tonos, indique la syllabe accentuée : όνομα se lit
+                    Ó-no-ma. Deux voyelles ensemble peuvent faire un seul son : αι se dit è, donc
+                    ναι, « oui », se lit « nè ». Pour écrire en grec, ajoutez le clavier grec sur
+                    votre téléphone ou votre ordinateur.
+            letters-tricky:
+                title: Des lettres qui trompent
+                tip: >-
+                    Ces lettres ressemblent à des lettres latines mais se prononcent autrement. Η η
+                    se dit i, Ρ ρ est un r roulé, Υ υ se dit i lui aussi, Χ χ est un h raclé, comme
+                    la jota espagnole, et Β β se dit v. Ainsi νερό, « eau », se lit né-RO, et όχι,
+                    « non », Ó-hi. Attention : ναι veut dire oui, όχι veut dire non.
+            letters-new:
+                title: De nouvelles formes
+                tip: >-
+                    Γ γ est un r doux, presque un gh, et un y devant les sons è et i : γιαγιά se lit
+                    ya-YA. Δ δ est le th anglais de « this », Θ θ le th anglais de « think », Λ λ se
+                    dit l, Π π p et Φ φ f. Σ σ se dit s, et à la fin d’un mot il s’écrit ς : σπίτι,
+                    mais φίλος.
+            letters-last:
+                title: Les dernières lettres
+                tip: >-
+                    Ξ ξ se dit ks, comme dans « taxi », et Ψ ψ ps. Ω ω se dit o, exactement comme ο,
+                    et Ζ ζ z. Vous avez maintenant les 24 lettres : Α Β Γ Δ Ε Ζ Η Θ Ι Κ Λ Μ Ν Ξ Ο Π
+                    Ρ Σ Τ Υ Φ Χ Ψ Ω.
+            letters-stress:
+                title: L’accent, les majuscules et les salutations
+                tip: >-
+                    Chaque mot de deux syllabes ou plus porte un tonos sur sa voyelle accentuée,
+                    toujours l’une des trois dernières. Il peut changer le sens : πότε veut dire
+                    « quand ? » et ποτέ « jamais ». Le point d’interrogation grec ressemble à notre
+                    point-virgule : Πού; Les mots en majuscules perdent leur tonos : ΤΑΞΙ, c’est
+                    ταξί. Sur le clavier grec d’un ordinateur, tapez la touche du point-virgule puis
+                    la voyelle pour ajouter un tonos ; sur un téléphone, gardez le doigt sur la
+                    voyelle. Une réponse tapée sans tonos compte quand même, et vous verrez comment
+                    elle s’écrit.
+    letter-pairs:
+        title: 'Lire le grec : les groupes de lettres'
+        description: >-
+            Lire les groupes de lettres qui font un seul son, le tréma et les panneaux en
+            majuscules, avec vos premiers mots utiles.
+        lessons:
+            pairs-ou-ai:
+                title: ου et αι
+                tip: >-
+                    Certains sons s’écrivent avec deux lettres. ου se dit ou, comme dans « fou » :
+                    ούζο se lit OU-zo. αι se dit è, comme dans « mère » : vous connaissez déjà ναι.
+                    και, « et », se dit « kè ».
+            pairs-i:
+                title: ει, οι et le tréma
+                tip: >-
+                    Le son i a cinq orthographes : ι, η, υ, ει et οι. Devant elles, γ se prononce y,
+                    donc γεια, « salut » ou « au revoir », se dit « ya ». εκεί, « là-bas », se lit
+                    é-KI. Deux points, le tréma, séparent un groupe en deux sons : λαϊκή se lit
+                    la-i-KI, et non lè-KI. Le tonos fait le même travail : dans ρολόι, le ό montre
+                    que ο et ι se prononcent séparément.
+            pairs-b-d-g:
+                title: μπ, ντ, γκ et γγ
+                tip: >-
+                    Le grec n’a pas de lettre pour b, d ou g dur : il écrit μπ, ντ et γκ. En début
+                    de mot, ce sont de simples b, d et g : μπύρα se lit BI-ra. À l’intérieur d’un
+                    mot, ils se disent souvent mb, nd et ng : πέντε se lit PÈN-dè, et γγ se dit ng,
+                    comme dans Αγγλία. μια veut dire « une » avec les mots féminins, comme ένα avec
+                    les neutres : μια μπύρα, ένα νερό.
+            pairs-ts-dz-av:
+                title: τσ, τζ, αυ et ευ
+                tip: >-
+                    τσ se dit ts, et τζ dz : τσάι, τζατζίκι. Dans τσάι, le tonos est sur α, donc α
+                    et ι font deux sons : tsa-i. αυ et ευ se disent av et èv devant une voyelle ou β
+                    γ δ ζ λ μ ν ρ, et af et èf devant les autres lettres : αύριο se lit AV-rio, αυτό
+                    af-TO, et ευχαριστώ èf-ha-ri-STO.
+            pairs-signs:
+                title: Les panneaux et l’article
+                tip: >-
+                    Les panneaux et les enseignes sont souvent en majuscules, sans tonos :
+                    ΦΑΡΜΑΚΕΙΟ, c’est φαρμακείο, « pharmacie ». Lisez-les groupe par groupe :
+                    ΦΑΡ-ΜΑ-ΚΕΙ-Ο. Ο, η et το veulent tous dire « le » ou « la » : chaque nom grec
+                    est masculin (ο φούρνος), féminin (η στάση) ou neutre (το φαρμακείο). Sur le
+                    clavier grec d’un ordinateur, ς se trouve sur la touche W.
+    introductions:
+        title: Bonjour et présentations
+        description: >-
+            Saluer, donner son nom, demander comment ça va, dire d’où l’on vient, et choisir entre
+            εσύ et εσείς.
+        lessons:
+            hello:
+                title: Bonjour et au revoir
+                tip: >-
+                    Γεια σου veut dire « salut » en arrivant comme en partant, à un ami ; γεια σας
+                    est la même chose pour quelqu’un qu’on vouvoie, ou pour plusieurs personnes.
+                    Καλημέρα se dit jusqu’à midi environ, καλησπέρα ensuite, et καληνύχτα seulement
+                    quand on part le soir. Τα λέμε, « à plus », veut dire mot à mot « on se les
+                    dira » : c’est un au revoir amical.
+            names:
+                title: Comment tu t’appelles ?
+                tip: >-
+                    Με λένε Νίκο veut dire « je m’appelle Nikos », mot à mot « on m’appelle
+                    Nikos » : le nom prend sa forme de complément d’objet, Νίκο, et non Νίκος. On
+                    peut aussi dire είμαι ο Νίκος, « je suis Nikos » : le grec met ο ou η devant les
+                    prénoms. κι est και devant une voyelle : κι εσύ;, « et toi ? ».
+            how:
+                title: Comment ça va ?
+                tip: >-
+                    Τι κάνεις; veut dire « comment ça va ? », mot à mot « qu’est-ce que tu fais ? ».
+                    On répond καλά, « bien », ou μια χαρά, « super », et on retourne la question :
+                    εσύ; À quelqu’un qu’on vouvoie, on demande τι κάνετε;
+            from:
+                title: D’où viens-tu ?
+                tip: >-
+                    Από πού είσαι; demande d’où vient quelqu’un. On répond avec από, « de », et le
+                    lieu avec son article : από την Αγγλία, από το Λονδίνο. Après un verbe ou après
+                    από, η devient την, écrit τη devant la plupart des consonnes : τη Θεσσαλονίκη.
+                    Δεν devant un verbe le rend négatif : δεν είμαι Άγγλος. Les mots de nationalité
+                    changent pour une femme : Έλληνας, Ελληνίδα.
+            polite:
+                title: Εσύ et εσείς
+                tip: >-
+                    Comme le français, le grec a deux mots pour « tu » et « vous ». Εσύ s’emploie
+                    avec un ami, un parent ou un enfant ; εσείς avec les gens qu’on connaît peu, les
+                    personnes âgées, dans les magasins et les bureaux, et avec plusieurs personnes.
+                    Le verbe change avec lui : εσύ είσαι, εσείς είστε. On appelle les gens κύριε et
+                    κυρία suivis du nom de famille : κύριε Παπαδόπουλε, κυρία Παπαδοπούλου. Pour
+                    parler d’eux, on dit ο κύριος Παπαδόπουλος.
+    people-and-things:
+        title: Les gens et les choses
+        description: >-
+            Masculin, féminin et neutre : dire « le » et « un », décrire les gens et les choses,
+            former le pluriel et dire à qui elles sont.
+        lessons:
+            genders:
+                title: Trois genres
+                tip: >-
+                    Chaque nom grec a un genre, et sa terminaison l’indique en général. Les noms
+                    masculins se terminent en -ος, -ας ou -ης et prennent ο : ο φίλος, ο άντρας. Les
+                    féminins se terminent en -α ou -η et prennent η : η πόρτα, η πόλη. Les neutres
+                    se terminent en -ο, -ι ou -μα et prennent το : το βιβλίο, το σπίτι, το όνομα.
+                    Apprenez chaque nom avec son article : quelques noms féminins se terminent en
+                    -ος, comme η έξοδος et η είσοδος.
+            a-and-an:
+                title: Un et une
+                tip: >-
+                    « Un » a lui aussi trois formes : ένας avec les noms masculins, μια avec les
+                    féminins et ένα avec les neutres : ένας σκύλος, μια γάτα, ένα κλειδί. Αυτό
+                    είναι... veut dire « c’est… » pour n’importe quoi : αυτό είναι ένας υπολογιστής.
+            adjectives:
+                title: Grand et petit
+                tip: >-
+                    Les adjectifs s’accordent avec leur nom : ils se terminent en -ος avec les noms
+                    masculins, en -η ou -α avec les féminins et en -ο avec les neutres. Ο σκύλος
+                    είναι μικρός, η γάτα είναι μικρή, το σπίτι είναι μικρό. Après une voyelle, la
+                    terminaison du féminin est -α : ωραίος, ωραία, ωραίο. Le dictionnaire donne la
+                    forme du masculin.
+            plurals:
+                title: Plus d’un
+                tip: >-
+                    Au pluriel, ο et η deviennent οι, et το devient τα. Le masculin -ος devient -οι
+                    (οι φίλοι), et -ας devient -ες (οι άντρες). Le féminin -α et -η devient -ες (οι
+                    γάτες). Le neutre -ο devient -α, et -ι devient -ια (τα βιβλία, τα σπίτια). Les
+                    adjectifs suivent : μικροί, μικρές, μικρά. Δύο, « deux », ne change jamais.
+            whose:
+                title: Mon, ton, son
+                tip: >-
+                    « Mon », « ton » et « son » se placent après le nom, qui garde son article : ο
+                    φίλος μου, « mon ami » ; το σπίτι σου, « ta maison » ; η γάτα του, « son chat »
+                    (à lui) ; το βιβλίο της, « son livre » (à elle). « Notre » se dit μας, « votre »
+                    (poli ou pluriel) σας et « leur » τους. Un mot accentué sur l’antépénultième
+                    prend un deuxième tonos devant eux : το όνομά μου, « mon nom ».
+    family-and-numbers:
+        title: La famille et les nombres
+        description: Compter jusqu’à cent, parler de sa famille avec έχω, « j’ai », et dire l’âge des gens.
+        lessons:
+            one-to-ten:
+                title: De un à dix
+                tip: >-
+                    Un, trois et quatre changent avec le nom : ένας φίλος, μια φίλη, ένα παιδί ;
+                    τρεις φίλοι, τρεις γάτες, mais τρία παιδιά ; τέσσερις γάτες, τέσσερα βιβλία. Les
+                    autres ne changent jamais. Sept, huit et neuf ont chacun deux orthographes,
+                    toutes deux correctes : εφτά ou επτά, οχτώ ou οκτώ, εννιά ou εννέα.
+            have:
+                title: J’ai
+                tip: >-
+                    Έχω, « j’ai », montre les terminaisons de la plupart des verbes grecs : έχω,
+                    έχεις, έχει, έχουμε, έχετε, έχουν. Έχει veut aussi dire « il y a » : εδώ έχει
+                    ένα φαρμακείο. Ce qu’on a est le complément d’objet, et les noms masculins y
+                    perdent leur -ς, avec έναν pour « un » : έχω έναν φίλο, έχω έναν σκύλο. Les noms
+                    féminins et neutres ne changent pas : έχω μια γάτα, ένα σπίτι.
+            family:
+                title: Ma famille
+                tip: >-
+                    Οικογένεια est accentué sur l’antépénultième, il prend donc un deuxième tonos
+                    devant μου : η οικογένειά μου. Les noms masculins en -ας perdent aussi leur -ς
+                    en complément d’objet : ο πατέρας, mais έχω πατέρα. Αδέρφια désigne les frères
+                    et sœurs ensemble ; pour en demander, dites έχεις αδέρφια;
+            to-a-hundred:
+                title: De onze à cent
+                tip: >-
+                    Onze et douze se disent έντεκα et δώδεκα ; à partir de treize, les nombres sont
+                    construits sur δεκα- : δεκατρία, δεκαπέντε, δεκαοχτώ. Les dizaines sont είκοσι,
+                    τριάντα, σαράντα, πενήντα, εξήντα, εβδομήντα, ογδόντα, ενενήντα, et cent se dit
+                    εκατό. Ensuite, on ajoute simplement l’unité, sans « et » : είκοσι ένα, τριάντα
+                    πέντε.
+            age:
+                title: Quel âge as-tu ?
+                tip: >-
+                    Pour donner un âge, on dit είμαι τριάντα χρονών, mot à mot « je suis de trente
+                    ans ». La question est πόσων χρονών είσαι;, ou πόσων χρονών είστε; à quelqu’un
+                    qu’on vouvoie. Παντρεμένος, « marié », change pour une femme comme les autres
+                    adjectifs : παντρεμένη.
+    food-and-drink:
+        title: Manger et boire
+        description: >-
+            Dire ce qu’on mange et ce qu’on boit, commander au café ou à la taverne, et dire ce
+            qu’on aime.
+        lessons:
+            food:
+                title: Manger et boire
+                tip: >-
+                    Les noms masculins en -ς le perdent en complément d’objet, comme vous l’avez vu
+                    avec έναν φίλο : ο καφές, mais ένα νερό και έναν καφέ, παρακαλώ. Τα φρούτα,
+                    « les fruits », est un pluriel en grec, comme en français.
+            want:
+                title: Je veux, je bois
+                tip: >-
+                    La plupart des verbes se terminent en -ω, et leurs terminaisons sont celles de
+                    έχω : θέλω, θέλεις, θέλει, θέλουμε, θέλετε, θέλουν. Une question, c’est la même
+                    phrase avec un point d’interrogation : θέλεις νερό;, « tu veux de l’eau ? ».
+                    Après θέλω et πίνω, un nom masculin prend sa forme de complément d’objet : θέλω
+                    καφέ.
+            eat:
+                title: Manger
+                tip: >-
+                    Τρώω, « je mange », est irrégulier : τρώω, τρως, τρώει, τρώμε, τρώτε, τρώνε. Με
+                    veut dire « avec » : ψωμί με τυρί. Το πρωί veut dire « le matin », et κάθε μέρα
+                    « tous les jours ».
+            order:
+                title: Au café
+                tip: >-
+                    Θα ήθελα, « je voudrais », est la façon polie de commander : θα ήθελα έναν καφέ.
+                    Les formes de complément de l’article sont τον, την (ou τη) et το : τον καφέ, τη
+                    σαλάτα, το κρασί. Au pluriel, ce sont τους, τις et τα. Un café grec se boit
+                    σκέτος, sans sucre, ou γλυκός, sucré. À la fin, demandez τον λογαριασμό,
+                    « l’addition ».
+            likes:
+                title: Ça me plaît
+                tip: >-
+                    Le grec dit « ça me plaît » : μου αρέσει ο καφές, « j’aime le café ». Avec un
+                    pluriel, le verbe est au pluriel aussi : μου αρέσουν τα φρούτα. Σου, του, της,
+                    μας, σας et τους fonctionnent de la même façon : της αρέσει το κρασί. Avant un
+                    repas, on dit καλή όρεξη!, « bon appétit ! », et en trinquant, γεια μας!,
+                    « santé ! ».
+    shopping:
+        title: Les achats et l’argent
+        description: >-
+            Acheter des vêtements, demander les prix, nommer les couleurs, et employer les verbes en
+            -άω et le verbe μπορώ, « je peux ».
+        lessons:
+            shop:
+                title: Au magasin
+                tip: >-
+                    Αγοράζω, « j’achète », est un verbe régulier comme έχω : αγοράζω, αγοράζεις,
+                    αγοράζει, αγοράζουμε, αγοράζετε, αγοράζουν. Τα ρούχα, « les vêtements », et τα
+                    παπούτσια, « les chaussures », sont des neutres pluriels.
+            price:
+                title: Combien ça coûte ?
+                tip: >-
+                    Πόσο κάνει; veut dire « combien ça coûte ? », et πόσο κάνουν; « combien
+                    coûtent-ils ? ». Les centaines changent avec le nom comme des adjectifs :
+                    διακόσια ευρώ, mais διακόσιες κάρτες. Χίλια veut dire mille. Ακριβό veut dire
+                    « cher » et φτηνό « bon marché », avec les terminaisons de tout adjectif.
+            colours:
+                title: Les couleurs
+                tip: >-
+                    Les couleurs sont des adjectifs et s’accordent comme les autres : ένα άσπρο
+                    πουκάμισο, μια άσπρη μπλούζα, ένας άσπρος σκύλος. Μπλε et γκρι ne changent
+                    jamais. On demande τι χρώμα;, « de quelle couleur ? ».
+            speak:
+                title: Vous parlez anglais ?
+                tip: >-
+                    Certains verbes sont accentués sur leur terminaison : μιλάω, « je parle »,
+                    μιλάς, μιλάει, μιλάμε, μιλάτε, μιλάνε. Αγαπάω, ρωτάω et πουλάω se conjuguent de
+                    la même façon. Vous verrez aussi μιλώ pour μιλάω : les deux sont corrects.
+            can:
+                title: Je peux payer par carte ?
+                tip: >-
+                    Μπορώ, « je peux », a les terminaisons -ώ, -είς, -εί, -ούμε, -είτε, -ούν. Le
+                    verbe suivant vient après να : μπορώ να πληρώσω, « je peux payer ». Après να, un
+                    verbe qui désigne une seule action prend une forme courte : πληρώνω, « je
+                    paie », mais μπορώ να πληρώσω;, « je peux payer ? ». Une unité suivante montre
+                    comment se forment ces formes.
+    around-town:
+        title: En ville
+        description: >-
+            Dire où l’on habite et où l’on va, demander son chemin, prendre le bus ou le ferry, et
+            dire à qui sont les choses.
+        lessons:
+            in-and-to:
+                title: Dans, à et vers
+                tip: >-
+                    Σε veut dire « dans », « à » et « vers ». Devant l’article, il se contracte avec
+                    lui : σε + το donne στο, σε + τη(ν) στη(ν), σε + τον στον, et ainsi de suite :
+                    είμαι στο σπίτι, πάω στην Αθήνα, πάμε στον φούρνο. Πάω, « je vais », est
+                    accentué sur sa terminaison : πάω, πας, πάει, πάμε, πάτε, πάνε. Πάμε! veut aussi
+                    dire « on y va ! ».
+            home:
+                title: Où habites-tu ?
+                tip: >-
+                    Μένω veut dire « j’habite », au sens du lieu : μένω στην Αθήνα, μένω σε ένα
+                    διαμέρισμα. Il se conjugue comme έχω : μένω, μένεις, μένει, μένουμε, μένετε,
+                    μένουν. En ville, la plupart des Grecs habitent un appartement, un διαμέρισμα,
+                    souvent avec un μπαλκόνι.
+            directions:
+                title: Demander son chemin
+                tip: >-
+                    Δεξιά veut dire « à droite » et αριστερά « à gauche » ; ευθεία veut dire « tout
+                    droit ». Κοντά, « près de », δίπλα, « à côté de », et απέναντι, « en face de »,
+                    prennent σε : κοντά στο μουσείο, δίπλα στην τράπεζα. Pour demander poliment son
+                    chemin, commencez par συγγνώμη : συγγνώμη, πού είναι το μουσείο;
+            transport:
+                title: En bus et en bateau
+                tip: >-
+                    « En bus » se dit με το λεωφορείο, mot à mot « avec le bus » ; « à pied » se dit
+                    με τα πόδια. Παίρνω, « je prends », se conjugue comme έχω : παίρνω το μετρό.
+                    Pour aller dans les îles, les Grecs prennent le πλοίο, le ferry, au λιμάνι, le
+                    port, comme le Πειραιάς près d’Athènes.
+            genitive:
+                title: À qui est-ce ?
+                tip: >-
+                    Le génitif dit à qui est une chose : το σπίτι του Νίκου, « la maison de Nikos ».
+                    L’article est του pour les noms masculins et neutres et της pour les féminins,
+                    et le nom change : -ος devient -ου, -ας devient -α, les noms féminins ajoutent
+                    -ς : της Μαρίας, της πόλης. Les neutres en -ο prennent -ου : η στάση του
+                    λεωφορείου, « l’arrêt de bus ». Au pluriel, l’article est των.
+    my-day:
+        title: Ma journée, mon travail
+        description: >-
+            Dire l’heure et les jours, décrire sa journée, employer les verbes en -ομαι, et parler
+            du travail et des études.
+        lessons:
+            time:
+                title: Quelle heure est-il ?
+                tip: >-
+                    Τι ώρα είναι; Les heures sont au féminin, parce que ώρα l’est : είναι μία, δύο,
+                    τρεις, τέσσερις. « Et demie » se dit και μισή, « et quart » και τέταρτο, et
+                    « moins le quart » παρά τέταρτο : είναι τρεις παρά τέταρτο. « À » une heure se
+                    dit στις : στις οχτώ, mais στη μία.
+            days:
+                title: Les jours de la semaine
+                tip: >-
+                    Les jours sont Δευτέρα, Τρίτη, Τετάρτη, Πέμπτη, Παρασκευή, Σάββατο et Κυριακή.
+                    La plupart veulent dire « deuxième », « troisième », « quatrième » et
+                    « cinquième » jour, comptés à partir du dimanche, le jour du Seigneur. « Lundi »
+                    se dit τη Δευτέρα, avec l’article de complément : την Κυριακή, το Σάββατο.
+                    Σήμερα veut dire « aujourd’hui ».
+            routine:
+                title: Tous les jours
+                tip: >-
+                    Ξυπνάω, « je me réveille », se conjugue comme μιλάω. Les mots de temps comme
+                    πάντα, « toujours », συχνά, « souvent », et νωρίς, « tôt », se placent en
+                    général devant le verbe ou à la fin : πάντα ξυπνάω νωρίς. Les Grecs déjeunent
+                    souvent tard, vers quinze heures, et dînent après vingt et une heures.
+            come-and-sit:
+                title: Les verbes en -ομαι
+                tip: >-
+                    Certains verbes se terminent en -ομαι : έρχομαι, « je viens », έρχεσαι, έρχεται,
+                    ερχόμαστε, έρχεστε, έρχονται. Κάθομαι, « je m’assieds » ou « je reste », et
+                    σηκώνομαι, « je me lève », se conjuguent de la même façon. Κοιμάμαι, « je
+                    dors », leur ressemble mais s’accentue autrement : κοιμάμαι, κοιμάσαι, κοιμάται.
+            work-and-study:
+                title: Le travail et les études
+                tip: >-
+                    Τι δουλειά κάνεις; demande à quelqu’un son métier. Beaucoup de métiers ont une
+                    forme pour un homme et une pour une femme : δάσκαλος, δασκάλα ; φοιτητής,
+                    φοιτήτρια. Γιατρός se dit ο γιατρός ou η γιατρός. Σπουδάζω veut dire « je fais
+                    des études » (à l’université), et διαβάζω « je lis » ou « je travaille mes
+                    cours ».
+    the-past:
+        title: Hier et l’été dernier
+        description: >-
+            Dire où l’on était et ce qu’on a fait : le passé des verbes les plus courants, les
+            vacances et les loisirs.
+        lessons:
+            was-had:
+                title: J’étais, j’avais
+                tip: >-
+                    Είμαι et έχω ont chacun un seul passé : ήμουν, ήσουν, ήταν, ήμασταν, ήσασταν,
+                    ήταν, « j’étais… », et είχα, είχες, είχε, είχαμε, είχατε, είχαν, « j’avais… ».
+                    Ήταν veut dire à la fois « il était » et « ils étaient ». Χτες, « hier »,
+                    s’écrit aussi χθες.
+            went-came:
+                title: Je suis allé, je suis venu
+                tip: >-
+                    Πάω et έρχομαι ont des passés irréguliers : πήγα, πήγες, πήγε, πήγαμε, πήγατε,
+                    πήγαν, « je suis allé… », et ήρθα, ήρθες, ήρθε, ήρθαμε, ήρθατε, ήρθαν, « je suis
+                    venu… ». Les terminaisons du passé sont les mêmes pour presque tous les verbes :
+                    -α, -ες, -ε, -αμε, -ατε, -αν.
+            regular-past:
+                title: Acheté, travaillé, parlé
+                tip: >-
+                    La plupart des verbes forment leur passé avec un σ, un ψ ou un ξ devant la
+                    terminaison, et l’accent recule sur l’antépénultième : αγοράζω, αγόρασα ;
+                    δουλεύω, δούλεψα ; μιλάω, μίλησα ; παίζω, έπαιξα. Quand le verbe est trop court
+                    pour cela, il gagne un ε- : έπαιξα. Avec -αμε et -ατε, le mot est assez long, et
+                    l’accent avance de nouveau : αγοράσαμε, μιλήσαμε.
+            ate-saw:
+                title: Mangé, bu, vu
+                tip: >-
+                    Quelques verbes courants changent davantage : τρώω, έφαγα, « j’ai mangé » ;
+                    πίνω, ήπια, « j’ai bu » ; βλέπω, είδα, « j’ai vu » ; κάνω, έκανα, « j’ai fait ».
+                    Ils prennent les mêmes terminaisons : έφαγες, έφαγε, φάγαμε ; είδες, είδε,
+                    είδαμε. Le ε- du début ne reste que s’il porte l’accent : έφαγα, mais φάγαμε ;
+                    έκανα, mais κάναμε.
+            free-time:
+                title: Les vacances et les loisirs
+                tip: >-
+                    Παίζω veut dire « je joue », à un jeu ou d’un instrument : παίζω ποδόσφαιρο,
+                    παίζω κιθάρα. Κολυμπάω, « je nage », se conjugue comme μιλάω ; son passé est
+                    κολύμπησα. Πριν veut dire « il y a » : πριν δύο χρόνια, « il y a deux ans ».
+                    « La semaine dernière » se dit την περασμένη εβδομάδα.
+    weather-health-plans:
+        title: La météo, la santé et les projets
+        description: >-
+            Parler de la météo et des saisons, dire ce qu’on fera avec θα, faire des projets, et
+            dire au médecin où l’on a mal.
+        lessons:
+            weather:
+                title: Quel temps fait-il ?
+                tip: >-
+                    Le grec parle de la météo avec κάνει, « il fait », comme en français : κάνει
+                    ζέστη, « il fait chaud », κάνει κρύο, « il fait froid », et τι καιρό κάνει;,
+                    « quel temps fait-il ? ». La pluie et la neige sont des verbes : βρέχει,
+                    χιονίζει. Έχει ήλιο veut dire « il y a du soleil », et έχει συννεφιά « le ciel
+                    est nuageux ».
+            seasons:
+                title: Les saisons
+                tip: >-
+                    Les saisons sont η άνοιξη, το καλοκαίρι, το φθινόπωρο et ο χειμώνας. « En » une
+                    saison ou un mois se dit avec la forme de complément, sans préposition : το
+                    καλοκαίρι, τον χειμώνα, τον Αύγουστο. En Grèce, août est le mois des vacances :
+                    beaucoup de magasins ferment, et tout le monde part dans les îles ou au village.
+            future:
+                title: J’irai
+                tip: >-
+                    Θα devant un verbe forme le futur. Pour une action unique, le grec emploie la
+                    forme courte vue après να : θα πληρώσω, « je paierai ». Beaucoup de formes
+                    courtes sont le passé sans son ε- : αγόρασα, θα αγοράσω ; δούλεψα, θα δουλέψω.
+                    Certaines sont irrégulières : θα πάω, θα έρθω, « je viendrai », θα φάω, θα πιω,
+                    θα δω, « je verrai ». Avec la forme du présent, θα désigne une action qui dure :
+                    θα δουλεύω, « je serai en train de travailler ».
+            plans:
+                title: Les projets
+                tip: >-
+                    Θέλω να et μπορώ να prennent les mêmes formes courtes que θα : θέλω να ταξιδέψω,
+                    « je veux voyager » ; δεν μπορώ να έρθω, « je ne peux pas venir ». Ίσως veut
+                    dire « peut-être » et μάλλον « probablement ». « Prochain » se dit άλλος en
+                    grec : την άλλη εβδομάδα, « la semaine prochaine » ; του χρόνου veut dire « l’an
+                    prochain ».
+            health:
+                title: Chez le médecin
+                tip: >-
+                    Pour dire où l’on a mal, le grec dit « ça me fait mal » : με πονάει το κεφάλι
+                    μου, « j’ai mal à la tête », et με πονάνε τα πόδια μου pour plusieurs choses.
+                    Άρρωστος, « malade », et κουρασμένος, « fatigué », s’accordent comme tout
+                    adjectif : είμαι άρρωστη, dit une femme. À quelqu’un de malade, on dit
+                    περαστικά!, « bon rétablissement ! ».

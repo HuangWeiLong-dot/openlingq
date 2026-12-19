@@ -1,0 +1,460 @@
+# The Spanish texts of the course: its titles, descriptions and tips, by
+# unit and lesson id. The exercises stay as written. See
+# docs/contributing/writing-courses (Translations).
+description: >-
+    El latín clásico tal como lo hablaban los romanos, desde tu primer salvē hasta pequeñas
+    historias sobre la escuela, la familia, Roma y los viajes. Para principiantes absolutos, hasta
+    el nivel A2.
+units:
+    sounds-and-greetings:
+        title: Los sonidos y los saludos
+        description: >-
+            Saludar y despedirse, decir tu nombre y aprender a leer latín en voz alta como los
+            romanos de la época de Cicerón.
+        lessons:
+            hello:
+                title: Hola y adiós
+                tip: >-
+                    Este curso pronuncia el latín como Cicerón. Pronuncia todas las letras: la c es
+                    siempre fuerte, como k (Cicerō se dice KI-ke-ro), la g es siempre fuerte, como
+                    en “gato”, y la v suena como la w inglesa, casi “u” (valē se dice UA-le). Se
+                    dice salvē y valē a una persona, y salvēte y valēte a varias.
+            names:
+                title: ¿Cómo te llamas?
+                tip: >-
+                    Una raya sobre una vocal, un macrón, indica que es larga: alárgala más o menos
+                    el doble. Ā larga es una a sostenida; ē, una e sostenida; ī, una i sostenida; ō,
+                    una o sostenida, y ū, una u sostenida. Los romanos no escribían los macrones,
+                    así que no tienes que teclearlos, y su única letra V servía a la vez para u y
+                    para v: escribe cualquiera de las dos, e i o j para la i de Iūlia (YU-li-a).
+                    Para decir tu nombre, di mihi nōmen est, “a mí el nombre es”.
+            people:
+                title: Chicas, chicos, mujeres y hombres
+                tip: >-
+                    Algunas vocales van en pareja: ae suena ai (Caesar se dice KAI-sar), au suena au
+                    y oe suena oi. Las consonantes dobles se pronuncian el doble de largas: puella
+                    se dice pu-EL-la. Y todas las vocales cuentan: poēta tiene tres sílabas,
+                    po-E-ta.
+            how:
+                title: ¿Cómo estás?
+                tip: >-
+                    Los romanos preguntaban quid agis?, “¿qué haces?”, para decir “¿cómo estás?”. En
+                    una palabra de dos sílabas, el acento cae en la primera (BE-ne). En las palabras
+                    más largas cae en la penúltima sílaba cuando es larga (a-MĪ-cus, pu-EL-la), y si
+                    no, en la anterior (FĒ-mi-na).
+            friends:
+                title: Este es mi amigo
+                tip: >-
+                    El latín no tiene artículos: amīcus es “un amigo” o “el amigo”. Las palabras que
+                    designan hombres y chicos suelen terminar en -us; las de mujeres y chicas, en
+                    -a, y las palabras que los describen siguen el mismo modelo: amīcus meus, amīca
+                    mea. Para hablarle a Marcus, di Marce: los nombres en -us terminan en -e cuando
+                    llamas a alguien. Añade -ne a la primera palabra para hacer una pregunta de sí o
+                    no: estne?, “¿es?”.
+    family:
+        title: La familia
+        description: >-
+            Hablar de tu familia, decir dónde está la gente, contar hasta diez y describir personas
+            con palabras que concuerdan.
+        lessons:
+            my-family:
+                title: Mi familia
+                tip: >-
+                    Todo sustantivo latino es masculino, femenino o neutro. Los padres, los hermanos
+                    y los hijos son masculinos, y las madres, las hermanas y las hijas, femeninas,
+                    aunque la palabra no termine en -us o en -a: pater meus, māter mea. La familia
+                    es toda la casa, criados incluidos.
+            we:
+                title: ¿Dónde estáis?
+                tip: >-
+                    Este es esse completo: sum, es, est; sumus, estis, sunt. Como en español, la
+                    terminación del verbo indica la persona, así que ego, tū, nōs y vōs solo se
+                    añaden para dar énfasis: sumus es “somos”. Domī significa “en casa” y Rōmae, “en
+                    Roma”: no necesitan preposición.
+            plural:
+                title: Hermanos y hermanas
+                tip: >-
+                    En plural, las palabras en -a terminan en -ae (puella, puellae), y las palabras
+                    en -us o -er, en -ī (amīcus, amīcī; puer, puerī). Palabras como frāter y soror
+                    llevan -ēs: frātrēs, sorōrēs. Un grupo de hombres y mujeres es masculino: amīcī.
+            describe:
+                title: Grande y pequeño, bueno y cansado
+                tip: >-
+                    Los adjetivos concuerdan con su sustantivo: -us en masculino, -a en femenino, y
+                    en plural -ī y -ae: puer laetus, puella laeta, puerī laetī, puellae laetae.
+                    Suelen ir después del sustantivo. Con padre, madre, hermano y hermana, usa la
+                    terminación que corresponde al sexo de la persona.
+            numbers:
+                title: Del uno al diez
+                tip: >-
+                    Uno y dos también concuerdan: ūnus frāter, ūna soror; duo frātrēs, duae sorōrēs.
+                    A partir de tres, los números no cambian: trēs, quattuor, quīnque. Para decir
+                    que tienes algo, el latín dice que algo es para ti: mihi sunt duae sorōrēs,
+                    “tengo dos hermanas”.
+    at-home:
+        title: En casa
+        description: >-
+            Decir dónde vives y qué haces en casa, con los verbos en -āre, y nombrar el objeto de la
+            acción con el acusativo.
+        lessons:
+            live:
+                title: Vivo, trabajas
+                tip: >-
+                    Un verbo latino indica quién hace la acción con su terminación: habitō, “vivo”;
+                    habitās, “vives”; habitat, “vive”. Así, el verbo solo ya es una frase, y ego y
+                    tū solo añaden énfasis. Los verbos como estos, cuya forma de diccionario termina
+                    en -āre, forman la primera conjugación. La casa de un romano en la ciudad es una
+                    domus; una vīlla es una casa en el campo.
+            we-work:
+                title: Trabajamos, pasean
+                tip: >-
+                    En plural, -mus es “nosotros”, -tis “vosotros” y -nt “ellos”: labōrāmus,
+                    labōrātis, labōrant. Las palabras de frecuencia, como saepe (a menudo) y numquam
+                    (nunca), suelen ir justo delante del verbo.
+            object:
+                title: Papá prepara la cena
+                tip: >-
+                    Aquello sobre lo que actúa el verbo, su complemento directo, cambia de
+                    terminación: -a pasa a -am, y -us a -um. Māter cēnam parat: “mamá prepara la
+                    cena”. Puer equum spectat: “el chico mira el caballo”. Esta forma es el
+                    acusativo, y suele ir delante del verbo.
+            more:
+                title: Rosas y regalos
+                tip: >-
+                    Los complementos en plural terminan en -ās y -ōs: rosās, equōs. Las palabras
+                    neutras, como cubiculum (dormitorio) y dōnum (regalo), tienen la misma forma
+                    como sujeto y como complemento, y su plural termina en -a: dōna.
+            order:
+                title: ¿Quién saluda a quién?
+                tip: >-
+                    Como las terminaciones indican quién hace qué, el latín puede cambiar sus
+                    palabras de sitio. Marcus Iūliam salūtat, Iūliam Marcus salūtat e Iūliam salūtat
+                    Marcus significan todas “Marcus saluda a Julia”. El orden habitual pone primero
+                    el sujeto y al final el verbo; poner una palabra delante le da peso: Iūliam
+                    Marcus salūtat, “es a Julia a quien saluda Marcus”.
+    food:
+        title: La comida y la cena
+        description: >-
+            Decir qué tienes, qué quieres y qué te gusta comer, pedir en una posada y decir de quién
+            son las cosas con el genitivo.
+        lessons:
+            have:
+                title: ¿Qué tenemos?
+                tip: >-
+                    Los verbos cuya forma de diccionario termina en -ēre, la segunda conjugación,
+                    conservan su e: habeō, habēs, habet, habēmus, habētis, habent. Muchos
+                    sustantivos forman su complemento en -em, como pānis, “pan”: pānem habeō, “tengo
+                    pan”. Multī, “muchos”, concuerda como cualquier adjetivo.
+            want:
+                title: ¿Qué quieres?
+                tip: >-
+                    Velle, “querer”, es irregular: volō, vīs, vult; volumus, vultis, volunt. Quid
+                    vīs? pregunta qué quiere alguien. Las palabras neutras en -um, como ōvum y
+                    pōmum, tienen el plural en -a: ōva, pōma. Lac (leche) y mel (miel) también son
+                    neutras.
+            table:
+                title: En la mesa
+                tip: >-
+                    Mihi placet, “me agrada”, es la forma latina de decir “me gusta”: vīnum mihi
+                    placet, “me gusta el vino”. Bibere, “beber”, pertenece a otra familia de verbos,
+                    la tercera conjugación: bibit, “bebe”; bibunt, “beben”. Conocerás toda la
+                    familia en la unidad siguiente.
+            whose:
+                title: El vino de papá, el pan de mamá
+                tip: >-
+                    Para decir de quién es algo, el latín usa el genitivo: -ae en las palabras en a,
+                    -ī en las palabras en us, -is en las demás. Vīnum patris, “el vino del padre”;
+                    cēna familiae, “la cena de la familia”; equus Marcī, “el caballo de Marcus”.
+                    Así, puellae significa “las chicas” o “de la chica”, y el resto de la frase te
+                    dice cuál.
+            inn:
+                title: En la posada
+                tip: >-
+                    Al llamar a alguien, una palabra en -us termina en -e (Marce, amīce), pero la
+                    mayoría de las demás no cambian: caupō!, “¡posadero!”. Los adjetivos neutros
+                    terminan en -um, como sus sustantivos: vīnum bonum. Los romanos compraban comida
+                    caliente y vino en una taberna, un puesto abierto a la calle: in tabernā, “en la
+                    posada”.
+    school:
+        title: En la escuela
+        description: >-
+            Leer, escribir, escuchar y aprender en una escuela romana, con la tercera y la cuarta
+            conjugación, y dar cosas a la gente con el dativo.
+        lessons:
+            read:
+                title: Leer y escribir
+                tip: >-
+                    La tercera conjugación tiene una e breve en el infinitivo (legere, “leer”) y una
+                    i breve en la mayoría de las terminaciones: legō, legis, legit, legimus,
+                    legitis, legunt. Liber, “libro”, pierde su e delante de una terminación: librum,
+                    librōs.
+            learn:
+                title: Aprendemos latín
+                tip: >-
+                    Un niño romano aprendía a leer en el lūdus, la escuela de un magister. In lūdō,
+                    “en la escuela”: después de in, un lugar en -us lleva -ō; in lūdum, “a la
+                    escuela”, lleva -um. Latīnē significa “en latín”, y linguam Latīnam discimus,
+                    “aprendemos la lengua latina”.
+            hear:
+                title: Escuchar, venir, dormir
+                tip: >-
+                    La cuarta conjugación conserva una ī larga: audīre, “oír”; audiō, audīs, audit,
+                    audīmus, audītis, audiunt. Veniō, “vengo”, es uno de ellos. Pronuncia māne con a
+                    larga: MAA-ne, “por la mañana”.
+            do:
+                title: Los deberes
+                tip: >-
+                    Algunos verbos de la tercera conjugación, como facere (hacer) y capere (tomar),
+                    añaden una i delante de algunas terminaciones: faciō, facis, facit, facimus,
+                    facitis, faciunt. Quid facis?, “¿qué haces?”, es la pregunta de todos los días.
+            give:
+                title: Al maestro
+                tip: >-
+                    La persona a quien se da o se dice algo va en dativo: -ae en las palabras en a,
+                    -ō en las palabras en us, -ī en las demás, e -īs en plural. Magistrō librum dō,
+                    “doy el libro al maestro”. Ya conoces dos dativos: mihi y tibi.
+    in-the-city:
+        title: En la ciudad
+        description: >-
+            Orientarte por Roma, ir a los sitios y volver de ellos, decir con quién estás y decir lo
+            que puedes y no puedes hacer.
+        lessons:
+            to:
+                title: Al foro
+                tip: >-
+                    Ir a algún sitio lleva acusativo: ad forum, “al foro”; in urbem, “a la ciudad”.
+                    Quō? pregunta “¿adónde?”. Palabras como urbs, “ciudad”, forman su complemento en
+                    -em: urbem. El foro era el corazón de una ciudad romana, con sus templos, sus
+                    tiendas y sus tribunales.
+            from:
+                title: Fuera del templo
+                tip: >-
+                    Dónde está algo, y de dónde viene, lleva ablativo: -ā, -ō o -e. In forō, “en el
+                    foro”; ex urbe, “fuera de la ciudad”; ā templō, “desde el templo”. Así que in
+                    tiene dos sentidos: in urbem, “a la ciudad”, e in urbe, “en la ciudad”. Delante
+                    de consonante, ex y ab pueden reducirse a ē y ā.
+            with:
+                title: Con amigos, sin dinero
+                tip: >-
+                    Cum, “con”, y sine, “sin”, también llevan ablativo: cum patre, “con papá”; sine
+                    pecūniā, “sin dinero”; cum amīcīs, “con amigos”, porque el ablativo plural
+                    termina en -īs o -ibus. “Conmigo” y “contigo” son una sola palabra, con cum
+                    detrás: mēcum, tēcum.
+            can:
+                title: Hoy no puedo venir
+                tip: >-
+                    Posse, “poder”, es esse con pot- delante, que pasa a pos- delante de s: possum,
+                    potes, potest, possumus, potestis, possunt. Como en español, va con infinitivo:
+                    venīre nōn possum, “no puedo venir”. Prope, “cerca de”, lleva acusativo: prope
+                    forum.
+            getting-around:
+                title: Moverse
+                tip: >-
+                    Los nombres de ciudades, y domus, “casa”, no necesitan preposición: Rōmam, “a
+                    Roma”; Rōmā, “desde Roma”; Rōmae, “en Roma”; domum, “a casa”; domō, “desde
+                    casa”. El ablativo solo también dice cómo viajas: equō, “a caballo”; raedā, “en
+                    carruaje”; pedibus, “a pie”.
+    a-roman-day:
+        title: Un día romano
+        description: >-
+            Decir la hora a la manera romana, hablar de tu día de la mañana a la noche y decir lo
+            que solía pasar con el imperfecto.
+        lessons:
+            hours:
+                title: ¿Qué hora es?
+                tip: >-
+                    Los romanos dividían el día en doce horas, contadas desde la salida del sol, así
+                    que hōra prīma era primera hora de la mañana y hōra sexta, el mediodía, fuera
+                    cual fuera la estación. Quota hōra est? pregunta la hora; hōrā tertiā, con una ā
+                    final larga, significa “a la hora tercera”: el ablativo dice cuándo. Ante y
+                    post, “antes” y “después”, llevan acusativo: post hōram sextam.
+            day-and-night:
+                title: El día y la noche
+                tip: >-
+                    Diēs, “día”, y rēs, “cosa”, pertenecen a la quinta declinación: diēs, diem, diē.
+                    El ablativo solo dice cuándo (nocte, “de noche”; eō diē, “ese día”), y el
+                    acusativo dice durante cuánto tiempo: tōtum diem labōrat, “trabaja todo el día”.
+            routine:
+                title: De la mañana a la noche
+                tip: >-
+                    Manus, “mano”, es de la cuarta declinación: manus, manūs, manum. Con ū larga,
+                    manūs significa “manos”. Thermae, “las termas”, solo existe en plural: los
+                    romanos iban por la tarde a lavarse, nadar, jugar y ver a sus amigos.
+            was:
+                title: Ayer estaba cansado
+                tip: >-
+                    El imperfecto de esse es eram, erās, erat, erāmus, erātis, erant: “era” o
+                    “estaba”, “eras” o “estabas”. Heri, “ayer”, y ōlim, “hace mucho”, sitúan una
+                    historia en el pasado, y tum, “entonces”, la continúa.
+            used-to:
+                title: Lo que solíamos hacer
+                tip: >-
+                    El imperfecto cuenta lo que estaba pasando o lo que solía pasar, como en
+                    español. Añade -ba- delante de las terminaciones, con -m para “yo”: ambulābam,
+                    “paseaba”; ambulābat, “paseaba” (él); ambulābant, “paseaban”. Los verbos de la
+                    tercera y la cuarta conjugación llevan -ēba-: legēbam, veniēbant.
+    weather-and-seasons:
+        title: El tiempo y las estaciones
+        description: >-
+            Hablar del tiempo y de las estaciones, conocer bien la tercera declinación y describir
+            las cosas con adjetivos como omnis e ingēns.
+        lessons:
+            weather:
+                title: ¿Qué tiempo hace?
+                tip: >-
+                    Para preguntar qué tiempo hace, el latín dice quāle est caelum?, “¿cómo está el
+                    cielo?”. Caelum es neutro, así que sus adjetivos terminan en -um: caelum
+                    serēnum, “un cielo despejado”. Los verbos del tiempo no tienen sujeto: pluit,
+                    “llueve”; ningit, “nieva”.
+            seasons:
+                title: Las cuatro estaciones
+                tip: >-
+                    Muchos sustantivos de la tercera declinación cambian de raíz después del
+                    nominativo: aestās, “verano”, aestātis, “del verano”; hiems, “invierno”, hiemis;
+                    tempus, “tiempo”, temporis, y en plural tempora. Su ablativo termina en -e y
+                    dice cuándo: aestāte, “en verano”; hieme, “en invierno”.
+            nature:
+                title: Árboles, flores y ríos
+                tip: >-
+                    La tercera declinación completa: arbor, “árbol”, arborem (complemento), arboris
+                    (de), arborī (a, para), arbore (con, en); en plural arborēs, arborum, arboribus.
+                    Los neutros como flūmen, “río”, conservan la misma forma como complemento y
+                    forman el plural en -a: flūmina.
+            all:
+                title: Todos, todo
+                tip: >-
+                    Los adjetivos de la tercera declinación terminan en -is en masculino y femenino,
+                    y en -e en neutro: omnis, omne. Su plural es -ēs, y en neutro -ia: omnēs,
+                    “todos”; omnia, “todo”. Ingēns, “enorme”, tiene una sola forma para los tres
+                    géneros: flūmen ingēns, arbor ingēns.
+            outdoors:
+                title: Llueva o haga sol
+                tip: >-
+                    Sī, “si”, une dos oraciones: sī pluit, domī manēmus, “si llueve, nos quedamos en
+                    casa”. Gaudēre, “alegrarse”, pone en ablativo aquello de lo que uno se alegra:
+                    sōle gaudēmus, “disfrutamos del sol”. En verano, los romanos que podían dejaban
+                    la ciudad por el mar y las colinas.
+    health:
+        title: El cuerpo y la salud
+        description: >-
+            Nombrar las partes del cuerpo, decir qué te duele y dar consejos y órdenes con el
+            imperativo, en casa y en el médico.
+        lessons:
+            body:
+                title: La cabeza, los ojos, los pies
+                tip: >-
+                    Corpus, “cuerpo”, y caput, “cabeza”, son sustantivos neutros de la tercera
+                    declinación, como tempus. Pēs, “pie”, da pedēs, “pies”, y dēns, “diente”,
+                    dentēs. Duo concuerda con lo que cuenta: duōs oculōs, duās manūs.
+            pain:
+                title: ¿Qué te pasa?
+                tip: >-
+                    En latín, lo que duele es el sujeto de dolet, “duele”, y la persona a quien le
+                    duele va en dativo, como en español: caput mihi dolet, “me duele la cabeza”;
+                    pedēs mihi dolent, “me duelen los pies”. Quid tibi est?, “¿qué tienes?”,
+                    pregunta qué le pasa a alguien.
+            do-this:
+                title: ¡Ven aquí!
+                tip: >-
+                    Para pedirle a una persona que haga algo, usa la raíz del verbo sola: ambulā!,
+                    “¡camina!”; sedē!, “¡siéntate!”; audī!, “¡escucha!”; y en la tercera
+                    conjugación, -e: bibe!, “¡bebe!”. Cuatro verbos comunes pierden esa e: dīc!,
+                    “¡di!”; fac!, “¡haz!”; dūc!, “¡guía!”; fer!, “¡lleva!”. Sin macrón, venī se
+                    escribe igual que vēnī, “vine”: en el lector las dos son una sola palabra.
+            all-of-you:
+                title: ¡Escuchad todos!
+                tip: >-
+                    Al hablar a varias personas, añade -te: venīte!, “¡venid!”; audīte!,
+                    “¡escuchad!”; y en la tercera conjugación, -ite: bibite! Para decir “no”, usa
+                    nōlī (a una persona) o nōlīte (a varias) con infinitivo: nōlī clāmāre!, “¡no
+                    grites!”; nōlīte timēre!, “¡no tengáis miedo!”.
+            doctor:
+                title: En el médico
+                tip: >-
+                    Mē y tē son las formas de complemento de ego y tū: medicus mē cūrat, “el médico
+                    me atiende”. Valē, “adiós”, es el imperativo de valēre, “estar bien”: una
+                    despedida romana dice “que estés bien”. Los médicos romanos solían ser griegos,
+                    y recetaban reposo, dieta, baños y ejercicio.
+    yesterday:
+        title: Lo que pasó ayer
+        description: >-
+            Contar lo que hiciste y lo que pasó, en los juegos, el teatro y las termas, con el
+            perfecto, y narrar una historia con el perfecto y el imperfecto juntos.
+        lessons:
+            walked:
+                title: Paseé, trabajamos
+                tip: >-
+                    El perfecto cuenta lo que pasó, una vez y terminado. Los verbos de la primera
+                    conjugación añaden -v- y sus propias terminaciones: ambulāvī, “paseé”;
+                    ambulāvistī, ambulāvit, ambulāvimus, ambulāvistis, ambulāvērunt. Ambulāvī
+                    también puede significar “he paseado”.
+            saw:
+                title: Vi, hice, dije
+                tip: >-
+                    Muchos verbos forman el perfecto con una raíz nueva, que se aprende con el
+                    verbo: esse, fuī; vidēre, vīdī; facere, fēcī; dīcere, dīxī. Las terminaciones
+                    son siempre -ī, -istī, -it, -imus, -istis, -ērunt. Fuit, “hubo”, “érase una
+                    vez”, empieza muchas historias.
+            games:
+                title: En los juegos
+                tip: >-
+                    Los lūdī, “juegos”, eran los grandes espectáculos públicos de Roma: carreras de
+                    carros en el Circo Máximo y obras de teatro. Los romanos apoyaban a los equipos
+                    de carreras por su color, sobre todo a los Verdes (prasinī) y a los Azules
+                    (venetī). Algunos perfectos duplican su primer sonido: currere, cucurrī,
+                    “correr”.
+            came:
+                title: Vinieron, nos fuimos
+                tip: >-
+                    Algunos perfectos solo alargan una vocal: venit, “viene”, y vēnit, “vino”;
+                    legit, “lee”, y lēgit, “leyó”. Escritos sin macrones, como hacían los romanos,
+                    se ven iguales, y es la historia la que dice cuál es. Otros cambian más: manēre,
+                    mānsī; discēdere, discessī.
+            story:
+                title: De repente, ¡un ladrón!
+                tip: >-
+                    Una historia necesita los dos pasados: el imperfecto pinta la escena, lo que
+                    estaba pasando, y el perfecto cuenta lo que ocurrió. Dormiēbam, et subitō fūr
+                    intrāvit: “yo dormía, y de repente entró un ladrón”. Con dum, “mientras”, los
+                    romanos mantenían el presente incluso en una historia: dum Marcus legit, Iūlia
+                    intrāvit, “mientras Marcus leía, entró Julia”.
+    a-journey:
+        title: Un viaje a Grecia
+        description: >-
+            Planear un viaje por tierra y por mar con el futuro, y leer algunas frases romanas
+            famosas, viendo por qué el latín puede poner sus palabras en casi cualquier orden.
+        lessons:
+            will-walk:
+                title: Mañana pasearemos
+                tip: >-
+                    En la primera y la segunda conjugación, el futuro añade -b- y las terminaciones
+                    -ō, -is, -it, -imus, -itis, -unt: ambulābō, “pasearé”; vidēbis, “verás”. Crās,
+                    “mañana”, y posteā, “después”, ayudan a situar un plan en el futuro.
+            will-be:
+                title: Estaré en Atenas
+                tip: >-
+                    El futuro de esse es erō, eris, erit, erimus, eritis, erunt, y posse lo sigue:
+                    poterō, poteris, poterit. Donde el español dice “si llueve”, el latín, con más
+                    lógica, dice “si lloverá”: sī pluet.
+            will-come:
+                title: ¿Cuándo vendrás?
+                tip: >-
+                    En la tercera y la cuarta conjugación, el futuro tiene -am para “yo” y -ē-
+                    después: veniam, “vendré”; veniēs, veniet, veniēmus, veniētis, venient. Así,
+                    veniet es “vendrá”, y venit, “viene”: una sola vocal indica el tiempo.
+            journey:
+                title: Por tierra y por mar
+                tip: >-
+                    Para ir de Roma a Grecia, un romano viajaba por tierra hasta Brundisium y luego
+                    en barco a través del mar. -que, pegado a una palabra, significa “y”: terrā
+                    marīque, “por tierra y por mar”. Mare, “mar”, es neutro; portus, “puerto”, es de
+                    la cuarta declinación: portus, portum, portū.
+            famous-words:
+                title: Frases famosas
+                tip: >-
+                    Tres frases famosas, breves como les gustaban a los romanos: el vēnī, vīdī, vīcī
+                    de César (según lo cuenta Suetonio), el carpe diem de Horacio y las primeras
+                    palabras de un poema de Catulo, ōdī et amō. Son las terminaciones, y no el
+                    orden, las que llevan el sentido, así que los poetas y los oradores ponen la
+                    palabra más importante al principio o al final: magnam vīdimus nāvem subraya lo
+                    grande que era el barco.

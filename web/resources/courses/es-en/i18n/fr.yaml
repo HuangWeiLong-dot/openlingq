@@ -1,0 +1,443 @@
+# The French texts of the course: its titles, descriptions and tips, by
+# unit and lesson id. The exercises stay as written. See
+# docs/contributing/writing-courses (Translations).
+description: >-
+    De votre premier hola aux conversations de tous les jours. Pour les grands débutants, jusqu’au
+    niveau A2.
+units:
+    first-words:
+        title: Premiers mots
+        description: Dire bonjour et au revoir, donner son nom, dire d’où l’on vient et demander comment ça va.
+        lessons:
+            hello:
+                title: Bonjour et au revoir
+                tip: >-
+                    En espagnol, les questions et les exclamations s’ouvrent par un signe à
+                    l’envers : ¿…? et ¡…!. On dit buenos días jusqu’à l’heure du déjeuner environ,
+                    buenas tardes jusqu’à la tombée de la nuit et buenas noches une fois la nuit
+                    tombée, pour saluer comme pour se souhaiter bonne nuit.
+            names:
+                title: Comment tu t’appelles ?
+                tip: >-
+                    Me llamo Ana signifie mot à mot « je m’appelle Ana ». On utilise tú, et te
+                    llamas, avec les amis, la famille, les enfants et les gens de son âge.
+            from:
+                title: D’où viens-tu ?
+                tip: >-
+                    Ser est l’un des deux verbes espagnols qui veulent dire « être ». Il dit qui est
+                    quelqu’un : son nom, d’où il vient, sa nationalité. Les mots qui désignent des
+                    personnes changent souvent de terminaison au féminin : español, española ;
+                    mexicano, mexicana.
+            how:
+                title: Comment ça va ?
+                tip: >-
+                    Estar est l’autre verbe « être » : il dit comment va quelqu’un en ce moment.
+                    Estoy bien, « je vais bien », mais soy español, « je suis espagnol ». ¿Qué tal?
+                    est un « ça va ? » amical, qu’on dit à tout le monde.
+            people:
+                title: Voici mon ami
+                tip: >-
+                    Usted s’emploie avec les personnes que l’on vouvoie, avec le même verbe qu’él et
+                    ella : usted es, usted está. Quand on parle de quelqu’un, señor et señora
+                    prennent l’article el ou la : el señor López, la señora García.
+    family:
+        title: La famille et les nombres
+        description: Parler de sa famille, compter jusqu’à vingt et dire son âge.
+        lessons:
+            family-members:
+                title: Ma famille
+                tip: >-
+                    Chaque nom espagnol est masculin ou féminin, et l’article s’accorde avec lui :
+                    el padre, la madre. Au pluriel, el devient los et la devient las. Le masculin
+                    pluriel désigne aussi un groupe mixte : los padres, ce sont les parents, los
+                    hermanos les frères et sœurs. « Mon » se dit mi, et mis devant un pluriel : mis
+                    padres.
+            have:
+                title: J’ai un frère
+                tip: >-
+                    Tener veut dire « avoir » : tengo, tienes, tiene. Un et una veulent dire « un »
+                    et « une » : un hijo, una hija. Pour dire qu’on n’en a pas, on met no devant le
+                    verbe et on supprime un ou una : No tengo hijos.
+            count:
+                title: De un à dix
+                tip: >-
+                    Uno est le chiffre un, mais devant un nom masculin il devient un, et devant un
+                    nom féminin una : un perro, una hermana. Cuántos et cuántas, « combien »,
+                    s’accordent avec le nom : ¿cuántos perros?, ¿cuántas hermanas?
+            age:
+                title: Quel âge as-tu ?
+                tip: >-
+                    En espagnol, l’âge se dit avec tener, « avoir », comme en français : Tengo
+                    veinte años, « j’ai vingt ans ». On demande à un ami ¿Cuántos años tienes? et à
+                    quelqu’un qu’on vouvoie ¿Cuántos años tiene?
+            whose:
+                title: Mes parents, tes sœurs
+                tip: >-
+                    Mi, tu et su prennent un -s devant un nom pluriel : mis padres, tus hermanas,
+                    sus hijos. Su veut dire « son », « sa », « leur » ou « votre » (avec usted) : su
+                    hermano peut être son frère ou votre frère. Se llama, « il s’appelle » ou « elle
+                    s’appelle », vient de llamarse, comme me llamo.
+    food:
+        title: Manger et boire
+        description: Nommer des aliments et des boissons, dire ce qu’on aime et commander au café.
+        lessons:
+            food-words:
+                title: Le pain, le fromage et les fruits
+                tip: >-
+                    Les noms en -o sont en général masculins et les noms en -a féminins, mais pas
+                    toujours : apprenez donc chaque nom avec son article, el pan, la carne, el
+                    arroz. Le pluriel ajoute un -s après une voyelle : las manzanas, los huevos.
+            want:
+                title: Un café, s’il vous plaît
+                tip: >-
+                    Quiero, « je veux », sert à demander quelque chose, et por favor le rend poli :
+                    Quiero un café, por favor. Ce cours dit jugo pour le jus de fruits, comme en
+                    Amérique latine ; en Espagne on dit zumo, et les deux sont acceptés.
+            like:
+                title: J’aime le chocolat
+                tip: >-
+                    Gustar fonctionne à l’envers de « aimer » : me gusta el café veut dire « le café
+                    me plaît ». On dit gusta pour une seule chose et gustan pour plusieurs (me
+                    gustan las manzanas), et on garde l’article : me gusta el queso.
+            eat:
+                title: Je mange, tu bois
+                tip: >-
+                    Comer, « manger », et beber, « boire », sont des verbes réguliers en -er : on
+                    enlève -er et on ajoute -o pour yo, -es pour tú et -e pour él, ella et usted.
+                    Como, comes, come ; bebo, bebes, bebe.
+            cafe:
+                title: Au café
+                tip: >-
+                    Pour commander, dites ce que vous voulez et pour qui : Para mí, un té, « pour
+                    moi, un thé ». Le serveur peut demander ¿Algo más?, « autre chose ? », et dire
+                    Aquí tiene, « voilà ». La cuenta, por favor demande l’addition.
+    work-and-study:
+        title: Le travail et les études
+        description: >-
+            Dire quelles langues on parle, où l’on vit et travaille, ce qu’on fait, et parler de
+            « nous », de « ils » et de « vous ».
+        lessons:
+            speak:
+                title: Tu parles espagnol ?
+                tip: >-
+                    Les verbes réguliers en -ar comme hablar, « parler », perdent -ar et prennent -o
+                    pour yo, -as pour tú et -a pour él, ella et usted : hablo, hablas, habla. Les
+                    noms de langues s’écrivent sans majuscule : hablo inglés.
+            live:
+                title: Où habites-tu ?
+                tip: >-
+                    Vivir, « vivre » ou « habiter », est un verbe régulier en -ir : vivo, vives,
+                    vive. En veut dire « à », « dans » ou « sur » : vivo en Madrid, trabajo en una
+                    oficina.
+            jobs:
+                title: Que fais-tu dans la vie ?
+                tip: >-
+                    Après ser, un métier se dit sans article, comme en français : soy médica, « je
+                    suis médecin », et non soy una médica. La plupart des métiers ont une forme pour
+                    un homme et une pour une femme (médico, médica) ; estudiante est le même pour
+                    les deux.
+            we:
+                title: Nous et ils
+                tip: >-
+                    Pour « nous », les verbes en -ar se terminent en -amos, ceux en -er en -emos et
+                    ceux en -ir en -imos : hablamos, comemos, vivimos. Pour « ils », les verbes en
+                    -ar se terminent en -an et les autres en -en : hablan, comen, viven. Nosotras et
+                    ellas ne désignent que des groupes de femmes.
+            study:
+                title: Les étudiants, et vous tous
+                tip: >-
+                    Pour parler à plusieurs personnes, ce cours emploie ustedes, qu’on dit partout,
+                    avec le verbe de ellos : ¿Ustedes hablan inglés? En Espagne, entre amis, on dit
+                    vosotros, avec ses propres terminaisons (vosotros habláis, sois) ; les réponses
+                    avec vosotros sont acceptées aussi.
+    time:
+        title: L’heure et les dates
+        description: Compter jusqu’à cent, dire l’heure, et parler des jours, des mois et des anniversaires.
+        lessons:
+            tens:
+                title: Jusqu’à cent
+                tip: >-
+                    De 21 à 29, les nombres s’écrivent en un seul mot : veintidós, veintiocho. À
+                    partir de 31, les dizaines et les unités sont reliées par y : treinta y dos,
+                    cuarenta y cinco. Cent tout seul se dit cien.
+            clock:
+                title: Quelle heure est-il ?
+                tip: >-
+                    On dit es la una pour une heure et son las … pour toutes les autres heures : son
+                    las tres. On ajoute les minutes avec y et on les retire avec menos : son las
+                    cuatro y media, son las cinco menos cuarto.
+            schedule:
+                title: À quelle heure ?
+                tip: >-
+                    « À » une heure se dit a : a las ocho, ¿a qué hora? Pour préciser le moment de
+                    la journée, ajoutez de la mañana, de la tarde ou de la noche : a las ocho de la
+                    noche. « Le matin », sans heure, se dit por la mañana.
+            days:
+                title: Les jours de la semaine
+                tip: >-
+                    Les jours sont masculins et s’écrivent en minuscules. « Lundi » (ce lundi-là) se
+                    dit el lunes et « le lundi » (tous les lundis) los lunes. De lunes à viernes,
+                    les jours ne changent pas au pluriel ; sábado et domingo prennent un -s.
+            dates:
+                title: Les mois et les anniversaires
+                tip: >-
+                    Une date se dit el, le nombre, de et le mois : el cinco de mayo. Les mois
+                    s’écrivent en minuscules. Pour le premier du mois, l’Amérique latine dit el
+                    primero et l’Espagne el uno : les deux sont acceptés.
+    daily-routine:
+        title: La journée
+        description: Raconter sa journée, du lever au coucher, et dire à quelle fréquence on fait les choses.
+        lessons:
+            wake-up:
+                title: Je me lève à sept heures
+                tip: >-
+                    Les verbes pronominaux, comme levantarse, « se lever », portent un pronom qui
+                    change avec la personne : me levanto, te levantas, se levanta. Le pronom se
+                    place devant le verbe : ¿A qué hora te levantas?
+            breakfast:
+                title: Le petit déjeuner
+                tip: >-
+                    Desayuno veut dire à la fois « le petit déjeuner » et « je prends le petit
+                    déjeuner ». Pour raconter sa matinée dans l’ordre, on utilise primero, luego et
+                    después : Primero me ducho, luego desayuno. Antes de et después de se
+                    construisent avec l’infinitif : antes de desayunar, « avant de prendre le petit
+                    déjeuner ».
+            stem:
+                title: Je dors, je rentre
+                tip: >-
+                    Certains verbes changent la voyelle de leur radical quand elle est accentuée : e
+                    devient ie (empezar, empiezo) et o devient ue (volver, vuelvo ; dormir, duermo ;
+                    acostarse, me acuesto). Avec nosotros, l’accent se déplace et la voyelle ne
+                    change pas : volvemos, dormimos.
+            often:
+                title: Toujours, parfois, jamais
+                tip: >-
+                    Siempre, a veces et nunca disent à quelle fréquence. Nunca se place devant le
+                    verbe (nunca desayuno), ou après lui avec no devant (no desayuno nunca) : les
+                    deux veulent dire « je ne prends jamais de petit déjeuner ».
+            evening:
+                title: Le soir
+                tip: >-
+                    Quelques verbes courants ne sont irréguliers qu’avec yo : hacer, « faire »,
+                    donne hago ; salir, « sortir », donne salgo ; et ver, « voir » ou « regarder »,
+                    donne veo. Les autres formes sont régulières : haces, sales, ves.
+    home:
+        title: La maison
+        description: Décrire son logement et ses pièces, dire où sont les choses, et distinguer ser et estar.
+        lessons:
+            rooms:
+                title: Mon appartement
+                tip: >-
+                    Hay veut dire « il y a », pour une seule chose comme pour plusieurs : hay una
+                    cocina, hay dos baños. Ce cours dit apartamento, compris partout ; en Espagne on
+                    dit aussi piso, et au Mexique et en Argentine departamento. Les trois sont
+                    acceptés.
+            furniture:
+                title: Où sont les clés ?
+                tip: >-
+                    On emploie estar pour dire où se trouve une chose : el libro está en la mesa. On
+                    emploie hay pour dire qu’il y a une chose quelque part : hay un libro en la
+                    mesa. Estar va donc avec el et la, et hay avec un, una ou un nombre.
+            where-exactly:
+                title: À côté du canapé
+                tip: >-
+                    De et el se contractent en del, et a et el en al : al lado del sofá, « à côté du
+                    canapé ». La, los et las ne se contractent jamais : al lado de la cama.
+            describe:
+                title: Un grand canapé confortable
+                tip: >-
+                    Les adjectifs se placent en général après le nom et s’accordent avec lui : un
+                    sofá nuevo, una casa bonita, dos habitaciones grandes. Les adjectifs en -e,
+                    comme grande, sont les mêmes aux deux genres.
+            ser-estar:
+                title: Propre, ouvert, au centre
+                tip: >-
+                    Ser décrit comment est une chose : la cocina es pequeña. Estar dit dans quel
+                    état elle est en ce moment, ou où elle se trouve : la cocina está sucia, la casa
+                    está en el centro.
+    city:
+        title: Se déplacer
+        description: >-
+            Trouver des lieux en ville, dire où l’on va et comment, suivre un itinéraire et dire ce
+            qu’on doit faire.
+        lessons:
+            places:
+                title: En ville
+                tip: >-
+                    Pour arrêter quelqu’un dans la rue, dites disculpe (avec usted) ou perdón. ¿Hay
+                    un banco por aquí? demande s’il y a une banque dans le coin ; ¿Dónde está el
+                    banco? demande où se trouve une banque qu’on connaît.
+            go:
+                title: Où vas-tu ?
+                tip: >-
+                    Ir, « aller », est irrégulier : voy, vas, va, vamos, van. Le lieu où l’on va
+                    prend a, et a suivi de el devient al : voy a la playa, voy al cine. ¿Adónde vas?
+                    demande où va quelqu’un.
+            transport:
+                title: En bus, en train, à pied
+                tip: >-
+                    Le moyen de transport se dit avec en : en autobús, en tren ; mais « à pied » se
+                    dit a pie. Ce cours dit carro pour la voiture, comme presque toute l’Amérique
+                    latine ; l’Espagne dit coche et l’Argentine auto. Prendre le bus se dit tomar
+                    partout, et coger en Espagne. Tous ces mots sont acceptés.
+            directions:
+                title: Tournez à gauche
+                tip: >-
+                    Pour indiquer le chemin à un inconnu, on emploie l’impératif de usted : siga
+                    todo recto, gire a la derecha, tome la primera calle. À un ami, on dit sigue,
+                    gira, toma. En Amérique latine, on dit souvent todo derecho pour « tout droit ».
+            have-to:
+                title: Je dois acheter un billet
+                tip: >-
+                    Tener que suivi d’un infinitif dit ce que quelqu’un doit faire : tengo que
+                    trabajar. Hay que suivi d’un infinitif dit ce qu’il faut faire, de façon
+                    générale : hay que comprar un boleto. Ce cours dit boleto pour un billet, comme
+                    en Amérique latine ; l’Espagne dit billete.
+    shopping:
+        title: Les courses
+        description: Acheter des vêtements, parler des couleurs et des tailles, demander les prix et payer.
+        lessons:
+            clothes:
+                title: Qu’est-ce que tu portes ?
+                tip: >-
+                    Llevar veut dire « porter », un vêtement comme un sac : hoy llevo una camisa
+                    blanca. Pantalones est au pluriel : los pantalones, « le pantalon ».
+            colours:
+                title: Les couleurs
+                tip: >-
+                    Les couleurs se placent après le nom et s’accordent avec lui comme les autres
+                    adjectifs : una falda roja, zapatos negros. Les couleurs en -e ou en consonne
+                    (verde, azul, gris) ne changent qu’au pluriel : verdes, azules, grises.
+            prices:
+                title: Combien ça coûte ?
+                tip: >-
+                    Demandez ¿Cuánto cuesta? pour une chose et ¿Cuánto cuestan? pour plusieurs :
+                    costar change o en ue, comme volver. Après cien viennent ciento uno, ciento
+                    veinte… ; puis doscientos, quinientos, et mil pour mille.
+            this-that:
+                title: Celui-ci ou celui-là ?
+                tip: >-
+                    Este et esta veulent dire « ce » ou « cette », pour une chose proche de vous ;
+                    ese et esa, « ce…-là », pour une chose plus proche de l’autre personne. Au
+                    pluriel : estos, estas, esos, esas. Preferir change e en ie, comme empezar :
+                    prefiero.
+            pay:
+                title: Je le prends
+                tip: >-
+                    Lo et la remplacent une chose déjà nommée et se placent devant le verbe : ¿El
+                    vestido? Lo compro. ¿La camisa? La compro. Dans un magasin, Me lo llevo ou Me la
+                    llevo veut dire « je le prends » ou « je la prends ».
+    free-time:
+        title: La météo et les loisirs
+        description: >-
+            Parler du temps qu’il fait et des saisons, de ses loisirs et de ce qu’on adore, et faire
+            des projets avec des amis.
+        lessons:
+            weather:
+                title: Quel temps fait-il ?
+                tip: >-
+                    La plupart des expressions de la météo emploient hacer, comme en français : hace
+                    frío, hace calor, hace sol, hace buen tiempo. La pluie et la neige ont leur
+                    propre verbe : llueve, nieva. On demande ¿Qué tiempo hace?
+            seasons:
+                title: L’été et l’hiver
+                tip: >-
+                    Calor et frío sont des noms, donc « très » se dit mucho : hace mucho calor,
+                    jamais muy calor. En Argentine ou au Chili, les saisons sont inversées : verano,
+                    l’été, va de décembre à février.
+            hobbies:
+                title: Le temps libre
+                tip: >-
+                    Jugar change u en ue (juego, juegas) et prend a devant le jeu : juego al fútbol.
+                    Une grande partie de l’Amérique latine supprime le a (juego fútbol), et les deux
+                    sont acceptés. Pour la musique, « jouer » se dit tocar : toco la guitarra.
+            love-it:
+                title: J’adore danser
+                tip: >-
+                    Gustar et encantar se construisent avec un infinitif pour les activités : me
+                    gusta nadar, me encanta bailar. Encantar est un « aimer » fort : me encanta veut
+                    dire « j’adore ». Pour être d’accord, dites a mí también, ou a mí tampoco après
+                    une négation.
+            plans:
+                title: Qu’est-ce que tu vas faire ?
+                tip: >-
+                    Ir a suivi d’un infinitif parle des projets : voy a nadar, « je vais nager » ;
+                    ¿qué vas a hacer? Pour inviter quelqu’un, demandez ¿Quieres venir? et répondez
+                    ¡Claro! ou Lo siento, no puedo.
+    health:
+        title: La santé
+        description: >-
+            Nommer les parties du corps, dire où l’on a mal et comment on se sent, et donner des
+            conseils simples.
+        lessons:
+            body:
+                title: Le corps
+                tip: >-
+                    Mano est féminin bien qu’il se termine en -o : la mano. Pour décrire les yeux ou
+                    les cheveux de quelqu’un, l’espagnol emploie tener et l’article, et non mi ou
+                    su : tengo los ojos verdes, tiene el pelo largo.
+            hurt:
+                title: J’ai mal à la tête
+                tip: >-
+                    Doler, « faire mal », fonctionne comme gustar : me duele la cabeza, « j’ai mal à
+                    la tête », et me duelen los pies pour plusieurs. On emploie l’article, et non
+                    mi : me duele la espalda.
+            ill:
+                title: Je suis malade
+                tip: >-
+                    Estar enfermo, « être malade », emploie estar, parce que cela dit comment on va
+                    en ce moment. Fiebre, tos et gripe se construisent avec tener : tengo fiebre,
+                    tengo tos, tengo gripe.
+            hungry:
+                title: J’ai faim
+                tip: >-
+                    Comme en français, l’espagnol dit « avoir faim » : tengo hambre, tengo sed,
+                    tengo sueño, tengo frío. Ce sont des noms, donc « très » se dit mucho ou mucha :
+                    tengo mucho sueño, tengo mucha hambre.
+            advice:
+                title: Tu devrais te reposer
+                tip: >-
+                    Deber suivi d’un infinitif donne un conseil : debes descansar, « tu devrais te
+                    reposer ». C’est plus doux que tener que, « devoir », « être obligé de ». Pour
+                    souhaiter un bon rétablissement, dites ¡Que te mejores! ou ¡Cuídate!, et avec
+                    usted ¡Cuídese!
+    travel:
+        title: Les voyages et le passé
+        description: >-
+            Parler de voyages et de vacances, et raconter ce qu’on a fait hier, la semaine dernière
+            et il y a des années.
+        lessons:
+            holidays:
+                title: En vacances
+                tip: >-
+                    Vacaciones est toujours au pluriel, comme en français : las vacaciones. Estar de
+                    vacaciones veut dire « être en vacances », et ir de vacaciones « partir en
+                    vacances ». Visitar se construit directement avec le lieu : visitar Colombia.
+            past-ar:
+                title: Hier, j’ai parlé à Ana
+                tip: >-
+                    Le passé simple (pretérito) raconte ce qui s’est passé et est terminé : ayer
+                    hablé con Ana. Les verbes réguliers en -ar se terminent en -é, -aste, -ó, -amos,
+                    -aron : hablé, hablaste, habló, hablamos, hablaron. Attention à l’accent : hablo
+                    veut dire « je parle », habló « il a parlé ».
+            past-er-ir:
+                title: Nous avons mangé et nous sommes sortis
+                tip: >-
+                    Les verbes réguliers en -er et en -ir ont les mêmes terminaisons au passé : -í,
+                    -iste, -ió, -imos, -ieron. Comí, comiste, comió, comimos, comieron ; viví,
+                    vivió, vivieron. Avec nosotros, les verbes en -ir ressemblent au présent :
+                    salimos veut dire « nous sortons » et « nous sommes sortis ».
+            went:
+                title: Je suis allé, j’ai fait, j’ai eu
+                tip: >-
+                    Ir et ser ont le même passé : fui, fuiste, fue, fuimos, fueron. Fui a Lima veut
+                    dire « je suis allé à Lima », et fue genial « c’était génial ». Hacer (hice,
+                    hizo), tener (tuve) et estar (estuve) sont irréguliers aussi, et ne prennent pas
+                    d’accent écrit.
+            ago:
+                title: Il y a deux ans
+                tip: >-
+                    Hace suivi d’une durée veut dire « il y a » et se place devant elle : fui a
+                    México hace dos años. ¿Qué tal el viaje? demande comment s’est passé un voyage ;
+                    on répond avec fue : fue genial. Une personne qu’on rencontre prend a : conocí a
+                    Ana.

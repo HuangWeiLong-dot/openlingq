@@ -1,0 +1,497 @@
+# The French texts of the course: its titles, descriptions and tips, by
+# unit and lesson id. The exercises stay as written. See
+# docs/contributing/writing-courses (Translations).
+description: >-
+    De votre premier ciao jusqu’à raconter votre week-end. Pour les grands débutants, jusqu’au
+    niveau A2.
+units:
+    first-words:
+        title: Premiers mots
+        description: >-
+            Dire bonjour et au revoir, donner son nom, dire d’où l’on vient, demander comment ça va,
+            et parler poliment avec Lei.
+        lessons:
+            hello:
+                title: Bonjour et au revoir
+                tip: >-
+                    Ciao veut dire « salut » en arrivant comme en partant, avec les amis et la
+                    famille. On dit buongiorno jusqu’au milieu de l’après-midi et buonasera ensuite,
+                    pour saluer comme pour prendre congé ; buonanotte ne se dit qu’au moment d’aller
+                    se coucher. Arrivederci est un au revoir poli.
+            names:
+                title: Comment tu t’appelles ?
+                tip: >-
+                    Mi chiamo Marco veut dire « je m’appelle Marco ». On emploie tu, et ti chiami,
+                    avec les amis, la famille, les enfants et les gens de son âge. Le verbe italien
+                    indique déjà qui parle, si bien qu’on omet souvent io et tu : ils servent à
+                    insister.
+            from:
+                title: D’où viens-tu ?
+                tip: >-
+                    Essere veut dire « être » : sono, sei, è. Di suivi d’une ville dit d’où vient
+                    quelqu’un : Sono di Roma. Beaucoup d’adjectifs de nationalité changent au
+                    féminin, italiano et italiana, mais pas ceux en -e : inglese. Pour la négation,
+                    on met non devant le verbe.
+            how:
+                title: Comment ça va ?
+                tip: >-
+                    Pour dire comment on va, l’italien emploie stare, et non essere : Sto bene, « je
+                    vais bien ». Come stai? se demande à un ami. Anche veut dire « aussi », et anche
+                    io s’écrit en général anch’io.
+            formal:
+                title: Parler poliment
+                tip: >-
+                    Lei est le vouvoiement : on l’emploie avec les gens qu’on connaît peu, dans les
+                    magasins et les bureaux. Lei se construit avec le même verbe que lui et lei,
+                    « il » et « elle » : Lei è, Lei sta, Lei si chiama. Devant un nom de famille,
+                    signore devient signor : Buongiorno, signor Moretti.
+    people-and-things:
+        title: Les gens et les choses
+        description: >-
+            Dire « un » et « le » avec les mots masculins et féminins, former le pluriel, décrire
+            les choses et dire qui nous sommes.
+        lessons:
+            a-and-an:
+                title: Un livre, une amie
+                tip: >-
+                    Chaque nom italien est masculin ou féminin. La plupart des noms masculins se
+                    terminent en -o et prennent un, ou uno devant s + consonne et devant z : un
+                    libro, uno zaino. La plupart des noms féminins se terminent en -a et prennent
+                    una, écrit un' devant une voyelle : una penna, un'amica. Les noms en -e peuvent
+                    être de l’un ou l’autre genre : uno studente.
+            the:
+                title: La maison, l’eau
+                tip: >-
+                    L’article défini suit le même schéma : il libro, lo zaino (lo là où l’on dirait
+                    uno), la casa. Devant une voyelle, lo et la deviennent l' : l'amico, l'acqua.
+                    Dov'è…? demande où se trouve une chose.
+            plurals:
+                title: Deux, trois, beaucoup
+                tip: >-
+                    Le pluriel change la terminaison : -o devient -i (libro, libri), -a devient -e
+                    (casa, case), -e devient -i (cane, cani). L’article devient i pour il, gli pour
+                    lo et pour l' masculin, et le pour la et pour l' féminin : i libri, gli zaini,
+                    gli amici, le amiche. Amico devient amici, mais amica devient amiche.
+            describing:
+                title: Petit, grand, nouveau
+                tip: >-
+                    Les adjectifs se placent en général après le nom et s’accordent avec lui : un
+                    libro nuovo, una casa nuova, i libri nuovi, le case nuove. Les adjectifs en -e
+                    ont une seule forme pour les deux genres, et -i au pluriel : grande, grandi.
+                    Comme amico, simpatico fait au pluriel simpatici et simpatiche.
+            we:
+                title: Nous sommes amis
+                tip: >-
+                    Essere en entier : io sono, tu sei, lui et lei è, noi siamo, voi siete, loro
+                    sono. Voi, c’est « vous » quand on parle à plusieurs personnes, et sono veut
+                    dire à la fois « je suis » et « ils sont ». Les adjectifs de nationalité
+                    s’accordent aussi : Siamo italiani, siamo italiane.
+    numbers:
+        title: Les nombres et l’âge
+        description: Compter jusqu’à cent, dire ce qu’on a et quel âge on a, et donner un numéro de téléphone.
+        lessons:
+            count:
+                title: De un à dix
+                tip: >-
+                    Les nombres sont invariables : due gatti, tre case. Uno sert à compter « un »,
+                    et devant un nom il fonctionne comme l’article « un » : un gatto, una casa.
+                    Quanti? demande « combien ? » avec les noms masculins, quante? avec les noms
+                    féminins. C'è veut dire « il y a » pour une chose, ci sono pour plusieurs.
+            have:
+                title: J’ai, j’ai faim
+                tip: >-
+                    Avere veut dire « avoir » : ho, hai, ha, abbiamo, avete, hanno. Le h ne se
+                    prononce jamais. Comme le français, l’italien dit certaines sensations avec
+                    avere : ho fame, « j’ai faim » ; ho freddo, « j’ai froid ».
+            age:
+                title: Quel âge as-tu ?
+                tip: >-
+                    L’âge se dit avec avere, comme en français : Ho diciotto anni, « j’ai dix-huit
+                    ans ». On demande à un ami Quanti anni hai?, et à quelqu’un qu’on vouvoie Quanti
+                    anni ha?
+            tens:
+                title: Jusqu’à cent
+                tip: >-
+                    À partir de quarante, les dizaines se terminent en -anta : quaranta, cinquanta.
+                    Les unités s’ajoutent directement : ventidue, trentacinque. Venti, trenta…
+                    perdent leur dernière voyelle devant uno et otto (ventuno, ventotto), et un tre
+                    final prend un accent : ventitré. Qual è, « quel est », s’écrit sans apostrophe.
+            phone:
+                title: Le numéro de téléphone
+                tip: >-
+                    Les numéros de téléphone se lisent chiffre par chiffre, ou deux par deux : tre
+                    tre otto, cinque due… Scusi veut dire « excusez-moi » à quelqu’un qu’on vouvoie,
+                    scusa à un ami. Per favore veut dire « s’il vous plaît ». Come, scusi? est un
+                    « pardon ? » poli quand on n’a pas compris.
+    family:
+        title: La famille et le travail
+        description: >-
+            Parler de sa famille avec « mon », « ton », « son » et « sa », dire où vivent les gens
+            et ce qu’ils font, et les décrire.
+        lessons:
+            my-family:
+                title: Ma famille
+                tip: >-
+                    Mio et mia, « mon » et « ma », s’accordent avec la personne ou la chose
+                    possédée, comme en français : mio padre, mia madre. Avec un seul membre de la
+                    famille, on ne met pas d’article : mio fratello, mia sorella. Fratelli veut dire
+                    « frères », ou « frères et sœurs ».
+            yours:
+                title: Ta famille, sa famille
+                tip: >-
+                    Partout ailleurs, l’article reste : il mio libro, la tua casa, et aussi avec les
+                    membres de la famille au pluriel : i miei nonni, i tuoi figli. Suo et sua
+                    veulent dire « son », « sa » et le « votre » du vouvoiement ; comme mio, ils
+                    s’accordent avec ce qui est possédé : sua moglie, « sa femme », suo marito,
+                    « son mari ».
+            live:
+                title: Où habites-tu ?
+                tip: >-
+                    La plupart des verbes se terminent en -are. On enlève -are et on ajoute -o, -i,
+                    -a, -iamo, -ate, -ano : parlo, parli, parla, parliamo, parlate, parlano. À la
+                    forme en -ano, l’accent tonique reste à sa place : PARlano, Abitano. On habite a
+                    dans une ville et in dans un pays : abito a Roma, in Italia.
+            work:
+                title: Que fais-tu dans la vie ?
+                tip: >-
+                    Che lavoro fai? demande son métier à un ami ; à quelqu’un qu’on vouvoie, Che
+                    lavoro fa? Le métier se dit avec essere et sans article : sono medico, è
+                    insegnante. Lavoro veut dire « je travaille » et aussi « le travail ». Beaucoup
+                    de lieux prennent in sans article : in banca, in ufficio, in ospedale.
+            looks:
+                title: Grand, jeune, marié
+                tip: >-
+                    Bello, « beau », « joli », se dit des personnes comme des choses. Un po' veut
+                    dire « un peu » : è un po' basso, « il est un peu petit ». Sposato s’accorde
+                    comme tout adjectif : Marco è sposato, Anna è sposata con Luca.
+    food:
+        title: Manger et boire
+        description: >-
+            Commander au bar et au restaurant, dire ce qu’on mange et ce qu’on boit, et demander
+            « du » pain ou « des » fruits.
+        lessons:
+            bar:
+                title: Au bar
+                tip: >-
+                    Vorrei, « je voudrais », est la façon polie de demander quelque chose : Vorrei
+                    un caffè, per favore. Un caffè, c’est un expresso. Les mots qui se terminent par
+                    une voyelle accentuée ne changent pas au pluriel : un caffè, due caffè. Di
+                    devient d' devant une voyelle : un bicchiere d'acqua.
+            eat:
+                title: Qu’est-ce que tu manges ?
+                tip: >-
+                    Mangiare est un verbe régulier en -are, mais mangi ne garde qu’un i, tout comme
+                    mangiamo. Pour parler d’un aliment en général, l’italien garde l’article, comme
+                    le français : Il pesce è buono, « le poisson, c’est bon ». Buono s’accorde comme
+                    tout adjectif : la pizza è buona.
+            drink:
+                title: Je prends un verre de vin
+                tip: >-
+                    Les verbes en -ere se terminent en -o, -i, -e, -iamo, -ete, -ono : prendo,
+                    prendi, prende, prendiamo, prendete, prendono. Prendere, « prendre », sert aussi
+                    à commander, comme en français : prendo un caffè. Bere, « boire », se construit
+                    sur bev- : bevo, bevi, beve, beviamo. Che cosa prendi? demande à un ami ce qu’il
+                    prend.
+            some:
+                title: Du pain, des pommes
+                tip: >-
+                    Di uni à l’article donne le partitif, « du », « de la », « des » : del pane,
+                    dello zucchero, della frutta, dell'acqua, dei pomodori, degli spinaci, delle
+                    mele. La forme suit celle de l’article : il pane, del pane ; le mele, delle
+                    mele. Uovo est masculin, mais son pluriel est féminin : le uova.
+            restaurant:
+                title: Au restaurant
+                tip: >-
+                    Au restaurant, le serveur vous vouvoie avec Lei : Che cosa prende? et Da bere?,
+                    « et comme boisson ? ». On commande avec per me… ou vorrei…, et on demande
+                    l’addition avec Il conto, per favore. Le primo est le plat de pâtes, de riz ou
+                    la soupe, le secondo la viande ou le poisson.
+    time:
+        title: L’heure et les dates
+        description: >-
+            Dire l’heure, dire quand les choses ouvrent et ferment, nommer les jours et les mois, et
+            donner une date.
+        lessons:
+            clock:
+                title: Quelle heure est-il ?
+                tip: >-
+                    Che ore sono? On répond avec sono le et l’heure : sono le tre, car ore est au
+                    pluriel. Une heure, midi et minuit prennent è : è l'una, è mezzogiorno, è
+                    mezzanotte. On ajoute les minutes avec e et on les retire avec meno : le sei e
+                    mezza, le otto meno un quarto.
+            when:
+                title: À quelle heure ?
+                tip: >-
+                    A che ora? veut dire « à quelle heure ? ». « À » une heure se dit alle, a uni à
+                    le : alle nove ; mais all'una et a mezzogiorno. « De… à… » se dit dalle… alle… :
+                    dalle nove alle cinque. On dit di mattina, del pomeriggio, di sera, di notte :
+                    alle otto di sera.
+            days:
+                title: Les jours de la semaine
+                tip: >-
+                    Les jours sont masculins, sauf domenica, et s’écrivent avec une minuscule.
+                    Lunedì seul veut dire « lundi », celui de cette semaine ; il lunedì veut dire
+                    « le lundi », toutes les semaines. Les jours en -dì sont accentués sur la fin et
+                    ne changent pas au pluriel.
+            dates:
+                title: Les mois et les dates
+                tip: >-
+                    Les dates emploient il et le nombre simple : il tre maggio, il venti luglio. Le
+                    premier du mois se dit il primo : il primo gennaio. Les mois prennent une
+                    minuscule, et « en mai » se dit a maggio ou in maggio. Quando? veut dire
+                    « quand ? ».
+            leave:
+                title: Le train part à huit heures
+                tip: >-
+                    Les verbes en -ire se terminent en -o, -i, -e, -iamo, -ite, -ono : parto, parti,
+                    parte, partiamo, partite, partono. Beaucoup, comme finire, ajoutent -isc- à
+                    toutes les formes sauf celles de noi et voi : finisco, finisci, finisce,
+                    finiamo, finite, finiscono. Partire per veut dire « partir pour » : parto per
+                    Roma.
+    routine:
+        title: Ma journée
+        description: >-
+            Décrire sa journée, du réveil au coucher, dire où l’on va et à quelle fréquence on fait
+            les choses.
+        lessons:
+            wake:
+                title: Je me réveille, je me lève
+                tip: >-
+                    Les verbes pronominaux prennent un pronom devant le verbe, comme mi chiamo : mi
+                    sveglio, ti svegli, si sveglia, ci svegliamo, vi svegliate, si svegliano. Non se
+                    place devant le pronom : non mi alzo. Di solito veut dire « d’habitude ».
+            ready:
+                title: Le petit déjeuner et la douche
+                tip: >-
+                    Fare est irrégulier : faccio, fai, fa, facciamo, fate, fanno. Beaucoup de gestes
+                    quotidiens l’emploient : fare colazione, « prendre le petit déjeuner », fare la
+                    doccia, « prendre une douche ». Avec un verbe pronominal, une partie du corps
+                    prend l’article, et non « mon », comme en français : mi lavo i denti, « je me
+                    brosse les dents ».
+            go:
+                title: Où vas-tu ?
+                tip: >-
+                    Andare est irrégulier : vado, vai, va, andiamo, andate, vanno. « À » une ville
+                    se dit a : vado a Roma. Avec les lieux, on emploie a ou in, et a se contracte
+                    avec l’article : a casa, a scuola, al mercato, alla banca, all'università ; mais
+                    in ufficio, in palestra, in banca.
+            often:
+                title: Toujours, souvent, jamais
+                tip: >-
+                    Non… mai veut dire « ne… jamais » : non bevo mai caffè, avec non devant le verbe
+                    et mai après. Sempre veut dire « toujours », spesso « souvent », a volte ou
+                    qualche volta « parfois ». Ogni, « chaque », ne change jamais : ogni giorno,
+                    ogni settimana.
+            evening:
+                title: Le soir
+                tip: >-
+                    Pranzo et cena sont le déjeuner et le dîner, et pranzare et cenare les verbes
+                    correspondants : ceno alle otto. Leggere a un g dur dans leggo et leggono et un
+                    g doux dans leggi et legge. Andare a letto veut dire « aller se coucher ».
+    home-and-town:
+        title: La maison et la ville
+        description: >-
+            Décrire son logement et dire où sont les choses, trouver des lieux en ville, suivre un
+            itinéraire et prendre le bus ou le train.
+        lessons:
+            home:
+                title: Mon appartement
+                tip: >-
+                    Camera da letto veut dire « chambre à coucher » : da dit à quoi sert une chose.
+                    Un étage est un piano, et « à » un étage se dit al : al primo piano, al secondo
+                    piano, al terzo piano. Le rez-de-chaussée est le piano terra, si bien que le
+                    primo piano est un étage plus haut, comme le premier étage en France.
+            where:
+                title: Sur la table, sous le lit
+                tip: >-
+                    In et su se contractent avec l’article, comme a et di : nel soggiorno (in + il),
+                    nella cucina, nell'armadio, sul tavolo (su + il), sulla sedia. Accanto a veut
+                    dire « à côté de » et davanti a « devant » : accanto al letto. Sotto et dietro
+                    ne demandent rien après eux : sotto il letto.
+            town:
+                title: En ville
+                tip: >-
+                    C'è… qui vicino? demande s’il y en a un près d’ici. Città se termine par une
+                    voyelle accentuée, il ne change donc pas au pluriel : due città. Vicino a veut
+                    dire « près de » et lontano da « loin de », et ils se contractent avec
+                    l’article : vicino alla stazione, lontano dal centro.
+            directions:
+                title: Tournez à gauche
+                tip: >-
+                    Pour indiquer le chemin à quelqu’un qu’on vouvoie, on emploie des formes
+                    particulières : vada, « allez », giri, « tournez », prenda, « prenez ». Sempre
+                    dritto veut dire « tout droit », a destra et a sinistra « à droite » et « à
+                    gauche » : prenda la seconda a destra. Fino a veut dire « jusqu’à ».
+            transport:
+                title: En bus, en train
+                tip: >-
+                    Avec un moyen de transport, on emploie in sans article : in treno, in autobus,
+                    in macchina, in bicicletta ; mais a piedi. Pour un bus ou un train, on emploie
+                    prendere : prendo l'autobus. In ritardo veut dire « en retard » ; un billet
+                    aller-retour est un andata e ritorno.
+    shopping:
+        title: Les achats et l’argent
+        description: >-
+            Nommer les vêtements et les couleurs, demander les prix, montrer celui-ci et celui-là,
+            et acheter quelque chose dans un magasin.
+        lessons:
+            clothes:
+                title: Qu’est-ce que tu portes ?
+                tip: >-
+                    Pantaloni et scarpe sont au pluriel : i pantaloni sono nuovi, « le pantalon est
+                    neuf ». Portare veut dire « porter » un vêtement, mais aussi « apporter » :
+                    porto una giacca, « je porte une veste ». Vestito désigne une robe, ou un
+                    costume d’homme.
+            colours:
+                title: Rouge, noir, blanc
+                tip: >-
+                    La plupart des couleurs s’accordent comme les adjectifs en -o ou en -e : una
+                    gonna rossa, delle scarpe nere, i pantaloni verdi. Blu et rosa ne changent
+                    jamais : una giacca blu, delle magliette rosa. Bianco garde son son dur au
+                    pluriel : bianchi, bianche. Di che colore è? veut dire « de quelle couleur
+                    est-il ? ».
+            prices:
+                title: Combien ça coûte ?
+                tip: >-
+                    Quanto costa? pour une chose, quanto costano? pour plusieurs. Euro ne change pas
+                    au pluriel : un euro, venti euro. Les prix se lisent avec e : tre euro e
+                    cinquanta. Troppo veut dire « trop » : è troppo caro.
+            this-and-that:
+                title: Celui-ci ou celui-là ?
+                tip: >-
+                    Questo s’accorde comme un adjectif : questo, questa, questi, queste. Quello,
+                    « ce…-là », change comme l’article : quel cappotto (il), quello zaino (lo),
+                    quella gonna (la), quell'armadio (l'), et au pluriel quei, quegli, quelle. Più
+                    sert à comparer : più grande, « plus grand ».
+            shop:
+                title: Je peux l’essayer ?
+                tip: >-
+                    Potere et volere sont irréguliers : posso, puoi, può ; voglio, vuoi, vuole. Tous
+                    deux se construisent avec un infinitif simple : posso provare?, « je peux
+                    l’essayer ? ». Les pronoms « le », « la » et « les » se placent devant le verbe
+                    et s’accordent avec la chose : la giacca? La prendo. I pantaloni? Li prendo. Le
+                    scarpe? Le prendo.
+    free-time:
+        title: La météo et les loisirs
+        description: >-
+            Parler du temps qu’il fait et des saisons, dire ce qu’on aime, faire du sport et de la
+            musique, et inviter un ami à sortir.
+        lessons:
+            weather:
+                title: Quel temps fait-il ?
+                tip: >-
+                    La météo emploie surtout fare, comme en français : Che tempo fa? Fa caldo, fa
+                    freddo, fa bel tempo. Bello devient bel devant la plupart des noms masculins :
+                    un bel giorno. Piove, « il pleut », et nevica, « il neige », n’ont pas besoin de
+                    sujet. C'è il sole et c'è vento disent qu’il y a du soleil ou du vent.
+            seasons:
+                title: Le printemps, l’été, l’automne, l’hiver
+                tip: >-
+                    « En été » se dit in estate ou d'estate ; il en va de même pour les autres
+                    saisons : in inverno, d'inverno. Estate et stagione se terminent en -e mais sont
+                    féminins : l'estate, la stagione. Preferito, « préféré », se place après le
+                    nom : la mia stagione preferita.
+            likes:
+                title: Ça me plaît
+                tip: >-
+                    Mi piace veut dire mot à mot « ça me plaît » : ce qu’on aime est le sujet. On
+                    dit donc mi piace il caffè, mais mi piacciono i gatti pour plusieurs. Devant un
+                    verbe, on emploie piace : mi piace leggere. On demande à un ami Ti piace?, et on
+                    répond au mi piace de quelqu’un par e a te? Le piace veut dire « elle aime » ou,
+                    à quelqu’un qu’on vouvoie, « vous aimez » ; gli piace veut dire « il aime ».
+            play:
+                title: Le foot et la guitare
+                tip: >-
+                    Giocare a veut dire « jouer » à un jeu ou à un sport : gioco a calcio, a tennis.
+                    Suonare veut dire « jouer » d’un instrument : suono la chitarra, il pianoforte.
+                    Giocare ajoute un h pour garder le c dur : giochi, giochiamo.
+            invite:
+                title: Tu veux venir ?
+                tip: >-
+                    Vuoi venire…? invite un ami. On accepte avec volentieri!, « avec plaisir ! », ou
+                    on refuse avec mi dispiace, non posso, « désolé, je ne peux pas ». Venire est
+                    irrégulier : vengo, vieni, viene, veniamo, venite, vengono. Perché, toujours
+                    avec é, veut dire à la fois « pourquoi ? » et « parce que ».
+    the-past:
+        title: Qu’est-ce que tu as fait ?
+        description: >-
+            Dire ce qu’on a fait hier et la semaine dernière avec le passato prossimo, avec avere et
+            avec essere, et raconter un week-end.
+        lessons:
+            with-avere:
+                title: Hier, j’ai mangé des pâtes
+                tip: >-
+                    Le passato prossimo est le passé de tous les jours, comme le passé composé :
+                    avere et un participe passé. Les verbes en -are forment le participe en -ato :
+                    ho mangiato, hai parlato, abbiamo lavorato. Non se place devant avere : non ho
+                    mangiato.
+            irregular:
+                title: J’ai fait, j’ai vu, j’ai écrit
+                tip: >-
+                    Les verbes en -ere font souvent -uto (avere, avuto ; bere, bevuto) et les verbes
+                    en -ire -ito (dormire, dormito ; finire, finito). Beaucoup de verbes courants
+                    sont irréguliers, il faut donc les apprendre par cœur : fare, fatto ; prendere,
+                    preso ; leggere, letto ; vedere, visto ; scrivere, scritto ; dire, detto ;
+                    chiudere, chiuso.
+            with-essere:
+                title: Je suis allé, elle est arrivée
+                tip: >-
+                    Les verbes de mouvement et de changement d’état prennent essere, comme en
+                    français : andare, venire, arrivare, partire, tornare, uscire, et essere
+                    lui-même. Le participe s’accorde alors avec le sujet : Marco è andato, Giulia è
+                    andata, siamo andati, le ragazze sono tornate. Sono nato veut dire « je suis
+                    né ».
+            ago:
+                title: Ce matin, il y a deux jours
+                tip: >-
+                    Les verbes pronominaux prennent eux aussi essere, avec le pronom devant : mi
+                    sono alzato, « je me suis levé », ci siamo svegliati. « Il y a » se dit fa,
+                    après la durée : due giorni fa, un anno fa. Scorso s’accorde avec son nom : la
+                    settimana scorsa, l'anno scorso.
+            story:
+                title: Comment ça s’est passé ?
+                tip: >-
+                    On enchaîne un récit avec prima, poi, dopo et alla fine. Mi è piaciuto, « ça m’a
+                    plu », s’accorde avec ce qui a plu, comme toujours avec piacere : mi è piaciuta
+                    la città, mi sono piaciuti i musei. Com'è andata? veut dire « comment ça s’est
+                    passé ? ». Devant une voyelle, e devient souvent ed : ed è arrivato.
+    health-and-travel:
+        title: La santé et les vacances
+        description: >-
+            Dire où l’on a mal et suivre les conseils du médecin, préparer des vacances avec le
+            futur, et réserver une chambre d’hôtel.
+        lessons:
+            body:
+                title: J’ai mal à la tête
+                tip: >-
+                    Mi fa male la testa veut dire « j’ai mal à la tête » ; on peut dire aussi ho mal
+                    di testa. Quand plusieurs choses font mal, on dit mi fanno male : mi fanno male
+                    i piedi. Certaines parties du corps ont un pluriel irrégulier : la mano, le
+                    mani ; il braccio, le braccia.
+            doctor:
+                title: Chez le médecin
+                tip: >-
+                    Dovere, « devoir », est irrégulier : devo, devi, deve, dobbiamo, dovete, devono,
+                    suivi d’un infinitif simple : devo riposare. Le médecin vous vouvoie : Come si
+                    sente? Vous pouvez répondre mi sento meglio, « je me sens mieux », ou sono
+                    stanco, « je suis fatigué ».
+            holidays:
+                title: En vacances
+                tip: >-
+                    Andare in vacanza veut dire « partir en vacances ». On dit al mare, « à la
+                    mer », mais in montagna, « à la montagne », et all'estero, « à l’étranger ». On
+                    voyage in aereo, comme in treno.
+            plans:
+                title: L’été prochain
+                tip: >-
+                    Les verbes réguliers forment le futur avec -ò, -ai, -à, -emo, -ete, -anno, et
+                    les verbes en -are changent le a en e : visitare, visiterò ; partire, partirò.
+                    Essere, andare et fare ont des formes courtes : sarò, andrò, farò. Pour un
+                    projet déjà fixé, les Italiens emploient souvent le présent : domani parto.
+            hotel:
+                title: J’ai réservé une chambre
+                tip: >-
+                    À l’hôtel, on vous vouvoiera avec Lei. Ho prenotato una camera a nome Esposito
+                    veut dire « j’ai réservé une chambre au nom d’Esposito ». Une camera singola est
+                    pour une personne, une camera doppia pour deux. Compreso s’accorde : la
+                    colazione è compresa?
