@@ -48,6 +48,9 @@ type Course struct {
 	UnitFiles []string `yaml:"units" json:"-"`
 
 	Units []Unit `yaml:"-" json:"units"`
+	// Translations hold the course's own texts in other interface languages,
+	// by locale, read from i18n/<locale>.yaml.
+	Translations map[string]Translation `yaml:"-" json:"-"`
 	// Hash changes whenever any of the course's files does.
 	Hash string `yaml:"-" json:"-"`
 }
@@ -201,6 +204,22 @@ func LoadCourse(fsys fs.FS, dir string) (Course, error) {
 			return course, err
 		}
 		course.Units = append(course.Units, unit)
+	}
+
+	entries, _ := fs.ReadDir(fsys, path.Join(dir, TranslationsDir))
+	for _, entry := range entries {
+		locale, ok := strings.CutSuffix(entry.Name(), ".yaml")
+		if !ok || entry.IsDir() {
+			continue
+		}
+		translation := Translation{File: path.Join(dir, TranslationsDir, entry.Name())}
+		if err := decode(fsys, translation.File, &translation, hash); err != nil {
+			return course, err
+		}
+		if course.Translations == nil {
+			course.Translations = map[string]Translation{}
+		}
+		course.Translations[locale] = translation
 	}
 	course.Hash = hex.EncodeToString(hash.Sum(nil))
 

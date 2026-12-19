@@ -3,7 +3,20 @@ package i18n
 import (
 	"reflect"
 	"testing"
+
+	"app/guided"
 )
+
+// The guided courses translate their texts into the interface languages.
+func TestTheCoursesKnowTheInterfaceLanguages(t *testing.T) {
+	var locales []string
+	for _, locale := range Locales {
+		locales = append(locales, string(locale))
+	}
+	if !reflect.DeepEqual(locales, guided.Locales) {
+		t.Errorf("guided.Locales = %v, want %v", guided.Locales, locales)
+	}
+}
 
 func TestEveryLanguageHasEveryMessage(t *testing.T) {
 	for _, locale := range Locales {

@@ -87,6 +87,7 @@ func ValidateCourse(fsys fs.FS, dir string, languages []string) []Problem {
 	for _, file := range UnlistedUnits(fsys, dir, course) {
 		v.problems = append(v.problems, Problem{File: file, Message: "course.yaml doesn't list this unit, so nobody would see it", Warning: true})
 	}
+	v.checkTranslations(fsys, dir)
 
 	return v.problems
 }
