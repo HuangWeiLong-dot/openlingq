@@ -35,9 +35,9 @@ class GuidedRepository(private val container: AppContainer) : GuidedSource {
     private val learning get() = container.learning
     private val cache get() = container.database.cache()
 
-    suspend fun catalogue() = learning.load("guided", Catalogue.serializer()) { api.guided() }
+    suspend fun catalogue() = learning.load(catalogueKey(), Catalogue.serializer()) { api.guided() }
 
-    suspend fun cachedCatalogue(): Catalogue? = learning.cached("guided", Catalogue.serializer())
+    suspend fun cachedCatalogue(): Catalogue? = learning.cached(catalogueKey(), Catalogue.serializer())
 
     suspend fun path(slug: String) = learning.load(pathKey(slug), CoursePath.serializer()) { api.guidedCourse(slug) }
 
@@ -96,16 +96,25 @@ class GuidedRepository(private val container: AppContainer) : GuidedSource {
     /** Keeps the cached catalogue's stats current, so the goal and streak read right offline. */
     private suspend fun keepStats(stats: StudyStats) {
         learning.store("guided:stats", StudyStats.serializer(), stats)
-        cachedCatalogue()?.let { learning.store("guided", Catalogue.serializer(), it.copy(stats = stats)) }
+        cachedCatalogue()?.let { learning.store(catalogueKey(), Catalogue.serializer(), it.copy(stats = stats)) }
     }
 
-    private fun pathKey(slug: String) = "guided:path:$slug"
+    // The course texts come in the interface language, so their cache is kept by it.
+    private fun catalogueKey() = catalogueKey(AppContainer.interfaceLanguage())
+
+    private fun pathKey(slug: String) = pathKey(slug, AppContainer.interfaceLanguage())
 
     /** The attempt left open on this device for a lesson or a unit test. */
     private fun openKey(start: StartAttempt) =
         start.lessonId?.let { "guided:open:lesson:$it" } ?: "guided:open:unit:${start.unitId}"
 
     companion object {
+        /** Where the catalogue is cached for an interface language. */
+        fun catalogueKey(interfaceLanguage: String) = "guided:$interfaceLanguage"
+
+        /** Where a course's path is cached for an interface language. */
+        fun pathKey(slug: String, interfaceLanguage: String) = "guided:path:$slug:$interfaceLanguage"
+
         /** The learner's IANA time zone, so the server's "today" is theirs. */
         fun timeZone(): String = TimeZone.getDefault().id
 

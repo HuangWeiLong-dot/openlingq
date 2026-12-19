@@ -32,7 +32,7 @@ class LearningRepository(private val container: AppContainer) {
         _dueCount.value = count.coerceAtLeast(0)
     }
 
-    suspend fun dashboard() = load("dashboard:$language", Dashboard.serializer()) { api.dashboard() }
+    suspend fun dashboard() = load("dashboard:$language:${AppContainer.interfaceLanguage()}", Dashboard.serializer()) { api.dashboard() }
         .also { loaded -> loaded.value.stats?.let { setDue(it.due) } }
 
     suspend fun library() = load("library:$language", Library.serializer()) { api.library() }
