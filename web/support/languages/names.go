@@ -1,5 +1,11 @@
 package languages
 
+import (
+	"strings"
+	"unicode"
+	"unicode/utf8"
+)
+
 // Names in the interface languages other than English, for the public pages
 // about each language. French names carry their article ("l’arabe", "le
 // chinois"), since French sentences always use one.
@@ -29,4 +35,19 @@ func (l Language) NameIn(locale string) string {
 	}
 
 	return l.Name
+}
+
+// TitleIn is the language's name in an interface language as a title, without
+// the French article and with a capital: "Allemand", "Alemán".
+func (l Language) TitleIn(locale string) string {
+	name := l.NameIn(locale)
+	for _, article := range []string{"le ", "la ", "l’", "l'"} {
+		if rest, ok := strings.CutPrefix(name, article); ok && locale == "fr" {
+			name = rest
+			break
+		}
+	}
+	first, size := utf8.DecodeRuneInString(name)
+
+	return string(unicode.ToUpper(first)) + name[size:]
 }
